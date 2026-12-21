@@ -1,0 +1,569 @@
+/* ==========================================================================
+   Interact-Harness · π1-Inspired Technical & Evaluation Extensions + 3D Cover Controls
+   Seamlessly inherits Light/Dark tokens & Fraunces / Space Grotesk from layout.css
+   ========================================================================== */
+
+/* 3D Cover Camera Preset Pill Bar */
+.cam-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--header-bg);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 16px var(--shadow-warm);
+}
+
+.cam-pills button {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.cam-pills button:hover { color: var(--ink); }
+
+.cam-pills button[aria-pressed="true"] {
+  background: var(--terra);
+  color: var(--accent-fg);
+}
+
+/* Smooth TwinRUA / π1-inspired scroll reveal */
+.pi-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pi-reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* π1-Style Real Rollout Video Theater */
+.pi-theater {
+  margin-top: 26px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px var(--shadow-warm);
+}
+
+.pi-video-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pi-vtab {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--linen);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.pi-vtab:hover { border-color: var(--border-strong); color: var(--ink); }
+
+.pi-vtab[aria-selected="true"] {
+  background: var(--terra);
+  border-color: var(--terra);
+  color: var(--accent-fg);
+}
+
+.pi-theater-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.pi-video-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #101010;
+  border: 1px solid var(--border);
+  aspect-ratio: 16 / 9;
+}
+
+.pi-video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pi-video-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pi-video-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pine-text);
+}
+
+.pi-video-meta h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.pi-video-meta p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.68;
+  color: var(--ink-body);
+}
+
+.pi-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pi-chip {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--linen);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-body);
+}
+
+.pi-speed-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.pi-spd {
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink-body);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.pi-spd[aria-pressed="true"] {
+  background: var(--terra);
+  border-color: var(--terra);
+  color: var(--accent-fg);
+}
+
+/* π1-Style Modular Architecture Diagram */
+.pi-arch-card {
+  margin: 26px 0 32px;
+  padding: 22px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px var(--shadow-warm);
+}
+
+.pi-arch-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pi-arch-head h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.pi-arch-head span {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.pi-arch-layers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pi-arch-tier {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--linen);
+  border: 1px solid var(--border);
+}
+
+.pi-tier-lbl {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.pi-node-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pi-node-grid.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pi-node {
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pi-node:hover {
+  transform: translateY(-2px);
+  border-color: var(--pine);
+}
+
+.pi-node[aria-pressed="true"] {
+  border-color: var(--pine);
+  box-shadow: 0 0 0 1.5px var(--pine);
+  background: var(--pine-soft);
+}
+
+.pi-node small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--pine-text);
+  margin-bottom: 3px;
+}
+
+.pi-node strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.pi-node span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.pi-arch-arrow {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--faint);
+  letter-spacing: 0.06em;
+}
+
+.pi-arch-detail {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--linen);
+  border-left: 3px solid var(--pine);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+.pi-arch-detail b {
+  color: var(--ink);
+  margin-right: 6px;
+}
+
+/* π1-Style Interactive KV Cache Context Budget Card */
+.pi-kv-card {
+  margin-top: 26px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.pi-kv-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.pi-kv-slider {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pi-kv-slider input[type="range"] {
+  width: 140px;
+  accent-color: var(--pine);
+}
+
+.pi-kv-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--linen);
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.pi-tok {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.pi-tok.rec { background: var(--pine-soft); border-color: var(--pine); color: var(--pine-text); }
+.pi-tok.act { background: var(--terra); border-color: var(--terra); color: var(--accent-fg); }
+.pi-tok.fold { background: var(--amber-soft); border-color: var(--amber); color: var(--ink); }
+.pi-tok.drop { opacity: 0.45; text-decoration: line-through; }
+
+.pi-kv-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.pi-kv-stats > div {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--linen);
+}
+
+.pi-kv-stats strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.pi-kv-stats small {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* π1-Style Benchmark Horizon / Comparative Progression Chart */
+.pi-eval-hero {
+  margin: 0 0 28px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px var(--shadow-warm);
+}
+
+.pi-eval-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.pi-eval-head h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.pi-eval-legend {
+  display: flex;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.pi-eval-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pi-eval-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.pi-prog-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pi-prog-row {
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr) 118px;
+  align-items: center;
+  gap: 14px;
+}
+
+.pi-prog-lbl strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pi-prog-lbl small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.pi-prog-track {
+  position: relative;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--linen);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.pi-prog-ours {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: var(--pine);
+  border-radius: 5px;
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pi-prog-ours.amber { background: var(--amber); }
+
+.pi-prog-base {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--border-strong);
+  border-right: 1.5px solid var(--surface);
+  z-index: 2;
+}
+
+.pi-prog-val {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pi-prog-val b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* 3-Pillar Interaction Card Grid (Steering / Probing / Refining) */
+.primitives-grid.three-up {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.prim-card.refining .prim-head h3 svg { color: var(--pine); }
+
+.ref-mini-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--linen);
+  border: 1px solid var(--border);
+}
+
+.ref-mini-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--ink-body);
+}
+
+.ref-mini-row code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--pine-text);
+}
+
+@media (max-width: 960px) {
+  .pi-theater-grid { grid-template-columns: 1fr; }
+  .pi-node-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .primitives-grid.three-up { grid-template-columns: 1fr; }
+  .pi-prog-row { grid-template-columns: 1fr; gap: 6px; }
+  .pi-prog-val { text-align: left; }
+}
+
+@media (max-width: 600px) {
+  .cam-pills { display: none; }
+  .pi-node-grid, .pi-node-grid.two-col, .pi-kv-stats { grid-template-columns: 1fr; }
+}

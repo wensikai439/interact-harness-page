@@ -1,431 +1,693 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interact Harness — Robots that act with you, not just for you</title>
-  <meta name="description" content="A lightweight interaction layer over frozen robot policies: mid-execution steering, calibrated probing, and persistent refining for higher reliability and user adaptation." />
-  <link rel="icon" type="image/svg+xml" href="./omni%20harness/web/logo.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./site/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f5">
+  <meta name="description" content="Interact-Harness · 越互动，越懂你，越会做事。不微调权重，用引导 (Steering)、探测 (Probing) 与精修 (Refining) 提升具身智能体可靠性与个体适配。">
+  <title>Interact-Harness · Act for You</title>
+  <link rel="icon" type="image/svg+xml" href="./site/art/mark.svg">
+  <link rel="stylesheet" href="./site/layout.css">
+  <link rel="stylesheet" href="./site/research.css">
+  <link rel="stylesheet" href="./site/pi-theme.css">
+  <script src="./site/appearance.js"></script>
+  <script src="./site/vendor/three.min.js" defer></script>
+  <script src="./site/pairs.js" defer></script>
+  <script src="./site/art/living-room-3d.js" defer></script>
+  <script src="./site/cleaning.js" defer></script>
+  <script src="./site/study.js" defer></script>
+  <script src="./site/bench.js" defer></script>
+  <script src="./site/pi-modules.js" defer></script>
+  <script src="./site/main.js" defer></script>
 </head>
 <body>
-  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+  <a href="#scene" class="skip" data-en="Skip to 3D room">跳到三维客厅</a>
 
-  <!-- Left Floating Contents Rail (Desktop) -->
-  <aside class="toc-rail" aria-label="Contents">
-    <div class="toc-rail-head">
-      <span data-i18n="toc_head">CONTENTS</span>
-      <span id="toc-pct">0%</span>
-    </div>
-    <nav class="toc-rail-list">
-      <a href="#top" class="active"><span class="tnum">00</span><span data-i18n="toc_0">Overview</span></a>
-      <a href="#story"><span class="tnum">01</span><span data-i18n="toc_1">Motivation</span></a>
-      <a href="#results"><span class="tnum">02</span><span data-i18n="toc_2">Results</span></a>
-      <a href="#steering"><span class="tnum">03</span><span data-i18n="toc_3">Steering</span></a>
-      <a href="#probing"><span class="tnum">04</span><span data-i18n="toc_4">Probing</span></a>
-      <a href="#refining"><span class="tnum">05</span><span data-i18n="toc_5">Refining</span></a>
-      <a href="#tech"><span class="tnum">06</span><span data-i18n="toc_6">Architecture</span></a>
-    </nav>
-  </aside>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.4 14.5A8.5 8.5 0 0 1 9.5 3.6a8.5 8.5 0 1 0 10.9 10.9z"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.4 11.4 0 0 0-3.61 22.22c.57.1.78-.25.78-.55V20.4c-3.17.7-3.84-1.34-3.84-1.34-.52-1.32-1.26-1.67-1.26-1.67-1.04-.71.07-.7.07-.7 1.14.08 1.74 1.18 1.74 1.18 1.02 1.74 2.68 1.24 3.33.95.1-.73.4-1.23.73-1.51-2.54-.3-5.21-1.28-5.21-5.66 0-1.25.44-2.28 1.17-3.08-.12-.29-.5-1.45.11-3.04 0 0 .96-.31 3.15 1.17a10.95 10.95 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.59.23 2.75.12 3.04.73.8 1.17 1.83 1.17 3.08 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.13v3.14c0 .31.2.66.79.55A11.4 11.4 0 0 0 12 .9Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="2.6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.5v15l12-7.5Z"/></symbol>
+    <symbol id="key" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="ask" viewBox="0 0 24 24"><path d="M12 3C6.5 3 2.5 6.4 2.5 11c0 2.4 1.1 4.5 3 6L4 21l4.8-2.1c1 .2 2.1.3 3.2.3 5.5 0 9.5-3.4 9.5-8.2S17.5 3 12 3Z"/><path d="M9.6 9.1a2.4 2.4 0 1 1 4.1 1.7c-.8.7-1.7 1-1.7 2.1M12 15.6h.01"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .8 6M4 4v6h6"/></symbol>
+    <symbol id="hand" viewBox="0 0 24 24"><path d="M9 13V4.5a1.8 1.8 0 0 1 3.6 0V10a1.8 1.8 0 0 1 3.6.3v1a1.8 1.8 0 0 1 3.3 1.4l-.5 4.8q-.4 3.7-3.8 4.5H11a5.5 5.5 0 0 1-4.6-2.7l-2.7-5.4c-.9-1.8 1.7-3.1 2.9-1.6L9 15Z"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M5 3.5h11.5A2.5 2.5 0 0 1 19 6v14.5H5v-17Z"/><path d="M8.5 3.5v17M11.5 9h4.5M11.5 13h3.5"/></symbol>
+    <symbol id="ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.8 5.8 12.4 12.4"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l2.2 6.2L20.5 11l-6.3 1.8L12 19l-2.2-6.2L3.5 11l6.3-1.8Z"/></symbol>
+    <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-5-6 6 6-6 6"/></symbol>
+  </svg>
 
-  <!-- Sticky Topbar -->
-  <header class="topbar">
-    <div class="wrap topbar-inner">
+  <header class="topbar" id="topbar">
+    <div class="wide topbar-inner">
       <a class="brand" href="#top">
-        <img src="./omni%20harness/web/logo.svg" alt="" />
-        <span>Interact Harness</span>
+        <img src="./site/art/mark.svg" width="28" height="28" alt="" class="brand-mark">
+        <span class="brand-name">Interact-Harness</span>
       </a>
-      <nav class="top-nav" aria-label="Navigation">
-        <a href="#story" data-i18n="toc_1">Motivation</a>
-        <a href="#results" data-i18n="toc_2">Results</a>
-        <a href="#steering" data-i18n="toc_3">Steering</a>
-        <a href="#probing" data-i18n="toc_4">Probing</a>
-        <a href="#refining" data-i18n="toc_5">Refining</a>
-        <a href="#tech" data-i18n="toc_6">Architecture</a>
-      </nav>
-      <div class="topbar-right">
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-lang="zh" aria-pressed="false">中文</button>
-        </div>
-        <a class="btn btn-sm" href="https://github.com/wensikai439/interact-harness" target="_blank" rel="noopener">GitHub ↗</a>
+
+      <div class="top-tools">
+        <button type="button" class="text-toggle" id="lang-btn" aria-label="Switch to English">EN</button>
+        <span class="tool-sep" aria-hidden="true"></span>
+        <button type="button" class="icon-toggle" id="theme" aria-label="切换明暗" title="切换明暗">
+          <svg class="ico" width="16" height="16"><use href="#moon"/></svg>
+        </button>
+        <a href="https://github.com/wensikai439/interact-harness" class="repo-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库" data-en-label="GitHub repository">
+          <svg class="ico" width="15" height="15"><use href="#github"/></svg>
+          <span>GitHub</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero" id="top" data-chapter>
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="reveal in">
-          <div class="hero-kicker" data-i18n="hero_kicker">INTERACT HARNESS · HUMAN-IN-THE-LOOP ROBOTICS</div>
-          <h1 data-i18n-html="hero_h1">Robots that act <span>with you,</span><br />not just for you.</h1>
-          <p class="hero-desc" data-i18n-html="hero_desc">
-            Long-horizon manipulation fails when a policy must guess user intent, recall unseen containers, and recover from physical drift alone. <strong>Interact Harness</strong> adds a model-agnostic interaction layer over frozen weights—combining mid-execution <strong>steering</strong>, calibrated <strong>probing</strong>, and cross-episode <strong>refining</strong> to raise task success while learning how you work.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-ink" href="#results" data-i18n="hero_cta1">Results ↓</a>
-            <a class="btn" href="#steering" data-i18n="hero_cta2">Interactive Demos</a>
-          </div>
-          <div class="hero-metrics" data-i18n-html="hero_metrics">
-            <span>ABC 100 pairs <b>72% → 79%</b></span>
-            <i>·</i>
-            <span>Point latency <b>373 ms</b></span>
-            <i>·</i>
-            <span>RoboDojo <b>0/11 → 7/11</b></span>
-          </div>
-        </div>
+  <main>
+    <!-- ===================== FULL-VIEWPORT 3D INTERACTIVE COVER ===================== -->
+    <section class="atelier-hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-stage" id="scene" data-phase="ask_book" data-visit="1" data-skills="0" data-book-pref="none" data-asking="true" data-paused="false">
 
-        <div class="hero-art-wrap reveal in reveal-d1">
-          <div class="hero-art-card">
-            <img class="hero-art" src="./site/hero-art.jpg" alt="A wheeled bimanual robot collaborating with a human at a wooden table via visual pointing, clarification, and preference memory" />
-          </div>
-          <div class="art-legend">
-            <a class="aleg c-steer" href="#steering" id="aleg-steer" data-i18n="aleg_steer">⊕ Steering</a>
-            <a class="aleg c-probe" href="#probing" id="aleg-probe" data-i18n="aleg_probe">? Probing</a>
-            <a class="aleg c-refine" href="#refining" id="aleg-refine" data-i18n="aleg_refine">♡ Refining</a>
-          </div>
-          <div class="hero-tip" id="hero-tip" data-i18n="hero_tip_default">Select a mechanism above to jump to its interactive walkthrough.</div>
-        </div>
-      </div>
-    </div>
-  </section>
+        <div class="diorama-frame" id="viewport">
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas id="room-canvas" role="img" aria-label="三维建筑客厅：轮式双臂伴侣机器人进入陌生客厅后举手求教，直接点选 3D 书架、沙发、茶几或黄铜抽屉即可教它一次，下次独立全包。"></canvas>
+            <div class="hover-tag" id="hover-tag" aria-hidden="true"></div>
 
-  <!-- 01: MOTIVATION -->
-  <section class="section" id="story" data-chapter>
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <div class="sec-tag violet" data-i18n="s1_tag">01 · MOTIVATION</div>
-          <h2 data-i18n="s1_h2">Why one-shot execution breaks down.</h2>
-        </div>
-        <p data-i18n="s1_sub">Most long-horizon failures are not pure motor failures—they stem from missing user intent, lost scene context, and uncorrected physical drift.</p>
-      </div>
-
-      <div class="story-grid">
-        <article class="s-card s1 reveal reveal-d1">
-          <div class="s-step"><span data-i18n="c1_k">01 · OPEN-LOOP</span><span class="s-mark">×</span></div>
-          <h3 data-i18n="c1_h">Silent compounding errors</h3>
-          <p data-i18n="c1_p">A frozen policy cannot infer personal ownership, forgets previously opened drawers, and rarely halts after a slipped grasp—exhausting its step budget.</p>
-          <div class="s-quote" data-i18n="c1_q">Two identical items force an uninformed guess with irreversible consequences.</div>
-        </article>
-        <article class="s-card s2 reveal reveal-d2">
-          <div class="s-step"><span data-i18n="c2_k">02 · IN-THE-LOOP</span><span class="s-mark">→</span></div>
-          <h3 data-i18n="c2_h">Low-latency human steering</h3>
-          <p data-i18n="c2_p">A single pixel click or brief verbal correction redirects motion within milliseconds—without weight updates or task-specific scripts.</p>
-          <div class="s-quote" data-i18n="c2_q">One initial bounding box unlocks a 17-step three-block stack.</div>
-        </article>
-        <article class="s-card s3 reveal reveal-d3">
-          <div class="s-step"><span data-i18n="c3_k">03 · ADAPTATION</span><span class="s-mark">✓</span></div>
-          <h3 data-i18n="c3_h">Persistent user and scene memory</h3>
-          <p data-i18n="c3_p">Visual crops of inspected containers and stated user rules persist across turns and episodes, reducing operator effort over time.</p>
-          <div class="s-quote" data-i18n="c3_q">88 of 100 paired ABC episodes complete with zero human intervention.</div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02: RESULTS FIRST -->
-  <section class="section" id="results" data-chapter>
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <div class="sec-tag pine" data-i18n="s2_tag">02 · RESULTS</div>
-          <h2 data-i18n="s2_h2">Frozen weights, measured gains.</h2>
-        </div>
-        <p data-i18n="s2_sub">Paired same-seed rollouts with zero privileged simulator state across two policy architectures and three embodiments.</p>
-      </div>
-
-      <div class="card reveal">
-        <div class="tab-row" role="tablist" aria-label="Rollout replays">
-          <button class="tab-pill" type="button" role="tab" aria-selected="true" data-replay="stack" data-i18n="rtab_stack">▶ 3-Block Stack (Qwen 27B)</button>
-          <button class="tab-pill" type="button" role="tab" aria-selected="false" data-replay="pref" data-i18n="rtab_pref">▶ Preference Memory (Ora 9B)</button>
-          <button class="tab-pill" type="button" role="tab" aria-selected="false" data-replay="swap" data-i18n="rtab_swap">▶ Mid-Air Redirect · 864 ms (Ora 9B)</button>
-          <button class="tab-pill" type="button" role="tab" aria-selected="false" data-replay="long" data-i18n="rtab_long">▶ Multi-Turn Rollout (Ora 9B)</button>
-        </div>
-
-        <div class="replay-layout">
-          <div class="video-shell">
-            <video id="replay-video" controls playsinline preload="metadata" poster="./qwen%20harness/docs/stack.jpg" src="./qwen%20harness/demo/Qwen-Stack.mp4"></video>
-          </div>
-          <div class="replay-side">
-            <div>
-              <h3 id="replay-title">Single-box guidance unlocks 17-step stacking (48 s)</h3>
-              <p id="replay-desc">The unassisted Qwen 27B baseline scores 0/3 on RoboDojo stacking. With one initial bounding box and an order constraint, Interact Harness completes all 17 steps and resets both arms.</p>
-            </div>
-            <div class="chips" id="replay-chips">
-              <span class="chip">Qwen 27B · FlashRobo</span>
-              <span class="chip">1 initial box</span>
-              <span class="chip">0/3 → 3/3</span>
-              <span class="chip">-62% episode time</span>
-            </div>
-            <div class="spd-row">
-              <span data-i18n="spd_lbl">Speed</span>
-              <button class="spd-btn" type="button" data-rspd="0.5" aria-pressed="false">0.5×</button>
-              <button class="spd-btn" type="button" data-rspd="1" aria-pressed="true">1×</button>
-              <button class="spd-btn" type="button" data-rspd="1.5" aria-pressed="false">1.5×</button>
-              <button class="spd-btn" type="button" data-rspd="2" aria-pressed="false">2×</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="score-cards">
-          <div class="scard pine reveal reveal-d1">
-            <div class="scard-k">ORA 9B · ABC BENCHMARK (100 PAIRS)</div>
-            <div class="scard-v">72% → 79%</div>
-            <p data-i18n-html="sc1_p"><strong>+7 pp</strong> net gain across five tasks with 0 regressions; 88/100 episodes run with zero intervention (0.18 mean), <strong>373 ms</strong> point latency.</p>
-          </div>
-          <div class="scard cobalt reveal reveal-d2">
-            <div class="scard-k">QWEN 27B · ROBODOJO (11 PAIRS)</div>
-            <div class="scard-v">0/11 → 7/11</div>
-            <p data-i18n-html="sc2_p"><strong>4/4</strong> arranging and <strong>3/3</strong> stacking with <strong>38%</strong> shorter episodes; independent pick-and-place re-eval with updated guardrails reaches <strong>2/3</strong> (3.67 inputs).</p>
-          </div>
-          <div class="scard violet reveal reveal-d3">
-            <div class="scard-k">R1 PRO · BEHAVIOR-1K (MOBILE)</div>
-            <div class="scard-v">Q: 0 → 0.25</div>
-            <p data-i18n-html="sc3_p">Cross-embodiment transfer to wheeled bimanual mobile manipulation: cup placement down to <strong>4 inputs</strong>, upright high-shelf bottle placement, <strong>0</strong> IK-reach faults on 302.</p>
-          </div>
-        </div>
-
-        <div class="bars-split">
-          <div class="bar-panel reveal reveal-d1">
-            <h4 data-i18n-html="bp1_h">Ora 9B × ABC (5 tasks) <small>Gray: Base / Green: +Harness</small></h4>
-            <div class="brow"><span data-i18n="b_drawer">Drawer Search</span><div class="btrack"><div class="bfill-ours" data-target-w="35%"></div><div class="bfill-base" style="width:20%"></div></div><div class="bval">20% → 35%</div></div>
-            <div class="brow"><span data-i18n="b_sort">Block Sorting</span><div class="btrack"><div class="bfill-ours" data-target-w="80%"></div><div class="bfill-base" style="width:70%"></div></div><div class="bval">70% → 80%</div></div>
-            <div class="brow"><span data-i18n="b_count">Box Counting</span><div class="btrack"><div class="bfill-ours" data-target-w="90%"></div><div class="bfill-base" style="width:85%"></div></div><div class="bval">85% → 90%</div></div>
-            <div class="brow"><span data-i18n="b_tray">Tray Loading</span><div class="btrack"><div class="bfill-ours" data-target-w="90%"></div><div class="bfill-base" style="width:90%"></div></div><div class="bval">90% → 90%</div></div>
-            <div class="brow"><span data-i18n="b_clutter">Cluttered Grasp</span><div class="btrack"><div class="bfill-ours" data-target-w="100%"></div><div class="bfill-base" style="width:95%"></div></div><div class="bval">95% → 100%</div></div>
-          </div>
-          <div class="bar-panel reveal reveal-d2">
-            <h4 data-i18n-html="bp2_h">Qwen 27B × RoboDojo &amp; R1 Pro <small>Gray: Base / Color: +Harness</small></h4>
-            <div class="brow"><span data-i18n="b_arr">Block Arranging</span><div class="btrack"><div class="bfill-ours cobalt" data-target-w="100%"></div><div class="bfill-base" style="width:3%"></div></div><div class="bval">0/4 → 4/4</div></div>
-            <div class="brow"><span data-i18n="b_stk">Block Stacking</span><div class="btrack"><div class="bfill-ours cobalt" data-target-w="100%"></div><div class="bfill-base" style="width:3%"></div></div><div class="bval">0/3 → 3/3</div></div>
-            <div class="brow"><span data-i18n="b_pick">Pick-and-Place (v2)</span><div class="btrack"><div class="bfill-ours coral" data-target-w="66.7%"></div><div class="bfill-base" style="width:3%"></div></div><div class="bval">0/3 → 2/3</div></div>
-            <div class="brow"><span data-i18n="b_r301">R1 Coffee 301</span><div class="btrack"><div class="bfill-ours cobalt" data-target-w="33.3%"></div><div class="bfill-base" style="width:3%"></div></div><div class="bval">Q: 0 → 2/6</div></div>
-            <div class="brow"><span data-i18n="b_r302">R1 Coffee 302</span><div class="btrack"><div class="bfill-ours cobalt" data-target-w="16.7%"></div><div class="bfill-base" style="width:3%"></div></div><div class="bval">Q: 0 → 1/6</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03-05: METHOD — STEERING · PROBING · REFINING -->
-  <section class="section" id="method">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <div class="sec-tag coral" data-i18n="m_tag">03–05 · METHOD</div>
-          <h2 data-i18n="m_h2">Steering, Probing, and Refining.</h2>
-        </div>
-        <p data-i18n="m_sub">Three orthogonal mechanisms run above frozen model weights. Each module below is interactive.</p>
-      </div>
-
-      <div class="method-stack">
-        <!-- 03: Steering -->
-        <div class="card reveal" id="steering" data-chapter>
-          <div class="pillar-head">
-            <h3><span class="sec-tag coral" style="margin:0;">03 · STEERING</span> <span data-i18n="st_h">Mid-execution redirection</span></h3>
-            <p data-i18n="st_p">Interrupt queued actions via Esc, short language overrides, or pixel selection on the live camera feed.</p>
-          </div>
-
-          <div class="steer-grid">
-            <div class="steer-stage" id="steer-wrap" title="Click workspace">
-              <img src="./qwen%20harness/docs/desktop.png" alt="Interactive tabletop workspace view" />
-              <svg class="steer-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <path id="steer-arc" d="M 15 64 Q 24 24 33 40" fill="none" stroke="#e5593c" stroke-width="0.9" stroke-dasharray="2 1.6" stroke-linecap="round" />
-              </svg>
-              <span class="steer-badge" data-i18n="st_badge">Click any object on the workspace</span>
-              <div class="crosshair" id="steer-cross" style="left:33%;top:40%;"></div>
+            <div class="hero-header">
+              <div class="hero-kicker-line" lang="en">INTERACT-HARNESS · HUMAN-IN-THE-LOOP ROBOTICS</div>
+              <h1 class="hero-title" id="hero-title">
+                <span data-en="Interact with you.">越互动，越懂你，</span><em data-en=" Act for you.">越会做事。</em>
+              </h1>
+              <p class="hero-deck" data-en="Unfamiliar room? Click the 3D shelf, sofa, or brass drawer to teach once—orbit freely or switch camera angles, then watch Visit 2 run solo.">初到陌生环境？直接点 3D 书架、沙发或黄铜抽屉教它一次；拖动可转视角，右上角可切特写镜头。</p>
             </div>
 
-            <div class="steer-right">
-              <div class="tab-row" style="margin:0;">
-                <button class="preset-btn" type="button" data-spreset="0" aria-selected="true" data-i18n="sp_0">Purple block</button>
-                <button class="preset-btn" type="button" data-spreset="1" aria-selected="false" data-i18n="sp_1">Black base</button>
-                <button class="preset-btn" type="button" data-spreset="2" aria-selected="false" data-i18n="sp_2">White block</button>
-              </div>
-              <div class="log-box" id="steer-console"></div>
-              <div class="mini-2col">
-                <div class="mcard" data-i18n-html="st_m1">
-                  <strong>ORA 9B · FEATURE-REUSE PATH</strong>
-                  Binds clicks to the exact frame hash and reuses cached visual encodings; 15/15 measured clicks finish under 400 ms (373 ms mean).
-                </div>
-                <div class="mcard pine" data-i18n-html="st_m2">
-                  <strong>QWEN 27B · VISUAL PROMPTING</strong>
-                  Draws high-contrast bounding cues onto an annotated frame copy and translates Chinese directives into in-distribution English prompts.
+            <div class="stage-top">
+              <div class="stage-top-left">
+                <span class="visit-chip" id="visit-chip">
+                  <span class="chip-dot" aria-hidden="true"></span>
+                  <span id="visit-label">陌生客厅 · 第 1 次</span>
+                </span>
+                <div class="stage-skills" aria-label="已学会的技能" data-en-label="Learned skills">
+                  <span class="skill-chip" id="skill-shelf" data-learned="false">
+                    <i aria-hidden="true"></i>
+                    <span data-en="Book → Shelf">书归书架</span>
+                  </span>
+                  <span class="skill-chip" id="skill-drawer" data-learned="false">
+                    <i aria-hidden="true"></i>
+                    <span data-en="Pull drawer">抽屉把手</span>
+                  </span>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- 04: Probing -->
-        <div class="card reveal" id="probing" data-chapter>
-          <div class="pillar-head">
-            <h3><span class="sec-tag butter" style="margin:0;">04 · PROBING</span> <span data-i18n="pr_h">Calibrated clarification under a strict budget</span></h3>
-            <p data-i18n="pr_p">Query the human only when missing intent alters the action or physical sensors detect a stall—capped at two questions per episode.</p>
-          </div>
-
-          <div class="tab-row" id="probe-btns"></div>
-
-          <div class="probe-quiz">
-            <div class="probe-qtext">
-              <small data-i18n="pr_qsmall">INTERACTIVE CHECK · WOULD YOU PROCEED OR CLARIFY?</small>
-              <span id="probe-scenario">"Keep mine, ship the rest."</span>
-            </div>
-            <div class="quiz-btns">
-              <button class="qbtn" id="q-go" type="button" data-i18n="pr_go">Proceed (GO)</button>
-              <button class="qbtn" id="q-ask" type="button" data-i18n="pr_ask">Clarify (ASK)</button>
-            </div>
-          </div>
-
-          <div class="probe-grid" id="probe-grid"></div>
-          <div class="probe-foot">
-            <span id="probe-tip"></span>
-            <strong id="probe-hearts" style="color:var(--coral);"></strong>
-          </div>
-        </div>
-
-        <!-- 05: Refining -->
-        <div class="card reveal" id="refining" data-chapter>
-          <div class="pillar-head">
-            <h3><span class="sec-tag violet" style="margin:0;">05 · REFINING</span> <span data-i18n="rf_h">User memory and physical guardrails</span></h3>
-            <p data-i18n="rf_p">Episodic snapshots and user preferences carry across episodes, while recurring kinematic failures are captured as deterministic execution guards.</p>
-          </div>
-
-          <div class="tab-row" role="tablist" aria-label="Adaptation progression">
-            <button class="tab-pill" type="button" role="tab" aria-selected="true" data-ref="r1" data-i18n="rf_t1">Episode 1 · Acquisition</button>
-            <button class="tab-pill" type="button" role="tab" aria-selected="false" data-ref="r2" data-i18n="rf_t2">Episode 2 · Reuse</button>
-            <button class="tab-pill" type="button" role="tab" aria-selected="false" data-ref="r3" data-i18n="rf_t3">Episode 3 · Guardrails</button>
-          </div>
-
-          <div class="ref-grid">
-            <div class="inv-panel">
-              <div class="inv-top">
-                <span data-i18n="rf_state">MEMORY &amp; GUARDRAIL STATE</span>
-                <span id="inv-lv">EPISODE 01 · ACQUISITION</span>
-              </div>
-              <div class="bond-meter">
-                <div class="bond-head">
-                  <span data-i18n="rf_meter">ADAPTATION &amp; RELIABILITY</span>
-                  <span id="bond-text">36% · 1 user correction logged</span>
+              <div class="stage-top-right">
+                <div class="cam-pills" role="group" aria-label="切换 3D 镜头" data-en-label="3D Camera presets">
+                  <button type="button" data-cam="room" aria-pressed="true" data-en="Room">全景</button>
+                  <button type="button" data-cam="follow" aria-pressed="false" data-en="Follow">跟随</button>
+                  <button type="button" data-cam="closeup" aria-pressed="false" data-en="Close-up">特写</button>
                 </div>
-                <div class="bond-track"><div class="bond-fill" id="bond-fill" style="width:36%"></div></div>
+                <button type="button" class="stage-icon-btn" id="btn-log" aria-haspopup="dialog" aria-controls="journal" aria-label="查看学习记录" data-en-label="View log" title="学习记录" data-en-title="Learning log">
+                  <svg class="ico" width="14" height="14"><use href="#note"/></svg>
+                </button>
+                <button type="button" class="stage-icon-btn" id="btn-motion" aria-label="暂停" title="暂停">
+                  <svg class="ico" width="14" height="14"><use href="#pause"/></svg>
+                </button>
+                <button type="button" class="stage-icon-btn" id="btn-reset" aria-label="重来" data-en-label="Reset" title="重置为陌生第 1 次" data-en-title="Reset to unfamiliar Visit 1">
+                  <svg class="ico" width="14" height="14"><use href="#again"/></svg>
+                </button>
               </div>
-              <div class="inv-items" id="inv-rows"></div>
-            </div>
-            <div class="ref-shot">
-              <img id="ref-img" src="./omni%20harness/demo/Ora.jpg" alt="Memory and guardrail evaluation snapshot" />
-              <p id="ref-cap"></p>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- 06: ARCHITECTURE -->
-  <section class="section" id="tech" data-chapter>
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <div class="sec-tag cobalt" data-i18n="t_tag">06 · ARCHITECTURE</div>
-          <h2 data-i18n="t_h2">Shared protocol, model-native runtime.</h2>
-        </div>
-        <p data-i18n="t_sub">A 30 Hz hybrid-recurrent Omni policy and a 1 Hz reasoning RUA share the same human protocol while diverging cleanly at the KV cache, grounding, and trigger layers.</p>
-      </div>
-
-      <div class="card reveal">
-        <div class="table-wrap">
-          <table class="tech-table">
-            <thead>
-              <tr>
-                <th data-i18n="th_layer">Layer</th>
-                <th data-i18n="th_share">Sharing</th>
-                <th data-i18n="th_ora">Ora 9B (30 Hz Hybrid Recurrent Omni)</th>
-                <th data-i18n="th_qwen">Qwen 27B (1 Hz FlashRobo RUA)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="shared">
-                <td><strong data-i18n="tr1_a">Protocol &amp; Dual Memory</strong></td>
-                <td data-i18n="tr1_b">Shared</td>
-                <td colspan="2" data-i18n-html="tr1_c">Unified dual-pane UI, frame-hashed <code>Pin(view, x, y, box)</code>, cancel fence, episodic + preference memory stores, and pluggable <code>EmbodimentProfile</code>.</td>
-              </tr>
-              <tr>
-                <td><strong data-i18n="tr2_a">KV Cache &amp; Context</strong></td>
-                <td data-i18n="tr2_b">Model-native</td>
-                <td data-i18n-html="tr2_c"><code>trim_attention()</code> evicts full-attention K/V after each action turn while Gated DeltaNet preserves 30 Hz motion history; probes run in an isolated <code>Tape()</code>.</td>
-                <td data-i18n-html="tr2_d"><code>ActionWindow</code> retains frame 0 + last 3 frames, folds older steps into compact JSON, strips prior <code>&lt;think&gt;</code>, and reuses vLLM prefixes via per-episode <code>cache_salt</code>.</td>
-              </tr>
-              <tr>
-                <td><strong data-i18n="tr3_a">Grounding &amp; Control</strong></td>
-                <td data-i18n="tr3_b">Model-native</td>
-                <td data-i18n-html="tr3_c">5 native FSQ action tokens decoded into 5×20 bimanual chunks; 373 ms visual-feature reuse path on pixel clicks.</td>
-                <td data-i18n-html="tr3_d">Visual Prompting overlays + Chinese-to-English intent translation; centimeter-scale JSON deltas passed through deterministic guardrails to IK.</td>
-              </tr>
-              <tr>
-                <td><strong data-i18n="tr4_a">Probing Triggers</strong></td>
-                <td data-i18n="tr4_b">Model-native</td>
-                <td data-i18n-html="tr4_c">Millisecond side-channel probe routing + A/B order-swap debiasing + counterfactual action-change audit.</td>
-                <td data-i18n-html="tr4_d">Zero-inference-cost physical <code>Ledger</code> detecting empty grasps, slips, stalls, and oscillation under task-mode gating.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="kv-box reveal">
-          <div class="kv-head">
-            <div class="tab-row" style="margin:0;" role="tablist" aria-label="KV cache strategy">
-              <button class="tab-pill" type="button" role="tab" aria-selected="true" data-kv="ora" data-i18n="kv_t1">Ora 9B · Attention Eviction</button>
-              <button class="tab-pill" type="button" role="tab" aria-selected="false" data-kv="qwen" data-i18n="kv_t2">Qwen 27B · Window Folding</button>
+          <div class="stage-dock" id="dot-bubble" role="status" aria-live="polite">
+            <div class="dock-speech">
+              <span class="dock-badge" id="bubble-badge">举手求教</span>
+              <p class="dock-text" id="bubble-text">初到陌生客厅，这本夹着书签的书该放哪儿？直接点 3D 书架或沙发教我。</p>
             </div>
-            <div class="kv-slider">
-              <label for="kv-slider" data-i18n="kv_lbl">Simulated turn</label>
-              <input id="kv-slider" type="range" min="1" max="30" value="14" />
-              <span id="kv-turn">Turn 14</span>
+            <div class="dock-actions">
+              <button type="button" class="btn-obsidian" id="btn-teach">
+                <svg class="ico" width="14" height="14"><use href="#hand"/></svg>
+                <span id="btn-teach-label">教它：放书架</span>
+              </button>
+              <button type="button" class="btn-ghost" id="btn-alt">
+                <span id="btn-alt-label">教它：留沙发</span>
+              </button>
+              <button type="button" class="btn-ghost" id="btn-visit">
+                <span id="btn-visit-label">跳到第 2 次</span>
+                <svg class="ico" width="13" height="13"><use href="#arrow-right"/></svg>
+              </button>
             </div>
           </div>
-          <div class="kv-blocks" id="kv-blocks"></div>
-          <div class="kv-stats">
-            <div><strong id="kv-live">2,390 tok</strong><small data-i18n="kv_s1">Active KV context</small></div>
-            <div><strong id="kv-raw">14,870 tok</strong><small data-i18n="kv_s2">Unpruned growth</small></div>
-            <div><strong>0 tok</strong><small data-i18n="kv_s3">Leaked think / probe tokens</small></div>
-          </div>
-          <p id="kv-note" style="margin:12px 0 0;font-size:13.2px;color:var(--ink-2);"></p>
-        </div>
 
-        <div class="boss-notes">
-          <div class="bnote reveal reveal-d1">
-            <h4 data-i18n="lim1_h">Limitations · Multi-cabinet drawer retrieval</h4>
-            <p data-i18n-html="lim1_p">Across 20 drawer-search rollouts, single-cabinet (3-drawer) item completion reaches <strong>95% (6/7 clears)</strong>, while multi-cabinet (6/9-drawer) drops to <strong>18.4% (1/13)</strong>. Episodic memory logs the correct compartment, but closing the loop from recalled location to verified extraction remains open.</p>
-          </div>
-          <div class="bnote violet reveal reveal-d2">
-            <h4 data-i18n="lim2_h">Limitations · Thin-object grasping &amp; user studies</h4>
-            <p data-i18n-html="lim2_p">On BEHAVIOR-1K (R1 Pro), straight-elbow IK, obstacle-aware docking, and upright shelf placement are resolved, whereas thin compliant coffee filters remain difficult to grasp reliably. Next steps target thin-object contact control and live human studies to collect interruption traces for full-duplex models.</p>
-          </div>
+          <a href="#overview" class="cover-scroll-cue" data-en="↓ Rollouts, Architecture &amp; Evaluation">↓ 向下浏览实录演示、系统架构与评测结果</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div><strong style="color:var(--ink);">Interact Harness</strong> · Steering, Probing &amp; Refining for Agentic Robots</div>
-      <div class="swatches" aria-hidden="true">
-        <i style="background:var(--coral)"></i>
-        <i style="background:var(--butter)"></i>
-        <i style="background:var(--pine)"></i>
-        <i style="background:var(--violet)"></i>
-        <i style="background:var(--cobalt)"></i>
+    <!-- ===================== CAPABILITY STRIP & EVIDENCE RIBBON ===================== -->
+    <section class="overview-band" id="overview" aria-label="核心能力与数据概览" data-en-label="Capabilities and benchmarks">
+      <div class="wide film-pillars pi-reveal" aria-label="核心能力" data-en-label="Core capabilities">
+        <article class="pillar-card">
+          <span class="pillar-num">01 · STEERING</span>
+          <h2 data-en="Redirect mid-execution in 373 ms">执行途中 · 373 ms 随时改道</h2>
+          <p data-en="Click a target or send a short override—queued action chunks cancel immediately and persistent 3D anchors survive base motion.">点选画面或发一句短指令，旧动作队列即刻作废，3D 持续锚点在底盘绕行 2.5 米后依然锁定目标。</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">02 · PROBING</span>
+          <h2 data-en="Raise a hand only when it matters">校准探测 · 拿不准才举手</h2>
+          <p data-en="Semantic ambiguity checks (9/9 precision) and physical stall ledgers share a strict 2-question budget per episode.">语义歧义核验（精确率 9/9）与物理异常账本共享单局 2 问预算，绝不刷屏打扰。</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">03 · REFINING</span>
+          <h2 data-en="Learn your habits, harden execution">记忆精修 · 教一次下次全包</h2>
+          <p data-en="Episodic crops and user rules carry across episodes alongside general physical guardrails and selective KV rollback.">情景快照与个人习惯跨局持久复用，叠加通用物理护栏与局部坏分支回滚，越用越稳。</p>
+        </article>
       </div>
-      <a href="https://github.com/wensikai439/interact-harness" target="_blank" rel="noopener">GitHub ↗</a>
+
+      <div class="wide evidence-ribbon pi-reveal">
+        <a href="#benchmarks" class="ev-cell">
+          <span class="ev-label" data-en="ABC · 100 pairs">ABC · 100 组配对</span>
+          <strong class="ev-val">72% → 79%</strong>
+        </a>
+        <a href="#benchmarks" class="ev-cell">
+          <span class="ev-label" data-en="RoboDojo · 11 pairs">RoboDojo · 11 组配对</span>
+          <strong class="ev-val">0/11 → 7/11</strong>
+        </a>
+        <a href="#benchmarks" class="ev-cell">
+          <span class="ev-label" data-en="BEHAVIOR-1K · R1 Pro">BEHAVIOR-1K · R1 Pro</span>
+          <strong class="ev-val">Q: 0 → 0.25</strong>
+        </a>
+        <a href="#method" class="ev-cell">
+          <span class="ev-label" data-en="Point → proposal">点选响应均值</span>
+          <strong class="ev-val">373.0 ms</strong>
+        </a>
+      </div>
+    </section>
+
+    <noscript><p class="noscript-banner">请开启 JavaScript 以体验三维客厅互动。Please enable JavaScript for the 3D demo.</p></noscript>
+
+    <dialog id="journal" aria-labelledby="journal-title">
+      <div class="dialog-title">
+        <h2 id="journal-title" data-en="Learning log">学习记录</h2>
+        <button type="button" id="close-log" aria-label="关闭" data-en-label="Close" autofocus>
+          <svg class="ico" width="16" height="16"><use href="#cross"/></svg>
+        </button>
+      </div>
+      <ol id="entries"></ol>
+      <p id="explanation"></p>
+      <p class="fine" data-en="Local 3D illustration; skills reset on refresh. Real benchmark runs follow below.">本地 3D 示意，刷新即清空；下方为真实仿真与实测数据。</p>
+    </dialog>
+
+    <!-- ===================== π1-STYLE TECHNICAL BLOG WITH LEFT STICKY TOC ===================== -->
+    <div class="blog-wrapper" id="report">
+      <div class="wide blog-shell">
+        <aside class="blog-toc" aria-label="技术目录" data-en-label="Technical contents">
+          <div class="toc-label" data-en="CONTENTS">技术目录</div>
+          <nav class="toc-nav">
+            <a href="#case"><span class="toc-num">01</span><span data-en="Rollouts">仿真实录</span></a>
+            <a href="#interaction"><span class="toc-num">02</span><span data-en="Methods">三大机制</span></a>
+            <a href="#method"><span class="toc-num">03</span><span data-en="Architecture">系统架构</span></a>
+            <a href="#benchmarks"><span class="toc-num">04</span><span data-en="Evaluation">基准实测</span></a>
+          </nav>
+          <a href="#top" class="toc-top" data-en="↑ Back to 3D cover">↑ 回到三维封面</a>
+        </aside>
+
+        <div class="blog-main">
+          <div class="blog-masthead">
+            <span class="bm-tag" lang="en">TECHNICAL REPORT</span>
+            <span class="bm-sep" aria-hidden="true">/</span>
+            <span class="bm-meta" data-en="Frozen-weight evaluation across ABC (100 pairs), RoboDojo (11 pairs), and BEHAVIOR-1K (R1 Pro)">冻结基座权重 · ABC（100 对）· RoboDojo（11 对）· BEHAVIOR-1K（R1 Pro）技术报告</span>
+          </div>
+
+          <!-- ===================== 01: REAL ROLLOUTS & MEMORY TRACES ===================== -->
+          <section id="case" class="editorial-section pi-reveal">
+            <div class="measure">
+              <div class="sec-eyebrow"><span lang="en">ROLLOUTS</span><span class="ey-dash" aria-hidden="true"></span><span data-en="In Action">仿真实录</span></div>
+              <h2 data-en="Frozen weights in action: real rollouts and memory traces.">冻结权重实录：先看真仿真表现与记忆轨迹。</h2>
+              <p class="lead" data-en="Unedited rollouts from Qwen 27B (RoboDojo) and Ora 9B (ABC) with zero privileged simulator state, followed by cross-episode memory verification on BEHAVIOR-1K.">以下视频均来自冻结权重、零仿真特权真值的真实评测运行，下方同步给出跨局记忆引用追踪。</p>
+
+              <!-- π1-Style Real Video Replay Theater -->
+              <div class="pi-theater">
+                <div class="pi-video-tabs" role="tablist" aria-label="选择实录视频" data-en-label="Select rollout clip">
+                  <button type="button" class="pi-vtab" role="tab" aria-selected="true" data-pivid="stack" data-en="▶ 3-Block Stack (Qwen 27B)">▶ 三层堆叠 · 框选一次 (Qwen 27B)</button>
+                  <button type="button" class="pi-vtab" role="tab" aria-selected="false" data-pivid="pref" data-en="▶ Preference Memory (Ora 9B)">▶ 主动提问与偏好记忆 (Ora 9B)</button>
+                  <button type="button" class="pi-vtab" role="tab" aria-selected="false" data-pivid="swap" data-en="▶ 864 ms Mid-Air Redirect (Ora 9B)">▶ 864 ms 空中换碗 (Ora 9B)</button>
+                  <button type="button" class="pi-vtab" role="tab" aria-selected="false" data-pivid="long" data-en="▶ 1,205-Step Drawer Recall (Ora 9B)">▶ 长程抽屉记忆召回 (Ora 9B)</button>
+                </div>
+
+                <div class="pi-theater-grid">
+                  <div class="pi-video-frame">
+                    <video id="pi-video" controls playsinline preload="metadata" poster="./qwen%20harness/docs/stack.jpg" src="./qwen%20harness/demo/Qwen-Stack.mp4"></video>
+                  </div>
+                  <div class="pi-video-meta">
+                    <span class="pi-video-kicker" id="pi-video-kicker">QWEN 27B · ROBODOJO</span>
+                    <h3 id="pi-video-title">单次框选完成 17 步三层堆叠（48s）</h3>
+                    <p id="pi-video-desc"></p>
+                    <div class="pi-chip-row" id="pi-video-chips"></div>
+                    <div class="pi-speed-row">
+                      <span data-en="Speed">倍速</span>
+                      <button type="button" class="pi-spd" data-pispd="0.5" aria-pressed="false">0.5×</button>
+                      <button type="button" class="pi-spd" data-pispd="1" aria-pressed="true">1×</button>
+                      <button type="button" class="pi-spd" data-pispd="1.5" aria-pressed="false">1.5×</button>
+                      <button type="button" class="pi-spd" data-pispd="2" aria-pressed="false">2×</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cross-Episode Memory Trace (BEHAVIOR-1K 301 -> 302) -->
+              <div class="coffee-spread" style="margin-top:30px;">
+                <figure class="linen-plate">
+                  <div class="plate-head">
+                    <span class="plate-fig">BEHAVIOR-1K / R1 Pro</span>
+                    <span class="plate-tag" data-en="Memory Trace">跨局记忆</span>
+                  </div>
+                  <div class="field-image" id="coffee-line" aria-hidden="true"></div>
+                  <blockquote data-en="“Use your left hand first from now on.”">“以后优先用左手。”</blockquote>
+                  <figcaption data-en="Instance 301 · Frame 7 → Instance 302 (31× recall)">实例 301 · 第 7 帧 → 实例 302（引用 31 次）</figcaption>
+                </figure>
+
+                <ol class="trace">
+                  <li>
+                    <div class="trace-id" data-en="Instance 301">实例 301</div>
+                    <h3 data-en="Preference persisted">写入长期偏好</h3>
+                    <p data-en="Explicit “from now on” stores left-hand priority separately from one-off corrections.">明确说出“以后”，系统将左手优先写入跨局偏好库。</p>
+                  </li>
+                  <li>
+                    <div class="trace-id" data-en="Instance 302">实例 302</div>
+                    <h3 data-en="Recalled across 31 decisions">31 次决策自动引用</h3>
+                    <p data-en="Logs confirm 31 cross-episode retrievals without re-prompting the operator.">日志证实跨局 31 次自动调回，无需再次说明习惯。</p>
+                  </li>
+                  <li>
+                    <div class="trace-id" data-en="Holdout 303">零特化泛化 · 303</div>
+                    <h3 data-en="2.56 m persistent 3D pin → Q 1/6">2.56 m 远距持续锚点破冰拿分</h3>
+                    <p data-en="One box click at 2.56 m persists across a 95 cm detour (39/40 frames), lifting Baseline Q 0 → 1/6.">去除场景特化后，2.56 米外单次框选绕行不丢框（39/40 帧核验），把基线 Q 0 拉至 1/6。</p>
+                  </li>
+                </ol>
+              </div>
+
+              <details class="disclosure alternate" id="drawers">
+                <summary data-en="Ora 9B × ABC · Finding a potato 1,205 steps later">展开另一组轨迹 · Ora 9B × ABC（1,205 步后抽屉找土豆）</summary>
+                <p class="secondary-lead" data-en="Ora headed top-right, recalled an earlier left-drawer crop, and switched on a single Enter press.">Ora 准备开右上格，调回旧画面里土豆在左边；按一下回车即转向左上格。</p>
+                <div class="story">
+                  <figure>
+                    <div class="linen-plate compact">
+                      <div class="plate-head"><span class="plate-fig">ORA 9B / ABC</span><span class="plate-tag" data-en="Log">日志图解</span></div>
+                      <div id="cabinet"></div>
+                      <div class="draw-foot">
+                        <button type="button" id="story-play"><svg class="ico" width="14" height="14"><use href="#play"/></svg><span data-en="Play">播放</span></button>
+                        <div class="story-track" aria-hidden="true"><div></div></div>
+                        <output id="stamp">00:48</output>
+                      </div>
+                    </div>
+                    <figcaption class="narration" id="narration" aria-live="polite"></figcaption>
+                  </figure>
+                  <aside class="journal-panel">
+                    <div class="journal-title"><span data-en="Moments">关键时刻</span><span data-en="Film">时间</span></div>
+                    <div id="moments" role="group" aria-label="选择时刻" data-en-label="Choose a moment"></div>
+                    <p class="margin-note" data-en="Earlier assisted run; kept separate from the 100 benchmark pairs.">协作轨迹示意，与下方 100 组基准配对独立统计。</p>
+                  </aside>
+                </div>
+                <h3 class="who" data-en="Operator involvement">操作者协助范围</h3>
+                <div class="note-body">
+                  <p data-en="Proxy operator supplied 3 points, 1 box, and 2 confirmations; Enter sufficed at 00:48. Seed 20260522 succeeded at step 2,417 / 3,540.">代操作全局 3 点选、1 框选、2 确认，“按回车”指 00:48 节点；种子 20260522 于第 2,417 / 3,540 步完成。</p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <!-- ===================== 02: THREE INTERACTION PILLARS ===================== -->
+          <section id="interaction" class="editorial-section pi-reveal">
+            <div class="measure">
+              <div class="sec-eyebrow"><span lang="en">METHOD</span><span class="ey-dash" aria-hidden="true"></span><span data-en="Steering · Probing · Refining">三大机制</span></div>
+              <h2 data-en="Steering, Probing, and Refining.">引导、探测与精修。</h2>
+              <p class="lead" data-en="Three orthogonal primitives run above frozen weights so humans intervene sparsely while the agent adapts persistently.">三项正交机制运行在冻结基座权重之上：随时可轻推、拿不准才问、教过就记住。</p>
+
+              <div class="primitives-grid three-up">
+                <article class="prim-card steering">
+                  <div class="prim-head">
+                    <h3><svg class="ico" width="19" height="19"><use href="#ban"/></svg><span data-en="Steering">引导纠偏</span><small lang="en">Steer</small></h3>
+                    <p data-en="Choose whether a correction applies once or from now on.">切换作用域，对比“只限这次”与“以后都这样”。</p>
+                  </div>
+                  <div class="line-tabs" id="steering-choices" role="group" aria-label="选择指令的有效期" data-en-label="Instruction scope">
+                    <button type="button" aria-pressed="true" data-en="Just once">只限这次</button>
+                    <button type="button" aria-pressed="false" data-en="From now on">以后都这样</button>
+                  </div>
+                  <div class="schematic-plate" id="steering-diagram" aria-hidden="true"></div>
+                  <p id="steering-feedback" class="prim-reply" aria-live="polite"></p>
+                </article>
+
+                <article class="prim-card probing">
+                  <div class="prim-head">
+                    <h3><svg class="ico" width="19" height="19"><use href="#hand"/></svg><span data-en="Probing">主动探测</span><small lang="en">Probe</small></h3>
+                    <p data-en="Handle clear chores alone; ask only when stuck or intent is missing.">自己能查清的不打扰，真正卡住或取决于偏好才举手。</p>
+                  </div>
+                  <div class="line-tabs" id="probing-choices" role="group" aria-label="选择求助场景" data-en-label="When to raise hand">
+                    <button type="button" aria-pressed="true" data-en="Self-check">自己干</button>
+                    <button type="button" aria-pressed="false" data-en="Stuck">抓空卡住</button>
+                    <button type="button" aria-pressed="false" data-en="Preference">缺偏好</button>
+                  </div>
+                  <div class="schematic-plate" id="probing-diagram" aria-hidden="true"></div>
+                  <p id="probing-feedback" class="prim-reply" aria-live="polite"></p>
+                </article>
+
+                <article class="prim-card refining">
+                  <div class="prim-head">
+                    <h3><svg class="ico" width="19" height="19"><use href="#spark"/></svg><span data-en="Refining">记忆精修</span><small lang="en">Refine</small></h3>
+                    <p data-en="Combine episodic crops, user rules, and deterministic execution guards.">融合情景快照、长期偏好与确定性物理护栏。</p>
+                  </div>
+                  <div class="line-tabs" id="refining-choices" role="group" aria-label="选择精修层级" data-en-label="Refining layer">
+                    <button type="button" aria-pressed="true" data-en="Episodic">情景快照</button>
+                    <button type="button" aria-pressed="false" data-en="Habits">长期偏好</button>
+                    <button type="button" aria-pressed="false" data-en="Guards">物理护栏</button>
+                  </div>
+                  <div class="schematic-plate" id="refining-diagram"></div>
+                  <p id="refining-feedback" class="prim-reply" aria-live="polite"></p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===================== 03: π1-STYLE ARCHITECTURE, TIMING & KV BUDGET ===================== -->
+          <section id="method" class="editorial-section pi-reveal">
+            <div class="measure">
+              <div class="sec-eyebrow"><span lang="en">ARCHITECTURE</span><span class="ey-dash" aria-hidden="true"></span><span data-en="Protocol &amp; Runtime">系统架构</span></div>
+              <h2 data-en="Shared interaction protocol, isolated model-native runtimes.">统一上层交互协议，隔离异构模型运行时。</h2>
+              <p class="lead" data-en="Inspired by modular isolation in action-native foundation models, Interact Harness decouples human protocol from model-specific KV cache eviction, visual grounding, and probing triggers.">类比前沿基础模型中的模块隔离设计，我们将人机协议与底层 KV 缓存回收、视觉接地及探针隔离解耦，一套外壳同时驾驭 30 Hz 连续策略与 1 Hz 推理模型。</p>
+
+              <!-- Interactive Modular Architecture Block Diagram -->
+              <div class="pi-arch-card">
+                <div class="pi-arch-head">
+                  <h3 data-en="System Architecture (click any block to inspect)">系统架构图（点击任意模块查看实现细节）</h3>
+                  <span lang="en">SHARED PROTOCOL × HETEROGENEOUS RUNTIMES</span>
+                </div>
+                <div class="pi-arch-layers">
+                  <div class="pi-arch-tier">
+                    <div class="pi-tier-lbl">
+                      <span data-en="LAYER 1 · SHARED INTERACT HARNESS">第 1 层 · 完全共用的 INTERACT HARNESS 协议</span>
+                      <span lang="en">MODEL-AGNOSTIC</span>
+                    </div>
+                    <div class="pi-node-grid">
+                      <button type="button" class="pi-node" data-arch="anchor" aria-pressed="true">
+                        <small>PIN · 3D</small>
+                        <strong data-en="Persistent Anchor">持续 3D 锚点</strong>
+                        <span data-en="RGB-D + odom reprojection">深度反投影防丢框</span>
+                      </button>
+                      <button type="button" class="pi-node" data-arch="steer" aria-pressed="false">
+                        <small>FENCE · 8 ms</small>
+                        <strong data-en="Cancel Fence">中断围栏</strong>
+                        <span data-en="Single-truth intent state">单一真相状态机</span>
+                      </button>
+                      <button type="button" class="pi-node" data-arch="probe" aria-pressed="false">
+                        <small>BUDGET ≤ 2</small>
+                        <strong data-en="Calibrated Probe">校准探测</strong>
+                        <span data-en="Semantic + physical gate">语义与物理双门控</span>
+                      </button>
+                      <button type="button" class="pi-node" data-arch="memory" aria-pressed="false">
+                        <small>DUAL STORE</small>
+                        <strong data-en="Dual Memory">双层记忆</strong>
+                        <span data-en="Episodic crops + rules">情景快照 + 长期偏好</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="pi-arch-arrow" aria-hidden="true">▼ &nbsp; KNOWLEDGE &amp; CONTEXT ISOLATION BOUNDARY &nbsp; ▼</div>
+
+                  <div class="pi-arch-tier">
+                    <div class="pi-tier-lbl">
+                      <span data-en="LAYER 2 · MODEL-NATIVE RUNTIMES">第 2 层 · 按模型架构分叉的底层运行时</span>
+                      <span lang="en">FROZEN WEIGHTS</span>
+                    </div>
+                    <div class="pi-node-grid two-col">
+                      <button type="button" class="pi-node" data-arch="ora" aria-pressed="false">
+                        <small>ORA 9B · 30 HZ OMNI</small>
+                        <strong data-en="Hybrid Attention Eviction + Tape()">混合注意力回收 + 侧信道隔离</strong>
+                        <span data-en="Gated DeltaNet O(1) motion · 5 FSQ tokens · selective KV rollback">Gated DeltaNet 递归状态 · 5 FSQ 词元 · 选择性坏分支回滚</span>
+                      </button>
+                      <button type="button" class="pi-node" data-arch="qwen" aria-pressed="false">
+                        <small>QWEN 27B · 1 HZ FLASHROBO RUA</small>
+                        <strong data-en="ActionWindow Folding + Reachability BEV">滑窗折叠 + RGB-D 可达域与俯视图</strong>
+                        <span data-en="Visual prompting · cache_salt prefix reuse · wrist visual-follow">红框视觉提示 · 前缀缓存复用 · 腕部视觉跟随核验</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="pi-arch-detail" id="pi-arch-detail" aria-live="polite"></div>
+              </div>
+
+              <!-- Real 15-Click Millisecond Interrupt Timing Scrubber -->
+              <div class="method-layout">
+                <figure class="signal">
+                  <div class="measure-head">
+                    <label for="trial" data-en="15 recorded point interrupts (Ora × ABC)">15 次真实点选中断时序（Ora × ABC）</label>
+                    <select id="trial"></select>
+                  </div>
+                  <div class="timeline-area">
+                    <div class="phase-labels">
+                      <span><span class="long-label" data-en="Point received">收到指认</span><span class="short-label" data-en="Point">指认</span><strong>0 ms</strong></span>
+                      <span><span class="long-label" data-en="Action ready">新动作算出</span><span class="short-label" data-en="Ready">就绪</span><strong id="planned"></strong></span>
+                      <span><span class="long-label" data-en="Sim received">仿真接收</span><span class="short-label" data-en="Sim">接收</span><strong id="issued"></strong></span>
+                    </div>
+                    <div class="timing" aria-hidden="true">
+                      <div class="t-before"></div><div class="t-after"></div>
+                      <i class="t-origin"></i><i class="t-plan"></i><i class="t-end"></i>
+                      <div id="playhead"></div>
+                    </div>
+                    <input id="elapsed" min="0" step="0.01" value="0" type="range" aria-label="拖动查看控制步骤" data-en-label="Scrub control timing">
+                  </div>
+                  <div class="explain">
+                    <div id="method-diagram" aria-hidden="true"></div>
+                    <div aria-live="polite"><h3 id="event-name"></h3><p id="event-detail"></p></div>
+                  </div>
+                  <div class="signal-controls">
+                    <button type="button" id="walk"><svg class="ico" width="14" height="14"><use href="#play"/></svg><span data-en="Step">分步</span></button>
+                    <output id="clock" for="elapsed"></output>
+                    <button type="button" id="jump" data-en="Next">下一步</button>
+                  </div>
+                  <div class="signal-foot">
+                    <button type="button" class="back-pair" data-en="Inspect this pair in Evaluation →">在评测矩阵中查看这组配对 →</button>
+                  </div>
+                </figure>
+
+                <aside class="mechanism">
+                  <h3 data-en="Three runtime invariants">运行时三条不变量</h3>
+                  <div class="mech-item">
+                    <h4 data-en="01 · Frame &amp; 3D binding">01 · 帧戳与 3D 绑定</h4>
+                    <p data-en="Syncs head/wrist hashes and reprojects 3D anchors so stale boxes never misfire after motion.">同步多相机帧号并将像素反投影为 3D 锚点，底盘移动不丢目标、不误用过期框。</p>
+                  </div>
+                  <div class="mech-item">
+                    <h4 data-en="02 · Selective KV rollback">02 · 选择性坏分支回滚</h4>
+                    <p data-en="Rewinds only unexecuted wrong plans while preserving up to 75 prior turns of valid history.">纠偏时仅撤回尚未执行的错误计划段，保留前 75 轮有效上下文历史。</p>
+                  </div>
+                  <div class="mech-item">
+                    <h4 data-en="03 · Post-condition diversity">03 · 后验核验与策略多样性</h4>
+                    <p data-en="Monitors wrist visual delta, gripper closure, and progress loops to switch strategy or ask once.">监测腕部视觉变化、夹爪状态与重复循环，自动切换策略或触发单次提问。</p>
+                  </div>
+                </aside>
+              </div>
+
+              <!-- Interactive KV Cache Context Budget Simulator -->
+              <div class="pi-kv-card">
+                <div class="pi-kv-top">
+                  <div class="line-tabs" style="margin:0;" role="group" aria-label="切换 KV 策略" data-en-label="KV strategy">
+                    <button type="button" data-pikv="ora" aria-pressed="true" data-en="Ora 9B · Attention Eviction">Ora 9B · 注意力回收</button>
+                    <button type="button" data-pikv="qwen" aria-pressed="false" data-en="Qwen 27B · Window Folding">Qwen 27B · 滑窗折叠</button>
+                  </div>
+                  <div class="pi-kv-slider">
+                    <label for="pi-kv-slider" data-en="Simulated turn">模拟轮次</label>
+                    <input id="pi-kv-slider" type="range" min="1" max="30" value="14">
+                    <span id="pi-kv-turn">Turn 14</span>
+                  </div>
+                </div>
+                <div class="pi-kv-blocks" id="pi-kv-blocks"></div>
+                <div class="pi-kv-stats">
+                  <div><strong id="pi-kv-live">2,390 tok</strong><small data-en="Active KV context">活跃 KV 上下文</small></div>
+                  <div><strong id="pi-kv-raw">14,870 tok</strong><small data-en="Unpruned growth">未裁剪原始堆积</small></div>
+                  <div><strong>0 tok</strong><small data-en="Leaked think / probe tokens">历史思考 / 侧信道残留</small></div>
+                </div>
+                <p id="pi-kv-note" style="margin:12px 0 0;font-size:13px;color:var(--muted);line-height:1.6;"></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===================== 04: π1-STYLE EVALUATION & BENCHMARK PROGRESSION ===================== -->
+          <section id="benchmarks" class="editorial-section pi-reveal">
+            <div class="measure">
+              <div class="sec-eyebrow"><span lang="en">EVALUATION</span><span class="ey-dash" aria-hidden="true"></span><span data-en="Matched Pairs">基准实测</span></div>
+              <h2 data-en="Expanding reliability across three embodiments.">跨三类本体的同种子配对评测。</h2>
+              <p class="lead" data-en="Evaluated under frozen weights and zero privileged state across bimanual desktop (ABC, RoboDojo) and mobile manipulation (BEHAVIOR-1K R1 Pro).">全部评测严格冻结模型权重、零特权仿真真值，覆盖双臂桌面（ABC、RoboDojo）与轮式移动操作（BEHAVIOR-1K R1 Pro）。</p>
+
+              <!-- π1-Style Cross-Benchmark Progression Overview Chart -->
+              <div class="pi-eval-hero" id="pi-eval-hero">
+                <div class="pi-eval-head">
+                  <h3 data-en="Matched Baseline vs. +Interact Harness Progression">基线模型 vs. +Interact Harness 全基准进展</h3>
+                  <div class="pi-eval-legend">
+                    <span><i style="background:var(--border-strong)"></i><em style="font-style:normal" data-en="Frozen Base">基础模型</em></span>
+                    <span><i style="background:var(--pine)"></i><em style="font-style:normal">+ Harness</em></span>
+                    <span><i style="background:var(--amber)"></i><em style="font-style:normal" data-en="Retest / Probe">复测 / 语义</em></span>
+                  </div>
+                </div>
+                <div class="pi-prog-rows">
+                  <div class="pi-prog-row">
+                    <div class="pi-prog-lbl"><strong data-en="ABC · 100 Pairs">ABC 100 组配对</strong><small>Ora 9B × YAM · 0 regressions</small></div>
+                    <div class="pi-prog-track"><div class="pi-prog-ours" data-pi-w="79%"></div><div class="pi-prog-base" style="width:72%"></div></div>
+                    <div class="pi-prog-val">72% → <b>79%</b></div>
+                  </div>
+                  <div class="pi-prog-row">
+                    <div class="pi-prog-lbl"><strong data-en="RoboDojo · 11 Pairs">RoboDojo 11 组配对</strong><small>Qwen 27B · -38% time</small></div>
+                    <div class="pi-prog-track"><div class="pi-prog-ours" data-pi-w="63.6%"></div><div class="pi-prog-base" style="width:2%"></div></div>
+                    <div class="pi-prog-val">0/11 → <b>7/11</b></div>
+                  </div>
+                  <div class="pi-prog-row">
+                    <div class="pi-prog-lbl"><strong data-en="RoboDojo · Pickup v2">RoboDojo 拾取复测</strong><small>Qwen 27B · Updated guardrails</small></div>
+                    <div class="pi-prog-track"><div class="pi-prog-ours amber" data-pi-w="66.7%"></div><div class="pi-prog-base" style="width:2%"></div></div>
+                    <div class="pi-prog-val">0/3 → <b>2/3</b></div>
+                  </div>
+                  <div class="pi-prog-row">
+                    <div class="pi-prog-lbl"><strong data-en="BEHAVIOR-1K · R1 Pro">BEHAVIOR-1K 咖啡角</strong><small>Dev 301/302 (Q) &amp; Holdout 303</small></div>
+                    <div class="pi-prog-track"><div class="pi-prog-ours" data-pi-w="25%"></div><div class="pi-prog-base" style="width:2%"></div></div>
+                    <div class="pi-prog-val">Q: 0 → <b>0.25</b></div>
+                  </div>
+                  <div class="pi-prog-row">
+                    <div class="pi-prog-lbl"><strong data-en="Natural-ZH Probing">自然中文语义探测</strong><small>20 cases · 9/9 precision</small></div>
+                    <div class="pi-prog-track"><div class="pi-prog-ours amber" data-pi-w="95%"></div><div class="pi-prog-base" style="width:0%"></div></div>
+                    <div class="pi-prog-val">Acc <b>19/20</b></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bench-selector" role="group" aria-label="选择基准" data-en-label="Choose a benchmark">
+                <button type="button" data-panel="abc" aria-pressed="true" aria-controls="abc">ABC <span class="tab-sub">100</span></button>
+                <button type="button" data-panel="robodojo" aria-pressed="false" aria-controls="robodojo">RoboDojo <span class="tab-sub">11</span></button>
+                <button type="button" data-panel="behavior" aria-pressed="false" aria-controls="behavior">BEHAVIOR-1K <span class="tab-sub">3</span></button>
+              </div>
+
+              <article class="benchmark" id="abc" aria-label="ABC">
+                <p class="run-name">Ora 9B × YAM <span data-en="100 matched pairs">100 组配对</span></p>
+                <div class="results-top">
+                  <div class="scoreline">
+                    <div><span data-en="Baseline">基础模型</span><strong id="abc-base">72%</strong></div>
+                    <div><span>+ Harness</span><strong id="abc-full">79%</strong></div>
+                  </div>
+                  <p id="summary-abc"></p>
+                </div>
+                <div class="matrix-key">
+                  <span><i class="both"></i><span data-en="Both">均成功</span> <b id="both-count">72</b></span>
+                  <span><i class="gain"></i><span data-en="New">新增</span> <b id="gain-count">7</b></span>
+                  <span><i class="miss"></i><span data-en="Failed">均失败</span> <b id="miss-count">21</b></span>
+                  <span><i class="intervened"></i><span data-en="Input">有输入</span> <b id="input-count">12</b></span>
+                </div>
+                <div class="matrix" id="matrix" role="group" aria-label="100 组配对" data-en-label="100 pairs"></div>
+                <div class="inspect-pair" aria-live="polite">
+                  <div><b id="pair-title"></b><span id="pair-detail"></span></div>
+                  <div class="pair-actions">
+                    <button type="button" id="pair-clock" data-en="Click timing">看用时</button>
+                    <button type="button" id="next-gain" data-en="Next gain">下局新增</button>
+                  </div>
+                </div>
+                <div class="bench-meta">
+                  <p class="meta-note" data-en="Click any tile to inspect seed, inputs, and latency; dots mark episodes with external input.">点击任意方格查看种子与输入，圆点表示有外部输入；零下载依赖。</p>
+                </div>
+                <details class="disclosure">
+                  <summary data-en="Protocol, timing &amp; drawer analysis">评测协议、响应时延与抽屉失败分析</summary>
+                  <div class="note-body">
+                    <p data-en="Proxy operator issued 19 questions, 15 points, 3 confirmations, and 1 timeout; 88/100 episodes required zero intervention.">代操作共 19 次提问、15 次点选、3 次确认、1 次超时；88/100 局实现零人工介入。</p>
+                    <p id="mean-times"></p>
+                    <p data-en="Single-cabinet drawers (3 drawers) reach 95% item completion; recent selective KV rollback &amp; persistent pin updates already rescued previously failed multi-cabinet seeds (#13: 0/2 → 2/2, #20: 1/2 → 2/2).">单柜（3 抽屉）物品完成率达 95%；最新引入的选择性坏分支 KV 回滚与持续点选已在复测中整局救回多柜旧失败案（#13: 0/2 → 2/2，#20: 1/2 → 2/2）。</p>
+                  </div>
+                </details>
+              </article>
+
+              <article class="benchmark" id="robodojo" aria-label="RoboDojo" hidden>
+                <p class="run-name">FlashRobo-27B-NVFP4 <span data-en="11 matched pairs">11 组配对</span></p>
+                <div class="results-top">
+                  <div class="scoreline">
+                    <div><span data-en="Baseline">基础模型</span><strong>0<small>/11</small></strong></div>
+                    <div><span>+ Harness</span><strong>7<small>/11</small></strong></div>
+                  </div>
+                  <p data-en="Alignment 4/4 and stacking 3/3 succeeded with 38% shorter episode time; separate pickup re-eval with updated guardrails reached 2/3.">排列 4/4 与堆叠 3/3 全部完成且局均耗时降 38%；拾取引入新护栏后独立复测升至 2/3。</p>
+                </div>
+                <div class="table-wrap">
+                  <table class="scores">
+                    <thead>
+                      <tr>
+                        <th scope="col" data-en="Task">任务</th>
+                        <th scope="col" data-en="Baseline">基础模型</th>
+                        <th scope="col">+ Harness</th>
+                        <th scope="col" data-en="Inputs¹">局均输入¹</th>
+                        <th scope="col" data-en="Time (s)">耗时（秒）</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row" data-en="Pick up (cohort)">物品拾取（同版）</th><td>0/4</td><td>0/4</td><td>5.00</td><td>273.3 → 345.9</td></tr>
+                      <tr><th scope="row" data-en="Align">积木排列</th><td>0/4</td><td>4/4</td><td>2.25</td><td>281.3 → 128.5</td></tr>
+                      <tr><th scope="row" data-en="Stack">积木堆叠</th><td>0/3</td><td>3/3</td><td>2.33</td><td>737.4 → 280.3</td></tr>
+                      <tr><th scope="row" data-en="Pick up (v2 guardrails)">拾取独立复测（新护栏）</th><td>0/3</td><td>2/3</td><td>3.67</td><td>—</td></tr>
+                    </tbody>
+                    <tfoot>
+                      <tr><th scope="row" data-en="Matched 11 pairs">11 对同版总计</th><td>0/11</td><td>7/11</td><td>3.27</td><td>402.8 → 248.9</td></tr>
+                    </tfoot>
+                  </table>
+                </div>
+                <p class="meta-note" data-en="¹ Harness only; 36 inputs across 11 matched episodes (22 points, 8 boxes, 6 text).">¹ 仅计交互组；11 对配对共 36 次输入（22 点选、8 框选、6 文字）。</p>
+              </article>
+
+              <article class="benchmark" id="behavior" aria-label="BEHAVIOR-1K" hidden>
+                <p class="run-name">FlashRobo-27B-NVFP4 × R1 Pro <span data-en="Mobile manipulation">轮式双臂移动操作</span></p>
+                <div class="results-top">
+                  <div class="scoreline">
+                    <div><span data-en="Baseline Q">基础模型 Q</span><strong>0</strong></div>
+                    <div><span>+ Harness Q</span><strong>0.25</strong></div>
+                  </div>
+                  <p data-en="Dev instances 301/302 reach Q 2/6 &amp; 1/6 (mean 0.25); zero-task-hack Holdout 303 achieves Q 0 → 1/6 in 456.7 s (faster than 589.8 s baseline) with 7 inputs.">开发集 301/302 达 Q 2/6 与 1/6（均 0.25）；去除场景特化后的 Holdout 303 以 7 次输入、456.7 s（快于基线 589.8 s）拿到 Q 0 → 1/6。</p>
+                </div>
+                <div class="table-wrap">
+                  <table class="scores behavior-table">
+                    <thead>
+                      <tr>
+                        <th scope="col" data-en="Instance">实例</th>
+                        <th scope="col" data-en="Baseline Q">基础模型 Q</th>
+                        <th scope="col">+ Harness Q</th>
+                        <th scope="col" data-en="Inputs¹">输入¹</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row" data-en="301 · Coffee (dev)">301 · 咖啡角（开发）</th><td>0</td><td>2/6</td><td>20</td></tr>
+                      <tr><th scope="row" data-en="302 · Coffee (dev)">302 · 咖啡角（开发）</th><td>0</td><td>1/6</td><td>19</td></tr>
+                      <tr><th scope="row" data-en="303 · Coffee (zero-hack holdout)">303 · 咖啡角（零特化盲测）</th><td>0</td><td>1/6</td><td>7</td></tr>
+                    </tbody>
+                    <tfoot>
+                      <tr><th scope="row" data-en="Dev 301/302 mean">301/302 均值</th><td>0</td><td>0.25</td><td>19.5</td></tr>
+                    </tfoot>
+                  </table>
+                </div>
+                <p class="meta-note" data-en="¹ Q measures native BEHAVIOR-1K sub-goal progress (full completion 0/3; thin-object grasp &amp; multi-task holdout ongoing).">¹ Q 为 BEHAVIOR-1K 原生子目标进度分；自然中文语义探测另测 20 例达 19/20（精确率 9/9）。</p>
+              </article>
+            </div>
+          </section>
+        </div><!-- /.blog-main -->
+      </div><!-- /.blog-shell -->
+    </div><!-- /.blog-wrapper -->
+
+    <section class="closing-band">
+      <div class="measure closing-inner">
+        <div class="closing-en" lang="en">Interact with you. <em>Act for you.</em></div>
+        <p class="closing-zh" data-en="Higher reliability—and a robot that learns how you work.">越互动，越懂你，越会做事。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="measure foot-inner">
+      <a class="brand foot-brand" href="#top">
+        <img src="./site/art/mark.svg" width="24" height="24" alt="">
+        <span>Interact-Harness</span>
+      </a>
+      <div class="foot-links">
+        <a href="https://github.com/wensikai439/interact-harness" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" width="14" height="14"><use href="#github"/></svg>
+          <span data-en="GitHub Repository">GitHub 仓库</span>
+        </a>
+        <a href="#top" data-en="Top ↑">顶部 ↑</a>
+      </div>
     </div>
   </footer>
-
-  <script src="./site/app.js"></script>
 </body>
 </html>
