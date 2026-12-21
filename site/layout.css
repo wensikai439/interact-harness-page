@@ -198,8 +198,9 @@ img,canvas,video { display:block; max-width:100%; height:auto }
 #room-canvas { touch-action:pan-y; cursor:grab; z-index:-2 }
 #scene:before { content:""; pointer-events:none; background:linear-gradient(var(--page),color-mix(in srgb,var(--page) 80%,transparent) 18%,transparent 39%); z-index:-1 }
 .headline { text-align:center; padding:clamp(32px,5.3vh,76px) 16px 0; pointer-events:none }
-h1,.closing { font:420 clamp(42px,min(5.7vw,9vh),108px)/1.06 var(--font-serif); letter-spacing:-.055em; text-wrap:balance }
-em { color:var(--pine-text); font-weight:400; white-space:nowrap }
+h1,.closing { font:420 clamp(40px,min(5.2vw,8.4vh),96px)/1.08 var(--font-serif); font-variation-settings:"opsz" 72,"SOFT" 20,"WONK" 0; letter-spacing:-.015em; word-spacing:.04em; text-wrap:balance }
+h1 em,.closing em { color:var(--pine-text); font-weight:400; letter-spacing:-.005em; word-spacing:.06em; padding-left:.08em; white-space:nowrap }
+em { color:var(--pine-text); font-weight:400 }
 .headline p { margin:14px auto 0; font-size:clamp(15px,1.26vw,20px); text-wrap:balance }
 .camera,.dock,#choices,.tabs { display:flex; align-items:center; gap:4px }
 .camera,.dock { position:absolute; background:color-mix(in srgb,var(--surface) 79%,transparent); border:1px solid #ffffff47; backdrop-filter:blur(18px); border-radius:40px }
