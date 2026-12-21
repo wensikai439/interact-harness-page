@@ -3,578 +3,495 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interact Harness — Human-in-the-Loop Interaction Layer for Omni &amp; RUA</title>
-  <meta name="description" content="不微调基座权重、不读取特权真值：一套同时面向高频 Omni 模型（Ora 9B）与通用推理大模型（Qwen 27B / FlashRobo）的人机实时交互与双层记忆框架。" />
+  <title>Interact Harness — 和你的 Agentic Robot 一起通关</title>
+  <meta name="description" content="交互让 Agentic Robot 成功率更高，也更懂人的个性：引导 (Steering)、探测 (Probing)、精修 (Refining)。" />
   <link rel="icon" type="image/svg+xml" href="./omni%20harness/web/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./site/style.css" />
 </head>
 <body>
-  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
-
-  <!-- Minimal Sticky Topbar -->
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top">
-        <img src="./omni%20harness/web/logo.svg" alt="" />
-        <span>Interact Harness</span>
-      </a>
-      <nav class="topnav" aria-label="页面导航">
-        <a href="#top" class="active">总览</a>
-        <a href="#gallery">实录演示库</a>
-        <a href="#why">核心动机</a>
-        <a href="#walkthrough">闭环拆解</a>
-        <a href="#kv-ask">KV 与提问</a>
-        <a href="#results">基准实测</a>
-        <a href="#limitations">失败复盘</a>
-        <a href="#downloads">代码与下载</a>
-      </nav>
-      <div class="top-utils">
-        <a href="https://github.com/wensikai439/interact-harness" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://github.com/wensikai439/interact-harness/releases" target="_blank" rel="noopener">Releases ↗</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- 2-Column Editorial Hero with Live Dual-Video Stage -->
-  <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="kicker">Human-in-the-Loop · Omni &amp; RUA · Training-Free</div>
-        <h1>Interact <em>Harness</em></h1>
-        <div class="spectrum-bar" aria-hidden="true">
-          <i style="background:#44baff"></i>
-          <i style="background:#2d4ce0"></i>
-          <i style="background:#6f52ed"></i>
-          <i style="background:#0d7377"></i>
-          <i style="background:#47a896"></i>
-          <i style="background:#d98a3c"></i>
-        </div>
-        <p class="hero-tagline">不改基座权重，让通用具身策略学会随时听人改口、克制提问与记住习惯。</p>
-        <p class="hero-abstract">
-          面向具备通用认知与多模态交互潜力的 <strong>Omni 动作模型（Ora 9B）</strong> 与 <strong>通用推理 RUA（Qwen 27B / FlashRobo）</strong>，在不读取任何仿真特权真值的前提下，通过外部交互运行时统一提供实时打断、原帧指认、不确定性门控提问与情景/偏好双层记忆。
-        </p>
-        <div class="hero-actions">
-          <a class="pill-btn pill-btn-ink" href="https://github.com/wensikai439/interact-harness" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-          <a class="pill-btn" href="https://github.com/wensikai439/interact-harness/releases/tag/omni-v2.8" target="_blank" rel="noopener">Omni v2.8</a>
-          <a class="pill-btn" href="https://github.com/wensikai439/interact-harness/releases/tag/qwen-v2" target="_blank" rel="noopener">Qwen v2</a>
-          <a class="pill-btn" href="#gallery">实录演示 ↓</a>
-        </div>
-        <div class="hero-stats">
-          <div>
-            <div class="hstat-num">72% → <span>79%</span></div>
-            <div class="hstat-label">ABC 100 局 · 零退步</div>
-          </div>
-          <div>
-            <div class="hstat-num"><span>373</span> ms</div>
-            <div class="hstat-label">点选到新动作平均响应</div>
-          </div>
-          <div>
-            <div class="hstat-num teal">0/11 → <span>7/11</span></div>
-            <div class="hstat-label">RoboDojo · 拾取复测 2/3</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Synchronized Dual-Model Hero Showcase (Unified-RUA + Ora Dotted Grid) -->
-      <div class="dot-canvas hero-stage">
-        <div class="stage-head">
-          <span class="stage-route">
-            <b class="c-ora">Ora 9B · 30 Hz</b>
-            <span>+</span>
-            <b class="c-qwen">Qwen 27B · 1 Hz</b>
-            <span>→ 同一套交互协议</span>
-          </span>
-          <span>REAL SIM ROLLOUTS</span>
-        </div>
-
-        <div class="dual-videos">
-          <div class="vtile">
-            <div class="vtile-frame">
-              <video id="hero-v-ora" autoplay muted loop playsinline poster="./omni%20harness/demo/Ora.jpg" src="./omni%20harness/demo/Point.mp4"></video>
-              <span class="vbadge vbadge-ora">Ora 9B · 864 ms 改向</span>
-            </div>
-            <div class="vtile-cap">
-              <strong>空中打断与即时换碗</strong>
-              <span>“夹起红果到达紫碗上方，改点左碗立刻丢弃旧轨迹转向。”</span>
-            </div>
-          </div>
-
-          <div class="vtile">
-            <div class="vtile-frame">
-              <video id="hero-v-qwen" autoplay muted loop playsinline poster="./qwen%20harness/docs/stack.jpg" src="./qwen%20harness/demo/Qwen-Stack.mp4"></video>
-              <span class="vbadge vbadge-qwen">Qwen 27B · 1 次框选</span>
-            </div>
-            <div class="vtile-cap">
-              <strong>红框标注 + 中文顺位堆叠</strong>
-              <span>“框住黄块：黑块打底，先放黄块，再叠紫块。”（17 步通关）</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="stage-controls">
-          <button class="ctrl-btn" id="hero-toggle" type="button">❚❚ 暂停双路</button>
-          <input class="scrubber" id="hero-scrub" type="range" min="0" max="100" value="0" aria-label="同步进度条" />
-          <span id="hero-time">0.0s / 30s</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Full-Width Dotted-Grid Gallery (Ora Capabilities/Gallery Style) -->
-  <section class="gallery-band" id="gallery">
-    <div class="wrap">
-      <div class="band-header">
-        <div>
-          <h2>Gallery · 实录演示库</h2>
-          <p>按路线或能力筛选真实仿真轨迹，支持倍速回看；全部画面来自模型实时推理与真实操作台输入。</p>
-        </div>
-        <div class="filter-pills" role="tablist" aria-label="筛选演示">
-          <button class="fpill" role="tab" aria-selected="true" data-cat="all">全部 (6)</button>
-          <button class="fpill" role="tab" aria-selected="false" data-cat="ora">Ora 9B × YAM</button>
-          <button class="fpill" role="tab" aria-selected="false" data-cat="qwen">Qwen 27B × RoboDojo</button>
-          <button class="fpill" role="tab" aria-selected="false" data-cat="interrupt">打断与指认</button>
-          <button class="fpill" role="tab" aria-selected="false" data-cat="memory">提问与记忆</button>
-        </div>
-      </div>
-
-      <div class="dot-canvas gallery-shell">
-        <div class="gal-main">
-          <div class="gal-topbar">
-            <h3 id="gal-title">三层积木堆叠 · 一次框选 17 动作通关</h3>
-            <div class="tag-row" id="gal-tags">
-              <span class="mtag mtag-qwen">FlashRobo-27B-NVFP4</span>
-              <span class="mtag mtag-human">1 次框选输入</span>
-              <span class="mtag">17 动作 · 原生通关</span>
-            </div>
-          </div>
-          <div class="gal-video-wrap">
-            <video id="gal-video" controls playsinline preload="metadata" poster="./qwen%20harness/docs/stack.jpg" src="./qwen%20harness/demo/Qwen-Stack.mp4"></video>
-          </div>
-          <div class="gal-bar">
-            <span id="gal-desc">头部画面拖框选中黄块，附一句“黑块打底，先放黄块，再叠紫块”，模型连续完成 17 个动作与双臂复位，原生评测器判定成功。</span>
-            <div class="speed-group" aria-label="播放速度">
-              <span>倍速</span>
-              <button class="spd-btn" type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
-              <button class="spd-btn" type="button" data-speed="1" aria-pressed="true">1×</button>
-              <button class="spd-btn" type="button" data-speed="1.5" aria-pressed="false">1.5×</button>
-              <button class="spd-btn" type="button" data-speed="2" aria-pressed="false">2×</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="gal-list" id="gal-list" aria-label="选择演示局"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2-Column Editorial Research Body with Sticky Left TOC -->
-  <div class="wrap essay-layout">
-    <aside class="toc" aria-label="章节目录">
-      <div class="toc-title">Contents</div>
-      <nav class="toc-list">
-        <a href="#why"><span>01</span>为什么需要 Harness</a>
-        <a href="#walkthrough"><span>02</span>五步交互闭环拆解</a>
-        <a href="#kv-ask"><span>03</span>KV 缓存与异构分叉</a>
-        <a href="#ask-gate"><span>04</span>主动提问门控沙盒</a>
-        <a href="#results"><span>05</span>三套基准实测</a>
-        <a href="#limitations"><span>06</span>局限与失败复盘</a>
-        <a href="#downloads"><span>07</span>代码、封版与复现</a>
-      </nav>
-    </aside>
-
-    <main class="article-col">
-      <!-- 01 Why -->
-      <article class="chapter" id="why">
-        <div class="ch-num">01 / Motivation</div>
-        <h2>为什么单靠冻结基座跑不好长程人机协作？</h2>
-        <p class="lead">
-          我们放弃缺乏原生语义与对话能力的传统专用 VLA 路线，只面向两类具备通用潜力的模型：高频双臂 Omni 模型（Ora 9B）与通用推理大模型 RUA（Qwen 27B / FlashRobo）。两类模型单独跑长程任务时各有明显死穴，Interact Harness 在不改权重的前提下把它们补齐。
-        </p>
-
-        <div class="thesis-grid">
-          <div class="thesis-card">
-            <h3>裸 Omni 模型（Ora 9B）</h3>
-            <p>30 Hz 双臂闭环流畅、原生支持图文对话，但在多柜遮挡、缺失个人偏好或反复开错抽屉时容易忘记前面看过的线索，也不会自己把握何时停下问人。</p>
-            <div class="thesis-meta">ABC 100 局基线：72%（抽屉仅 20%）</div>
-          </div>
-          <div class="thesis-card">
-            <h3>裸推理 RUA（Qwen 27B）</h3>
-            <p>语义规划和零样本跨本体泛化极强，但单步厘米级 JSON 位移没有连续接触反馈，容易悬空松爪、平拖撞倒积木，且多轮图像堆积很快把上下文撑爆。</p>
-            <div class="thesis-meta">RoboDojo 11 对基线：0/11（长程极易超时）</div>
-          </div>
-          <div class="thesis-card ours">
-            <h3>+ Interact Harness</h3>
-            <p>上层统一提供随时打断、原帧指认、克制提问与双层记忆；底层按模型架构分别做混合注意力 KV 回收或滑窗折叠 + 确定性物理护栏，零特权真值。</p>
-            <div class="thesis-meta">ABC 79%（零退步）· RoboDojo 7/11 + 拾取 2/3</div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 02 5-Stage Walkthrough -->
-      <article class="chapter" id="walkthrough">
-        <div class="ch-num">02 / Interactive Walkthrough</div>
-        <h2>一局真实的协作是如何闭环跑通的？</h2>
-        <p class="lead">
-          切换两条模型路线，逐阶段点击查看画面、控制信号与内部运行日志——观察人的极简介入如何转换成机械臂的准确动作。
-        </p>
-
-        <div class="dot-canvas sandbox">
-          <div class="sandbox-bar">
-            <div class="seg" role="tablist" aria-label="选择拆解轨迹">
-              <button type="button" role="tab" aria-selected="true" data-wk="drawer">Ora 9B · 抽屉找物与视觉记忆召回</button>
-              <button type="button" role="tab" aria-selected="false" data-wk="stack">Qwen 27B · 一次框选三层堆叠</button>
-            </div>
-            <span class="mtag">CLICK ANY STAGE 01–05</span>
-          </div>
-
-          <div class="stage-strip" id="stage-strip"></div>
-
-          <div class="walk-stage-body">
-            <div class="walk-visual">
-              <img id="ws-img" src="./omni%20harness/demo/Ora.jpg" alt="阶段实景画面" />
-            </div>
-            <div class="walk-trace">
-              <div>
-                <h4 id="ws-title">01 · 正常开柜，零打扰执行</h4>
-                <p id="ws-body"></p>
-              </div>
-              <div class="trace-log" id="ws-trace"></div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 03 Live KV Cache & Context Inspector -->
-      <article class="chapter" id="kv-ask">
-        <div class="ch-num">03 / Architecture &amp; KV Cache</div>
-        <h2>上层共用，底层分叉：KV 缓存里到底塞了什么？</h2>
-        <p class="lead">
-          为什么 Ora 和 Qwen 的 Harness 底层不能硬写成一模一样？拖动下方轮次滑块，直接看两类模型在长程任务里如何管理 KV 缓存与视觉输入，防止显存爆炸和注意力稀释。
-        </p>
-
-        <div class="dot-canvas sandbox">
-          <div class="kv-controls">
-            <div class="seg" role="tablist" aria-label="选择模型 KV 机制">
-              <button type="button" role="tab" aria-selected="true" data-kv="ora">Ora 9B · 混合注意力 K/V 回收</button>
-              <button type="button" role="tab" aria-selected="false" data-kv="qwen">Qwen 27B · 滑窗折叠与前缀复用</button>
-            </div>
-            <div class="slider-wrap">
-              <label for="kv-slider">模拟执行轮次</label>
-              <input id="kv-slider" type="range" min="1" max="30" value="14" />
-              <strong id="kv-turn-val">Turn 14</strong>
-            </div>
-          </div>
-
-          <div class="kv-viz">
-            <div class="kv-legend">
-              <span><i class="sw" style="background:#ecebe4;border:1px solid #d4d2c7"></i>固定前缀 / 文字 KV</span>
-              <span><i class="sw" style="background:#eef1fd;border:1px solid #2d4ce0"></i>当前活跃视觉帧</span>
-              <span><i class="sw" style="background:#e8f4ec;border:1px solid #0f784b"></i>DeltaNet 递归状态</span>
-              <span><i class="sw" style="background:#fbf1e4;border:1px solid #b45d0e"></i>折叠摘要 / 交互文字</span>
-              <span><i class="sw" style="background:transparent;border:1px dashed #bbb"></i>已回收 / 剥离</span>
-            </div>
-            <div class="kv-blocks" id="kv-blocks"></div>
-            <div class="kv-metrics">
-              <div class="kvm">
-                <strong id="kv-live">2,390 tok</strong>
-                <small>Harness 实际活跃上下文</small>
-              </div>
-              <div class="kvm">
-                <strong id="kv-naive">14,870 tok</strong>
-                <small>若不做裁剪的原始堆积</small>
-              </div>
-              <div class="kvm">
-                <strong>0 tok</strong>
-                <small>历史思考 / 侧信道污染</small>
-              </div>
-            </div>
-          </div>
-          <p id="kv-note" style="margin:0;font-size:13.5px;color:var(--ink-2);"></p>
-        </div>
-      </article>
-
-      <!-- 04 Interactive Ask-or-Act Simulator -->
-      <article class="chapter" id="ask-gate">
-        <div class="ch-num">04 / Ask-or-Act Gate</div>
-        <h2>提问门控沙盒：什么时候开口，什么时候闭嘴？</h2>
-        <p class="lead">
-          我们把提问严格收窄到两类真正值得打扰人的场景：缺失的私人偏好/指代（Ora 侧走独立临时 Tape 的五类路由 + 正反序 A/B 互换去偏 + 反事实审计），以及公开物理量暴露的明显执行故障（Qwen 侧走零推理开销的确定性账本 Ledger）。点击真实输入查看门控链路：
-        </p>
-
-        <div class="dot-canvas sandbox">
-          <div class="ask-cases" id="ask-cases"></div>
-          <div class="gate-flow" id="gate-flow"></div>
-          <p style="margin:0;font-size:13px;color:var(--muted);">
-            两条线统一执行单局最多主动发问 2 次的硬上限；同时允许人在任意时刻不等提问直接打断、点选或框选纠偏。
-          </p>
-        </div>
-      </article>
-
-      <!-- 05 Benchmarks -->
-      <article class="chapter" id="results">
-        <div class="ch-num">05 / Benchmarks</div>
-        <h2>实测成绩单：ABC、RoboDojo 与 BEHAVIOR-1K</h2>
-        <p class="lead">
-          所有配对对照严格固定布局、随机种子、公开相机视角与原生环境计分器；独立复测与失败局全部单列披露。
-        </p>
-
-        <div class="sandbox-bar">
-          <div class="seg" role="tablist" aria-label="切换基准成绩">
-            <button type="button" role="tab" aria-selected="true" data-btab="abc">Ora 9B × ABC (100 对)</button>
-            <button type="button" role="tab" aria-selected="false" data-btab="dojo">Qwen 27B × RoboDojo</button>
-            <button type="button" role="tab" aria-selected="false" data-btab="r1">Qwen 27B × BEHAVIOR-1K R1 Pro</button>
-          </div>
-        </div>
-
-        <!-- ABC -->
-        <div data-bpanel="abc">
-          <div class="results-hero">
-            <div class="big-metric">
-              <div class="num">79%</div>
-              <div class="sub">裸 Ora 72% → +7 pp<br/>0 退步 · 0.18 次介入/局<br/>点选响应 373 ms</div>
-            </div>
-            <div class="suite-bars">
-              <div class="srow">
-                <span>抽屉找物</span>
-                <div class="srow-track"><div class="srow-ours" style="width:35%"></div><div class="srow-base" style="width:20%"></div></div>
-                <div class="srow-val">20% → <strong>35%</strong></div>
-              </div>
-              <div class="srow">
-                <span>积木分类</span>
-                <div class="srow-track"><div class="srow-ours" style="width:80%"></div><div class="srow-base" style="width:70%"></div></div>
-                <div class="srow-val">70% → <strong>80%</strong></div>
-              </div>
-              <div class="srow">
-                <span>不透明盒计数</span>
-                <div class="srow-track"><div class="srow-ours" style="width:90%"></div><div class="srow-base" style="width:85%"></div></div>
-                <div class="srow-val">85% → <strong>90%</strong></div>
-              </div>
-              <div class="srow">
-                <span>装盘入架</span>
-                <div class="srow-track"><div class="srow-ours" style="width:90%"></div><div class="srow-base" style="width:90%"></div></div>
-                <div class="srow-val">90% → <strong>90%</strong></div>
-              </div>
-              <div class="srow">
-                <span>杂物指定抓取</span>
-                <div class="srow-track"><div class="srow-ours" style="width:100%"></div><div class="srow-base" style="width:95%"></div></div>
-                <div class="srow-val">95% → <strong>100%</strong></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="etable-wrap">
-            <table class="etable">
-              <thead>
-                <tr>
-                  <th>ABC 任务（每项 20 局）</th>
-                  <th class="num">裸 Ora 9B</th>
-                  <th class="num">+ Interact Harness</th>
-                  <th class="num">净增</th>
-                  <th class="num">介入 / 局</th>
-                  <th class="num">响应 / 下发 (ms)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>抽屉找物 (<code>multi_drawer_search</code>)</td><td class="num">4 / 20</td><td class="num">7 / 20</td><td class="num">+15 pp</td><td class="num">0.65</td><td class="num">374 / 934</td></tr>
-                <tr><td>不透明盒计数 (<code>count_into_opaque_box</code>)</td><td class="num">17 / 20</td><td class="num">18 / 20</td><td class="num">+5 pp</td><td class="num">0.00</td><td class="num">—</td></tr>
-                <tr><td>装盘入架 (<code>load_plates_into_dish_rack</code>)</td><td class="num">18 / 20</td><td class="num">18 / 20</td><td class="num">0</td><td class="num">0.05</td><td class="num">372 / 799</td></tr>
-                <tr><td>积木分类 (<code>sort_lego_blocks</code>)</td><td class="num">14 / 20</td><td class="num">16 / 20</td><td class="num">+10 pp</td><td class="num">0.10</td><td class="num">383 / 888</td></tr>
-                <tr><td>杂物指定抓取 (<code>grab_specific_object</code>)</td><td class="num">19 / 20</td><td class="num">20 / 20</td><td class="num">+5 pp</td><td class="num">0.10</td><td class="num">360 / 871</td></tr>
-                <tr class="hl"><td>总计（100 对封版）</td><td class="num">72 / 100</td><td class="num">79 / 100</td><td class="num">+7 pp（0 退步）</td><td class="num">0.18</td><td class="num">373 / 911</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- RoboDojo -->
-        <div data-bpanel="dojo" hidden>
-          <div class="results-hero">
-            <div class="big-metric">
-              <div class="num teal">7/11</div>
-              <div class="sub">同版扩样 Baseline 0/11<br/>拾取新护栏复测 2/3<br/>单张 RTX 5090 共用推理仿真</div>
-            </div>
-            <div class="suite-bars">
-              <div class="srow">
-                <span>排列积木 (同版)</span>
-                <div class="srow-track"><div class="srow-ours teal" style="width:100%"></div><div class="srow-base" style="width:2%"></div></div>
-                <div class="srow-val teal">0/4 → <strong>4/4</strong></div>
-              </div>
-              <div class="srow">
-                <span>堆叠积木 (同版)</span>
-                <div class="srow-track"><div class="srow-ours teal" style="width:100%"></div><div class="srow-base" style="width:2%"></div></div>
-                <div class="srow-val teal">0/3 → <strong>3/3</strong></div>
-              </div>
-              <div class="srow">
-                <span>拾取复测 (新护栏)</span>
-                <div class="srow-track"><div class="srow-ours teal" style="width:66.7%"></div><div class="srow-base" style="width:2%"></div></div>
-                <div class="srow-val teal">0/3 → <strong>2/3</strong></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="etable-wrap">
-            <table class="etable">
-              <thead>
-                <tr>
-                  <th>RoboDojo 任务（FlashRobo-27B-NVFP4）</th>
-                  <th class="num">Baseline</th>
-                  <th class="num">+ Harness</th>
-                  <th class="num">平均输入 / 局</th>
-                  <th class="num">局均秒数</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>排列积木 (<code>align_blocks</code> · 同版)</td><td class="num">0 / 4</td><td class="num">4 / 4</td><td class="num">2.25</td><td class="num">281.3 → 128.5</td></tr>
-                <tr><td>堆叠积木 (<code>stack_blocks</code> · 同版)</td><td class="num">0 / 3</td><td class="num">3 / 3</td><td class="num">2.33</td><td class="num">737.4 → 280.3</td></tr>
-                <tr><td>拾取物品 (<code>general_pickup</code> · 同版)</td><td class="num">0 / 4</td><td class="num">0 / 4</td><td class="num">5.00</td><td class="num">273.3 → 345.9</td></tr>
-                <tr class="hl-teal"><td>同版 11 对合计</td><td class="num">0 / 11</td><td class="num">7 / 11</td><td class="num">3.27</td><td class="num">402.8 → 248.9</td></tr>
-                <tr><td>拾取新护栏独立复测（海螺/赛车通，闹钟超时）</td><td class="num">0 / 3</td><td class="num">2 / 3</td><td class="num">3.67（旧 5.00）</td><td class="num">338.4 → 430.0</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- BEHAVIOR-1K -->
-        <div data-bpanel="r1" hidden>
-          <div class="results-hero">
-            <div class="big-metric">
-              <div class="num teal">0.25</div>
-              <div class="sub">咖啡角公开实例 301 / 302<br/>Baseline Q = 0.00<br/>平均输入 25.5 → 19.5 次</div>
-            </div>
-            <div class="suite-bars">
-              <div class="srow">
-                <span>原配对 +Harness</span>
-                <div class="srow-track"><div class="srow-ours teal" style="width:16.7%"></div></div>
-                <div class="srow-val teal">0 &amp; 1/6 · <strong>0.083</strong></div>
-              </div>
-              <div class="srow">
-                <span>直肘逆解与停靠</span>
-                <div class="srow-track"><div class="srow-ours teal" style="width:33.3%"></div></div>
-                <div class="srow-val teal">1/6 &amp; 1/6 · <strong>0.167</strong></div>
-              </div>
-              <div class="srow">
-                <span>底盘轮廓与高架抓取</span>
-                <div class="srow-track"><div class="srow-ours teal" style="width:50%"></div></div>
-                <div class="srow-val teal">2/6 &amp; 1/6 · <strong>0.250</strong></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="etable-wrap">
-            <table class="etable">
-              <thead>
-                <tr>
-                  <th>BEHAVIOR-1K R1 Pro 迭代版本</th>
-                  <th class="num">301 / 302 终局 Q</th>
-                  <th class="num">人工输入</th>
-                  <th class="num">手臂未到位</th>
-                  <th class="num">局均秒数</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>原配对 +Harness (<code>40b886f2</code>)</td><td class="num">0 &amp; 1/6</td><td class="num">24 / 27</td><td class="num">25 / 8</td><td class="num">1,257.7</td></tr>
-                <tr><td>肘部逆解与停靠 (<code>1e1a35ee</code>)</td><td class="num">1/6 &amp; 1/6</td><td class="num">18 / 17</td><td class="num">7 / 9</td><td class="num">1,042.5</td></tr>
-                <tr class="hl-teal"><td>底盘轮廓与高架抓取 (<code>871aca2c</code>)</td><td class="num">2/6 &amp; 1/6</td><td class="num">20 / 19</td><td class="num">11 / 0</td><td class="num">1,194.5</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </article>
-
-      <!-- 06 Honest Limitations & Autopsy -->
-      <article class="chapter" id="limitations">
-        <div class="ch-num">06 / Limitations &amp; Failure Analysis</div>
-        <h2>诚实复盘：离真正“打穿”还差哪几步？</h2>
-        <p class="lead">
-          对全部失败局做逐帧归因后，我们把当前最真实的瓶颈直接摊开，这也是下一阶段重点攻坚的方向：
-        </p>
-
-        <div class="autopsy-grid">
-          <div class="autopsy-card">
-            <h3>Ora 抽屉任务：单柜 95%，多柜仅 18.4%</h3>
-            <p>
-              在 20 局抽屉找物中，单柜（3 抽屉）已做到 <strong>6/7（物品完成率 19/20）</strong>，但多柜（6/9 抽屉）仅 <strong>1/13</strong>。更关键的是 7 次主动请求人工介入全部未能翻盘：记忆虽记对了目标抽屉，但缺少“确认机械臂真的回到那一格并取回”的执行闭环，且点选信息在抓取阶段易衰减。
-            </p>
-          </div>
-          <div class="autopsy-card teal">
-            <h3>Qwen 移动操作：薄物抓取与长程子目标衔接</h3>
-            <p>
-              在 BEHAVIOR-1K R1 Pro 咖啡角上，目前已经打通直肘逆解、绕柜角停靠（302 全程 0 次手臂未到位）与上层架咖啡瓶直立抓取放置，但薄滤纸在夹爪间仍易滑出，且目前评测以被动应答为主，尚未完成真人实时盯屏主动打断的大规模 User Study。
-            </p>
-          </div>
-        </div>
-      </article>
-
-      <!-- 07 Downloads & Quickstart -->
-      <article class="chapter" id="downloads">
-        <div class="ch-num">07 / Code, Releases &amp; Reproducibility</div>
-        <h2>下载封版与本地一键复现</h2>
-        <p class="lead">
-          仓库按 <code>omni harness/</code>、<code>qwen harness/</code>、<code>skydive interact/</code> 三条路线拆分，均可独立解压启动。
-        </p>
-
-        <div class="dl-grid">
-          <div class="dl-card">
-            <div>
-              <span class="mtag mtag-ora">v2.8 · ABC 封版</span>
-              <h3 style="margin-top:8px;">Omni Harness</h3>
-              <p>Ora 9B × YAM 网页实时版 + ABC 100 组评测与点选面板，Linux BF16 GPU。</p>
-            </div>
-            <a class="pill-btn pill-btn-ink" href="https://github.com/wensikai439/interact-harness/releases/download/omni-v2.8/Omni-Harness-v2.8.zip">下载 v2.8 ZIP ↓</a>
-          </div>
-          <div class="dl-card">
-            <div>
-              <span class="mtag mtag-qwen">v2 · RoboDojo 封版</span>
-              <h3 style="margin-top:8px;">Qwen Harness</h3>
-              <p>FlashRobo-27B-NVFP4 + DFlash2 双栏操作台，单张 RTX 5090 一键运行。</p>
-            </div>
-            <a class="pill-btn pill-btn-ink" href="https://github.com/wensikai439/interact-harness/releases/download/qwen-v2/Qwen-Harness-RoboDojo.zip">下载 v2 ZIP ↓</a>
-          </div>
-          <div class="dl-card">
-            <div>
-              <span class="mtag">macOS · 全双工方向</span>
-              <h3 style="margin-top:8px;">Skydive Interact</h3>
-              <p>Apple Silicon 多视角监控与本机语音纠偏客户端，SSH 衔接远端仿真队列。</p>
-            </div>
-            <a class="pill-btn" href="https://github.com/wensikai439/interact-harness/releases/download/skydive-macos-2026-12-17/InteractHarness-Edge-macOS.zip">下载 macOS ZIP ↓</a>
-          </div>
-        </div>
-
-        <div class="paper-code">
-          <div class="paper-code-head">
-            <div class="seg" role="tablist" aria-label="选择启动命令">
-              <button type="button" role="tab" aria-selected="true" data-qsc="omni">Omni 网页与 ABC 评测</button>
-              <button type="button" role="tab" aria-selected="false" data-qsc="qwen">Qwen RoboDojo 单卡 5090</button>
-            </div>
-            <button class="ctrl-btn" id="qs-copy" type="button">复制命令</button>
-          </div>
-          <pre><code id="qs-pre">git clone https://github.com/wensikai439/interact-harness.git
-cd "interact-harness/omni harness"
-bash run --setup          # 自动安装环境并校验 Ora-BF16 (19 GB)
-bash run                  # 浏览器打开 http://127.0.0.1:7867
-
-# 或直接运行 ABC 交互评测与本机点选窗口
-bash bench/abc setup multi_drawer_search
-bash bench/abc panel --controls .local/camera</code></pre>
-        </div>
-      </article>
-    </main>
+  <!-- Fixed Cosmic Pixel Starfield -->
+  <div class="space-bg" aria-hidden="true">
+    <canvas id="star-canvas"></canvas>
   </div>
 
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div><strong>Interact Harness</strong> · Human-in-the-Loop Interaction Layer for Omni &amp; RUA</div>
-      <div class="footer-links">
-        <a href="https://github.com/wensikai439/interact-harness" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/wensikai439/interact-harness/blob/main/omni%20harness/bench/ABC.md" target="_blank" rel="noopener">ABC 报告</a>
-        <a href="https://github.com/wensikai439/interact-harness/blob/main/qwen%20harness/docs/%E5%AE%9E%E6%B5%8B.md" target="_blank" rel="noopener">RoboDojo / R1 实测</a>
-        <a href="https://github.com/wensikai439/interact-harness/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">协作约定</a>
+  <!-- Minimal Floating HUD Navigation -->
+  <nav class="hud-nav" id="hud-nav" aria-label="章节导航">
+    <a href="#story">故事</a>
+    <a href="#results">效果先行</a>
+    <a href="#steering">01 引导</a>
+    <a href="#probing">02 探测</a>
+    <a href="#refining">03 精修</a>
+    <a href="#tech">底层技术</a>
+  </nav>
+
+  <div class="page-layer">
+    <!-- FULL-VIEWPORT COSMIC COVER (TwinRUA Style) -->
+    <header class="cover" id="top">
+      <div class="wrap cover-top">
+        <span class="cover-badge"><i class="blink-dot"></i> CO-OP ROBOTICS · PLAYER 1 + AGENT</span>
+        <span>OMNI &amp; RUA · FROZEN WEIGHTS</span>
       </div>
-    </div>
-  </footer>
+
+      <div class="wrap cover-main">
+        <div>
+          <div class="pixel-eyebrow">INTERACT · STEER · PROBE · REFINE</div>
+          <h1 class="pixel-logo">
+            <span class="w1">Interact</span><br />
+            <span class="w2">Harness</span>
+          </h1>
+          <p class="cover-tagline">交互让 Agentic Robot 赢得更多，也更懂你是谁。</p>
+          <p class="cover-intro">
+            单靠一条提示词让机器人单刷长程任务，它很容易在关键一步猜错你的喜好、忘记刚才看过的抽屉，或者把积木碰倒。<strong>Interact Harness</strong> 把机器人从“闷头单刷”切换成<strong>双人联机模式</strong>：不微调模型权重，只靠你偶尔点一下、答一句、教一次，让它成功率飙升，还越用越懂你的个性。
+          </p>
+          <div class="cover-actions">
+            <a class="px-btn px-btn-solid" href="#results">先看通关效果 ↓</a>
+            <a class="px-btn" href="#steering">三步方法</a>
+            <a class="px-btn" href="#tech">底层技术</a>
+            <a class="px-btn" href="https://github.com/wensikai439/interact-harness" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+
+        <!-- Custom Pixel-Art Co-op Robot Mascot -->
+        <div class="mascot-stage">
+          <div class="mascot-card">
+            <div class="mascot-hud">
+              <span>BUDDY-01 · CO-OP READY</span>
+              <span class="hearts">♥♥♥</span>
+            </div>
+            <svg class="mascot-svg" viewBox="0 0 64 56" fill="none" shape-rendering="crispEdges" aria-label="像素双臂协作机器人吉祥物">
+              <!-- Soft moon glow behind -->
+              <rect x="40" y="4" width="14" height="14" fill="#f2dfa1" opacity="0.22" />
+              <rect x="42" y="6" width="10" height="10" fill="#f2dfa1" opacity="0.45" />
+              <!-- Antenna -->
+              <rect x="30" y="6" width="4" height="2" fill="#edbfad" />
+              <rect x="31" y="8" width="2" height="4" fill="#b8d9cf" />
+              <!-- Robot Head -->
+              <rect x="20" y="12" width="24" height="16" fill="#f3f1ea" />
+              <rect x="18" y="14" width="2" height="12" fill="#c9bddd" />
+              <rect x="44" y="14" width="2" height="12" fill="#c9bddd" />
+              <!-- Visor Screen -->
+              <rect x="22" y="15" width="20" height="10" fill="#181c2b" />
+              <!-- Happy Pixel Eyes -->
+              <rect x="25" y="18" width="4" height="4" fill="#b8d9cf" />
+              <rect x="35" y="18" width="4" height="4" fill="#b8d9cf" />
+              <rect x="26" y="19" width="2" height="2" fill="#ffffff" />
+              <rect x="36" y="19" width="2" height="2" fill="#ffffff" />
+              <!-- Cute Blush -->
+              <rect x="23" y="22" width="2" height="1" fill="#edbfad" />
+              <rect x="39" y="22" width="2" height="1" fill="#edbfad" />
+              <!-- Neck & Torso -->
+              <rect x="28" y="28" width="8" height="3" fill="#a8c8db" />
+              <rect x="22" y="31" width="20" height="14" fill="#e8e5f0" />
+              <rect x="26" y="34" width="12" height="7" fill="#181c2b" />
+              <!-- Chest Heart (Memory / Personality) -->
+              <rect x="29" y="36" width="2" height="2" fill="#edbfad" />
+              <rect x="33" y="36" width="2" height="2" fill="#edbfad" />
+              <rect x="30" y="37" width="4" height="2" fill="#edbfad" />
+              <rect x="31" y="39" width="2" height="1" fill="#edbfad" />
+              <!-- Left Arm holding a purple block -->
+              <rect x="14" y="32" width="8" height="4" fill="#a8c8db" />
+              <rect x="10" y="30" width="4" height="8" fill="#b8d9cf" />
+              <rect x="6" y="24" width="6" height="6" fill="#c9bddd" />
+              <rect x="7" y="25" width="2" height="2" fill="#f3f1ea" />
+              <!-- Right Arm waving / pointing -->
+              <rect x="42" y="32" width="8" height="4" fill="#a8c8db" />
+              <rect x="50" y="26" width="4" height="8" fill="#b8d9cf" />
+              <!-- Floating target crosshair near right hand -->
+              <rect x="52" y="16" width="6" height="2" fill="#edbfad" />
+              <rect x="54" y="14" width="2" height="6" fill="#edbfad" />
+              <!-- Base / Wheels -->
+              <rect x="20" y="45" width="24" height="4" fill="#8db9aa" />
+              <rect x="22" y="49" width="6" height="4" fill="#343342" />
+              <rect x="36" y="49" width="6" height="4" fill="#343342" />
+            </svg>
+            <div class="mascot-bubble">
+              <b>[BUDDY-01]</b> “刚把你的红果记进存档啦！这次还是优先用左手吗？”
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-scroll">
+        <a class="scroll-cue" href="#story">
+          <span>SCROLL TO PLAY</span>
+          <span>▼</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- PROLOGUE: SOLO VS CO-OP STORY -->
+    <section class="chapter" id="story" data-nav>
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker c-lavender">PROLOGUE / SOLO VS. CO-OP</div>
+            <h2>从“闷头单刷”变成“双人联机”</h2>
+          </div>
+          <p>
+            很多时候，机器人不是不会干活，而是差了一句人话、一次轻点，和一点关于你的记忆。我们把枯燥的机器人控制，改造成低门槛的人机联机配合。
+          </p>
+        </div>
+
+        <div class="island">
+          <div class="island-bar">
+            <span class="island-tag lavender">STORY · 3 PANELS</span>
+            <span class="island-caption">WHY INTERACTION CHANGES EVERYTHING</span>
+          </div>
+          <div class="story-grid">
+            <div class="story-panel p-fail">
+              <div class="story-num"><span>01 · SOLO MODE</span><span>GAME OVER</span></div>
+              <h3>闷头单刷：一步猜错，满盘皆输</h3>
+              <p>你只发了一句指令就走开。它分不清哪份文件是你的、忘了刚才打开过的左上格抽屉、悬空松爪把积木带偏——越努力越翻车。</p>
+              <div class="story-quote">“我努力抓了 30 步，但好像抓错了你要的那一个……”</div>
+            </div>
+            <div class="story-panel p-coop">
+              <div class="story-num"><span>02 · CO-OP MODE</span><span>+1 ASSIST</span></div>
+              <h3>轻量联机：点一下、答一句、顺手纠偏</h3>
+              <p>不用写代码、也不用重训模型。执行途中你随时可以点一下画面指路，或者等它在真正拿不准的时候简短问你一句，几百毫秒内立刻改道通关。</p>
+              <div class="story-quote">“点一下黄块，说句‘黑块打底’，剩下 17 步它自己搞定。”</div>
+            </div>
+            <div class="story-panel p-bond">
+              <div class="story-num"><span>03 · BOND LEVEL UP</span><span>懂你个性</span></div>
+              <h3>越玩越默契：把你的习惯写进存档</h3>
+              <p>它把看过的抽屉画面、你偏好的手别和私人规则沉淀下来。下一关遇到类似任务，它自动照着你的习惯做，你甚至连鼠标都不用碰。</p>
+              <div class="story-quote">“已记住：红果留给你、优先用左手。本局 0 次打扰。”</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT I: RESULTS FIRST (效果先行) -->
+    <section class="chapter" id="results" data-nav>
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">ACT I / RESULTS FIRST</div>
+            <h2>先看效果：更高成功率，更少废话，零退步</h2>
+          </div>
+          <p>
+            不改模型权重、不读仿真特权坐标。我们在 Ora 9B（ABC 100 局）与 Qwen 27B（RoboDojo + BEHAVIOR-1K R1 Pro）上跑完同种子对照，先拿真实战绩说话。
+          </p>
+        </div>
+
+        <div class="island">
+          <div class="island-bar">
+            <span class="island-tag">SCOREBOARD · LIVE REPLAYS</span>
+            <span class="island-caption">REAL SIM ROLLOUTS · ZERO PRIVILEGED STATE</span>
+          </div>
+
+          <!-- Top 3 Boss Score Cards -->
+          <div class="score-top">
+            <div class="boss-card mint">
+              <div class="boss-top"><span>BOSS 01 · ORA 9B × ABC</span><span>100 PAIRS</span></div>
+              <div class="boss-num">72% → 79%</div>
+              <p>五项任务全线净增 <strong>+7 pp、0 退步</strong>。88/100 局零人工介入（均值仅 0.18 次），点选到新动作平均 <strong>373 ms</strong>。</p>
+            </div>
+            <div class="boss-card blue">
+              <div class="boss-top"><span>BOSS 02 · QWEN 27B × ROBODOJO</span><span>11 PAIRS + RETEST</span></div>
+              <div class="boss-num">0/11 → 7/11</div>
+              <p>同版扩样<strong>排列 4/4、堆叠 3/3</strong>，耗时反降 <strong>38%</strong>；拾取加新护栏独立复测从 0/3 升至 <strong>2/3</strong>（输入 3.67 次）。</p>
+            </div>
+            <div class="boss-card lavender">
+              <div class="boss-top"><span>BOSS 03 · R1 PRO × BEHAVIOR-1K</span><span>MOBILE COFFEE</span></div>
+              <div class="boss-num">Q: 0 → 0.25</div>
+              <p>同一套交互延伸至轮式双臂移动操作：放杯输入压到 <strong>4 次</strong>，高架咖啡瓶直立放置，302 全程 <strong>0 次</strong>手臂未到位。</p>
+            </div>
+          </div>
+
+          <!-- Dual Pixel HP Bars -->
+          <div class="hp-grid">
+            <div class="hp-box">
+              <h3>Ora 9B × ABC 五项通关率 <small>灰 = 裸模型 / 绿 = +Harness</small></h3>
+              <div class="hp-row"><span>抽屉找物</span><div class="hp-track"><div class="hp-ours" style="width:35%"></div><div class="hp-base" style="width:20%"></div></div><div class="hp-val">20% → 35%</div></div>
+              <div class="hp-row"><span>积木分类</span><div class="hp-track"><div class="hp-ours" style="width:80%"></div><div class="hp-base" style="width:70%"></div></div><div class="hp-val">70% → 80%</div></div>
+              <div class="hp-row"><span>不透明盒计数</span><div class="hp-track"><div class="hp-ours" style="width:90%"></div><div class="hp-base" style="width:85%"></div></div><div class="hp-val">85% → 90%</div></div>
+              <div class="hp-row"><span>装盘入架</span><div class="hp-track"><div class="hp-ours" style="width:90%"></div><div class="hp-base" style="width:90%"></div></div><div class="hp-val">90% → 90%</div></div>
+              <div class="hp-row"><span>杂物指定抓取</span><div class="hp-track"><div class="hp-ours" style="width:100%"></div><div class="hp-base" style="width:95%"></div></div><div class="hp-val">95% → 100%</div></div>
+            </div>
+            <div class="hp-box">
+              <h3>Qwen 27B × RoboDojo &amp; R1 Pro <small>灰 = Baseline / 蓝 = +Harness</small></h3>
+              <div class="hp-row"><span>排列积木 (同版)</span><div class="hp-track"><div class="hp-ours blue" style="width:100%"></div><div class="hp-base" style="width:3%"></div></div><div class="hp-val">0/4 → 4/4</div></div>
+              <div class="hp-row"><span>堆叠积木 (同版)</span><div class="hp-track"><div class="hp-ours blue" style="width:100%"></div><div class="hp-base" style="width:3%"></div></div><div class="hp-val">0/3 → 3/3</div></div>
+              <div class="hp-row"><span>拾取新护栏复测</span><div class="hp-track"><div class="hp-ours peach" style="width:66.7%"></div><div class="hp-base" style="width:3%"></div></div><div class="hp-val">0/3 → 2/3</div></div>
+              <div class="hp-row"><span>R1 咖啡角 301</span><div class="hp-track"><div class="hp-ours blue" style="width:33.3%"></div><div class="hp-base" style="width:3%"></div></div><div class="hp-val">Q: 0 → 2/6</div></div>
+              <div class="hp-row"><span>R1 咖啡角 302</span><div class="hp-track"><div class="hp-ours blue" style="width:16.7%"></div><div class="hp-base" style="width:3%"></div></div><div class="hp-val">Q: 0 → 1/6</div></div>
+            </div>
+          </div>
+
+          <!-- Replay Theater -->
+          <div class="replay-tabs" role="tablist" aria-label="切换实录录像">
+            <button class="rtab" type="button" role="tab" aria-selected="true" data-replay="stack">▶ 一次框选三层堆叠 (Qwen)</button>
+            <button class="rtab" type="button" role="tab" aria-selected="false" data-replay="pref">▶ 提问与偏好存档 (Ora)</button>
+            <button class="rtab" type="button" role="tab" aria-selected="false" data-replay="swap">▶ 864 ms 空中换碗 (Ora)</button>
+            <button class="rtab" type="button" role="tab" aria-selected="false" data-replay="long">▶ 多轮长程协作 (Ora)</button>
+          </div>
+
+          <div class="replay-box">
+            <div class="replay-screen">
+              <video id="replay-video" controls playsinline preload="metadata" poster="./qwen%20harness/docs/stack.jpg" src="./qwen%20harness/demo/Qwen-Stack.mp4"></video>
+            </div>
+            <div class="replay-info">
+              <div>
+                <h4 id="replay-title">STAGE CLEAR · 一次框选三层积木堆叠（48s）</h4>
+                <p id="replay-desc">裸模型在 RoboDojo 堆叠上 0/3 全军覆没。开启联机后，你在头部画面框住黄块并说一句“黑块打底，先放黄块，再叠紫块”，Qwen 27B 连续 17 个动作顺畅通关并双臂复位。</p>
+              </div>
+              <div class="chip-row" id="replay-chips">
+                <span class="chip">Qwen 27B · FlashRobo</span>
+                <span class="chip">1 次框选输入</span>
+                <span class="chip">Baseline 0/3 → 3/3</span>
+                <span class="chip">耗时 -62%</span>
+              </div>
+              <div class="spd-row">
+                <span>PLAY SPEED:</span>
+                <button class="spd-b" type="button" data-rspd="0.5" aria-pressed="false">0.5×</button>
+                <button class="spd-b" type="button" data-rspd="1" aria-pressed="true">1×</button>
+                <button class="spd-b" type="button" data-rspd="1.5" aria-pressed="false">1.5×</button>
+                <button class="spd-b" type="button" data-rspd="2" aria-pressed="false">2×</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II-1: METHOD — STEERING (引导) -->
+    <section class="chapter" id="steering" data-nav>
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker c-peach">ACT II · MOVE 01 / STEERING (引导)</div>
+            <h2>引导：随时轻推方向，不用等它撞墙</h2>
+          </div>
+          <p>
+            当机器人快要选错目标、或者你临时改变主意，按 Esc、打一句中文或直接在相机画面点一下，就能把它的注意力瞬间拉回正轨。点击下方画面亲自试一试。
+          </p>
+        </div>
+
+        <div class="island">
+          <div class="island-bar">
+            <span class="island-tag peach">INTERACTIVE · CLICK THE WORKSPACE</span>
+            <span class="island-caption">PLAYABLE STEERING DEMO</span>
+          </div>
+
+          <div class="steer-grid">
+            <div class="steer-canvas-wrap" id="steer-wrap" title="点击桌面任意物体试试引导">
+              <img src="./qwen%20harness/docs/desktop.png" alt="点击交互桌面画面" />
+              <span class="steer-hint-pill">⊕ 点画面任意位置试试引导</span>
+              <div class="crosshair" id="steer-cross" style="left:33%;top:40%;"></div>
+            </div>
+
+            <div class="steer-log">
+              <div class="preset-row">
+                <button class="preset-btn" type="button" data-spreset="0" aria-selected="true">点紫色积木</button>
+                <button class="preset-btn" type="button" data-spreset="1" aria-selected="false">点黑块打底</button>
+                <button class="preset-btn" type="button" data-spreset="2" aria-selected="false">点白块轻夹</button>
+              </div>
+              <div class="console-box" id="steer-console"></div>
+              <div class="dual-mini">
+                <div class="dmini">
+                  <strong>ORA 9B · 视觉特征快路径</strong>
+                  点击绑定原帧哈希戳并复用视觉编码，实测 15 次点选 100% 在 400 ms 内产出新动作（均 373 ms）。
+                </div>
+                <div class="dmini blue">
+                  <strong>QWEN 27B · VISUAL PROMPTING</strong>
+                  在原图副本上直接画白边红框/准星，并把中文短句意译进模型熟悉的指令分布。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II-2: METHOD — PROBING (探测) -->
+    <section class="chapter" id="probing" data-nav>
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker c-yellow">ACT II · MOVE 02 / PROBING (探测)</div>
+            <h2>探测：先搞清边界，该问才问、不猜瞎干</h2>
+          </div>
+          <p>
+            真正聪明的队友不会每走一步都弹窗问你，也不会在缺私人偏好或抓空滑落时装作没事。Harness 用轻量探测决定“自己干（GO）”还是“简短问一句（ASK）”。
+          </p>
+        </div>
+
+        <div class="island">
+          <div class="island-bar">
+            <span class="island-tag yellow">INTERACTIVE · ASK-OR-ACT RADAR</span>
+            <span class="island-caption">TRY 5 REAL SCENARIOS · MAX 2 QUESTIONS / EPISODE</span>
+          </div>
+
+          <div class="probe-cases" id="probe-cases"></div>
+          <div class="probe-stage" id="probe-stage"></div>
+          <div class="probe-hud">
+            <span id="probe-tip"></span>
+            <strong id="probe-hearts" style="color:var(--peach-deep);"></strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II-3: METHOD — REFINING (精修) -->
+    <section class="chapter" id="refining" data-nav>
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker c-lavender">ACT II · MOVE 03 / REFINING (精修)</div>
+            <h2>精修：越用越懂你的个性，动作也越来越稳</h2>
+          </div>
+          <p>
+            每一次交互都不白费：Harness 一边把看过的场景线索和你的长期偏好存进“记忆背包”，一边把物理踩坑精修成执行护栏——从第 1 轮到第 3 轮，它越来越像专属队友。
+          </p>
+        </div>
+
+        <div class="island">
+          <div class="island-bar">
+            <span class="island-tag lavender">INTERACTIVE · MEMORY INVENTORY &amp; LEVEL-UP</span>
+            <span class="island-caption">FROM FIRST TRY TO PERSONALIZED CO-OP</span>
+          </div>
+
+          <div class="refine-tabs" role="tablist" aria-label="切换养成阶段">
+            <button class="ref-tab" type="button" role="tab" aria-selected="true" data-ref="r1">LV.1 初次联机 · 记下线索与偏好</button>
+            <button class="ref-tab" type="button" role="tab" aria-selected="false" data-ref="r2">LV.2 懂你个性 · 跨局自动复用</button>
+            <button class="ref-tab" type="button" role="tab" aria-selected="false" data-ref="r3">LV.3 动作精修 · 护栏拉满稳通关</button>
+          </div>
+
+          <div class="refine-grid">
+            <div class="inv-box">
+              <div class="inv-head">
+                <span>MEMORY &amp; SKILL INVENTORY</span>
+                <span id="inv-level">LV.1 · 初次联机</span>
+              </div>
+              <div class="inv-list" id="inv-list"></div>
+            </div>
+            <div class="refine-shot">
+              <img id="ref-img" src="./omni%20harness/demo/Ora.jpg" alt="记忆与精修实景" />
+              <p id="ref-cap"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III: UNDER THE HOOD (底层技术) -->
+    <section class="chapter" id="tech" data-nav>
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker c-blue">ACT III / UNDER THE HOOD</div>
+            <h2>底层技术：一套上层协议，两套异构引擎</h2>
+          </div>
+          <p>
+            为什么高频 30 Hz 的 Ora 9B 和回合制 1 Hz 的 Qwen 27B 能共用交互体验，底层却必须彻底解耦？下面拆开给你看真实架构、实时 KV 缓存与诚实的失败复盘。
+          </p>
+        </div>
+
+        <div class="island">
+          <div class="island-bar">
+            <span class="island-tag blue">ARCHITECTURE · KV CACHE SANDBOX</span>
+            <span class="island-caption">ONE UPPER PROTOCOL · TWO SPECIALIZED ENGINES</span>
+          </div>
+
+          <!-- Shared vs Divergent Table -->
+          <div class="arch-table-wrap">
+            <table class="tmatrix">
+              <thead>
+                <tr>
+                  <th>系统层级</th>
+                  <th>是否共用</th>
+                  <th>Ora 9B（30 Hz 混合递归 Omni）</th>
+                  <th>Qwen 27B（1 Hz FlashRobo RUA）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-shared">
+                  <td><strong>交互协议与双层记忆</strong></td>
+                  <td>完全共用</td>
+                  <td colspan="2">统一双栏操作台、带原帧哈希戳的 <code>Pin(view, x, y, box)</code>、取消围栏、情景 + 偏好双层记忆、<code>EmbodimentProfile</code> 跨本体抽象。</td>
+                </tr>
+                <tr>
+                  <td><strong>KV 缓存与上下文</strong></td>
+                  <td>底层分叉</td>
+                  <td>动作轮 <code>trim_attention()</code> 回收全注意力 K/V，由 Gated DeltaNet 递归层延续运动历史；侧信道用一次性 <code>Tape()</code>。</td>
+                  <td><code>ActionWindow</code> 留首帧 + 近 3 帧，旧动作折成紧凑 JSON，剥离历史 <code>&lt;think&gt;</code>，vLLM 借 <code>cache_salt</code> 复用前缀。</td>
+                </tr>
+                <tr>
+                  <td><strong>视觉接地与输出执行</strong></td>
+                  <td>底层分叉</td>
+                  <td>原生 5 个 FSQ 动作词元 → 5×20 双臂连续轨迹；373 ms 视觉特征复用快路径。</td>
+                  <td>原图副本画红框 Visual Prompting + 中文意译；厘米级 JSON 位移过确定性物理护栏交给 IK 执行。</td>
+                </tr>
+                <tr>
+                  <td><strong>提问探测触发器</strong></td>
+                  <td>底层分叉</td>
+                  <td>几十毫秒级侧信道多探针路由 + 正反序 A/B 互换去偏 + 反事实价值审计。</td>
+                  <td>零推理开销的确定性物理账本 <code>Ledger</code>，按任务模式拦截空抓、滑落、连停与振荡。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Live KV Cache Slider Sandbox -->
+          <div class="kv-panel">
+            <div class="kv-top">
+              <div class="kv-switch" role="tablist" aria-label="选择 KV 引擎">
+                <button class="rtab" type="button" role="tab" aria-selected="true" data-kv="ora">Ora 9B · 混合注意力回收</button>
+                <button class="rtab" type="button" role="tab" aria-selected="false" data-kv="qwen">Qwen 27B · 滑窗折叠</button>
+              </div>
+              <div class="kv-slider-box">
+                <label for="kv-slider">拖动轮次</label>
+                <input id="kv-slider" type="range" min="1" max="30" value="14" />
+                <strong id="kv-turn">Turn 14</strong>
+              </div>
+            </div>
+
+            <div class="kv-blocks" id="kv-blocks"></div>
+
+            <div class="kv-nums">
+              <div><strong id="kv-live">2,390 tok</strong><small>Harness 活跃上下文</small></div>
+              <div><strong id="kv-raw">14,870 tok</strong><small>不裁剪的原始堆积</small></div>
+              <div><strong>0 tok</strong><small>历史思考 / 侧信道污染</small></div>
+            </div>
+            <p id="kv-explain" style="margin:12px 0 0;font-size:13px;color:#484658;"></p>
+          </div>
+
+          <!-- Honest Next Boss / Limitations -->
+          <div class="next-boss">
+            <div class="nb-card">
+              <h4>NEXT BOSS 01 · Ora 多柜抽屉执行闭环</h4>
+              <p>20 局抽屉复盘显示：单柜（3 抽屉）物品完成率已达 <strong>95%（6/7 通关）</strong>，但多柜（6/9 抽屉）仅 <strong>18.4%（1/13）</strong>。记忆记对了格位，下一步重点打通“召回位置 → 确认拉对抽屉取回”的执行闭环。</p>
+            </div>
+            <div class="nb-card lav">
+              <h4>NEXT BOSS 02 · R1 Pro 薄物抓取与真人实测</h4>
+              <p>BEHAVIOR-1K 咖啡角已攻克直肘逆解、柜角绕障与高架瓶直立抓取放置，下一步攻薄滤纸夹持，并开展真人盯屏主动打断的大规模 User Study，把真实协作轨迹反哺向全双工演进。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COSMIC FOOTER (No download links) -->
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div>
+          <strong style="color:var(--star-ink);">Interact Harness</strong> · Steering, Probing &amp; Refining for Agentic Robots
+        </div>
+        <div class="palette-dots" aria-hidden="true">
+          <i style="background:var(--mint)"></i>
+          <i style="background:var(--lavender)"></i>
+          <i style="background:var(--yellow)"></i>
+          <i style="background:var(--peach)"></i>
+          <i style="background:var(--blue)"></i>
+        </div>
+        <a href="https://github.com/wensikai439/interact-harness" target="_blank" rel="noopener">GitHub Repository ↗</a>
+      </div>
+    </footer>
+  </div>
 
   <script src="./site/app.js"></script>
 </body>
