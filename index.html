@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interact Harness — 交互让 Agentic Robot 赢得更多，也更懂你</title>
-  <meta name="description" content="不微调基座权重，用引导 (Steering)、探测 (Probing)、精修 (Refining) 让 Agentic Robot 成功率更高，也更懂人的个性。" />
+  <title>Interact Harness — 机器人不需要一个人猜完</title>
+  <meta name="description" content="不改模型权重，用引导 (Steering)、探测 (Probing) 与精修 (Refining) 让 Agentic Robot 干得更稳，也慢慢记住你的习惯。" />
   <link rel="icon" type="image/svg+xml" href="./omni%20harness/web/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,21 +17,21 @@
   <!-- Left Floating Chapter Map Rail (Desktop) -->
   <aside class="toc-rail" aria-label="章节目录">
     <div class="toc-rail-head">
-      <span>CHAPTERS</span>
+      <span>目录</span>
       <span id="toc-pct">0%</span>
     </div>
     <nav class="toc-rail-list">
       <a href="#top" class="active"><span class="tnum">00</span>开场</a>
-      <a href="#story"><span class="tnum">01</span>双人故事</a>
-      <a href="#results"><span class="tnum">02</span>先看效果</a>
-      <a href="#steering"><span class="tnum">03</span>引导 Steering</a>
-      <a href="#probing"><span class="tnum">04</span>探测 Probing</a>
-      <a href="#refining"><span class="tnum">05</span>精修 Refining</a>
-      <a href="#tech"><span class="tnum">06</span>底层技术</a>
+      <a href="#story"><span class="tnum">01</span>为什么</a>
+      <a href="#results"><span class="tnum">02</span>看结果</a>
+      <a href="#steering"><span class="tnum">03</span>引导</a>
+      <a href="#probing"><span class="tnum">04</span>探测</a>
+      <a href="#refining"><span class="tnum">05</span>精修</a>
+      <a href="#tech"><span class="tnum">06</span>怎么做到的</a>
     </nav>
   </aside>
 
-  <!-- Sunlit Sticky Topbar -->
+  <!-- Sticky Topbar -->
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#top">
@@ -39,8 +39,8 @@
         <span>Interact Harness</span>
       </a>
       <nav class="top-nav" aria-label="快捷导航">
-        <a href="#story">故事</a>
-        <a href="#results">效果</a>
+        <a href="#story">为什么</a>
+        <a href="#results">看结果</a>
         <a href="#steering">引导</a>
         <a href="#probing">探测</a>
         <a href="#refining">精修</a>
@@ -50,100 +50,96 @@
     </div>
   </header>
 
-  <!-- BRIGHT SUNLIT EDITORIAL HERO -->
+  <!-- HERO -->
   <section class="hero" id="top" data-chapter>
     <div class="wrap">
       <div class="hero-grid">
         <div class="reveal in">
-          <div class="sticker"><i class="dot"></i> CO-OP ROBOTICS · PLAYER 1 + AGENT</div>
-          <h1>Interact <span>Harness</span></h1>
-          <p class="hero-sub">交互让 Agentic Robot 成功率更高，也更懂你的个性。</p>
+          <div class="hero-kicker">INTERACT HARNESS · HUMAN-IN-THE-LOOP ROBOTICS</div>
+          <h1>机器人不需要<br />一个人<span>猜完。</span></h1>
           <p class="hero-desc">
-            单靠一句提示词让机器人闷头单刷，它很容易猜错你的习惯、忘记刚才看过的抽屉，或者把积木碰倒。我们把机器人控制变成轻松的<strong>双人联机</strong>：不改模型权重，只靠你在关键一步<strong>引导（Steering）</strong>、回应它的<strong>探测（Probing）</strong>、把反馈沉淀为<strong>精修（Refining）</strong>，让它越干越稳，也越用越懂你。
+            丢下一句话就撒手不管，Agentic Robot 很容易抓错你的东西、忘了刚才拉开的抽屉，或者把积木碰倒。
+            <strong>Interact Harness</strong> 不改模型权重，只做三件小事：你在半路能指一下（Steering），它拿不准时敢问一句（Probing），做完能记住你的脾气（Refining）——成功率自己就上去了，它也慢慢认得你。
           </p>
           <div class="hero-actions">
-            <a class="btn btn-ink" href="#results">先看实测效果 ↓</a>
-            <a class="btn" href="#steering">玩一下三步方法</a>
-            <a class="btn" href="#tech">拆解底层技术</a>
+            <a class="btn btn-ink" href="#results">先看结果 ↓</a>
+            <a class="btn" href="#steering">动手试试</a>
           </div>
-          <div class="hero-pills">
-            <span class="hpill">ABC 100 局 <strong>72% → 79%</strong></span>
-            <span class="hpill">点选响应 <strong>373 ms</strong></span>
-            <span class="hpill">RoboDojo <strong>0/11 → 7/11</strong></span>
+          <div class="hero-metrics">
+            <span>ABC 100 局 <b>72% → 79%</b></span>
+            <i>·</i>
+            <span>点选转向 <b>373 ms</b></span>
+            <i>·</i>
+            <span>RoboDojo <b>0/11 → 7/11</b></span>
           </div>
         </div>
 
         <div class="hero-art-wrap reveal in reveal-d1">
           <div class="hero-art-card">
-            <img class="hero-art" src="./site/hero-art.jpg" alt="圆润可爱的双臂轮式小机器人与人类在温暖木桌上一起搭积木、通过红框引导、问号探测和爱心记忆互动" />
+            <img class="hero-art" src="./site/hero-art.jpg" alt="双臂轮式小机器人与人在木桌旁配合搭积木，通过红框指认、问号确认和记忆卡片互动" />
           </div>
           <div class="art-legend">
-            <a class="aleg c-steer" href="#steering" data-htip="⊕ 引导：点一下画面或打一句话，373 ms 内立刻转向新目标">⊕ Steering 引导</a>
-            <a class="aleg c-probe" href="#probing" data-htip="? 探测：拿不准你的偏好或物理卡死才简短开口，绝不刷屏弹窗">? Probing 探测</a>
-            <a class="aleg c-refine" href="#refining" data-htip="♡ 精修：把看过的线索、个人习惯和护栏存进背包，越用越默契">♡ Refining 精修</a>
+            <a class="aleg c-steer" href="#steering" data-htip="点一下画面或打句话，373 ms 内换方向">⊕ Steering · 引导</a>
+            <a class="aleg c-probe" href="#probing" data-htip="拿不准你的喜好或抓空了才开口，每局最多两句">? Probing · 探测</a>
+            <a class="aleg c-refine" href="#refining" data-htip="记住看过的抽屉和你的习惯，顺手修掉动作毛病">♡ Refining · 精修</a>
           </div>
-          <div class="hero-tip" id="hero-tip">点上面任意标签，直达对应可玩互动沙盒</div>
+          <div class="hero-tip" id="hero-tip">点标签跳到对应沙盒，下面每块都能直接试</div>
         </div>
-      </div>
-
-      <div class="scroll-hint">
-        <a class="scroll-pill" href="#story">向下滚动，逐章解锁双人联机故事 ↓</a>
       </div>
     </div>
   </section>
 
-  <!-- PROLOGUE: SOLO VS CO-OP STORY -->
+  <!-- 01: WHY INTERACT -->
   <section class="section" id="story" data-chapter>
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <div class="sec-tag violet">01 · THE CO-OP STORY</div>
-          <h2>从“闷头单刷”切换到“双人联机”</h2>
+          <div class="sec-tag violet">01 · WHY INTERACT</div>
+          <h2>一句指令跑到底，错在什么地方？</h2>
         </div>
-        <p>很多时候机器人不是不会干活，而是差了一句人话、一次轻点，和一点关于你的记忆。</p>
+        <p>很多时候模型不是抓不起来，只是没人告诉它桌上的哪一个是你的。</p>
       </div>
 
       <div class="story-grid">
         <article class="s-card s1 reveal reveal-d1">
-          <div class="s-step"><span>01 · SOLO MODE</span><span class="s-icon">💥</span></div>
-          <h3>只下一次指令：猜错就一路错</h3>
-          <p>你丢下一句指令就走开。它不知道哪件东西是你私人的、忘了刚才拉开的抽屉里有什么、松爪把积木带偏——闷头跑完 60 步依然失败。</p>
-          <div class="s-quote">“我努力抓了 30 步，但好像抓错了你要的那一个……”</div>
+          <div class="s-step"><span>01 · 单向执行</span><span class="s-mark">×</span></div>
+          <h3>猜错一步，后面全白忙</h3>
+          <p>模型不知道哪份东西归你，也记不住三分钟前拉开的抽屉。松爪把积木带偏不会停，跑满 60 步照样失败。</p>
+          <div class="s-quote">桌上有两个苹果，它有一半的概率寄走你想留下的那个。</div>
         </article>
         <article class="s-card s2 reveal reveal-d2">
-          <div class="s-step"><span>02 · CO-OP ASSIST</span><span class="s-icon">🎯</span></div>
-          <h3>在关键节点联机：点一下、答一句</h3>
-          <p>不需要写代码，也不用重训模型。眼看要走偏时你在画面上轻点一下，或者等它拿不准时简短答一句，几百毫秒内就能立刻转向通关。</p>
-          <div class="s-quote">“框住黄块，说句‘黑块打底’，剩下 17 步它自己搞定。”</div>
+          <div class="s-step"><span>02 · 中途插手</span><span class="s-mark">→</span></div>
+          <h3>半路点一下，比写长提示词管用</h3>
+          <p>不用重训，也不用改脚本。眼看要走偏时你在画面上点一下，或者答它一句十个字的话，几百毫秒内机械臂就拐回来了。</p>
+          <div class="s-quote">框住黄块，补一句“黑块打底”，后面 17 步它自己全接住了。</div>
         </article>
         <article class="s-card s3 reveal reveal-d3">
-          <div class="s-step"><span>03 · PERSONAL BOND</span><span class="s-icon">💚</span></div>
-          <h3>把习惯存进记忆：下一局不用再教</h3>
-          <p>它把看过的抽屉照片、你的手别偏好和私人规则存成记忆。下一关遇到同类任务自动复用，既稳又少打扰，越来越像专属搭档。</p>
-          <div class="s-quote">“已记住：红果放左碗、优先用左手。本局 0 次打扰。”</div>
+          <div class="s-step"><span>03 · 记住习惯</span><span class="s-mark">✓</span></div>
+          <h3>教过一次的脾气，下回别再问</h3>
+          <p>看过的抽屉照片留在局内记忆，你说过的“放左碗”“优先左手”存进长期偏好。跑得越多，它越懂你的习惯，越少打断你。</p>
+          <div class="s-quote">记住红果放左碗之后，同一类任务直接零打扰跑完。</div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ACT I: RESULTS FIRST (先看效果) -->
+  <!-- 02: RESULTS FIRST -->
   <section class="section" id="results" data-chapter>
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <div class="sec-tag pine">02 · RESULTS FIRST</div>
-          <h2>先看效果：成功率大涨、耗时大降、零退步</h2>
+          <div class="sec-tag pine">02 · IN ACTION</div>
+          <h2>先看结果：冻住权重，只加一层交互外壳。</h2>
         </div>
-        <p>全部来自冻结权重与零特权真值的同种子真实仿真对照，不挑成绩，先看实录和硬核成绩单。</p>
+        <p>全部同种子对照，不读仿真特权真值。先看原速实录，再看三组基准。</p>
       </div>
 
       <div class="card reveal">
-        <!-- Live Video Replay Theater -->
         <div class="tab-row" role="tablist" aria-label="选择实录演示">
-          <button class="tab-pill" type="button" role="tab" aria-selected="true" data-replay="stack">▶ 一次框选三层堆叠 (Qwen 27B)</button>
-          <button class="tab-pill" type="button" role="tab" aria-selected="false" data-replay="pref">▶ 主动提问与偏好记忆 (Ora 9B)</button>
-          <button class="tab-pill" type="button" role="tab" aria-selected="false" data-replay="swap">▶ 864 ms 空中换碗 (Ora 9B)</button>
-          <button class="tab-pill" type="button" role="tab" aria-selected="false" data-replay="long">▶ 多轮长程协作 (Ora 9B)</button>
+          <button class="tab-pill" type="button" role="tab" aria-selected="true" data-replay="stack">▶ 三层堆叠 · 框选一次 (Qwen 27B)</button>
+          <button class="tab-pill" type="button" role="tab" aria-selected="false" data-replay="pref">▶ 问完记住你的碗 (Ora 9B)</button>
+          <button class="tab-pill" type="button" role="tab" aria-selected="false" data-replay="swap">▶ 空中临时换碗 · 864 ms (Ora 9B)</button>
+          <button class="tab-pill" type="button" role="tab" aria-selected="false" data-replay="long">▶ 长程多轮配合 (Ora 9B)</button>
         </div>
 
         <div class="replay-layout">
@@ -152,17 +148,17 @@
           </div>
           <div class="replay-side">
             <div>
-              <h3 id="replay-title">一次框选，17 步完成三层积木堆叠（48s）</h3>
-              <p id="replay-desc">Baseline 在 RoboDojo 堆叠上 0/3 全军覆没。开启 Interact Harness 后，你在头部画面框住黄块并说一句“黑块打底，先放黄块，再叠紫块”，Qwen 27B 连续 17 个动作顺畅通关并双臂复位。</p>
+              <h3 id="replay-title">框选一次，17 步叠完三层积木（48s）</h3>
+              <p id="replay-desc">RoboDojo 堆叠上，裸模型 0/3。加上外壳后，只在开头框一下黄块，说句“黑块打底，先放黄块，再叠紫块”，Qwen 27B 自己走完 17 步并把双臂收了回来。</p>
             </div>
             <div class="chips" id="replay-chips">
               <span class="chip">Qwen 27B · FlashRobo</span>
-              <span class="chip">1 次框选输入</span>
-              <span class="chip">Baseline 0/3 → 3/3</span>
-              <span class="chip">耗时 -62%</span>
+              <span class="chip">开头框选 1 次</span>
+              <span class="chip">0/3 → 3/3</span>
+              <span class="chip">用时 -62%</span>
             </div>
             <div class="spd-row">
-              <span>倍速:</span>
+              <span>倍速</span>
               <button class="spd-btn" type="button" data-rspd="0.5" aria-pressed="false">0.5×</button>
               <button class="spd-btn" type="button" data-rspd="1" aria-pressed="true">1×</button>
               <button class="spd-btn" type="button" data-rspd="1.5" aria-pressed="false">1.5×</button>
@@ -171,26 +167,24 @@
           </div>
         </div>
 
-        <!-- Scoreboard Cards -->
         <div class="score-cards">
           <div class="scard pine reveal reveal-d1">
-            <div class="scard-k">ORA 9B × ABC · 100 PAIRS</div>
+            <div class="scard-k">ORA 9B · ABC 100 对照</div>
             <div class="scard-v">72% → 79%</div>
-            <p>五项全线净增 <strong>+7 pp、0 退步</strong>；88/100 局零介入（均值 0.18 次），点选到新动作平均 <strong>373 ms</strong>。</p>
+            <p>五项任务净涨 <strong>7 个百分点</strong>，没有任何一项退步。100 局里有 88 局完全不用人插手，点选到转向平均 <strong>373 ms</strong>。</p>
           </div>
           <div class="scard cobalt reveal reveal-d2">
-            <div class="scard-k">QWEN 27B × ROBODOJO · 11 PAIRS</div>
+            <div class="scard-k">QWEN 27B · ROBODOJO</div>
             <div class="scard-v">0/11 → 7/11</div>
-            <p>同版扩样<strong>排列 4/4、堆叠 3/3</strong>，局均耗时降 <strong>38%</strong>；拾取新护栏独立复测升至 <strong>2/3</strong>（输入 3.67 次）。</p>
+            <p>排列 <strong>4/4</strong>、堆叠 <strong>3/3</strong>，局均用时少了 <strong>38%</strong>；拾取换上新护栏独立复测到了 <strong>2/3</strong>（平均输 3.67 次）。</p>
           </div>
           <div class="scard violet reveal reveal-d3">
-            <div class="scard-k">R1 PRO × BEHAVIOR-1K · MOBILE</div>
+            <div class="scard-k">R1 PRO · BEHAVIOR-1K</div>
             <div class="scard-v">Q: 0 → 0.25</div>
-            <p>跨本体迁移至轮式双臂移动操作：放杯输入压到 <strong>4 次</strong>，高架咖啡瓶直立放置，302 全程 <strong>0 次</strong>手臂未到位。</p>
+            <p>迁到轮式双臂移动机器人：放杯子只插手 <strong>4 次</strong>，咖啡瓶直立放上高架，302 局全程 <strong>0 次</strong>够不到。</p>
           </div>
         </div>
 
-        <!-- Animated Dual Comparison Bars -->
         <div class="bars-split">
           <div class="bar-panel reveal reveal-d1">
             <h4>Ora 9B × ABC 五项实测 <small>灰 = 裸模型 / 绿 = +Harness</small></h4>
@@ -213,73 +207,73 @@
     </div>
   </section>
 
-  <!-- ACT II: METHOD — STEERING · PROBING · REFINING -->
+  <!-- 03-05: HOW IT WORKS — STEERING · PROBING · REFINING -->
   <section class="section" id="method">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <div class="sec-tag coral">03–05 · THE METHOD</div>
-          <h2>三步核心方法：引导 · 探测 · 精修</h2>
+          <div class="sec-tag coral">03–05 · HOW IT WORKS</div>
+          <h2>整个外壳就做三件事：引导、探测、精修。</h2>
         </div>
-        <p>把人机协作拆成三个清晰动作——每张卡片都可以直接动手点一点、猜一猜，直观体验背后机制。</p>
+        <p>不碰基座参数。下面三块都可以直接点着试。</p>
       </div>
 
       <div class="method-stack">
-        <!-- Move 1: Steering -->
+        <!-- 03: Steering -->
         <div class="card reveal" id="steering" data-chapter>
           <div class="pillar-head">
-            <h3><span class="sec-tag coral" style="margin:0;">MOVE 01 · STEERING</span> 引导：随时轻推方向</h3>
-            <p>按 Esc、打一句中文或直接在相机画面点一下，几百毫秒把机械臂拉回正轨。</p>
+            <h3><span class="sec-tag coral" style="margin:0;">03 · STEERING</span> 引导：随时能打断，点哪去哪</h3>
+            <p>按 Esc、打一句中文，或者直接在相机画面上点一下。旧动作立刻作废，不用等它错完。</p>
           </div>
 
           <div class="steer-grid">
-            <div class="steer-stage" id="steer-wrap" title="点画面任意物体试试引导">
+            <div class="steer-stage" id="steer-wrap" title="在画面里随便点一下试试">
               <img src="./qwen%20harness/docs/desktop.png" alt="点击交互桌面画面" />
               <svg class="steer-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <path id="steer-arc" d="M 15 64 Q 24 24 33 40" fill="none" stroke="#e5593c" stroke-width="0.9" stroke-dasharray="2 1.6" stroke-linecap="round" />
               </svg>
-              <span class="steer-badge">⊕ 点画面任意位置试试引导</span>
+              <span class="steer-badge">在画面里随便点一下试试</span>
               <div class="crosshair" id="steer-cross" style="left:33%;top:40%;"></div>
             </div>
 
             <div class="steer-right">
               <div class="tab-row" style="margin:0;">
-                <button class="preset-btn" type="button" data-spreset="0" aria-selected="true">点紫色积木</button>
+                <button class="preset-btn" type="button" data-spreset="0" aria-selected="true">点紫块</button>
                 <button class="preset-btn" type="button" data-spreset="1" aria-selected="false">点黑块打底</button>
                 <button class="preset-btn" type="button" data-spreset="2" aria-selected="false">点白块轻夹</button>
               </div>
               <div class="log-box" id="steer-console"></div>
               <div class="mini-2col">
                 <div class="mcard">
-                  <strong>ORA 9B · 视觉快路径</strong>
-                  绑定原帧哈希戳并复用视觉编码，实测 15 次点选全部 &lt; 400 ms（均值 373 ms）。
+                  <strong>Ora 9B · 373 ms 转向</strong>
+                  给当前帧打哈希戳并复用视觉特征，实测 15 次点选全在 400 ms 以内。
                 </div>
                 <div class="mcard pine">
-                  <strong>QWEN 27B · VISUAL PROMPTING</strong>
-                  在原图副本画白边红框/准星，并将中文短句译成训练分布内的英文提示。
+                  <strong>Qwen 27B · 原图画红框</strong>
+                  在图片副本上画出白边红框，顺手把中文短句翻成模型熟的英文指令。
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Move 2: Probing (Interactive Guess First!) -->
+        <!-- 04: Probing -->
         <div class="card reveal" id="probing" data-chapter>
           <div class="pillar-head">
-            <h3><span class="sec-tag butter" style="margin:0;">MOVE 02 · PROBING</span> 探测：该问才问，不猜瞎干</h3>
-            <p>先挑一个真实场景，猜猜机器人该自己干还是停下问人——再看 Harness 怎么一步步判决。</p>
+            <h3><span class="sec-tag butter" style="margin:0;">04 · PROBING</span> 探测：拿不准才问，每局最多开口两次</h3>
+            <p>机器人老弹窗很烦，一句话不问又容易闯祸。挑个场景，先猜猜换作你该怎么选。</p>
           </div>
 
           <div class="tab-row" id="probe-btns"></div>
 
           <div class="probe-quiz">
             <div class="probe-qtext">
-              <small>MINI GAME · 换作你是机器人，这一步怎么选？</small>
+              <small>先盲猜一下：遇到这句指令，该自己做还是停下来问？</small>
               <span id="probe-scenario">“把我的那份留着，其他寄走”</span>
             </div>
             <div class="quiz-btns">
-              <button class="qbtn" id="q-go" type="button">🤖 自己干 (GO)</button>
-              <button class="qbtn" id="q-ask" type="button">🙋 停下问人 (ASK)</button>
+              <button class="qbtn" id="q-go" type="button">自己做 (GO)</button>
+              <button class="qbtn" id="q-ask" type="button">停下来问 (ASK)</button>
             </div>
           </div>
 
@@ -290,29 +284,29 @@
           </div>
         </div>
 
-        <!-- Move 3: Refining (Bond Meter + Inventory) -->
+        <!-- 05: Refining -->
         <div class="card reveal" id="refining" data-chapter>
           <div class="pillar-head">
-            <h3><span class="sec-tag violet" style="margin:0;">MOVE 03 · REFINING</span> 精修：记住个性，打磨身手</h3>
-            <p>一边把环境线索与你的长期偏好收进记忆背包，一边把物理踩坑固化成确定性执行护栏。</p>
+            <h3><span class="sec-tag violet" style="margin:0;">05 · REFINING</span> 精修：记住你的习惯，也记住自己栽过的坑</h3>
+            <p>一边把看过的抽屉和你的偏好存进记忆，一边把物理动作里的老毛病改成硬护栏。</p>
           </div>
 
-          <div class="tab-row" role="tablist" aria-label="切换养成轮次">
-            <button class="tab-pill" type="button" role="tab" aria-selected="true" data-ref="r1">Round 1 · 初次联机记线索</button>
-            <button class="tab-pill" type="button" role="tab" aria-selected="false" data-ref="r2">Round 2 · 懂你个性自动复用</button>
-            <button class="tab-pill" type="button" role="tab" aria-selected="false" data-ref="r3">Round 3 · 物理护栏精修通关</button>
+          <div class="tab-row" role="tablist" aria-label="切换轮次">
+            <button class="tab-pill" type="button" role="tab" aria-selected="true" data-ref="r1">第 1 轮 · 刚认识</button>
+            <button class="tab-pill" type="button" role="tab" aria-selected="false" data-ref="r2">第 2 轮 · 记住你的习惯</button>
+            <button class="tab-pill" type="button" role="tab" aria-selected="false" data-ref="r3">第 3 轮 · 手也稳了</button>
           </div>
 
           <div class="ref-grid">
             <div class="inv-panel">
               <div class="inv-top">
-                <span>MEMORY &amp; SKILL INVENTORY</span>
-                <span id="inv-lv">ROUND 01 · 初次联机</span>
+                <span>记忆与护栏状态</span>
+                <span id="inv-lv">第 1 轮 · 刚认识</span>
               </div>
               <div class="bond-meter">
                 <div class="bond-head">
-                  <span>BOND LEVEL · 懂你程度</span>
-                  <span id="bond-text">默契度 36% · 需要你教 1 次</span>
+                  <span>对你的熟悉度</span>
+                  <span id="bond-text">36% · 刚教过 1 次</span>
                 </div>
                 <div class="bond-track"><div class="bond-fill" id="bond-fill" style="width:36%"></div></div>
               </div>
@@ -328,15 +322,15 @@
     </div>
   </section>
 
-  <!-- ACT III: TECHNICAL UNDER THE HOOD (底层技术) -->
+  <!-- 06: UNDER THE HOOD -->
   <section class="section" id="tech" data-chapter>
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <div class="sec-tag cobalt">06 · TECHNICAL DETAILS</div>
-          <h2>底层技术：一套上层协议，两套异构引擎</h2>
+          <div class="sec-tag cobalt">06 · UNDER THE HOOD</div>
+          <h2>上层体验一致，底层为什么必须分开写？</h2>
         </div>
-        <p>为什么 30 Hz 的 Ora 9B 和 1 Hz 的 Qwen 27B 可以共用交互体验，底层 KV 缓存与执行护栏却必须彻底分叉？</p>
+        <p>30 Hz 的连续动作模型和 1 Hz 的大模型推理模型，长相完全不同。硬套同一套缓存，只会互相拖垮。</p>
       </div>
 
       <div class="card reveal">
@@ -352,70 +346,67 @@
             </thead>
             <tbody>
               <tr class="shared">
-                <td><strong>交互协议与双层记忆</strong></td>
+                <td><strong>交互与记忆接口</strong></td>
                 <td>完全共用</td>
-                <td colspan="2">统一双栏操作台、带原帧哈希戳的 <code>Pin(view, x, y, box)</code>、取消围栏、情景 + 偏好双层记忆、<code>EmbodimentProfile</code> 跨本体配置。</td>
+                <td colspan="2">同一套双栏界面、带原帧哈希戳的 <code>Pin(view, x, y, box)</code>、取消围栏、局内 + 长期双层记忆，以及跨本体的 <code>EmbodimentProfile</code>。</td>
               </tr>
               <tr>
                 <td><strong>KV 缓存与上下文</strong></td>
-                <td>底层分叉</td>
-                <td>动作轮 <code>trim_attention()</code> 回收全注意力 K/V，由 Gated DeltaNet 递归层延续运动历史；侧信道走一次性 <code>Tape()</code>。</td>
-                <td><code>ActionWindow</code> 留首帧 + 近 3 帧，旧动作折成紧凑 JSON，剥离历史 <code>&lt;think&gt;</code>，vLLM 借 <code>cache_salt</code> 复用前缀。</td>
+                <td>分开写</td>
+                <td>每个动作轮结束用 <code>trim_attention()</code> 回收全注意力 K/V，靠 Gated DeltaNet 递归层延续动作历史；侧信道走一次性 <code>Tape()</code>。</td>
+                <td><code>ActionWindow</code> 只留首帧和最近 3 帧，旧动作折成紧凑 JSON 并剥掉历史 <code>&lt;think&gt;</code>，vLLM 借 <code>cache_salt</code> 复用前缀。</td>
               </tr>
               <tr>
-                <td><strong>视觉接地与输出执行</strong></td>
-                <td>底层分叉</td>
-                <td>原生 5 个 FSQ 动作词元 → 5×20 双臂连续轨迹；373 ms 视觉特征复用快路径。</td>
-                <td>原图副本画红框 Visual Prompting + 中文意译；厘米级 JSON 位移过确定性物理护栏交给 IK 执行。</td>
+                <td><strong>视觉指向与动作输出</strong></td>
+                <td>分开写</td>
+                <td>直接吐 5 个 FSQ 动作词元 → 5×20 连续轨迹；点选复用上一帧视觉特征，均值 373 ms。</td>
+                <td>在原图副本画红框做 Visual Prompting，中文意译成英文；厘米级 JSON 位移过护栏再交给 IK。</td>
               </tr>
               <tr>
-                <td><strong>探测触发机制</strong></td>
-                <td>底层分叉</td>
-                <td>几十毫秒级侧信道多探针路由 + 正反序 A/B 互换去偏 + 反事实价值审计。</td>
-                <td>零推理开销的确定性物理账本 <code>Ledger</code>，按任务模式拦截空抓、滑落、连停与振荡。</td>
+                <td><strong>什么时候开口问</strong></td>
+                <td>分开写</td>
+                <td>几十毫秒的侧信道探针路由 + A/B 正反序互换去偏 + 反事实检查，确认“答不同会改行动”才问。</td>
+                <td>零推理开销的物理账本 <code>Ledger</code>，按任务模式直接盯住空抓、滑落、连停和来回晃。</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <!-- Live KV Cache Slider -->
         <div class="kv-box reveal">
           <div class="kv-head">
             <div class="tab-row" style="margin:0;" role="tablist" aria-label="切换 KV 机制">
-              <button class="tab-pill" type="button" role="tab" aria-selected="true" data-kv="ora">Ora 9B · 混合注意力回收</button>
+              <button class="tab-pill" type="button" role="tab" aria-selected="true" data-kv="ora">Ora 9B · 动作 K/V 回收</button>
               <button class="tab-pill" type="button" role="tab" aria-selected="false" data-kv="qwen">Qwen 27B · 滑窗折叠</button>
             </div>
             <div class="kv-slider">
-              <label for="kv-slider">模拟轮次</label>
+              <label for="kv-slider">拖到第几轮</label>
               <input id="kv-slider" type="range" min="1" max="30" value="14" />
               <span id="kv-turn">Turn 14</span>
             </div>
           </div>
           <div class="kv-blocks" id="kv-blocks"></div>
           <div class="kv-stats">
-            <div><strong id="kv-live">2,390 tok</strong><small>Harness 活跃上下文</small></div>
-            <div><strong id="kv-raw">14,870 tok</strong><small>不裁剪的原始堆积</small></div>
-            <div><strong>0 tok</strong><small>历史思考 / 侧信道污染</small></div>
+            <div><strong id="kv-live">2,390 tok</strong><small>实际留在显存里的上下文</small></div>
+            <div><strong id="kv-raw">14,870 tok</strong><small>不裁剪会涨到多少</small></div>
+            <div><strong>0 tok</strong><small>历史思考 / 侧信道残留</small></div>
           </div>
           <p id="kv-note" style="margin:12px 0 0;font-size:13.2px;color:var(--ink-2);"></p>
         </div>
 
-        <!-- Honest Next Challenges -->
         <div class="boss-notes">
           <div class="bnote reveal reveal-d1">
-            <h4>下一关 · Ora 多柜抽屉的执行闭环</h4>
-            <p>20 局抽屉复盘显示：单柜（3 抽屉）物品完成率已达 <strong>95%（6/7 通关）</strong>，但多柜（6/9 抽屉）仅 <strong>18.4%（1/13）</strong>。记忆记对了格位，下一步重点打通“召回位置 → 确认拉对抽屉取回”的执行闭环。</p>
+            <h4>还没解决的 · 多柜抽屉记住了，手还没拉对</h4>
+            <p>20 局抽屉复盘里，单柜 3 个抽屉已经做到 <strong>95%（6/7 通关）</strong>，但换到 6/9 个抽屉就掉到 <strong>18.4%（1/13）</strong>。记忆里明明记对了东西在哪格，只是召回之后手没确认拉对那一格——这是接下来要补的缺口。</p>
           </div>
           <div class="bnote violet reveal reveal-d2">
-            <h4>下一关 · R1 Pro 薄物抓取与真人实测</h4>
-            <p>BEHAVIOR-1K 咖啡角已攻克直肘逆解、绕柜角停靠与高架瓶直立放置，下一步攻坚薄滤纸夹持，并开展真人实时盯屏主动打断的 User Study，把真实协作数据反哺向全双工演进。</p>
+            <h4>还没解决的 · 薄滤纸不好捏，也还缺真人长测</h4>
+            <p>R1 Pro 在咖啡角已经跑通了直肘逆解、绕柜角停靠和高架放瓶，但薄咖啡滤纸依然很难夹稳。接下来先把滤纸抓取补齐，再拉真人做实时盯屏打断测试，把真实对话攒下来喂给下一代全双工模型。</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Sunlit Studio Footer (No download links) -->
   <footer class="footer">
     <div class="wrap footer-inner">
       <div><strong style="color:var(--ink);">Interact Harness</strong> · Steering, Probing &amp; Refining for Agentic Robots</div>
@@ -426,7 +417,7 @@
         <i style="background:var(--violet)"></i>
         <i style="background:var(--cobalt)"></i>
       </div>
-      <a href="https://github.com/wensikai439/interact-harness" target="_blank" rel="noopener">GitHub Repository ↗</a>
+      <a href="https://github.com/wensikai439/interact-harness" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </footer>
 
