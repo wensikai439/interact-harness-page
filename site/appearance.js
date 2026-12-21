@@ -13,7 +13,7 @@
     return null;
   }
   const state = {
-    lang: readPref('lang', ['zh', 'en']) || 'zh',
+    lang: readPref('lang', ['zh', 'en']) || 'en',
     theme: readPref('theme', ['dark', 'light']),
   };
   function apply() {

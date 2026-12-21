@@ -21,14 +21,8 @@
 
   function translate() {
     const en = document.documentElement.lang === 'en';
-    document.title = tr('Interact-Harness · Act for You · 人机交互执行框架', 'Interact-Harness · Act for You · Interactive Execution Harness');
-    const desc = document.querySelector('meta[name=description]');
-    if (desc) {
-      desc.content = tr(
-        'Interact-Harness · 越互动，越懂你，越会做事。机器人遇到拿不准主动举手问你，执行途中随时纠偏并记住习惯。',
-        'Interact-Harness lets robots raise a hand when unsure, accept mid-flight corrections, and remember your habits.'
-      );
-    }
+    document.title = tr('Interact-Harness · 机器人操作中的人机交互', 'Interact-Harness · Human feedback in robot manipulation');
+    $('meta[name=description]').content = tr('研究机器人如何在操作过程中使用人的反馈。','How robots use corrections and remember preferences during manipulation.');
     langBtn.textContent = en ? '中文' : 'EN';
     langBtn.setAttribute('aria-label', en ? '切换为中文' : 'Switch to English');
     for (const [el, zhHtml] of text) {

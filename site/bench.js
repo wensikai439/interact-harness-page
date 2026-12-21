@@ -91,7 +91,7 @@ window.createBench = function createBench({$,tr,onLanguage}) {
     $('#summary-abc').textContent=tr(
       '新增成功 '+nGains+' 局，其中 '+withHelp+' 局收到外部输入，另外 '+(nGains-withHelp)+' 局没有。'+(regress?'有 '+regress+' 局从成功变为失败。':'这批配对中没有从成功变为失败的情况。'),
       'Of '+nGains+' new successes, '+withHelp+' received external input and '+(nGains-withHelp)+' did not. '+(regress?regress+' pairs regressed.':'No baseline success turned into a failure in these pairs.'));
-    $('#mean-times').textContent=tr('从控制进程收到点选开始，'+points.length+' 次点选平均用 '+mean(3)+' ms 算出新动作，平均在 '+mean(4)+' ms 时由 ABC 收到第一条新命令。','Across '+points.length+' points, a proposal took '+mean(3)+' ms on average. ABC received the first new command after '+mean(4)+' ms on average, measured from controller receipt.');
+    $('#mean-times').textContent=tr('以控制器收到点选为起点，'+points.length+' 次点选中，生成新动作平均用时 '+mean(3)+' ms，仿真端收到第一条新指令平均用时 '+mean(4)+' ms。','Across '+points.length+' clicks, the mean time to proposal was '+mean(3)+' ms. The simulator received the first new command after '+mean(4)+' ms on average.');
   }
   $('#pair-clock').addEventListener('click',()=>{
     document.dispatchEvent(new CustomEvent('inspect-point',{detail:selected+1}));
@@ -106,19 +106,6 @@ window.createBench = function createBench({$,tr,onLanguage}) {
   $('#next-gain').addEventListener('click',()=>{
     const next=gained.find(p=>p.row-1>selected)||gained[0];
     choose(next.row-1);
-  });
-  const csvBtn=$('#csv');
-  if(csvBtn) csvBtn.addEventListener('click',()=>{
-    const data=['source_row,task,seed,baseline_success,harness_success,received_inputs,points,confirmations,questions,unanswered,recall_lags'];
-    for(const p of all){
-      const points=p.inputs.filter(e=>e[0]==='point').length;
-      data.push([p.row,ABC_TASKS[p.task],p.seed,p.bare,p.assisted,p.inputs.length,points,p.inputs.length-points,p.questions,p.unanswered,p.recalls.join('|')].join(','));
-    }
-    const url=URL.createObjectURL(new Blob([data.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
-    const anchor=document.createElement('a');
-    anchor.href=url;anchor.download='ABC-100-b61463e.csv';
-    document.body.append(anchor);anchor.click();anchor.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),3000);
   });
   render();onLanguage(render);
 };
