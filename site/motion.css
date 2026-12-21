@@ -1,0 +1,74 @@
+.topbar::after {
+  content:""; position:absolute; inset:auto 0 -2px; height:2px; pointer-events:none;
+  transform:scaleX(var(--progress,0)); transform-origin:left;
+  background:linear-gradient(90deg,var(--pine),#94b58b 70%,#efbf45);
+}
+.evidence-stage { position:relative; aspect-ratio:8/5; isolation:isolate; overflow:hidden; border-radius:12px; background:var(--linen) }
+.evidence-stage img,#projection { position:absolute; inset:0; width:100%; height:100% }
+.evidence-stage img { opacity:0; transform:scale(1.024); pointer-events:none }
+.evidence-stage img.show { opacity:1; transform:none }
+#projection { touch-action:pan-y; z-index:1 }
+#trace,#signals { cursor:ew-resize; touch-action:pan-y; user-select:none }
+#trace { box-shadow:inset 0 0 0 1px var(--border); height:70px }
+.study,.architecture button { position:relative; isolation:isolate }
+.study::after,.architecture button::after {
+  content:""; position:absolute; inset:0; border-radius:inherit; opacity:0; pointer-events:none;
+  background:radial-gradient(180px circle at var(--spot-x) var(--spot-y),#d09e3515,transparent);
+}
+.architecture button::after { background:radial-gradient(150px circle at var(--spot-x) var(--spot-y),#ffffff69,transparent) }
+.study canvas {
+  cursor:crosshair; touch-action:none; aspect-ratio:3/2; border-radius:12px; background:#142d2b;
+  box-shadow:0 1px 1px #fffc,0 6px 16px -10px #142d2bbf,0 0 0 1px #13221a22;
+}
+.study.asking { border-color:#e7b869; box-shadow:0 4px 26px -9px #f0b65161 }
+.architecture button:not(:first-child)::before {
+  content:""; pointer-events:none; width:10px; height:34px; top:-35px;
+  --arrow:linear-gradient(currentColor 0 0) center bottom/10px 6px no-repeat,
+    linear-gradient(currentColor 0 0) center/1px 100% no-repeat;
+  color:var(--pine); background:var(--arrow);
+  clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%);
+  transform:translateX(-50%); opacity:.55;
+}
+.architecture[data-branch="0"] button:nth-child(2)::before,
+.architecture[data-branch="1"] button::before,
+.architecture[data-branch="2"] button:nth-child(2)::before,
+.architecture[data-branch="3"] button:nth-child(2)::before,
+.architecture button[aria-pressed=true]::before { opacity:1; color:#c5911a; filter:drop-shadow(0 0 3px #efbd42) }
+#kv-ratio { height:6px; border-radius:6px; overflow:hidden; background:var(--linen-deep); margin:16px 0 }
+#kv-ratio i { display:block; height:100%; background:var(--pine); transform:scaleX(var(--retained,1)); transform-origin:left }
+.bar-group { cursor:crosshair; outline:none }
+.bar-group:is(:hover,:focus) .column { filter:drop-shadow(0 1px 3px #eab948b8) brightness(1.06) }
+.bar-group:is(:hover,:focus) text { font-weight:750; fill:var(--pine-text); paint-order:stroke; stroke:var(--surface); stroke-width:3 }
+#abc .scoreline strong { font-variant-numeric:tabular-nums; min-width:2.2em }
+@media (prefers-reduced-motion:no-preference) {
+  .evidence-stage img { transition:opacity .44s ease,transform .66s cubic-bezier(.2,.67,.25,1) }
+  .study,.study::after,.architecture button::after,.architecture button::before { transition:opacity .3s,border-color .32s,box-shadow .42s }
+  .study:hover::after,.architecture button:hover::after { opacity:1 }
+  .study.asking { animation:beacon .6s ease-out }
+  .architecture button:not(:first-child)::before {
+    background:radial-gradient(ellipse 4px 7px at center,#fff8ad,#edb337 35%,transparent 100%) center -16px/10px 16px no-repeat,
+      var(--arrow);
+    animation:flow 2s linear infinite;
+  }
+  .architecture button:nth-child(n+3)::before { animation-delay:.92s }
+  #kv-ratio i { transition:transform .38s cubic-bezier(.2,.68,.3,1) }
+  #pi-kv-blocks .changed { animation:token .32s cubic-bezier(.25,.78,.22,1) }
+  #pi-kv-blocks .past.changed,#pi-kv-blocks .fold.changed { animation:fold .4s cubic-bezier(.25,.78,.22,1) }
+  .chapter.revealed>.intro,.chapter.revealed>.pi1-dotted-frame:first-of-type,
+  .chapter.revealed>.intro+div,.chapter.revealed .study { animation:arrive .65s var(--ease) backwards }
+  .chapter.revealed>.intro+div,.chapter.revealed .study:nth-child(2) { animation-delay:.09s }
+  .chapter.revealed .study:nth-child(3) { animation-delay:.18s }
+  .plotted .column { transform-origin:center bottom; transform-box:fill-box; animation:rise .75s var(--delay) cubic-bezier(.2,.8,.28,1.12) backwards }
+  .plotted .bar-group text { animation:arrive .55s var(--delay) backwards }
+  .plotted .delta { animation:arrive .36s .68s backwards }
+  .plotted .delta path { animation:draw .66s .68s backwards }
+  .cell { position:relative; transition:transform .24s cubic-bezier(.2,.8,.36,1.6) }
+  .cell:hover { transform:scale(1.14); z-index:1 }
+}
+@keyframes flow { 50%,100% { background-position:center 40px,center bottom,center } }
+@keyframes arrive { from { opacity:0; transform:translateY(12px) } }
+@keyframes rise { from { transform:scaleY(.001) } 72% { transform:scaleY(1.025) } }
+@keyframes draw { from { clip-path:inset(100% 0 0 0) } to { clip-path:inset(0) } }
+@keyframes token { from { opacity:.45; transform:translateY(5px) } }
+@keyframes fold { from { transform:scaleX(.84); filter:brightness(1.25) } }
+@keyframes beacon { 38% { box-shadow:0 0 0 3px #ffc05730,0 4px 24px #ffb55e3b } }

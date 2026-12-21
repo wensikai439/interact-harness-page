@@ -10,11 +10,13 @@
   <link rel="stylesheet" href="./site/layout.css">
   <link rel="stylesheet" href="./site/research.css">
   <link rel="stylesheet" href="./site/pi-theme.css">
+  <link rel="stylesheet" href="./site/motion.css">
   <script src="./site/appearance.js"></script>
   <script src="./site/vendor/three.min.js" defer></script>
   <script src="./site/abc-b61463e.js" defer></script>
   <script src="./site/art/living-room-3d.js" defer></script>
   <script src="./site/cleaning.js" defer></script>
+  <script src="./site/instruments.js" defer></script>
   <script src="./site/study.js" defer></script>
   <script src="./site/bench.js" defer></script>
   <script src="./site/pi-modules.js" defer></script>
@@ -83,8 +85,13 @@
     <h3 data-en="Preferences across episodes and anchors across views">跨局偏好与空间锚点</h3>
     <div class="spread">
       <div>
-        <img id="evidence" loading="lazy" width="1440" height="900" src="./qwen%20harness/docs/memory.png" alt="BEHAVIOR-1K">
-        <canvas id="trace" aria-hidden="true"></canvas>
+        <div class="evidence-stage">
+          <img id="evidence" class="show" loading="lazy" width="1440" height="900" src="./qwen%20harness/docs/memory.png" alt="BEHAVIOR-1K">
+          <img loading="lazy" width="1440" height="900" src="./qwen%20harness/docs/desktop.png" alt="">
+          <img loading="lazy" width="1440" height="900" src="./qwen%20harness/docs/point.png" alt="">
+          <canvas id="projection" aria-hidden="true"></canvas>
+        </div>
+        <canvas id="trace" tabindex="0" role="slider" aria-valuemin="1" aria-label="记忆记录示意" data-en-label="Illustrated memory trace"></canvas>
       </div>
       <div class="events" id="instances">
         <button aria-pressed="true"><b data-en="Instance 301 · Write">实例 301 · 写入偏好</b><span data-en="“Use your left hand first from now on.” The harness saves the instruction as a preference.">“以后优先用左手。”系统将这条指令存为长期偏好。</span></button>
@@ -114,11 +121,11 @@
       </article>
       <article class="study" id="probing">
         <h3 data-en="Probing">判断是否提问</h3><div class="tabs" id="probing-choices"><button aria-pressed="true" data-en="Autonomous">自主执行</button><button aria-pressed="false" data-en="Stuck">抓取受阻</button><button aria-pressed="false" data-en="Preference">偏好不明</button></div>
-        <canvas aria-hidden="true"></canvas><p aria-live="polite"></p>
+        <canvas tabindex="0" role="button" aria-label="模拟受阻或目标不明" data-en-label="Simulate a stall or ambiguity"></canvas><p aria-live="polite"></p>
       </article>
       <article class="study" id="refining">
         <h3 data-en="Refining">保留有效信息</h3><div class="tabs" id="refining-choices"><button aria-pressed="true" data-en="Episodic">情景记忆</button><button aria-pressed="false" data-en="Habits">长期偏好</button><button aria-pressed="false" data-en="Guardrails">回滚保护</button></div>
-        <canvas aria-hidden="true"></canvas><p aria-live="polite"></p>
+        <canvas tabindex="0" role="slider" aria-label="检查记忆示意" data-en-label="Inspect memory" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></canvas><p aria-live="polite"></p>
       </article>
     </div></section>
     <section id="method" class="chapter">
@@ -154,7 +161,7 @@
       <h4 data-en="KV cache budget simulator">KV 缓存预算模拟</h4>
       <div class="tabs" id="policies"><button aria-pressed="true" data-en="Ora 9B · Attention eviction">Ora 9B · 注意力缓存回收</button><button aria-pressed="false" data-en="Qwen 27B · Window folding">Qwen 27B · 历史窗口折叠</button></div>
       <div class="controls"><label for="pi-kv-slider" id="pi-kv-turn"></label><input id="pi-kv-slider" type="range" min="1" max="30" value="8"></div>
-      <div id="pi-kv-blocks"></div><p id="pi-kv-note"></p>
+      <div id="pi-kv-blocks"></div><div id="kv-ratio" role="meter" aria-label="保留比例" data-en-label="Retained context" aria-valuemin="0" aria-valuemax="100"><i></i></div><p id="pi-kv-note"></p>
       <small data-en="Estimates assume a fixed cost per turn. Actual usage varies with the input.">按固定的每轮开销估算，实际占用随输入变化。</small>
     </article></section>
     <section id="benchmarks" class="chapter">

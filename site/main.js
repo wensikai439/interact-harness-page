@@ -53,8 +53,27 @@
 
   const links = [...document.querySelectorAll('.toc-nav a[href^="#"]')];
   const chapters = links.map(el => $(el.hash)).filter(Boolean);
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const reveal=new IntersectionObserver(entries=>{
+    for(const e of entries)if(e.isIntersecting){
+      e.target.classList.add('revealed');
+      reveal.unobserve(e.target);
+    }
+  },{rootMargin:'0px 0px -4% 0px'});
+  for(const chapter of chapters)reveal.observe(chapter);
+  for(const tile of document.querySelectorAll('.study,.architecture button')){
+    tile.addEventListener('pointermove',e=>{
+      if(reduced.matches||e.pointerType==='touch')return;
+      const r=tile.getBoundingClientRect();
+      tile.style.setProperty('--spot-x',(e.clientX-r.left)+'px');
+      tile.style.setProperty('--spot-y',(e.clientY-r.top)+'px');
+    });
+  }
+  const topbar=$('#topbar');
   let current = -1;
   function onScroll() {
+    const range=document.documentElement.scrollHeight-innerHeight;
+    topbar.style.setProperty('--progress',Math.min(1,Math.max(0,scrollY/Math.max(1,range))));
     const idx = chapters.reduce((last, ch, i) => (ch.getBoundingClientRect().top < 170 ? i : last), -1);
     if (idx !== current) {
       current = idx;
@@ -66,5 +85,6 @@
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
+  new ResizeObserver(onScroll).observe(document.body);
   onScroll();
 })();

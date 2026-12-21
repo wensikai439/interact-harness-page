@@ -28,6 +28,7 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
     $('#film-note').textContent=tr(z,e);
   });
   bind('.architecture',i=>{
+    $('.architecture').dataset.branch=i;
     $('#pi-arch-detail').textContent=tr(...[
       ['相机和帧号把点选绑定到操作者看到的那一帧。用户同时可以指定这次纠正是否适用于以后。','A point refers to the frame the operator saw. A separate scope field determines whether a correction applies to future episodes.'],
       ['连续抓取失败时，控制器检查还能否提问。得到纠正后，它只回退出错的分支。','After repeated failed grasps, the controller checks the question budget. A correction rolls back only the failed branch.'],
@@ -41,10 +42,13 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
       const t=+slider.value, old=Math.max(t-3,0);
       $('#pi-kv-turn').textContent=tr('第 '+t+' 轮','Turn '+t);
       const blocks=$('#pi-kv-blocks');
+      const previous=new Set([...blocks.children].map(el=>el.textContent));
       blocks.replaceChildren();
       function add(name,cls='') {
         const tag=document.createElement('span');
-        tag.className=cls; tag.textContent=name;blocks.append(tag);
+        tag.className=cls; tag.textContent=name;
+        if(!previous.has(name))tag.classList.add('changed');
+        blocks.append(tag);
       }
       add(tr('指令','Instruction'));
       if(i) {
@@ -59,6 +63,10 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
       }
       const raw=i?2100+t*2650:1150+t*980+Math.floor(t/5)*240;
       const kept=i?2100+Math.min(t,3)*1650+old*42:1150+980+Math.floor(t/5)*240;
+      const meter=$('#kv-ratio');
+      meter.style.setProperty('--retained',kept/raw);
+      meter.setAttribute('aria-valuenow',Math.round(100*kept/raw));
+      meter.title=Math.round(100*kept/raw)+tr('% 已保留','% retained');
       $('#pi-kv-note').textContent=tr('未压缩 '+raw+'，保留 '+kept+' 个词元。','Retained '+kept+' of '+raw+' tokens. ')+(i?
         tr('保留首帧和最近三帧，较早的动作压缩为 JSON 摘要。','Keep the first frame and three recent views. Fold older actions into a JSON summary.'):
         tr('每轮释放动作的注意力缓存，由递归状态延续运动历史。','Release the action attention cache each turn. The recurrent state carries motion history forward.'));
@@ -86,6 +94,7 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
   const list=$('#pi1-q-list');
   let question=0;
   const fmt=v=>Number(v.toFixed(1))+'%';
+  const plots=new WeakMap();
   function plot(el,sets,focus) {
     const stack=!focus && el.clientWidth<660;
     const w=focus?480:stack?460:940, h=focus?262:270;
@@ -107,17 +116,19 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
         const x1=cx-dx,x2=base===null?cx:cx+dx;
         function bar(x,v,paint,shadow) {
           const top=y(v),height=y(0)-top;
+          svg+='<g class="bar-group" tabindex="0" aria-label="'+name+' '+fmt(v)+'" style="--delay:'+Math.round(start/w*280+(shadow?65:0))+'ms"><g class="column">';
           if(shadow&&v)svg+=rect(x-bw/2+3,top+3,bw,height,'#24231f');
           if(v)svg+=rect(x-bw/2,top,bw,height,paint,'#24231f');
-          svg+=text(x,top-6,fmt(v),focus?13:11);
+          svg+='</g>'+text(x,top-6,fmt(v),focus?13:11)+'</g>';
         }
         if(base!==null)bar(x1,base,'#c7cbd1',false);
         bar(x2,value,fill,true);
         labels.push(name+' '+(base===null?'':fmt(base)+' → ')+fmt(value));
         if(focus && (tag||value>base)) {
           const level=y(value)-25;
+          svg+='<g class="delta">';
           if(!tag)svg+='<path d="M'+x1+' '+(y(base)-20)+' V'+level+' H'+x2+' m-5 -4 l5 4 -5 4" stroke="currentColor" stroke-dasharray="3 2" fill="none"/>';
-          svg+=rect(cx-50,level-20,100,18,'#262621')+text(cx,level-7,tag||'+'+parseFloat((value-base).toFixed(1))+tr(' 个百分点',' pp'),11,'#F2CB46');
+          svg+=rect(cx-50,level-20,100,18,'#262621')+text(cx,level-7,tag||'+'+parseFloat((value-base).toFixed(1))+tr(' 个百分点',' pp'),11,'#F2CB46')+'</g>';
         }
         svg+=text(cx,h-12,name,focus?14:13);
         start+=step;
@@ -126,7 +137,10 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
     });
     el.setAttribute('viewBox','0 0 '+w+' '+(h*(stack?sets.length:1)));
     el.setAttribute('aria-label',labels.join(', '));
-    el.innerHTML=svg;
+    if(plots.get(el)!==svg){
+      plots.set(el,svg);
+      el.innerHTML=svg;
+    }
   }
   function render() {
     const data=charts();
@@ -141,6 +155,13 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
     plot($('#pi1-ablation-svg'),[[title,bars,'#F2CB46']],true);
     plot($('#pi1-emb-svg'),data.slice(4),false);
   }
+  const chartObserver=new IntersectionObserver(entries=>{
+    for(const e of entries)if(e.isIntersecting){
+      e.target.classList.add('plotted');
+      chartObserver.unobserve(e.target);
+    }
+  });
+  for(const id of ['#pi1-emb-svg','#pi1-ablation-svg'])chartObserver.observe($(id));
   new ResizeObserver(render).observe($('#pi1-emb-svg').parentNode);
   render();onLanguage(render);
 };

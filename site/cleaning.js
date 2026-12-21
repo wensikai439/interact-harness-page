@@ -5,7 +5,7 @@ window.cleaning = function ({ $, tr, onLanguage }) {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let room;
   try {
-    room=createLivingRoom3D(canvas,{select,headline,dock});
+    room=createLivingRoom3D(canvas,{select,headline,dock,reduced,idle:()=>!steps.length});
   } catch(error) {
     console.error(error);
     $('.camera').hidden=true;
@@ -145,7 +145,7 @@ window.cleaning = function ({ $, tr, onLanguage }) {
     tween(.92,{x:.23,yaw:-1.35,look:.23},()=>{
       if(goal&&goal!==location){phase='moving';transfer(location,true);}
       else if(pendingDrawer){pendingDrawer=false;drawerAction();}
-      else phase='done';
+      else {phase='done';if(reduced.matches)paused=true;}
       ui();
     });
   }
@@ -182,7 +182,7 @@ window.cleaning = function ({ $, tr, onLanguage }) {
         steps=[];deliver();
       }else if(phase!=='moving') {
         steps=[];
-        if(location===key){phase='done';ui();return;}
+        if(location===key){phase='done';paused=reduced.matches;ui();return;}
         transfer(location,true);
       }
       phase='moving';
@@ -208,6 +208,9 @@ window.cleaning = function ({ $, tr, onLanguage }) {
   },{rootMargin:'80px 0px'}).observe(canvas);
   document.addEventListener('visibilitychange',reactivate);
   window.addEventListener('pageshow',reactivate);
+  reduced.addEventListener('change',()=>{
+    paused=reduced.matches;ui();room.resize(s);
+  });
   document.addEventListener('themechange',room.syncTheme);
   onLanguage(ui);
   function loop(now) {

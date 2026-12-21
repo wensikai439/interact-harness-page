@@ -106,6 +106,25 @@ window.createBench = function createBench({$,tr,onLanguage}) {
   $('#next-gain').addEventListener('click',()=>{
     const next=gained.find(p=>p.row-1>selected)||gained[0];
     choose(next.row-1);
+    const tile=tiles[selected];
+    if(!reduced.matches)tile.animate([
+      {boxShadow:'0 0 0 0 #f2cb46c9'},{boxShadow:'0 0 0 14px #f2cb4600'}
+    ],{duration:690,easing:'ease-out'});
+  });
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const scoreObserver=new IntersectionObserver(entries=>{
+    if(!entries.some(e=>e.isIntersecting))return;
+    scoreObserver.disconnect();
+    if(reduced.matches)return;
+    const start=performance.now(), targets=[$('#abc-base'),$('#abc-full')];
+    const rates=targets.map(el=>parseFloat(el.textContent));
+    function count(now){
+      const u=reduced.matches?1:Math.min(1,Math.max(0,(now-start)/800));
+      targets.forEach((el,i)=>el.textContent=Math.round(rates[i]*(1-(1-u)**3))+'%');
+      if(u<1)requestAnimationFrame(count);
+    }
+    requestAnimationFrame(count);
   });
   render();onLanguage(render);
+  scoreObserver.observe($('#abc .scoreline'));
 };
