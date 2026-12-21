@@ -994,6 +994,26 @@ window.cleaning = function cleaning({ $, tr, onLanguage }) {
       if (paused) render3D(0, false);
     }
   }));
+  const btnReach = $('#btn-reach');
+  if (btnReach) {
+    btnReach.addEventListener('click', () => {
+      const next = btnReach.getAttribute('aria-pressed') !== 'true';
+      btnReach.setAttribute('aria-pressed', String(next));
+      if (stage3d && stage3d.setReachVisible) {
+        stage3d.setReachVisible(next);
+        if (paused) render3D(0, false);
+      }
+    });
+  }
+  const btnSpark = $('#btn-spark');
+  if (btnSpark) {
+    btnSpark.addEventListener('click', () => {
+      if (stage3d && stage3d.celebrateMemory) {
+        stage3d.celebrateMemory();
+        if (paused) render3D(0, false);
+      }
+    });
+  }
   $('#close-log').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => {
     if (e.target !== dialog) return;

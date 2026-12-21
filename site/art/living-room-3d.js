@@ -705,10 +705,30 @@
     carryMount.position.set(0.30, 0.145, 0);
     torso.add(carryMount);
 
+    // Toggleable 3D Dual-Arm Reachability Translucent Aura (visualizes our MobileRUA/KINO workspace envelope!)
+    const reachGroup = new THREE.Group();
+    reachGroup.visible = false;
+    const reachLeftMat = new THREE.MeshBasicMaterial({ color: '#1ED5E3', transparent: true, opacity: 0.16, wireframe: false, side: THREE.DoubleSide, depthWrite: false });
+    const reachRightMat = new THREE.MeshBasicMaterial({ color: '#F2B84B', transparent: true, opacity: 0.16, wireframe: false, side: THREE.DoubleSide, depthWrite: false });
+    const reachEdgeL = new THREE.MeshBasicMaterial({ color: '#1ED5E3', transparent: true, opacity: 0.52, wireframe: true, depthWrite: false });
+    const reachEdgeR = new THREE.MeshBasicMaterial({ color: '#F2B84B', transparent: true, opacity: 0.52, wireframe: true, depthWrite: false });
+    for (const [side, fMat, eMat] of [[-1, reachLeftMat, reachEdgeL], [1, reachRightMat, reachEdgeR]]) {
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.46, 20, 14, Math.PI * 0.55, Math.PI * 0.90, Math.PI * 0.18, Math.PI * 0.68), fMat);
+      dome.position.set(0.08, 0.16, side * 0.17);
+      const wire = new THREE.Mesh(new THREE.SphereGeometry(0.465, 12, 8, Math.PI * 0.55, Math.PI * 0.90, Math.PI * 0.18, Math.PI * 0.68), eMat);
+      wire.position.copy(dome.position);
+      const floorArc = new THREE.Mesh(new THREE.RingGeometry(0.40, 0.435, 32, 1, -Math.PI * 0.45, Math.PI * 0.90), eMat);
+      floorArc.rotation.x = -Math.PI / 2;
+      floorArc.position.set(0.08, -0.48, side * 0.17);
+      reachGroup.add(dome, wire, floorArc);
+    }
+    reachGroup.traverse(o => { o.userData.ignoreRaycast = true; });
+    torso.add(reachGroup);
+
     root.traverse(o => { if (o.isMesh && !o.userData.ignoreRaycast) o.userData.hitTarget = 'dot'; });
     return {
       root, chassis, mastInner, torso, neck, head, wheels, leftArm, rightArm, poseArmIK,
-      carryMount, cloth, faceDisplay, qSprite, mats, chestLed, underGlow,
+      carryMount, cloth, faceDisplay, qSprite, mats, chestLed, underGlow, reachGroup,
     };
   }
 
@@ -1607,7 +1627,15 @@
       renderer.render(scene, camera);
     }
 
+    function setReachVisible(show) {
+      if (dot.reachGroup) dot.reachGroup.visible = !!show;
+    }
+
+    function celebrateMemory() {
+      triggerPulse(dot.root.position.x + 0.55, 0.85, dot.root.position.z - 0.35, true);
+    }
+
     resize();
-    return { renderFrame, resize, syncTheme, clearTrails, triggerPulse, setCameraPreset };
+    return { renderFrame, resize, syncTheme, clearTrails, triggerPulse, setCameraPreset, setReachVisible, celebrateMemory };
   };
 })();
