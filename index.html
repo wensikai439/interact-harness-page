@@ -31,6 +31,12 @@
   <a href="#scene" class="skip" data-en="Skip to 3D room">跳到三维客厅</a>
 
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="brand-mark" viewBox="0 0 64 64">
+      <path fill="var(--mark-ink)" d="M1 45V28A27 27 0 0 1 28 1H41L27 15A12 12 0 0 0 15 27V31Z"/>
+      <path fill="var(--mark-jaw)" d="M19 63H36A27 27 0 0 0 63 36V23L49 37A12 12 0 0 1 37 49H33Z"/>
+      <path fill="var(--mark-ink)" d="M3 50 25 28A15.52 15.52 0 0 0 36 39L14 61A11 11 0 0 1 3 50Z"/>
+      <circle fill="var(--mark-dot)" cx="40" cy="24" r="10"/>
+    </symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M20.4 14.5A8.5 8.5 0 0 1 9.5 3.6a8.5 8.5 0 1 0 10.9 10.9z"/></symbol>
     <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.4 11.4 0 0 0-3.61 22.22c.57.1.78-.25.78-.55V20.4c-3.17.7-3.84-1.34-3.84-1.34-.52-1.32-1.26-1.67-1.26-1.67-1.04-.71.07-.7.07-.7 1.14.08 1.74 1.18 1.74 1.18 1.02 1.74 2.68 1.24 3.33.95.1-.73.4-1.23.73-1.51-2.54-.3-5.21-1.28-5.21-5.66 0-1.25.44-2.28 1.17-3.08-.12-.29-.5-1.45.11-3.04 0 0 .96-.31 3.15 1.17a10.95 10.95 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.59.23 2.75.12 3.04.73.8 1.17 1.83 1.17 3.08 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.13v3.14c0 .31.2.66.79.55A11.4 11.4 0 0 0 12 .9Z"/></symbol>
@@ -42,7 +48,7 @@
   <header class="topbar" id="topbar">
     <div class="wide topbar-inner">
       <a class="brand" href="#top">
-        <img src="./site/art/mark.svg" width="28" height="28" alt="" class="brand-mark">
+        <svg class="brand-mark" width="28" height="28" aria-hidden="true"><use href="#brand-mark"/></svg>
         <span class="brand-name">Interact-Harness</span>
       </a>
 
@@ -370,7 +376,7 @@
   <footer class="foot">
     <div class="measure foot-inner">
       <a class="brand foot-brand" href="#top">
-        <img src="./site/art/mark.svg" width="24" height="24" alt="">
+        <svg class="brand-mark" width="24" height="24" aria-hidden="true"><use href="#brand-mark"/></svg>
         <span>Interact-Harness</span>
       </a>
       <div class="foot-links">

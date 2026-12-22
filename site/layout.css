@@ -187,7 +187,9 @@ img,canvas,video { display:block; max-width:100%; height:auto }
 .topbar { position:sticky; top:0; z-index:5; background:var(--header-bg); backdrop-filter:blur(22px); border-bottom:1px solid var(--border) }
 .topbar-inner,.foot-inner,.brand,.top-tools,.repo-link,.toc-nav,.foot-links,.foot-links a { display:flex; align-items:center; gap:10px }
 .topbar-inner,.foot-inner { height:var(--bar-h); padding:0 4vw; justify-content:space-between }
-.brand { font-weight:670; font-size:18px; letter-spacing:-.04em }
+.brand { font-weight:670; font-size:18px; letter-spacing:-.04em; --mark-ink:#1f3a2e; --mark-jaw:#6a9055; --mark-dot:#e5b528 }
+.brand-mark { display:block; flex:none }
+html[data-theme="dark"] .brand { --mark-ink:#f9f8f5; --mark-jaw:#a5c78e; --mark-dot:#f2cb46 }
 .toc-nav { gap:2.4vw; color:var(--muted); font-size:14px }
 .toc-nav [aria-current],a:hover { color:var(--pine-text) }
 .top-tools,.foot-links { font-size:14px; gap:8px }
