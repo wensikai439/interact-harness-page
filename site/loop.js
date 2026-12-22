@@ -15,12 +15,80 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   let twin=null,lastTwin=-1,unavailable=false;
   const set=(id,str)=>{const el=$('#'+id);if(el.textContent!==str)el.textContent=str};
   const show=(id,yes)=>{$('#'+id).hidden=!yes};
-  const packets=[...root.querySelectorAll('.wires path')].map(path=>{
-    const token=document.createElementNS('http://www.w3.org/2000/svg','rect');
-    for(const [k,v] of Object.entries({width:8,height:8,rx:2}))token.setAttribute(k,v);
-    $('#packets').append(token);
-    return {path,token,len:path.getTotalLength()};
-  });
+  const flow=$('#flow'),networks=[...flow.querySelectorAll('.topology')];
+  const packetLayer=$('#packets'),cut=$('#cut-line'),queue=[...flow.querySelectorAll('.queued rect')];
+  let routes=[],layout='';
+  function circuit(){
+    const fold=mode===2&&qwen;
+    const key=mode+'/'+fold;
+    // Only measure the displayed paths, after switching the SVG groups.
+    if(layout!==key){
+      layout=key;
+      networks.forEach((g,i)=>g.style.display=i===mode?'':'none');
+      $('#ora-state').style.display=fold?'none':'';
+      $('#qwen-state').style.display=fold?'':'none';
+      packetLayer.replaceChildren();
+      routes=[...networks[mode].querySelectorAll('[data-at]')]
+        .filter(path=>!path.closest(fold?'#ora-state':'#qwen-state'))
+        .map(path=>{
+          const token=document.createElementNS(flow.namespaceURI,'rect');
+          token.setAttribute('width',8);token.setAttribute('height',8);token.setAttribute('rx',2);
+          token.setAttribute('fill',path.classList.contains('rollback')?'#d9583e':
+            path.matches('.side,.route')?'#98c080':path.dataset.at==='23'?'#e6947a':'#a3c1e0');
+          packetLayer.append(token);
+          return {path,token,length:path.getTotalLength(),
+            delay:Number(path.dataset.delay||0),once:path.hasAttribute('data-once')};
+        });
+    }
+    flow.dataset.phase=phase;
+    routes.forEach(r=>{
+      r.active=r.path.dataset.at.includes(phase);
+      r.token.style.display=r.active?'':'none';
+      r.path.classList.toggle('active',r.active);
+    });
+    const labels=[
+      tr('撤销待执行动作，点选坐标和帧号直接进入冻结基座。','Cancel queued actions and route the click and frame directly to the frozen policy.'),
+      tr('独立探测。目标明确就丢弃旁路，否则只将回答送回主线。','Discard the probe if the target is clear. Otherwise only the answer returns to the policy.'),
+      fold?tr('重投影三维锚点，折叠历史窗口。','Reproject the 3D anchor and fold previous turns.'):
+        tr('检索抽屉快照与跨局偏好，保留递归状态。','Recall drawer views and preferences while retaining recurrent state.')
+    ];
+    flow.setAttribute('aria-label',labels[mode]);
+    set('state-name',fold?tr('持久锚点','3D anchor'):tr('递归状态 · GDN','GDN state'));
+    set('cache-name',fold?tr('折叠后的窗口','Folded window'):tr('全注意力缓存 · KV','Full attention KV'));
+    if(mode===0){
+      set('queue-status',phase?tr('✕ 撤销旧动作块','✕ Cancel queue'):tr('待执行动作块','Queued actions'));
+      set('steer-target',phase?tr('粉碗','Pink bowl'):tr('紫碗','Purple bowl'));
+      set('scope-name',habit?tr('写入长期偏好','Save preference'):tr('仅本次','Just once'));
+      $('#scope-seal').classList.toggle('kept',habit);
+    }else if(mode===1){
+      set('probe-target',phase<2?tr('等待目标','Await target'):choice?tr('放入右碗','Place in right bowl'):tr('放入左碗','Place in left bowl'));
+      $('#ask-left').classList.toggle('chosen',phase>=2&&!choice);
+      $('#ask-right').classList.toggle('chosen',phase>=2&&!!choice);
+    }else{
+      set('episode-store',fold?tr('本局三维锚点','3D anchor'):tr('本局空间快照','Scene snapshot'));
+      set('recall-op',fold?tr('重投影三维锚点','Reproject anchor'):tr('召回抽屉局部图','Recall drawer crop'));
+      set('transfer-model',tr('冻结基座 · ','Frozen backbone · ')+(fold?'Qwen 27B':'Ora 9B'));
+    }
+  }
+  function animateCircuit(progress,gate){
+    // All geometry is a function of video time, so rewind restores the queue.
+    if(mode===0){
+      const removal=motion.matches?Number(phase>0):gate;
+      cut.style.strokeDashoffset=51*(1-clamp(removal*8));
+      queue.forEach((block,i)=>block.classList.toggle('cancelled',removal>(2-i)*.25));
+    }
+    const elapsed=time-clip.marks[phase];
+    for(const {active,path,token,length,delay,once} of routes){
+      if(!active)continue;
+      const travel=phase===1?gate:once?elapsed:elapsed%1;
+      const p=motion.matches ? .5:(travel-delay)/(1-delay);
+      token.style.display=p<0||p>1?'none':'';
+      if(p<0||p>1)continue;
+      const pos=path.getPointAtLength(length*p);
+      token.setAttribute('x',pos.x-4);token.setAttribute('y',pos.y-4);
+    }
+    $('#state-dot').setAttribute('cx',204+180*progress);
+  }
   function slot(parent){
     const b=document.createElement('button');
     b.disabled=true;
@@ -43,7 +111,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       prune:tr('错误分支已回滚，保留之前 75 轮','Stalled branch pruned. 75 prior turns kept.'),
       tape:tr('独立探测，不写入主缓存','Isolated probe, excluded from main KV')
     };
-    const obs=fold?['RGB','BEV','state']:['head','left wrist','right wrist'];
+    const obs=fold?tr(['RGB','俯视图','状态'],['RGB','BEV','state']):tr(['头部','左腕','右腕'],['head','left wrist','right wrist']);
     let i=0;
     function emit(kind,detail){
       const b=cells[i++];
@@ -63,12 +131,18 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       b.dataset.tip='Tape() · '+(k+1)+' · '+kindNames.tape;
       b.setAttribute('aria-label',b.dataset.tip);
     });
-    if(gate>0&&(mode!==1||decode>0)){
-      emit('memory',mode===0?'pixel + frame + view':mode===1?(choice?'right':'left'):fold?'Pin3D':'drawer crop');
-      for(let j=0;j<Math.floor(gate*3);j++)emit('memory',tr('门控判断','Gate decision'));
+    if(mode===1){
+      if(decode>0)emit('memory',choice?tr('右碗','right bowl'):tr('左碗','left bowl'));
+    }else if(gate>0){
+      const context=mode===0?
+        tr(['点选坐标','帧号','相机视角',habit?'长期偏好':'仅本次'],
+           ['Click coordinates','Frame ID','Camera view',habit?'Persistent scope':'This episode']):
+        [tr('当前任务','Current task'),fold?tr('三维锚点','3D anchor'):tr('抽屉快照','Drawer crop'),
+          tr('跨局偏好卡','Saved preference'),fold?tr('重投影位置','Reprojected point'):tr('抽屉位置','Drawer location')];
+      context.slice(0,1+Math.floor(gate*3)).forEach(detail=>emit('memory',detail));
     }
     if(decode>0){
-      for(let j=0;j<Math.ceil(decode*(fold?2:5));j++)emit(verify>.42?'evict':'action',fold?['plan','execute'][j]:(j+1)+' / 5');
+      for(let j=0;j<Math.ceil(decode*(fold?2:5));j++)emit(verify>.42?'evict':'action',fold?tr(['规划','执行'],['plan','execute'])[j]:(j+1)+' / 5');
       if(mode===0&&habit)emit('memory',tr('长期规则 · 红果 → 粉碗','Persistent rule · fruit → pink'));
     }
     if(verify>0)obs.slice(0,Math.ceil(verify*3)).forEach(v=>emit('obs','t+1 / '+v));
@@ -77,7 +151,12 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   function narration(){
     const pro=mode===1,transfer=mode===2,fold=transfer&&qwen;
     const endChoice=choice?tr('右碗','right bowl'):tr('左碗','left bowl');
-    const lines=mode===0?[
+    const lines=fold?[
+      ['保留首帧和近期观测。','Keep the first and most recent views.'],
+      ['将点选位置保存为三维锚点。','Store the selected point as a 3D anchor.'],
+      ['把锚点投到新视角，折叠较早的对话。','Reproject the anchor and fold earlier turns.'],
+      ['核对移动后的目标位置。','Check the target after the base moves.']
+    ]:mode===0?[
       ['操作者框选红果，右臂开始抓取。','The operator marks the red fruit. The right arm picks it up.'],
       ['模拟改道，撤销未发出的动作。','Simulated redirect. Cancel the pending commands.'],
       ['解码新目标，右臂转向粉碗。','Decode the new target and move to the pink bowl.'],
@@ -120,21 +199,10 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     set('state-change',mode===0?
       (habit?tr('写入偏好 · 红果 → 粉碗','Commit rule · red fruit → pink bowl'):tr('仅本局有效 · 不写入偏好','Episode only · no preference write')):
       pro?(phase===1?'Tape() · 1/2':tr('主缓存新增探测词元 0','Main KV · 0 probe tokens')):
-      fold?'Pin3D · 2.56 m · 39/40':tr('抽屉快照 · 相隔 1,205 步','Drawer crop · 1,205 steps apart'));
-    set('input-view',fold?'RGB + BEV + state':'3-cam RGB-D + state');
-    set('model-name',tr('冻结基座 · ','Frozen backbone · ')+(fold?'Qwen 27B':'Ora 9B'));
-    set('state-name',fold?'Pin3D / persistent anchor':'Linear attention / GDN · O(1)');
-    set('cache-name',fold?'KV / window folding':'Full attention / KV cache');
-    set('decoder-name',fold?tr('技能执行器','Skill executor'):tr('FSQ 解码器','FSQ decoder'));
-    set('gate-state',mode===0?tr('取消围栏 · 8 ms 示意','Cancel fence · 8 ms model'):pro?tr('歧义与受阻判断 · 1/2','Ambiguity & stall · 1/2'):tr('三维锚点与双层记忆','Pin3D + dual memory'));
-    set('branch-name',mode===0?'Scope':pro?'Tape()':fold?'Pin3D':'Recall');
-    set('branch-state',mode===0?(habit?'Persist':'Once'):pro?(phase===1?'Probe':'0 tok'):fold?'2.56 m':'Crop');
-    for(const [id,on] of [['gate',phase===1],['operator',phase===1],['decoder',phase>=2],['branch',phase===1||transfer||habit&&!mode]]){
-      $('#'+id).classList.toggle('active',!!on);
-    }
+      fold?'Pin3D · 2.56 m · 39/40':tr('抽屉快照 · 右柜中层','Saved view · middle drawer on the right'));
+    circuit();
     [...marks.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===phase));
     show('probe-lane',pro);
-    set('leak',tr('主缓存 +0 词元','Main KV +0 tok'));
     show('answers',pro&&phase===1);
     if(mode!==2||phase===0)crop.hidden=true;
   }
@@ -154,16 +222,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       reticle.style.left=100*(x-l)/w+'%';reticle.style.top=100*(y-t)/h+'%';
       reticle.style.scale=motion.matches?'1':String(.9+Math.abs(time-pin)*.6);
     }
-    const step=motion.matches ? .5:time*1.8;
-    packets.forEach(({token,path,len},i)=>{
-      const on=[true,phase===1,true,phase>=2,phase>=2,phase===2,phase===1][i];
-      token.style.display=on?'':'none';
-      if(!on)return;
-      const pos=path.getPointAtLength(len*((step+i*.21)%1));
-      token.setAttribute('x',pos.x-4);token.setAttribute('y',pos.y-4);
-      token.setAttribute('fill',['#a3c1e0','#f4cd5c','#a5c78e','#e6947a','#e6947a','#a3c1e0','#a5c78e'][i]);
-    });
-    $('#state-dot').setAttribute('cx',6+372*progress);
+    animateCircuit(progress,gate);
     const stamp=[mode,phase,habit,qwen,choice,Math.floor((time-a)*3),Math.floor(gate*3),Math.ceil(decode*5),Math.ceil(verify*3)].join('/');
     if(stamp!==rail.dataset.stamp){tokens(gate,decode,verify);rail.dataset.stamp=stamp}
     if(visible&&!twin&&!unavailable){

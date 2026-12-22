@@ -20,19 +20,39 @@
 .switches>div:not(:first-child) button { font-size:11px; padding:3px 8px }
 .switches>div:not(:first-child) button[aria-pressed=true] { background:var(--linen); border-color:#9c978b }
 .mechanism { display:grid; grid-template-columns:minmax(0,1.27fr) minmax(0,1fr); gap:clamp(17px,2vw,32px); margin:22px 0 18px; align-items:center }
-#flow { margin:0; overflow:visible; font:14px var(--font-mono); fill:var(--ink) }
-.wires { fill:none; stroke:#423f35; stroke-width:1.15; marker-end:url(#arrowhead) }
-.flow-box rect { rx:4; fill:var(--paint,#fffdf8); stroke:#323128; stroke-width:1.2 }
-.flow-box text { text-anchor:middle }
-.flow-box .heavy { font:bold 16px var(--font-sans) }
-#operator { --paint:#fce6ad }
-#gate { --paint:#efe8d8 }
-#branch { --paint:#f5f3ed }
-#branch.active,#decoder.active { --paint:var(--sage) }
-#operator.active { --paint:var(--gold) }
-#gate.active { --paint:#f8cebe }
-.backbone { --paint:var(--gold); font:510 20px var(--font-serif) }
-#packets { stroke:#4b4a41; stroke-width:.8; filter:drop-shadow(0 0 3px #ffeb98) }
+.flow-stage { position:relative }
+#flow { margin:0; font:15px var(--font-mono); fill:var(--ink) }
+#flow .topology { text-anchor:middle }
+#flow .strong { font:650 16px var(--font-sans) }
+#flow .model { font:510 19px var(--font-serif) }
+#flow .path-label { font-size:14px; fill:#496040 }
+#flow .box { fill:#fffefa; stroke:#423f35; stroke-width:1.15 }
+#flow .box:not([rx]) { rx:4 }
+#flow .camera-node { fill:var(--blue) }
+#flow .frozen { fill:var(--gold) }
+#flow .kept { fill:#d7e8cb }
+#flow .rule,#flow .point-node { fill:#f6e7c2 }
+#flow .wires { fill:none; stroke:#423f35; stroke-width:1.3; marker-end:url(#flow-end) }
+#flow :is(.route,.side) { stroke:#477040; marker-end:url(#flow-side) }
+#flow .side { stroke-dasharray:4 3 }
+#flow .wires .active,#flow path.wires.active { stroke-width:1.9 }
+#flow .wires .rollback { stroke:#ae412b; marker-end:url(#flow-back); fill:none }
+#flow .rollback,#flow #queue-status { fill:#a43927 }
+#flow .queued rect { fill:#f3c3b5 }
+#flow .queued .cancelled { fill:url(#cancel-hatch); stroke:#b55540 }
+#flow .cut-x,#flow #cut-line { stroke:#bd3826; stroke-width:3; fill:none }
+#flow #cut-line { stroke-dasharray:51 }
+#flow[data-phase="0"] .rollback { opacity:.38 }
+#flow[data-phase="0"] #queue-status { fill:var(--muted) }
+#flow[data-phase="0"] .cut-x,#flow:not([data-phase="0"]) .queue-link { display:none }
+#flow[data-phase="1"] :is(.point-node,.question,.recalled) { fill:#ffdf86; stroke-width:2 }
+#flow:is([data-phase="2"],[data-phase="3"]) .output { fill:var(--sage) }
+#flow .side-enclosure { fill:#f0f6e9; stroke:#588052; stroke-dasharray:5 4; stroke-width:1.4 }
+#flow .discard { fill:#f8f7f3; stroke-dasharray:3 3 }
+#flow .chosen { font-weight:bold; fill:#24653b; text-decoration:underline }
+#flow .store-shell { fill:#f2efe6; stroke:#938d7f }
+#flow .fold-shape { fill:#e2def3; stroke:#474353 }
+#packets { stroke:#4b4a41; stroke-width:.85; pointer-events:none }
 #tokens { display:grid; grid-template-columns:repeat(26,minmax(0,1fr)); gap:clamp(2px,.28vw,4px); padding:4px 1%; min-height:21px }
 #tokens button,.swatches span::before { background:var(--paint); border:1px solid #514f4575; border-radius:2px }
 #tokens button { padding:0; height:clamp(14px,1.5vw,19px); cursor:help }
@@ -88,7 +108,7 @@
 .runtime aside h4 { grid-column:1/-1 }
 .runtime aside>div { padding:14px 0 }
 @media(prefers-reduced-motion:no-preference) {
-  .flow-box rect { transition:fill .2s }
+  #flow .box { transition:fill .16s }
   #tokens button:not(:disabled) { animation:token .22s ease-out }
 }
 @media(max-width:900px){
@@ -109,15 +129,14 @@
   #trigger { width:100% }
   #signals { height:444px }
   .views { gap:5px }
-  #flow { font-size:16.5px }
-  #decoder-name { font-size:14px }
+  #flow { font-size:16px }
   .state-box { font-size:12px }
   .swatches { gap:6px 10px }
 }
 #interrupt .play { background:var(--gold); color:#282921 }
-#probe-lane { display:flex; align-items:center; justify-content:space-between; padding:5px 8px; margin:6px 1% 0; border:1px dashed #71855f; background:#f1f4e9; font-size:11px }
-#probe-tokens { display:flex; gap:4px }
-#probe-tokens button { cursor:help; background:var(--sage); padding:0; border-radius:2px; border:1px dashed #536c40; width:14px; height:14px }
-#probe-tokens button:disabled { visibility:hidden }
+#probe-lane { position:absolute; left:78%; top:12.36%; width:15%; transform:translateY(-50%) }
+#probe-tokens { display:grid; grid-template-columns:repeat(4,1fr); gap:10% }
+#probe-tokens button { cursor:help; aspect-ratio:1; background:#85aa70; padding:0; border-radius:2px; border:1px dashed #405735 }
+#probe-tokens button:disabled { background:transparent; opacity:.6; cursor:default }
 #reticle.simulated { border-style:dashed }
 #reticle.simulated::after { content:"SIM"; font-size:10px; color:white; position:absolute; top:125%; left:50%; transform:translateX(-50%); padding:1px 4px; background:#322b22d9; border-radius:3px }

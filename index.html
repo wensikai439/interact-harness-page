@@ -6,26 +6,26 @@
   <meta name="theme-color" content="#f9f8f5">
   <meta name="description" content="Interact-Harness studies how robots use operator feedback during manipulation.">
   <title>Interact-Harness · Act for You</title>
-  <link rel="icon" type="image/svg+xml" href="./site/art/mark.svg?v=20261222c">
-  <link rel="stylesheet" href="./site/layout.css?v=20261222c">
-  <link rel="stylesheet" href="./site/research.css?v=20261222c">
-  <link rel="stylesheet" href="./site/pi-theme.css?v=20261222c">
-  <link rel="stylesheet" href="./site/motion.css?v=20261222c">
-  <link rel="stylesheet" href="./site/figures.css?v=20261222c">
-  <script src="./site/appearance.js?v=20261222c"></script>
+  <link rel="icon" type="image/svg+xml" href="./site/art/mark.svg?v=20261222d">
+  <link rel="stylesheet" href="./site/layout.css?v=20261222d">
+  <link rel="stylesheet" href="./site/research.css?v=20261222d">
+  <link rel="stylesheet" href="./site/pi-theme.css?v=20261222d">
+  <link rel="stylesheet" href="./site/motion.css?v=20261222d">
+  <link rel="stylesheet" href="./site/figures.css?v=20261222d">
+  <script src="./site/appearance.js?v=20261222d"></script>
   <script src="./site/vendor/three.min.js" defer></script>
-  <script src="./site/pairs.js?v=20261222c" defer></script>
-  <script src="./site/results.js?v=20261222c" defer></script>
-  <script src="./site/art/living-room-3d.js?v=20261222c" defer></script>
-  <script src="./site/cleaning.js?v=20261222c" defer></script>
-  <script src="./site/instruments.js?v=20261222c" defer></script>
-  <script src="./site/twin.js?v=20261222c" defer></script>
-  <script src="./site/loop.js?v=20261222c" defer></script>
-  <script src="./site/interrupt.js?v=20261222c" defer></script>
-  <script src="./site/study.js?v=20261222c" defer></script>
-  <script src="./site/bench.js?v=20261222c" defer></script>
-  <script src="./site/pi-modules.js?v=20261222c" defer></script>
-  <script src="./site/main.js?v=20261222c" defer></script>
+  <script src="./site/pairs.js?v=20261222d" defer></script>
+  <script src="./site/results.js?v=20261222d" defer></script>
+  <script src="./site/art/living-room-3d.js?v=20261222d" defer></script>
+  <script src="./site/cleaning.js?v=20261222d" defer></script>
+  <script src="./site/instruments.js?v=20261222d" defer></script>
+  <script src="./site/twin.js?v=20261222d" defer></script>
+  <script src="./site/loop.js?v=20261222d" defer></script>
+  <script src="./site/interrupt.js?v=20261222d" defer></script>
+  <script src="./site/study.js?v=20261222d" defer></script>
+  <script src="./site/bench.js?v=20261222d" defer></script>
+  <script src="./site/pi-modules.js?v=20261222d" defer></script>
+  <script src="./site/main.js?v=20261222d" defer></script>
 </head>
 <body id="top">
   <a href="#scene" class="skip" data-en="Skip to 3D room">跳到三维客厅</a>
@@ -177,27 +177,137 @@
       </header>
       <div class="mechanism">
         <div class="circuit">
-          <svg viewBox="0 0 550 275" id="flow" role="img" aria-label="交互门控与策略数据流" data-en-label="Harness and policy data flow">
-            <defs><marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1 7 4 1 7" fill="none" stroke="#35362f"/></marker></defs>
-            <g class="wires">
-              <path d="M103 43V73"/><path d="M295 43V73"/><path d="M193 124V155"/>
-              <path d="M380 180H408"/><path d="M475 199V227"/><path d="M542 177H546V135H348V155" stroke-dasharray="4 3"/>
-              <path d="M380 98H408" stroke-dasharray="3 3"/>
-            </g>
-            <g class="flow-box obs"><rect x="5" y="5" width="196" height="38"/><text x="103" y="29" id="input-view"></text></g>
-            <g class="flow-box" id="operator"><rect x="215" y="5" width="165" height="38"/><text x="297" y="29" data-en="Point / voice">点选 / 语音</text></g>
-            <g class="flow-box" id="gate"><rect x="5" y="74" width="375" height="50"/><text x="193" y="94" class="heavy">Interact-Harness Gate</text><text id="gate-state" x="193" y="114"></text></g>
-            <g class="flow-box" id="branch"><rect x="409" y="74" width="133" height="50" stroke-dasharray="4 3"/><text x="475" y="94" id="branch-name"></text><text x="475" y="114" id="branch-state"></text></g>
-            <g class="flow-box backbone"><rect x="5" y="156" width="375" height="44"/><text x="193" y="184" id="model-name"></text></g>
-            <g class="flow-box"><rect x="409" y="157" width="133" height="42"/><text x="475" y="183" data-en="Next token">下一词元</text></g>
-            <g class="flow-box" id="decoder"><rect x="409" y="228" width="133" height="40"/><text id="decoder-name" x="475" y="253"></text></g>
-            <text id="state-name" x="6" y="224"></text>
-            <path d="M6 238H378" stroke="#6a9055" stroke-width="5"/><circle id="state-dot" r="5" cy="238" fill="#edf9d9" stroke="#35482b"/>
-            <text x="6" y="267" id="cache-name"></text>
-            <g id="packets"></g>
-          </svg>
+          <div class="flow-stage">
+            <svg viewBox="0 0 550 275" id="flow" role="img" aria-label="交互门控与策略数据流">
+              <defs>
+                <marker id="flow-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1 7 4 1 7" fill="none" stroke="#423f35"/></marker>
+                <marker id="flow-back" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1 7 4 1 7" fill="none" stroke="#ae412b"/></marker>
+                <marker id="flow-side" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1 7 4 1 7" fill="none" stroke="#477040"/></marker>
+                <pattern id="cancel-hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+                  <rect width="7" height="7" fill="#fbe6db"/><path d="M0 7 7 0" stroke="#ce8069"/>
+                </pattern>
+              </defs>
+
+              <g id="steer-flow" class="topology">
+                <g class="wires">
+                  <path d="M136 27H180" data-at="0" class="queue-link"/>
+                  <path d="M339 46V69H70V47" data-at="1" class="rollback"/>
+                  <path d="M72 133V184" data-at="0123"/>
+                  <path d="M260 133V184" data-at="12" class="route"/>
+                  <path d="M355 112H382" data-at="1"/>
+                  <path d="M294 206H323" data-at="23"/>
+                  <path d="M406 206H432" data-at="23"/>
+                </g>
+                <rect class="box kept" x="6" y="8" width="130" height="38"/>
+                <text x="71" y="32" data-en="Keep · 81">保留 · 81</text>
+                <g class="queued">
+                  <rect class="box" x="181" y="8" width="55" height="38"/>
+                  <rect class="box" x="243" y="8" width="55" height="38"/>
+                  <rect class="box" x="305" y="8" width="55" height="38"/>
+                  <text x="208" y="32">82</text><text x="270" y="32">83</text><text x="332" y="32">84</text>
+                </g>
+                <text id="queue-status" x="454" y="32" class="strong"></text>
+                <g class="rollback">
+                  <text x="445" y="74" data-en="Roll back branch">回滚错误分支</text>
+                  <path id="cut-line" d="M158 2V53"/>
+                  <path class="cut-x" d="M150 19 166 35M166 19 150 35"/>
+                </g>
+                <rect class="box camera-node" x="6" y="91" width="130" height="42"/>
+                <text x="71" y="117" data-en="Live view">当前画面</text>
+                <rect class="box point-node" x="161" y="91" width="194" height="42"/>
+                <text x="258" y="117" class="strong" data-en="Click + frame ID">点选坐标 + 帧号</text>
+                <rect class="box" id="scope-seal" x="383" y="96" width="161" height="32" rx="16"/>
+                <text x="463" y="117" id="scope-name"></text>
+                <text class="path-label" x="325" y="164" data-en="New target">新目标</text>
+                <rect class="box frozen" x="6" y="185" width="288" height="43"/>
+                <text class="model" x="150" y="212" data-en="Frozen · Ora 9B">冻结基座 · Ora 9B</text>
+                <rect class="box" x="324" y="185" width="82" height="43"/>
+                <text x="365" y="212">FSQ</text>
+                <rect class="box output" x="433" y="185" width="111" height="43"/>
+                <text x="488" y="212" id="steer-target"></text>
+              </g>
+
+              <g id="probe-flow" class="topology" style="display:none">
+                <rect class="side-enclosure" x="222" y="4" width="322" height="173" rx="10"/>
+                <g class="wires">
+                  <path d="M100 46V76" data-at="01"/>
+                  <path d="M100 119V188" data-at="023"/>
+                  <path d="M194 98H210V34H241" class="side" data-at="1"/>
+                  <path d="M312 54V90" class="side" data-at="1" data-delay=".45"/>
+                  <path d="M470 54V90" class="side" data-at="2" data-once=""/>
+                  <path d="M312 144V162H100" class="route" data-at="2" data-once=""/>
+                  <path d="M194 210H334" data-at="23"/>
+                </g>
+                <rect class="box camera-node" x="6" y="6" width="188" height="40"/>
+                <text x="100" y="31" data-en="View + request">画面 + 指令</text>
+                <rect class="box" x="6" y="77" width="188" height="42"/>
+                <text class="strong" x="100" y="103" data-en="Unclear or stuck?">歧义 / 卡壳门控</text>
+                <circle cx="100" cy="162" r="4" fill="#477040"/>
+                <text x="158" y="153" class="path-label" data-en="Answer only">仅回答</text>
+                <rect class="box kept" x="242" y="14" width="282" height="40"/>
+                <text x="334" y="39" class="strong" data-en="Isolated Tape()">独立旁路 Tape()</text>
+                <text x="266" y="77" data-en="Unsure">不确定</text>
+                <text x="432" y="77" data-en="Clear">已明确</text>
+                <rect class="box question" x="233" y="91" width="158" height="53"/>
+                <text x="312" y="111" class="strong" data-en="Ask which bowl">向人提问</text>
+                <text x="273" y="134" id="ask-left" data-en="1 Left">1 左碗</text>
+                <text x="351" y="134" id="ask-right" data-en="2 Right">2 右碗</text>
+                <rect class="box discard" x="405" y="91" width="129" height="53"/>
+                <text x="469" y="112" data-en="Discard">直接丢弃</text>
+                <text x="469" y="133" data-en="Main KV +0">主缓存 +0</text>
+                <rect class="box frozen" x="6" y="189" width="188" height="42"/>
+                <text class="model" x="100" y="216" data-en="Frozen · Ora 9B">冻结 · Ora 9B</text>
+                <text x="264" y="201" class="path-label" data-en="Decode">解码</text>
+                <rect class="box output" x="335" y="189" width="209" height="42"/>
+                <text x="439" y="216" id="probe-target"></text>
+              </g>
+
+              <g id="transfer-flow" class="topology" style="display:none">
+                <rect class="store-shell" x="181" y="2" width="220" height="114" rx="9"/>
+                <g class="wires">
+                  <path d="M130 31H192" class="side" data-at="0"/>
+                  <path d="M130 88H192" class="side" data-at="0"/>
+                  <path d="M283 49V65H388V128H319V141" class="route" data-at="12"/>
+                  <path d="M372 88H388" class="route" data-at="1"/>
+                  <path d="M284 177V198" class="route" data-at="12" data-delay=".65"/>
+                  <path d="M481 49V198" data-at="0123"/>
+                </g>
+                <text x="62" y="36" data-en="Earlier view">本局早期画面</text>
+                <text x="62" y="93" data-en="Last episode">上一局指令</text>
+                <text x="159" y="21" class="path-label" data-en="Write">写入</text>
+                <text x="159" y="78" class="path-label" data-en="Write">写入</text>
+                <rect class="box kept" x="193" y="13" width="179" height="36"/>
+                <text x="282" y="36" id="episode-store"></text>
+                <rect class="box rule" x="193" y="70" width="179" height="36"/>
+                <text x="282" y="93" data-en="Saved preference">跨局偏好卡</text>
+                <rect class="box camera-node" x="419" y="13" width="125" height="36"/>
+                <text x="481" y="36" data-en="Live view">当前画面</text>
+                <text x="429" y="133" class="path-label" data-en="Recall">检索</text>
+                <rect class="box recalled" x="193" y="142" width="179" height="35"/>
+                <text x="282" y="165" class="strong" id="recall-op"></text>
+                <g id="ora-state">
+                  <path class="wires route" d="M193 226H8V154H176V208H192" data-at="23"/>
+                  <text x="95" y="194" data-en="Recurrent state">递归状态</text>
+                </g>
+                <g id="qwen-state" style="display:none">
+                  <text x="90" y="121" data-en="Past turns">历史对话</text>
+                  <path class="wires route" d="M90 127V146" data-at="12"/>
+                  <path class="wires route" d="M90 180V218H192" data-at="12"/>
+                  <path class="fold-shape" d="M12 147H168L134 180H46Z"/>
+                  <text x="90" y="168" data-en="Fold window">窗口折叠</text>
+                </g>
+                <rect class="box frozen" x="193" y="199" width="351" height="38"/>
+                <text class="model" id="transfer-model" x="368" y="224"></text>
+              </g>
+              <text id="cache-name" x="6" y="264" text-anchor="start"></text>
+              <path d="M204 259H384" stroke="#769960" stroke-width="4"/>
+              <circle id="state-dot" r="5" cy="259" fill="#edf9d9" stroke="#35482b"/>
+              <text id="state-name" x="544" y="264" text-anchor="end"></text>
+              <g id="packets"></g>
+            </svg>
+            <div id="probe-lane" hidden><div id="probe-tokens"></div></div>
+          </div>
           <div id="tokens"></div>
-          <div id="probe-lane" hidden><span>Tape()</span><div id="probe-tokens"></div><span id="leak"></span></div>
         </div>
         <div class="observatory">
           <div class="state-box"><div class="stamp"><span data-en="Harness trace · model">控制流程 · 示意</span><span id="stage-id"></span></div><p id="explanation"></p><mark id="state-change"></mark></div>
