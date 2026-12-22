@@ -368,8 +368,13 @@
     lensPanel.scale.set(.010,.086,.096);
     part(head,shell(.012,.027,.126,.006),joint,.120,.061,0);
     const face=new THREE.Group(),smile=new THREE.Group(),squint=new THREE.Group();
-    head.add(face);face.add(smile,squint);
+    const curious=new THREE.Group();
+    head.add(face);face.add(smile,squint,curious);
     const white=new THREE.MeshBasicMaterial({color:'#ffffff',toneMapped:false});
+    const hook=new THREE.CatmullRomCurve3([[-.019,.016],[-.015,.032],[.005,.036],
+      [.018,.025],[.016,.009],[.002,-.002],[0,-.013]].map(([z,y])=>new V(.127,y,z)));
+    part(curious,new THREE.TubeGeometry(hook,24,.0055,10),white,0,0,0);
+    part(curious,new THREE.SphereGeometry(.007,12,8),white,.127,-.032,0);
     const halo=new THREE.MeshBasicMaterial({color:'#b7edff',transparent:true,opacity:.13,depthWrite:false});
     for(const side of [-1,1]) {
       const curve=new THREE.QuadraticBezierCurve3(new V(.124,-.012,side*.039-.019),new V(.125,.033,side*.039),new V(.124,-.012,side*.039+.019));
@@ -436,8 +441,8 @@
       };
     }
     const left=arm(-1), right=arm(1);
-    const waveTool=new V();
-    function pose(s,azimuth,gaze,wave,joy) {
+    const waveTool=new V(),askTool=new V();
+    function pose(s,azimuth,gaze,wave,joy,probe,happy) {
       const t=s.clock;
       root.position.set(s.x,0,s.z); root.rotation.y=s.yaw;
       const lift=s.lift+wave*(.024+.015*Math.sin(joy*10));
@@ -445,15 +450,19 @@
       lower.scale.y=Math.min(.225,(lift-.3)*.78);
       rail.scale.y=lift-.3;
       const look=clamp(s.look+azimuth+gaze.x*.42+s.glance*Math.sin(Math.PI*s.smile**3),-.84,.84);
-      head.rotation.set(wave*.11,look,s.pitch+gaze.y*.24,'YXZ');
-      squint.visible=joy<1.75;smile.visible=!squint.visible;
+      head.rotation.set(wave*.11+probe*(.15+.04*Math.sin(t*2)),look,s.pitch+gaze.y*.24+probe*.055,'YXZ');
+      squint.visible=joy<1.75||happy;
+      curious.visible=probe>.5&&!squint.visible&&t%4.8<2.15;
+      smile.visible=!squint.visible&&!curious.visible;
       face.position.set(0,-.009+.006*gaze.y,-.01*look);
       face.scale.y=(1+.24*s.smile)*(1-.93*Math.exp(-Math.pow(((t%4.8)-4.6)/.07,2)));
       left(s.left,s.gap,s.tilt);
       // Two side-to-side strokes. Keep the tool outside the helmet.
       const sway=Math.sin(4*Math.PI*clamp((joy-.38)/1.16,0,1));
-      waveTool.set(.205,.623-.026*sway*sway,.388+.095*sway).lerp(s.right,1-wave);
-      right(waveTool,s.rightGap,s.tilt+wave*(1.08-s.tilt));
+      askTool.set(.304,.424+.019*Math.sin(t*2.7),.325).lerp(s.right,1-probe);
+      waveTool.set(.205,.623-.026*sway*sway,.388+.095*sway).lerp(askTool,1-wave);
+      const tilt=s.tilt+probe*(.82-s.tilt);
+      right(waveTool,s.rightGap,tilt+wave*(1.08-tilt));
       ring.material.opacity=s.reach*(.52+.18*Math.sin(t*5));
     }
     const chest=new THREE.Object3D();chest.position.set(.157,.33,0);torso.add(chest);
@@ -656,6 +665,10 @@
     add(drawerGroup, new THREE.BoxGeometry(0.018, 0.24, 0.34), walnutMat, -0.30, 0.13, 0);
     add(drawerGroup, new THREE.BoxGeometry(0.018, 0.24, 0.34), walnutMat, 0.30, 0.13, 0);
     add(drawerGroup, roundedBlock(0.65, 0.30, 0.028, 0.010, 0.004), walnutMat, 0, 0, 0.175);
+    const porcelain=new THREE.MeshStandardMaterial({color:'#fff1d6',roughness:.24,emissive:'#ffaa44'});
+    const keepsake=add(drawerGroup,shell(.18,.235,.18,.032),porcelain,.158,.14,.04);
+    const amber=new THREE.PointLight('#ffb859',0,.64,1.6);
+    amber.position.set(.158,.288,.04);drawerGroup.add(amber);
     // Gleaming Horizontal Brass Drawer Pull Bar (top-center of drawer front for natural humanoid reach)
     const drawerHandle = new THREE.Group();
     drawerHandle.position.set(0, 0.215, 0.231);
@@ -775,7 +788,7 @@
     plant.add(foliage);
     return {
       lamp,plant,foliage,
-      root, clickTargets, drawerGroup, drawerBaseZ, drawerHandle,
+      root, clickTargets, drawerGroup, drawerBaseZ, drawerHandle,keepsake,amber,
       lampLight, shadeMat,
       mats: { wallMat, trimMat, walnutMat, walnutDarkMat, sofaMat, sofaSeatMat, pillowAMat, pillowBMat, potMat, leafMat, floorMat, rugMat, glassMat, artMat },
     };
@@ -899,12 +912,13 @@
       map:sunMap,transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false
     }));
     sun.rotation.set(-Math.PI/2,0,.50);sun.position.set(.27,.013,.35);scene.add(sun);
+    const daylight=new THREE.Color(), afternoon=new THREE.Color('#ffb965');
     function syncTheme() {
       const night=document.documentElement.dataset.theme==='dark';
       if(night!==dark)lampOn=night;
       dark=night;
       hemi.color.set(cssVar('--room-sky')); hemi.groundColor.set(cssVar('--room-ground')); hemi.intensity = dark ? 0.56 : 0.80;
-      keyLight.color.set(cssVar('--room-key')); keyLight.intensity = dark ? 1.12 : 1.64;
+      daylight.set(cssVar('--room-key'));keyLight.color.copy(daylight); keyLight.intensity = dark ? 1.12 : 1.64;
       fillLight.color.set(cssVar('--room-fill')); fillLight.intensity = dark ? 0.62 : 0.78;
       rimLight.color.set(cssVar('--room-rim'));
       scene.environmentIntensity = dark ? 0.24 : 0.36;
@@ -945,7 +959,50 @@
       obj.scale.setScalar(size);scene.add(obj);
       return obj;
     }
-    const pool=sprite(1.28),orb=sprite(.146);
+    const pool=sprite(1.28),orb=sprite(.21);
+    const core=new THREE.Mesh(new THREE.SphereGeometry(.032,18,12),
+      new THREE.MeshBasicMaterial({color:'#ffcd59',toneMapped:false}));
+    scene.add(core);
+    function circle(radius,thickness,color,parent=scene) {
+      const m=new THREE.Mesh(new THREE.RingGeometry(radius,radius+thickness,80),
+        new THREE.MeshBasicMaterial({color,transparent:true,opacity:0,depthWrite:false,
+          side:THREE.DoubleSide,toneMapped:false}));
+      m.rotation.x=-Math.PI/2;
+      parent.add(m);return m;
+    }
+    const halo=circle(.128,.01,'#ffd169',robot.head);
+    const pulse=circle(.055,.008,'#ffdb80',robot.chest);
+    pulse.rotation.set(0,Math.PI/2,0);
+    const shock=circle(.38,.028,'#ff7357'),finishRing=circle(.32,.016,'#ffcd50');
+    const pins=callbacks.pins;
+    const choices=[
+      {anchor:new V(.7,1.15,-1.53),floor:[.70,-1.07]},
+      {anchor:new V(-1.5,.69,.46),floor:[-.89,.48]}
+    ].map(({anchor,floor},i)=>{
+      const ring=circle(.31,.014,'#ffdb78');
+      ring.position.set(floor[0],.021,floor[1]);
+      return {anchor,ring,button:pins.children[i]};
+    });
+    const screen=new V();
+    function projectChoices(s){
+      const show=s.asking&&!close&&zoom<.1;
+      pins.hidden=!show;
+      if(show)camera.updateMatrixWorld();
+      for(const {anchor,ring,button} of choices){
+        ring.visible=show;
+        if(!show)continue;
+        const beat=.5+.5*Math.sin(2.7*s.clock);
+        ring.material.opacity=.46+.4*beat;
+        ring.scale.setScalar(.94+.12*beat);
+        screen.copy(anchor).project(camera);
+        const x=(screen.x+1)*width/2,y=(1-screen.y)*height/2;
+        const stem=Math.max(12,Math.min(42+5*beat,y-closeTop*height-36));
+        const pad=width<580?43:54;
+        button.hidden=Math.abs(screen.x)>1||y<closeTop*height+38||y>closeBottom*height;
+        button.style.setProperty('--stem',stem+'px');
+        button.style.transform='translate('+clamp(x,pad,width-pad)+'px,'+(y-stem)+'px) translate(-50%,-100%)';
+      }
+    }
     pool.position.copy(room.lampLight.position);
     const targetRing=new THREE.Mesh(new THREE.RingGeometry(.31,.324,80),
       new THREE.MeshBasicMaterial({color:'#ffd16d',transparent:true,depthWrite:false}));
@@ -962,6 +1019,7 @@
     const motes=specks(56,.024),burst=specks(22,.058);
     const seeds=Array.from({length:56},()=>[random(),random(),random()]);
     const center=new V(),destination=new V();
+    let probe=0, sunset=0;
     function ambience(s,dt) {
       const still=reduced.matches;
       const follow=!still&&callbacks.idle();
@@ -985,7 +1043,22 @@
         velocity[axis]=(velocity[axis]-12*impulse)*decay;
       }
       const wave=follow?THREE.MathUtils.smoothstep(joy,0,.42)*(1-THREE.MathUtils.smoothstep(joy,1.52,1.97)):0;
-      robot.pose(s,orbit*(1-s.reach),gaze,wave,joy);
+      // A zero-time resize (including dock relayout) must not finish either fade.
+      probe+=(Number(s.asking)-probe)*(still?1:1-Math.exp(-dt*(s.asking?4:10)));
+      sunset+=(Number(s.recall)-sunset)*(still?1:1-Math.exp(-dt*1.8));
+      sun.visible=!dark||sunset>.01;
+      sun.material.opacity=(dark?0:.18)+.22*sunset;
+      sun.material.color.set('#ffffff').lerp(afternoon,sunset);
+      keyLight.color.copy(daylight).lerp(afternoon,sunset);
+      keyLight.intensity=(dark?1.12:1.64)+.69*sunset;
+      keyLight.position.y=5.8-2.3*sunset;
+      const reveal=THREE.MathUtils.smoothstep(s.open,.32,.98);
+      room.amber.intensity=.52*reveal;
+      room.keepsake.material.emissiveIntensity=.82*reveal;
+      halo.material.opacity=probe*(.67+.24*Math.sin(s.clock*3.2));
+      halo.position.y=.17+.012*Math.sin(s.clock*2.7);
+      halo.scale.setScalar(.98+.055*Math.sin(s.clock*3.2));
+      robot.pose(s,orbit*(1-s.reach),gaze,wave,joy,probe,learn&&age>1.14&&age<2.24);
       motes.visible=!still;
       if(!still){
         const t=s.clock, pos=motes.geometry.attributes.position;
@@ -1006,32 +1079,78 @@
       }
     }
     const origin=new V();
-    let age=5,learn=false;
-    function steer([x,y,z],save) {
-      joy=3;
-      origin.set(x,y,z);age=reduced.matches?5:0;learn=save;
+    const stale=ribbon.clone();
+    stale.material=ribbon.material.clone();stale.material.color.set('#fb826b');
+    scene.add(stale);
+    let age=5,learn=false,recalling=false,cutAge=5,finishAge=5;
+    function arc(from,to){
+      const mid=from.clone().lerp(to,.5);mid.y+=.64;
+      return new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(from,mid,to),64,.009,6);
+    }
+    function steer([x,y,z],mode) {
+      joy=3;dirty=true;
       const first=robot.root.position.clone();first.y=.88;
-      const mid=first.clone().lerp(origin,.5);mid.y+=.64;
-      targetRing.position.set(x,.019,z).lerp(new V(first.x,.019,first.z),.24);
+      if(mode==='redirect'&&!reduced.matches){
+        cutAge=0;
+        shock.position.set(first.x,.025,first.z);
+        stale.geometry.dispose();stale.geometry=arc(first,origin);
+      }
+      origin.set(x,y,z);age=reduced.matches?5:0;
+      learn=mode==='teach'||mode==='redirect'||mode==='cube';
+      recalling=mode==='recall';
+      targetRing.position.set(x,.024,z).lerp(new V(first.x,.024,first.z),.36);
       ribbon.geometry.dispose();
-      ribbon.geometry=new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(first,mid,origin),64,.007,6);
+      ribbon.geometry=arc(first,origin);
+      ribbon.material.color.set(mode==='redirect'?'#21dcb4':'#efb733');
+    }
+    function captureCube(){
+      room.keepsake.getWorldPosition(center);
+      center.y+=.12;
+      steer(center.toArray(),'cube');
+    }
+    function celebrate(s){
+      finishRing.position.set(s.x,.02,s.z);
+      finishAge=reduced.matches?5:0;
+      s.smile=1;
     }
     function effects(s,dt) {
-      age+=dt;
+      age+=dt;cutAge+=dt;finishAge+=dt;
+      if(reduced.matches)cutAge=finishAge=5;
+      const cut=Math.min(1,cutAge/.78);
+      shock.scale.setScalar(.75+1.7*Math.sqrt(cut));
+      shock.material.opacity=.95*(1-cut)**2;
+      stale.visible=cut<1;
+      if(stale.visible){
+        stale.geometry.setDrawRange(36*Math.floor(64*cut),36*Math.ceil(64*(1-cut)));
+        stale.material.opacity=.68*(1-cut);
+      }
+      const win=Math.min(1,finishAge/1.6);
+      finishRing.scale.setScalar(1+1.12*win);
+      finishRing.material.opacity=.93*Math.sin(Math.PI*win);
+      const ping=clamp((age-(recalling?0:1.17))/.95,0,1);
+      pulse.material.color.set(recalling?'#ffd665':'#51efbd');
+      pulse.scale.setScalar(.55+ping*1.9);
+      pulse.material.opacity=learn||recalling?Math.sin(Math.PI*ping):0;
       const u=clamp(age/1.65,0,1);
-      lights.visible=orb.visible=targetRing.visible=learn&&u<1;
-      ribbon.visible=u<1;
+      lights.visible=orb.visible=core.visible=learn&&u<1;
+      targetRing.visible=u<1;
+      const path=clamp(age/(recalling?3.6:2.22),0,1);
+      ribbon.visible=path<1;
+      ribbon.material.opacity=.77*Math.sin(Math.PI*Math.sqrt(path));
+      const start=Math.floor(64*path*path),end=Math.ceil(64*Math.min(1,path*3.8));
+      ribbon.geometry.setDrawRange(36*start,36*(end-start));
       if(u===1)return;
       const strength=Math.sin(Math.PI*u);
-      ribbon.material.opacity=.45*strength;
-      ribbon.geometry.setDrawRange(36*Math.floor(64*u*u),36*Math.ceil(64*(1-u*u)));
-      targetRing.material.opacity=.55*strength;
+      targetRing.material.opacity=.82*strength;
       targetRing.scale.setScalar(.78+.44*u);
+      if(!learn)return;
       lights.material.opacity=strength;
       robot.chest.getWorldPosition(destination);
       orb.position.lerpVectors(origin,destination,u);
       orb.position.y+=.36*strength;
       orb.material.opacity=Math.min(1,strength*4);
+      core.position.copy(orb.position);
+      core.scale.setScalar(orb.material.opacity);
       for(let i=0;i<32;i++){
         const a=i*2.4+u*4,r=.102*strength;
         const t=clamp((u-i*.006)/(1-i*.006),0,1);
@@ -1048,7 +1167,7 @@
       zoom+=((close?1:0)-zoom)*k;
       const aspect=camera.aspect;
       const radius=5.45-zoom*2.65;
-      const az=.45+orbit+s.inspect*.46, el=.225+elevation-zoom*.10;
+      const az=.45+orbit+s.inspect*.46, el=.225+elevation-zoom*.10+s.inspect*.23;
       // Fit the raised head and the near edge of the plinth between the overlays.
       const bodyHeight=s.lift+.68;
       const closeSpan=Math.max(1.48/aspect,1.12*bodyHeight/Math.max(.25,closeBottom-closeTop));
@@ -1061,6 +1180,7 @@
       camera.position.copy(focus).addScaledVector(eye,radius);camera.lookAt(focus);
       for(const [name,mat] of rims) mat.opacity+=((hover===name ? .56 : 0)-mat.opacity)*k;
       room.drawerGroup.position.z=room.drawerBaseZ+s.open*.24;
+      projectChoices(s);
       ambience(s,dt);
       book.position.copy(s.book);book.rotation.y=s.bookYaw;
       effects(s,dt);
@@ -1068,9 +1188,10 @@
       dirty=false;
     }
     syncTheme();
-    return {render,resize,syncTheme,steer,view(v){close=v;orbit=elevation=0;dirty=true;},
+    return {render,resize,syncTheme,steer,captureCube,celebrate,view(v){close=v;orbit=elevation=0;dirty=true;},
       reset(){
-        age=5;joy=swayAge=3;lampOn=dark;dirty=true;
+        probe=sunset=0;
+        age=cutAge=finishAge=5;learn=recalling=false;joy=swayAge=3;lampOn=dark;dirty=true;
         pointer.set(0,0);gaze.set(0,0);velocity.set(0,0);
         room.foliage.rotation.z=0;
       }};

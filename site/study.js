@@ -91,8 +91,7 @@ window.createStudy = function ({ $, tr, onLanguage }) {
   $('#pi-video').onplay=()=>film.pause();
   film.closest('details').ontoggle=e=>{ if(!e.target.open)film.pause(); };
 
-  const events=ABC_PAIRS.flatMap(pair=>pair.inputs.filter(e=>e[0]==='point')
-    .map(([,camera,chunk,planned_ms,issued_ms])=>({row:pair.row,camera,chunk,planned_ms,issued_ms})));
+  const {events,proposal,receipt}=window.abcResults;
   const trial=$('#trial'),scrub=$('#scrub'), run=$('#run'), phases=$('#phases');
   let current=events.find(e=>e.row===91), ms=0, playing=false;
   const times=()=>[0,current.planned_ms,current.issued_ms];
@@ -144,7 +143,8 @@ window.createStudy = function ({ $, tr, onLanguage }) {
       if(x<left||x>right||ms<times()[i])continue;
       const col=[red,gold,green][i];
       line([[x,47],[x,123]],col,2);
-      label([tr('撤销','Cut'),tr('提议','Plan'),tr('接收','Issue')][i],x,43,'center',col);
+      const align=(b-a)*span/(b*2.45)<39?['center','right','left'][i]:'center';
+      label([tr('撤销','Cut'),tr('提议','Plan'),tr('接收','Issue')][i],x,43,align,col);
     }
     label(tr('B   上下文与 KV 缓存','B   Context & KV'),left,150);
     const boundary=left+span*.42;
@@ -160,7 +160,8 @@ window.createStudy = function ({ $, tr, onLanguage }) {
     bar(left,h-46,span,4,'#bba98b55');bar(left,h-46,span*ms/b,4,green);
     times().forEach((v,i)=>{
       dot(xpos(v),h-44,4,[red,gold,green][i]);
-      label((v?v.toFixed(2):'0')+' ms',xpos(v),h-17,['left','center','right'][i],color,w<400?10:12);
+      const labelX=i===1?Math.max(left+64,Math.min(right-(w<400?100:118),xpos(v))):xpos(v);
+      label((v?v.toFixed(2):'0')+' ms',labelX,h-17,['left','center','right'][i],color,w<400?10:12);
     });
     const beam=xpos(ms);
     const fade=c.createLinearGradient(beam-10,0,beam+10,0);
@@ -172,6 +173,9 @@ window.createStudy = function ({ $, tr, onLanguage }) {
   });
   function seek(v) { playing=false;ms=v;update();signal.wake(); }
   function setup() {
+    $('#mean-times').textContent=tr(
+      events.length+' 次点选中，生成动作平均用时 '+proposal.mean+' ms（中位数 '+proposal.median+' ms），仿真端收到指令平均用时 '+receipt.mean+' ms（中位数 '+receipt.median+' ms）。原速演示中的单次改向用时 864 ms。',
+      'Across '+events.length+' clicks, mean time to proposal was '+proposal.mean+' ms (median '+proposal.median+' ms). Simulator receipt averaged '+receipt.mean+' ms (median '+receipt.median+' ms). The separate 1× demo shows one 864 ms redirect.');
     trial.replaceChildren(...events.map(({row,camera,chunk},i)=>{
       const name={head:tr('头部','Head'),left:tr('左腕','Left'),right:tr('右腕','Right')}[camera];
       return new Option('#'+row+' · '+name+tr(' · 动作块 ',' · chunk ')+chunk,i);

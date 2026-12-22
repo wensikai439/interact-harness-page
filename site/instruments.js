@@ -236,7 +236,7 @@ window.createInstruments = function ({$,tr,onLanguage,animate,choices,motion,cla
     },true);
     const describe=()=>$('#'+id+' p').textContent=tr(...notes[mode]);
     describe();onLanguage(describe);
-    choices('#'+id+'-choices',i=>{mode=i;f.time=0;reset?.();f.wake();describe();});
+    choices('#'+id+'-choices',i=>{mode=i;f.time=0;reset?.(i);f.wake();describe();});
     return {el,f};
   }
 
@@ -287,6 +287,7 @@ window.createInstruments = function ({$,tr,onLanguage,animate,choices,motion,cla
       c.save();c.globalAlpha=fade;
       const beam=gradient(c.createLinearGradient(0,jy-48,0,jy+48),coral+'00',coral,coral+'00');
       line([[jx,jy-48],[jx,jy+48]],beam,4);
+      ring(c,jx,jy,5+50*ease(age/.74),coral+'aa',1.5);
       glow(c,jx,jy,21,coral);label(tr('撤销','Cancel'),jx,jy-38,'center',coral);
       for(let i=0;i<6;i++)sparks(g,...original(split+(1-split)*i/6),age*1.5-i*.1,coral,24);
       c.restore();
@@ -369,7 +370,7 @@ window.createInstruments = function ({$,tr,onLanguage,animate,choices,motion,cla
     }
     label(tr('虚线为阈值','Dashed = threshold'),16,229,'left','#bbcac4',10);
     label(!cross?tr('未提问','No prompt'):cross.j?tr('询问偏好 · 9/9','Ask · 9/9 precision'):tr('提问 1/2','Ask (1/2)'),344,229,'right',cross?honey:mint);
-  },()=>{disturbance=null;held=false;});
+  },mode=>{disturbance=null;held=false;if(mode)probing.f.time=2.95;});
   function inject(x,y,phase) {
     held=phase!=='up';
     disturbance={channel:y>.45?1:0,x:clamp((360*x-16)/328),time:probing.f.time};probing.f.wake();
@@ -385,8 +386,8 @@ window.createInstruments = function ({$,tr,onLanguage,animate,choices,motion,cla
 
   const panX=spring(.5,10),panY=spring(.5,10),lifts=Array.from({length:15},()=>spring(0,22));
   let cursor=null;
-  const refining=instrument('refining',[
-    ['相机移动时，锚点投影随之变化，40 帧中有 39 帧通过核验。单柜找物实验另测得 95% 的物品完成率。','The anchor passed 39/40 frame checks as the camera moved. In a separate single-cabinet test, item completion was 95%.'],
+  const transferring=instrument('transferring',[
+    ['移动视角，观察锚点在成像平面上的投影。底盘绕行 95 cm 后，40 帧中有 39 帧通过核验。','Move the camera to see how the anchor projects onto the sensor. It passed 39 of 40 checks over a 95 cm detour.'],
     ['临时指令随本局结束而失效。实例 301 写入的左手偏好在 302 中被读取 31 次。','A one-time instruction expires. The left-hand preference from 301 was read 31 times in 302.'],
     ['错误动作分支被撤销，之前 75 轮的有效对话和观测仍可用。','Rollback removes the stalled branch. The previous 75 turns of observations and dialogue remain available.']
   ],(g,t,dt,m)=>{
@@ -426,7 +427,7 @@ window.createInstruments = function ({$,tr,onLanguage,animate,choices,motion,cla
       line([[hit[0]-11,hit[1]],[hit[0]+11,hit[1]]],paper);
       line([[hit[0],hit[1]-11],[hit[0],hit[1]+11]],paper);
       ring(c,...cam,9,mint);dot(...cam,4,paper);
-      label(tr('容器快照 · 95%','Container crop · 95%'),16,230,'left',paper);
+      label(tr('锚点距离 · 2.56 m','Anchor depth · 2.56 m'),16,230,'left',paper);
     }else if(m===1){
       const portal=146+68*x;
       label('301',18,24,'left',paper,12);label('302',342,24,'right',paper,12);
@@ -483,10 +484,10 @@ window.createInstruments = function ({$,tr,onLanguage,animate,choices,motion,cla
     }
   },()=>{cursor=null;});
   function aimAt(x,y) {
-    cursor={x,y};refining.el.setAttribute('aria-valuenow',Math.round(100*x));refining.f.wake();
+    cursor={x,y};transferring.el.setAttribute('aria-valuenow',Math.round(100*x));transferring.f.wake();
   }
-  drag(refining.el,aimAt,true,()=>{cursor=null;refining.f.wake();});
-  refining.el.onkeydown=e=>{
+  drag(transferring.el,aimAt,true,()=>{cursor=null;transferring.f.wake();});
+  transferring.el.onkeydown=e=>{
     const x=cursor?.x ?? .5;
     const k={ArrowLeft:x-.08,ArrowRight:x+.08,Home:0,End:1}[e.key];
     if(k!==undefined){e.preventDefault();aimAt(clamp(k),.5);}

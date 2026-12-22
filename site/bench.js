@@ -4,11 +4,8 @@ window.createBench = function createBench({$,tr,onLanguage}) {
     ['抽屉找物','Drawer search'],['不透明盒计数','Counting'],['装盘入架','Dish rack'],
     ['积木分类','Block sorting'],['杂物中抓指定物','Clutter pickup']
   ];
-  const gained=all.filter(p=>!p.bare&&p.assisted);
-  const inputs=all.flatMap(p=>p.inputs);
-  const points=inputs.filter(e=>e[0]==='point');
-  const mean=field=>(points.reduce((a,e)=>a+e[field],0)/points.length).toFixed(1);
-  const sum=(rows,k)=>rows.reduce((n,p)=>n+p[k],0);
+  const stats=window.abcResults;
+  const {gains:gained,regressions:regress,noInput,inputs,events,single,count}=stats;
   const panelButtons=[...document.querySelectorAll('.bench-selector button')];
   panelButtons.forEach(b=>b.addEventListener('click',()=>{
     for(const tab of panelButtons) {
@@ -55,7 +52,7 @@ window.createBench = function createBench({$,tr,onLanguage}) {
     line.className='matrix-row';
     line.innerHTML='<span class="task-name"></span><div class="cells"></div><span class="task-stat"></span>';
     $('.task-name',line).textContent=name(group[0]);
-    const left=sum(group,'bare'),right=sum(group,'assisted');
+    const {bare:left,assisted:right}=stats.tasks[i];
     $('.task-stat',line).innerHTML=left+' <span>→</span> <b>'+right+'</b> <small>/ '+group.length+'</small>';
     for(const p of group){
       const btn=document.createElement('button'),j=p.row-1;
@@ -81,17 +78,29 @@ window.createBench = function createBench({$,tr,onLanguage}) {
     titles.forEach((_,i)=>makeRow(i));
     choose(selected);
     const nGains=gained.length,withHelp=gained.filter(p=>p.inputs.length).length;
-    const regress=all.filter(p=>p.bare&&!p.assisted).length;
+
     $('#both-count').textContent=all.filter(p=>p.bare&&p.assisted).length;
     $('#gain-count').textContent=nGains;
     $('#miss-count').textContent=all.filter(p=>!p.bare&&!p.assisted).length;
     $('#input-count').textContent=all.filter(p=>p.inputs.length).length;
-    $('#abc-base').textContent=sum(all,'bare')/all.length*100+'%';
-    $('#abc-full').textContent=sum(all,'assisted')/all.length*100+'%';
+    $('#abc-base').textContent=stats.baseRate+'%';
+    $('#abc-full').textContent=stats.rate+'%';
     $('#summary-abc').textContent=tr(
       '新增成功 '+nGains+' 局，其中 '+withHelp+' 局收到外部输入，另外 '+(nGains-withHelp)+' 局没有。'+(regress?'有 '+regress+' 局从成功变为失败。':'这批配对中没有从成功变为失败的情况。'),
       'Of '+nGains+' new successes, '+withHelp+' received external input and '+(nGains-withHelp)+' did not. '+(regress?regress+' pairs regressed.':'No baseline success turned into a failure in these pairs.'));
-    $('#mean-times').textContent=tr('以控制器收到点选为起点，'+points.length+' 次点选中，生成新动作平均用时 '+mean(3)+' ms，仿真端收到第一条新指令平均用时 '+mean(4)+' ms。','Across '+points.length+' clicks, the mean time to proposal was '+mean(3)+' ms. The simulator received the first new command after '+mean(4)+' ms on average.');
+    $('#headline-abc').textContent=tr('ABC · '+count+' 组 · Ora 9B','ABC · '+count+' pairs · Ora 9B');
+    $('#start-rate').textContent=stats.baseRate;
+    $('#end-rate').textContent=stats.rate;
+    const delta=stats.rate-stats.baseRate, singleScore=single.success+'/'+single.count;
+    $('#headline-gain').textContent=tr('提升 '+delta+' 个百分点 · 单柜 '+singleScore,'+'+delta+' pp · '+singleScore+' single-cabinet');
+    const avg=(inputs/count).toFixed(2), n=events.length, confirms=inputs-n;
+    $('#input-summary').textContent=tr(
+      count+' 局中有 '+noInput+' 局无需干预。平均每局 '+avg+' 次输入，共 '+n+' 次点选、'+confirms+' 次确认。系统提问 '+stats.questions+' 次，其中 '+stats.timeouts+' 次超时。',
+      noInput+' of '+count+' episodes had no input. The operator averaged '+avg+' inputs per episode ('+n+' points and '+confirms+' confirmation). '+stats.timeouts+' of '+stats.questions+' questions timed out.');
+    const d=stats.tasks[0], multi=(d.assisted-single.success)+'/'+(d.count-single.count);
+    $('#drawer-summary').textContent=tr(
+      '抽屉找物成功局数从 '+d.bare+' 增至 '+d.assisted+'。单柜 '+singleScore+'，多柜 '+multi+'。',
+      'Drawer search improved from '+d.bare+' to '+d.assisted+' successes in '+d.count+' pairs. The harness solved '+singleScore+' single-cabinet and '+multi+' multi-cabinet episodes.');
   }
   $('#pair-clock').addEventListener('click',()=>{
     document.dispatchEvent(new CustomEvent('inspect-point',{detail:selected+1}));
@@ -112,19 +121,30 @@ window.createBench = function createBench({$,tr,onLanguage}) {
     ],{duration:690,easing:'ease-out'});
   });
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  for(const link of document.querySelectorAll('.results-strip [data-panel]')){
+    link.onclick=()=>panelButtons.find(b=>b.dataset.panel===link.dataset.panel).click();
+  }
   const scoreObserver=new IntersectionObserver(entries=>{
-    if(!entries.some(e=>e.isIntersecting))return;
-    scoreObserver.disconnect();
-    if(reduced.matches)return;
-    const start=performance.now(), targets=[$('#abc-base'),$('#abc-full')];
-    const rates=targets.map(el=>parseFloat(el.textContent));
-    function count(now){
-      const u=reduced.matches?1:Math.min(1,Math.max(0,(now-start)/800));
-      targets.forEach((el,i)=>el.textContent=Math.round(rates[i]*(1-(1-u)**3))+'%');
-      if(u<1)requestAnimationFrame(count);
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      scoreObserver.unobserve(entry.target);
+      if(reduced.matches)continue;
+      const start=performance.now();
+      const scores=[...entry.target.querySelectorAll('strong b, strong[id]')].map(el=>({
+        el,value:parseFloat(el.textContent),suffix:el.textContent.endsWith('%')?'%':''
+      }));
+      function countUp(now){
+        const u=reduced.matches?1:Math.min(1,Math.max(0,(now-start)/800));
+        for(const {el,value,suffix} of scores){
+          const v=value*(1-(1-u)**3);
+          el.textContent=v.toFixed(Number.isInteger(value)?0:2)+suffix;
+        }
+        if(u<1)requestAnimationFrame(countUp);
+      }
+      requestAnimationFrame(countUp);
     }
-    requestAnimationFrame(count);
   });
   render();onLanguage(render);
+  scoreObserver.observe($('.results-strip'));
   scoreObserver.observe($('#abc .scoreline'));
 };

@@ -13,7 +13,7 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
   const films=[
     ['Qwen 27B × RoboDojo','Qwen-Stack','stack','操作者框出黄块并说明顺序，双臂随后用 17 步完成堆叠并复位。','The operator marks the yellow block and specifies the order. The arms stack the blocks and reset in 17 actions.'],
     ['Ora 9B × ABC','Ora','Ora','指令没有说用哪个碗。Ora 询问后把红果放到左碗，并记住了这个选择。','The instruction leaves the bowl unspecified. Ora asks, puts the fruit in the left bowl and saves that choice.'],
-    ['Ora 9B × ABC','Point','Ora','夹爪还没松开时，操作者点了粉色的碗。机械臂随即从紫碗上方转向粉碗。','Before the gripper opens above the purple bowl, the operator selects the pink bowl. The arm changes course with the fruit still in hand.'],
+    ['Ora 9B × ABC','Point','Ora','夹爪还没松开，操作者点了粉碗。原速录像中，这次改向用时 864 ms。','Before the gripper opens above the purple bowl, the operator selects the pink bowl. This redirect took 864 ms at 1× speed.'],
     ['Ora 9B × ABC','Demo4','Demo4','抽屉已经关上。操作者确认之前保存的局部图像后，机械臂直接回到土豆所在的抽屉。','The drawer is closed again. After the operator confirms the saved view, the arm returns to the drawer containing the potato.']
   ];
   bind('#films',(i,reload)=>{
@@ -22,6 +22,7 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
       v.pause();
       v.poster=(i?'./omni%20harness/demo/':'./qwen%20harness/docs/')+poster+'.jpg';
       v.src=(i?'./omni%20harness/demo/':'./qwen%20harness/demo/')+src+'.mp4';
+      v.play().catch(()=>{ /* Keep native controls if playback is blocked. */ });
     }
     $('#film-name').textContent=title;
     v.setAttribute('aria-label',title);
@@ -76,17 +77,16 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
 
   // Only show a comparison where both arms of the experiment were measured.
   function charts() {
+    const {gains,regressions,rate,baseRate,noInput,count,tasks}=window.abcResults;
     const abc=['抽屉','计数','装盘','分类','抓取'].map((z,i)=>{
-      const rows=ABC_PAIRS.filter(p=>p.task===i);
-      const rate=k=>100*rows.filter(p=>p[k]).length/rows.length;
-      return [tr(z,['Drawer','Count','Rack','Sort','Clutter'][i]),rate('bare'),rate('assisted')];
+      return [tr(z,['Drawer','Count','Rack','Sort','Clutter'][i]),tasks[i].baseRate,tasks[i].rate];
     });
     const dojo=[[tr('排列','Align'),0,100],[tr('堆叠','Stack'),0,100],[tr('拾取','Pick up'),0,0]];
     const r1=[[tr('开发','Dev'),0,25],['303',0,100/6]];
     return [
-      [tr('交互后，成功率变了多少？','How much did success change?'),tr('ABC 新增 7 局成功，无退步。RoboDojo 有 7 局从失败变为成功。','ABC gained seven successes with no regressions. RoboDojo gained seven in 11 pairs.'),tr('整局成功率','Episode success'),[['ABC',72,79],['RoboDojo',0,700/11]]],
+      [tr('交互后，成功率变了多少？','How much did success change?'),tr('ABC 新增 '+gains.length+' 局成功，退步 '+regressions+' 局。RoboDojo 有 7 局从失败变为成功。','ABC gained '+gains.length+' successes with '+regressions+' regressions. RoboDojo gained seven in 11 pairs.'),tr('整局成功率','Episode success'),[['ABC',baseRate,rate],['RoboDojo',0,700/11]]],
       [tr('哪些任务仍然失败？','Which tasks still failed?'),tr('排列 4/4，堆叠 3/3，拾取 0/4。单独的拾取复测不计入这 11 组。','Align 4/4, stack 3/3, pick up 0/4. The separate pickup retest is excluded.'),tr('RoboDojo · 成功率','RoboDojo · success'),dojo],
-      [tr('有多少局需要干预？','How often did the operator intervene?'),tr('ABC 有 88 局没有外部输入。另测中文提问判断，准确率 19/20，精确率 9/9。','88 ABC episodes had no input. On a separate Chinese test, 19/20 decisions were correct and all 9 questions were warranted.'),tr('无干预比例与提问判断','Autonomy and question selection'),[[tr('无干预','No input'),null,88,'88/100'],[tr('准确率','Accuracy'),null,95,'19/20'],[tr('精确率','Precision'),null,100,'9/9']]],
+      [tr('有多少局需要干预？','How often did the operator intervene?'),tr('ABC 有 '+noInput+' 局没有外部输入。另测中文提问判断，准确率 19/20，精确率 9/9。',noInput+' ABC episodes had no input. On a separate Chinese test, 19/20 decisions were correct and all 9 questions were warranted.'),tr('无干预比例与提问判断','Autonomy and question selection'),[[tr('无干预','No input'),null,100*noInput/count,noInput+'/'+count],[tr('准确率','Accuracy'),null,95,'19/20'],[tr('精确率','Precision'),null,100,'9/9']]],
       [tr('移动操作完成了多少子目标？','How far did the mobile robot get?'),tr('开发实例平均 Q 为 0.25。留出实例完成了六个子目标中的一个。','Mean development Q was 0.25. On the holdout the robot achieved one of six subgoals.'),tr('R1 Pro · 子目标进度','R1 Pro · subgoal progress'),r1],
       ['ABC · YAM',abc,'#a5bc8d'],['RoboDojo',dojo,'#F2CB46'],['R1 Pro · Q',r1,'#e39582']
     ];

@@ -2,10 +2,11 @@
 window.cleaning = function ({ $, tr, onLanguage }) {
   const canvas=$('#room-canvas'), pause=$('#btn-motion'), choices=$('#choices');
   const headline=$('.headline'), dock=$('.dock');
+  const pins=$('#room-pins');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let room;
   try {
-    room=createLivingRoom3D(canvas,{select,headline,dock,reduced,idle:()=>!steps.length});
+    room=createLivingRoom3D(canvas,{select,headline,dock,pins,reduced,idle:()=>!steps.length});
   } catch(error) {
     console.error(error);
     $('.camera').hidden=true;
@@ -32,16 +33,23 @@ window.cleaning = function ({ $, tr, onLanguage }) {
   const bookAt=key=>position(stations[key],.54,stations[key].y);
   const labels={
     shelf:['书架','Shelf'],sofa:['沙发','Sofa'],table:['茶几','Table'],
-    visit:['看第二次来访','Watch visit 2'],again:['再看一次','Replay'],
+    visit:['看第 2 次独立执行','Watch Visit 2'],again:['再看一次','Replay'],
     open:['打开抽屉','Open drawer'],close:['关上抽屉','Close drawer']
   };
   let s,steps,phase,location,goal,preference,held,visit,paused,active=true,previous=0;
   let pendingDrawer=false;
+  for(const pin of pins.children)pin.onclick=()=>select(pin.dataset.target);
+  document.addEventListener('keydown',e=>{
+    if(pins.hidden||e.repeat||e.altKey||e.ctrlKey||e.metaKey||!active)return;
+    if(e.key==='1'||e.key==='2')pins.children[Number(e.key)-1].click();
+  });
   function ui() {
+    s.asking=phase==='ask';
     let message,actions;
     const drawer=s.open>.5?'close':'open';
     if(phase==='drawer') {
-      message=s.closing?tr('我来关上抽屉。','I’ll close the drawer.'):tr('我来拉开这个抽屉。','I’ll pull the drawer open.');
+      message=s.closing?tr('我来关上抽屉。','I’ll close the drawer.'):
+        s.found?tr('小方块还在这个抽屉里。','The cube is in this drawer.'):tr('我来拉开抽屉。','I’ll pull the drawer open.');
       actions=[];
     } else if(phase==='moving') {
       const dest=tr(...labels[goal]);
@@ -52,7 +60,8 @@ window.cleaning = function ({ $, tr, onLanguage }) {
       message=tr('这本书放在哪儿？','Where should I put this book?');
       actions=['shelf','sofa'];
     } else {
-      message=visit===2?tr('我把书放回了你上次选的位置。','I put it back where you asked.'):
+      message=s.found&&!goal?tr('我记住小方块在哪儿了。','I’ll remember where the cube is.'):
+        visit===2?tr('我把书放回了你上次选的位置。','I put it back where you asked.'):
         preference?tr('我记住书放在哪儿了。','I’ll remember where the book goes.'):tr('这本书放在哪儿？','Where should I put this book?');
       actions=[...(preference?[visit===2?'again':'visit']:[]),...['shelf','sofa'].filter(k=>k!==location),drawer];
     }
@@ -68,11 +77,11 @@ window.cleaning = function ({ $, tr, onLanguage }) {
     $('use',pause).setAttribute('href',paused?'#play':'#pause');
   }
   function reset(memory=null) {
-    s={inspect:0,x:.31,z:.045,yaw:-1.47,lift:.701,clock:0,look:.33,pitch:.05,smile:0,tilt:-.42,
+    s={inspect:0,recall:!!memory,found:!!memory&&s.found,x:.31,z:.045,yaw:-1.47,lift:.701,clock:0,look:.33,pitch:.05,smile:0,tilt:-.42,
       left:new V(.273,-.024,-.239),right:new V(.273,-.024,.239),gap:.054,rightGap:.054,
       glance:0,book:bookAt('table'),bookYaw:-half,reach:0,open:0};
     location='table';preference=memory;held=false;pendingDrawer=false;
-    visit=memory?2:1;goal='';phase='ask';steps=[];paused=reduced.matches&&!memory;
+    visit=memory?2:1;goal=memory||'';phase=memory?'moving':'ask';steps=[];paused=reduced.matches&&!memory;
     room.reset();ui();room.resize(s);
   }
   function tween(duration,target,done) {
@@ -137,7 +146,10 @@ window.cleaning = function ({ $, tr, onLanguage }) {
       tween(.52,{...rest(),reach:0},finish);
     }
   }
-  function deliver(){ transfer(goal,false); }
+  function deliver(){
+    if(s.recall)room.steer(bookAt(goal).toArray(),'recall');
+    transfer(goal,false);
+  }
   function finish() {
     if(pendingDrawer){pendingDrawer=false;drawerAction();return;}
     if(location!==goal&&goal){phase='moving';transfer(location,true);ui();return;}
@@ -145,25 +157,38 @@ window.cleaning = function ({ $, tr, onLanguage }) {
     tween(.92,{x:.23,yaw:-1.35,look:.23},()=>{
       if(goal&&goal!==location){phase='moving';transfer(location,true);}
       else if(pendingDrawer){pendingDrawer=false;drawerAction();}
-      else {phase='done';if(reduced.matches)paused=true;}
+      else {
+        phase=goal||preference||s.found?'done':'ask';
+        if(s.recall&&goal)room.celebrate(s);
+        if(reduced.matches)paused=true;
+      }
       ui();
     });
   }
   function drawerAction() {
     phase='drawer';s.closing=s.open>.5;goal='';ui();
+    room.steer([1.07,.389,-1.509+.24*s.open],'drawer');
     travel('drawer',false);
     const handle=amt=>new V(.53-.24*amt,.389-stations.drawer.lift,.20);
     const end=s.closing?0:1;
+    tween(.34,{pitch:-.45,look:-.17});
     tween(.67,{right:handle(s.open),rightGap:.084,tilt:0});
     tween(.27,{rightGap:.028});
-    tween(1.24,{open:end,right:handle(end)});
+    tween(1.24,{open:end,right:handle(end)},()=>{
+      if(end){
+        s.found=true;s.smile=1;
+        room.captureCube();ui();
+      }
+    });
+    if(end)tween(.62,{});
     tween(.27,{rightGap:.084});
     tween(.66,{...rest(),reach:0},finish);
   }
   function select(key) {
     paused=false;
     if(key==='visit'||key==='again') {
-      reset(preference);goal=preference;phase='moving';
+      reset(preference);
+      room.steer(bookAt(goal).toArray(),'recall');
       if(location===goal)tween(.8,{},finish);
       else transfer(location,true);
       ui();return;
@@ -171,15 +196,20 @@ window.cleaning = function ({ $, tr, onLanguage }) {
     if(['drawer','open','close'].includes(key)){
       if(phase==='moving')pendingDrawer=true;
       else if(phase!=='drawer'){steps=[];drawerAction();}
-      room.steer([1.07,.389,-1.509+.24*s.open],false);
     } else {
+      const redirect=phase==='moving'&&goal!==key;
       goal=key;pendingDrawer=false;
-      room.steer(bookAt(key).toArray(),true);
+      s.recall=false;
+      room.steer(bookAt(key).toArray(),redirect?'redirect':'teach');
       preference=key;visit=1;s.smile=1;
       s.glance=key==='shelf' ? .54 : -.54;
       if(phase==='drawer'){ui();return;}
-      if(held&&s.reach<.5){
-        steps=[];deliver();
+      if(held&&redirect){
+        // Cancel the pending release, even during the last centimetres of placement.
+        // Lift in place before turning so the book clears the support surface.
+        steps=[];
+        if(s.reach>.05)tween(.28,grasp(s.left.x,Math.max(.112,s.left.y)));
+        deliver();
       }else if(phase!=='moving') {
         steps=[];
         if(location===key){phase='done';paused=reduced.matches;ui();return;}

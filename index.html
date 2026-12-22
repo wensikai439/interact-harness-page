@@ -13,7 +13,8 @@
   <link rel="stylesheet" href="./site/motion.css">
   <script src="./site/appearance.js"></script>
   <script src="./site/vendor/three.min.js" defer></script>
-  <script src="./site/abc-b61463e.js" defer></script>
+  <script src="./site/pairs.js" defer></script>
+  <script src="./site/results.js" defer></script>
   <script src="./site/art/living-room-3d.js" defer></script>
   <script src="./site/cleaning.js" defer></script>
   <script src="./site/instruments.js" defer></script>
@@ -42,10 +43,10 @@
       </a>
 
       <nav class="toc-nav">
-        <a href="#case" data-en="Rollouts">轨迹</a>
-        <a href="#interaction" data-en="Interaction">交互</a>
-        <a href="#method" data-en="Method">方法</a>
-        <a href="#benchmarks" data-en="Results">结果</a>
+        <a href="#case" data-en="Demos">演示</a>
+        <a href="#interaction" data-en="Method">机制</a>
+        <a href="#method" data-en="Architecture">架构</a>
+        <a href="#benchmarks" data-en="Results">实测</a>
       </nav>
       <div class="top-tools">
         <button type="button" class="text-toggle" id="lang-btn" aria-label="切换为中文">中文</button>
@@ -63,6 +64,10 @@
   <main>
     <section id="scene">
       <canvas id="room-canvas" aria-label="KINO 三维客厅，可点击书架、沙发、茶几或抽屉" data-en-label="Interactive KINO living room. Choose the shelf, sofa, table or drawer."></canvas>
+      <div id="room-pins" hidden>
+        <button data-target="shelf"><kbd>1</kbd><span data-en="Shelf">书架</span></button>
+        <button data-target="sofa"><kbd>2</kbd><span data-en="Sofa">沙发</span></button>
+      </div>
       <div class="headline">
         <h1 lang="en">Interact with you. <em>Act for you.</em></h1>
         <p data-en="Show MORPHI KINO where to put the book and see what it remembers next time.">告诉 KINO 书放在哪儿，看看它下次还记不记得。</p>
@@ -75,11 +80,24 @@
       <div class="dock"><span id="prompt" aria-live="polite"></span><div id="choices"></div></div>
     </section>
     <section id="case" class="chapter">
-    <div class="intro"><span class="number">01</span><div><h2 data-en="What carries over?">从一次纠正到下一次操作</h2>
-    <p data-en="The room above is an interactive illustration. In the simulation recordings below, a correction can change a single grasp or guide a later decision.">开场的客厅是交互示意。下面的仿真录像展示了两种情况，有的纠正只影响当前一次抓取，有的回答会在下一局继续生效。</p></div></div>
+    <div class="results-strip">
+      <a href="#benchmarks" data-panel="abc"><span id="headline-abc"></span><strong><b id="start-rate"></b>% → <b id="end-rate"></b>%</strong><small id="headline-gain"></small></a>
+      <a href="#benchmarks" data-panel="robodojo"><span data-en="RoboDojo · 11 pairs · Qwen 27B">RoboDojo · 11 组 · Qwen 27B</span><strong>0/11 → <b>7</b>/11</strong><small data-en="Align 4/4 · Stack 3/3 · −38% time">排列 4/4 · 堆叠 3/3 · 用时 −38%</small></a>
+      <a href="#benchmarks" data-panel="behavior"><span>BEHAVIOR-1K · R1 Pro</span><strong>Q 0 → <b>0.25</b></strong><small data-en="31× habit recall · 39/40 anchor frames">开发集调用 31 次 · 留出集锚点 39/40</small></a>
+      <a href="#interrupt"><span data-en="Mid-flight redirect">中途改向</span><strong><b>864</b> ms</strong><small data-en="Ora 9B · 1× demo · Frozen weights">Ora 9B · 原速演示 · 权重冻结</small></a>
+    </div>
+    <div class="intro"><span class="number">01</span><div><h2 data-en="Demo spotlight">仿真演示</h2>
+    <p data-en="The living room illustrates the interaction. These four unedited simulation runs show what the policies did.">客厅展示交互方式。下面四段未经剪辑的仿真录像记录了策略的实际表现。</p></div></div>
     <div class="pi1-dotted-frame"><div class="paper">
-      <div class="tabs" id="films"><button aria-pressed="true" data-en="Stacking">堆叠</button><button aria-pressed="false" data-en="Bowl choice">选碗</button><button aria-pressed="false" data-en="Redirection">中途改向</button><button aria-pressed="false" data-en="Drawer recall">抽屉记忆</button></div>
+      <div class="spotlight">
       <video id="pi-video" controls controlslist="nodownload" playsinline preload="none" poster="./qwen%20harness/docs/stack.jpg" src="./qwen%20harness/demo/Qwen-Stack.mp4"></video>
+        <div id="films">
+          <button aria-pressed="true"><img src="./qwen%20harness/docs/stack.jpg" alt="" loading="lazy"><span><small>Qwen 27B</small><b data-en="Stack in order">按顺序堆叠</b></span></button>
+          <button aria-pressed="false"><img src="./omni%20harness/demo/Ora.jpg" alt="" loading="lazy"><span><small>Ora 9B</small><b data-en="Choose a bowl">确认碗的偏好</b></span></button>
+          <button aria-pressed="false"><img src="./omni%20harness/demo/Ora.jpg" alt="" loading="lazy"><span><small>Ora 9B</small><b data-en="Redirect a grasp">中途改向</b></span></button>
+          <button aria-pressed="false"><img src="./omni%20harness/demo/Demo4.jpg" alt="" loading="lazy"><span><small>Ora 9B</small><b data-en="Recall a drawer">找回抽屉</b></span></button>
+        </div>
+      </div>
       <div class="caption"><b id="film-name"></b><span id="film-note"></span></div>
     </div></div>
     <h3 data-en="Preferences across episodes and anchors across views">跨局偏好与空间锚点</h3>
@@ -112,19 +130,19 @@
     </details>
     </section>
     <section id="interaction" class="chapter">
-    <div class="intro"><span class="number">02</span><div><h2 data-en="When should a robot ask?">机器人何时需要人帮忙？</h2>
-    <p data-en="“Put it here this time” and “always put it here” imply the same motion today. They differ on the next attempt. Switch conditions to explore the illustrated traces.">“这次放这儿”和“以后都放这儿”只差几个字，却会改变下一局的动作。切换下方条件，观察指令如何生效。曲线为机制示意。</p></div></div>
+    <div class="intro"><span class="number">02</span><div><h2 data-en="Steering, Probing, and Transferring">引导、探测与迁移</h2>
+    <p data-en="A correction changes the current plan. The robot can also ask for a missing detail and reuse the answer later. Try each mechanism in the interactive diagrams.">一次纠正可以改变当前计划。遇到不确定的选择，机器人也能主动询问，并在下一次操作中沿用答案。下方可交互查看各项机制。</p></div></div>
     <div class="studies">
       <article class="study" id="steering">
-        <h3 data-en="Steering">改变目标</h3><div class="tabs" id="steering-choices"><button aria-pressed="true" data-en="Just once">只限这次</button><button aria-pressed="false" data-en="From now on">以后都这样</button></div>
+        <h3 data-en="Steering">引导</h3><div class="tabs" id="steering-choices"><button aria-pressed="true" data-en="Just once">只限这次</button><button aria-pressed="false" data-en="From now on">以后都这样</button></div>
         <canvas tabindex="0" role="button" aria-label="改向" data-en-label="Redirect"></canvas><p aria-live="polite"></p>
       </article>
       <article class="study" id="probing">
-        <h3 data-en="Probing">判断是否提问</h3><div class="tabs" id="probing-choices"><button aria-pressed="true" data-en="Autonomous">自主执行</button><button aria-pressed="false" data-en="Stuck">抓取受阻</button><button aria-pressed="false" data-en="Preference">偏好不明</button></div>
+        <h3 data-en="Probing">探测</h3><div class="tabs" id="probing-choices"><button aria-pressed="true" data-en="Autonomous">自主执行</button><button aria-pressed="false" data-en="Stuck">抓取受阻</button><button aria-pressed="false" data-en="Preference">偏好不明</button></div>
         <canvas tabindex="0" role="button" aria-label="模拟受阻或目标不明" data-en-label="Simulate a stall or ambiguity"></canvas><p aria-live="polite"></p>
       </article>
-      <article class="study" id="refining">
-        <h3 data-en="Refining">保留有效信息</h3><div class="tabs" id="refining-choices"><button aria-pressed="true" data-en="Episodic">情景记忆</button><button aria-pressed="false" data-en="Habits">长期偏好</button><button aria-pressed="false" data-en="Guardrails">回滚保护</button></div>
+      <article class="study" id="transferring">
+        <h3 data-en="Transferring">迁移</h3><div class="tabs" id="transferring-choices"><button aria-pressed="true" data-en="Cross-view">跨视角</button><button aria-pressed="false" data-en="Cross-episode">跨局习惯</button><button aria-pressed="false" data-en="Cross-branch">跨分支回滚</button></div>
         <canvas tabindex="0" role="slider" aria-label="检查记忆示意" data-en-label="Inspect memory" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></canvas><p aria-live="polite"></p>
       </article>
     </div></section>
@@ -147,7 +165,7 @@
           <button id="run"></button><input type="range" min="0" step="0.01" id="scrub" aria-label="时间（毫秒）" data-en-label="Time in milliseconds"><output id="elapsed"></output>
         </div>
         <div id="phases" class="tabs"></div>
-        <small data-en="Timings come from 15 logged clicks. The waveforms and cache states are schematic.">15 次点选的时间来自日志。波形和缓存变化为示意。</small>
+        <small data-en="Recorded timings with schematic waveforms and cache states.">时间取自点选日志，波形和缓存变化为示意。</small>
         <p id="mean-times"></p>
       </article>
       <aside>
@@ -185,16 +203,16 @@
     <p class="run-name">Ora 9B × YAM <span data-en="100 paired scenes">100 组配对明细</span></p>
     <div class="results-top">
       <div class="scoreline">
-        <div><span data-en="Baseline">基础模型</span><strong id="abc-base">72%</strong></div>
-        <div><span>+ Harness</span><strong id="abc-full">79%</strong></div>
+        <div><span data-en="Baseline">基础模型</span><strong id="abc-base"></strong></div>
+        <div><span>+ Harness</span><strong id="abc-full"></strong></div>
       </div>
       <p id="summary-abc"></p>
     </div>
     <div class="matrix-key">
-      <span><i class="both"></i><span data-en="Both">均成功</span> <b id="both-count">72</b></span>
-      <span><i class="gain"></i><span data-en="New">新增</span> <b id="gain-count">7</b></span>
-      <span><i class="miss"></i><span data-en="Failed">均失败</span> <b id="miss-count">21</b></span>
-      <span><i class="intervened"></i><span data-en="Input">有输入</span> <b id="input-count">12</b></span>
+      <span><i class="both"></i><span data-en="Both">均成功</span> <b id="both-count"></b></span>
+      <span><i class="gain"></i><span data-en="New">新增</span> <b id="gain-count"></b></span>
+      <span><i class="miss"></i><span data-en="Failed">均失败</span> <b id="miss-count"></b></span>
+      <span><i class="intervened"></i><span data-en="Input">有输入</span> <b id="input-count"></b></span>
     </div>
     <div class="matrix" id="matrix" role="group" aria-label="100 组配对" data-en-label="100 pairs"></div>
     <div class="inspect-pair" aria-live="polite">
@@ -208,10 +226,10 @@
       <p class="meta-note" data-en="Click any tile to inspect the seed and inputs. Dots mark episodes with external input.">点击任意方格查看种子与输入，圆点表示有外部输入。</p>
     </div>
     <details class="disclosure">
-      <summary data-en="Interventions and drawer retests">干预次数与抽屉任务复测</summary>
+      <summary data-en="Operator inputs and drawer search">外部输入与抽屉找物</summary>
       <div class="note-body">
-        <p data-en="The harness asked 19 questions. The proxy operator responded with 15 points and 3 confirmations. One question timed out. In 88 of 100 episodes there was no intervention.">系统共提问 19 次，代理操作者点选 15 次、确认 3 次，另有 1 次超时。100 局中有 88 局没有外部干预。</p>
-        <p data-en="Single-cabinet item completion was 95%. In a separate multi-cabinet retest with selective rollback and persistent points, #13 improved from 0/2 to 2/2 and #20 from 1/2 to 2/2.">单柜任务的物品完成率为 95%。在另行复测的多柜任务中，使用选择性回滚和持续点选后，#13 从 0/2 提至 2/2，#20 从 1/2 提至 2/2。</p>
+        <p id="input-summary"></p>
+        <p id="drawer-summary"></p>
       </div>
     </details>
   </article>
