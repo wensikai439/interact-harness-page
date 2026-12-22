@@ -16,7 +16,7 @@ video { max-height:72vh }
 .caption { margin-top:18px; align-items:baseline }
 .caption b { flex:1 1 200px }
 .caption span { flex:2 1 320px; color:var(--ink-body) }
-.spread,.runtime,.studies,.explorer { display:grid; gap:clamp(18px,3vw,44px); grid-template-columns:minmax(0,1.48fr) minmax(0,1fr); align-items:center }
+.spread,.runtime,.explorer { display:grid; gap:clamp(18px,3vw,44px); grid-template-columns:minmax(0,1.48fr) minmax(0,1fr); align-items:center }
 #trace { width:100%; height:66px; margin-top:8px }
 .events { display:grid; gap:6px }
 .events button,.explorer button { text-align:left; font-weight:400; font-size:15px; padding:16px; line-height:1.55 }
@@ -25,16 +25,9 @@ video { max-height:72vh }
 details { margin-top:30px; border-block:1px solid var(--border-strong); padding:20px 0 }
 summary { cursor:pointer; font-weight:600 }
 details[open] summary { margin-bottom:22px }
-.studies { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:16px }
-.study,.paper { padding:clamp(16px,2vw,28px); background:var(--surface); border:1px solid var(--border); border-radius:14px }
-.study { padding:18px; display:grid; grid-template-rows:auto auto auto 1fr }
-.study h3 { margin:6px 0 0; font-size:24px }
-.study .tabs button { padding:6px; font-size:13px }
-.study canvas,#signals,#trace { width:100%; background:var(--page); border-radius:9px }
-.study canvas { aspect-ratio:320/214 }
-#steering canvas { cursor:crosshair }
-.study p,aside p,#mean-times { font-size:15px; margin-top:14px }
-.runtime { grid-template-columns:minmax(0,2fr) minmax(0,1fr); align-items:start }
+.paper { padding:clamp(16px,2vw,28px); background:var(--surface); border:1px solid var(--border); border-radius:14px }
+#trace { width:100%; background:var(--page); border-radius:9px }
+aside p,#mean-times { font-size:15px; margin-top:14px }
 aside>div { padding:20px 0; border-top:1px solid var(--border-strong); margin-top:12px }
 aside p { margin-top:6px }
 .controls { justify-content:space-between; margin:14px 0 }
@@ -42,9 +35,7 @@ aside p { margin-top:6px }
 .controls input { flex:1; min-width:72px }
 select,#phases button { border-color:var(--border-strong) }
 select { background:var(--surface) }
-#signals { height:312px }
 output,#pi-kv-turn { font:13px var(--font-mono) }
-#phases button { flex:1 1 120px; font-size:13px }
 #budget { margin-top:32px }
 #pi-kv-blocks { display:flex; gap:5px; flex-wrap:wrap; margin:20px 0 }
 #pi-kv-blocks span { font:13px var(--font-mono); padding:8px; border-radius:4px; background:var(--pine-soft); color:var(--pine-text) }
@@ -52,10 +43,6 @@ output,#pi-kv-turn { font:13px var(--font-mono) }
 #pi-kv-blocks .fold { background:#f9e8a2; color:#463910 }
 #budget small { display:block; margin-top:6px }
 @media(max-width:1159px) {
-  .studies { grid-template-columns:1fr }
-  .study { grid-template-columns:1fr minmax(0,46%); grid-template-rows:auto auto 1fr; column-gap:28px; padding:24px }
-  .study canvas { grid-column:2; grid-row:1/4; align-self:center }
-  .runtime { grid-template-columns:1fr }
   aside { display:grid; grid-template-columns:repeat(3,1fr); gap:16px }
   aside h4 { grid-column:1/-1 }
 }
@@ -64,13 +51,11 @@ output,#pi-kv-turn { font:13px var(--font-mono) }
   .chapter .tabs button,.bench-selector button { font-size:13px; padding:6px 8px }
 }
 @media(max-width:700px) {
-  .study,aside { display:block }
-  .study { padding:16px }
+  aside { display:block }
   .number { padding-right:4px }
   .intro p { margin-left:-36px }
   .chapter .tabs { gap:2px }
   .paper { padding:12px }
   .controls { gap:5px }
-  #signals { height:290px }
   h4 { font-size:18px }
 }

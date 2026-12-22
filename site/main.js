@@ -61,7 +61,7 @@
     }
   },{rootMargin:'0px 0px -4% 0px'});
   for(const chapter of chapters)reveal.observe(chapter);
-  for(const tile of document.querySelectorAll('.study,.architecture button')){
+  for(const tile of document.querySelectorAll('.architecture button')){
     tile.addEventListener('pointermove',e=>{
       if(reduced.matches||e.pointerType==='touch')return;
       const r=tile.getBoundingClientRect();
