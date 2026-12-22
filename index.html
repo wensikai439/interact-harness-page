@@ -111,34 +111,55 @@
       </div>
       <div class="caption"><b id="film-name"></b><span id="film-note"></span></div>
     </div></div>
-    <h3 data-en="Preferences across episodes and anchors across views">跨局偏好与空间锚点</h3>
-    <div class="spread">
-      <div>
-        <div class="evidence-stage">
-          <img id="evidence" class="show" loading="lazy" width="1440" height="900" src="./qwen%20harness/docs/memory.png" alt="BEHAVIOR-1K">
-          <img loading="lazy" width="1440" height="900" src="./qwen%20harness/docs/desktop.png" alt="">
-          <img loading="lazy" width="1440" height="900" src="./qwen%20harness/docs/point.png" alt="">
-          <canvas id="projection" aria-hidden="true"></canvas>
+    <h3 id="walk-title" data-en="Visual memory and spatial anchors">视觉记忆与空间锚点</h3>
+    <div class="pi1-dotted-frame" id="walkthrough">
+      <div class="paper">
+        <div class="walk-tabs" role="tablist" aria-labelledby="walk-title">
+          <button id="walk-ora" role="tab" aria-selected="true" aria-controls="walk-panel">
+            <small>Ora 9B × ABC</small><b data-en="Visual memory">抽屉记忆</b>
+          </button>
+          <button id="walk-r1" role="tab" aria-selected="false" tabindex="-1" aria-controls="walk-panel">
+            <small>Qwen 27B × R1 Pro</small><b data-en="Mobile anchor and delivery">移动定位与图书装箱</b>
+          </button>
         </div>
-        <canvas id="trace" tabindex="0" role="slider" aria-valuemin="1" aria-label="记忆记录示意" data-en-label="Illustrated memory trace"></canvas>
-      </div>
-      <div class="events" id="instances">
-        <button aria-pressed="true"><b data-en="Instance 301 · Write">实例 301 · 写入偏好</b><span data-en="“Use your left hand first from now on.” The harness saves the instruction as a preference.">“以后优先用左手。”系统将这条指令存为长期偏好。</span></button>
-        <button aria-pressed="false"><b data-en="Instance 302 · Recall">实例 302 · 调用 31 次</b><span data-en="The next episode draws on that preference for 31 decisions without another reminder.">在下一局的 31 次决策中，系统自动读取了这条偏好，操作者无需重复说明。</span></button>
-        <button aria-pressed="false"><b data-en="Holdout 303 · Anchor">留出实例 303 · 空间锚点</b><span data-en="Without task-specific rules, one box at 2.56 m defined a 3D anchor. It passed 39 of 40 frame checks over a 95 cm detour. Q rose from 0 to 1/6.">去掉任务专用规则后，一次框选在 2.56 m 处建立了三维锚点。底盘绕行 95 cm，40 帧中有 39 帧通过核验，Q 从 0 升至 1/6。</span></button>
+        <div id="walk-panel" role="tabpanel" aria-labelledby="walk-ora">
+          <div class="spread">
+            <video id="drawer-film" aria-labelledby="walk-ora" controls controlslist="nodownload" playsinline preload="none"
+              src="./omni%20harness/demo/Demo4.mp4" poster="./omni%20harness/demo/Demo4.jpg"></video>
+            <div class="events">
+              <button data-start="8">
+                <time datetime="PT8S">00:08</time><b data-en="Ask before opening">开抽屉前先问</b>
+                <span data-en="During the glue stick search, the operator asks Ora to check before opening the drawer.">找胶棒时，操作者要求 Ora 开抽屉前先征得同意。</span>
+              </button>
+              <button data-start="48">
+                <time datetime="PT48S">00:48</time><b data-en="Recall the marker">找回马克笔</b>
+                <span data-en="Ora spots a marker while looking for a sharpener. At 01:02, a saved view points back to the right cabinet.">找卷笔刀时，Ora 看到了马克笔。01:02，先前保存的快照指向右柜中层。</span>
+              </button>
+              <button data-start="96">
+                <time datetime="PT96S">01:36</time><b data-en="Retry the grasp">重新抓取</b>
+                <span data-en="The wrist camera shows the gripper changing its approach to the eraser in the bottom drawer of the middle cabinet.">腕部画面中，夹爪调整动作，再次抓取中间柜子下层的橡皮。</span>
+              </button>
+            </div>
+            <div class="events" hidden data-src="./qwen%20harness/demo/R1-Books.mp4" data-poster="./qwen%20harness/docs/r1-books.jpg">
+              <button data-start="2.334">
+                <time datetime="PT2.334S">00:02.33</time><b data-en="Approach the shelf">靠近书架</b>
+                <span data-en="The operator marks a spot on the floor, then points to the shelf as the book comes into view.">操作者先点选地面。书进入视野后，再指向书架，引导底盘靠近。</span>
+              </button>
+              <button data-start="15.709">
+                <time datetime="PT15.709S">00:15.71</time><b data-en="Grasp and turn">取书转身</b>
+                <span data-en="The operator selects the book. R1 grasps it with the left hand and turns toward the white box.">操作者点选书本。R1 用左手取出书，转身朝白色收纳箱移动。</span>
+              </button>
+              <button data-start="39.334">
+                <time datetime="PT39.334S">00:39.33</time><b data-en="Place the book">放入箱内</b>
+                <span data-en="The operator marks the box. R1 releases one book inside. Native Q = 1/6 (0.167).">操作者点选箱内位置。R1 放入一本书，原生得分 Q = 1/6（0.167）。</span>
+              </button>
+            </div>
+          </div>
+          <p class="walk-note" data-en="Separate ABC trial · Ora spotted a potato while looking for a tomato. 1,205 steps later, the operator confirmed the saved view with Enter.">独立 ABC 实验 · Ora 找番茄时看到了土豆。1,205 步后，操作者按回车确认快照，Ora 据此找回了土豆。</p>
+          <p class="walk-note" hidden data-en="Other R1 Pro runs · Dev 301 → 302 · 31 preference recalls · Regression 303 · 2.56 m anchor verified in 39/40 frames">R1 Pro 其他实验 · 开发组 301 → 302 调用偏好 31 次 · 回归组 303 的 2.56 m 锚点通过 39/40 帧核验</p>
+        </div>
       </div>
     </div>
-    <details>
-      <summary data-en="Ora 9B × ABC · Drawer recall after 1,205 steps">Ora 9B × ABC · 相隔 1,205 步的抽屉记忆</summary>
-      <div class="spread">
-        <video id="drawer-film" aria-label="抽屉记忆" data-en-label="Drawer recall" controls controlslist="nodownload" playsinline preload="none" src="./omni%20harness/demo/Demo4.mp4" poster="./omni%20harness/demo/Demo4.jpg"></video>
-        <div class="events" id="moments">
-          <button><b>00:08</b><span data-en="A crop from an earlier search shows the potato.">搜寻其他物品时，保存了土豆所在抽屉的局部图像。</span></button>
-          <button><b>00:48</b><span data-en="The operator presses Enter to confirm the recalled crop.">操作者按回车，确认用这张图定位抽屉。</span></button>
-          <button><b>01:36</b><span data-en="The arm opens the drawer and retrieves the potato.">机械臂打开抽屉，取出土豆。</span></button>
-        </div>
-      </div>
-    </details>
     </section>
     <section id="interaction" class="chapter">
     <div class="intro"><span class="number">02</span><div>

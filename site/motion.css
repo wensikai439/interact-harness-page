@@ -3,13 +3,7 @@
   transform:scaleX(var(--progress,0)); transform-origin:left;
   background:linear-gradient(90deg,var(--pine),#94b58b 70%,#efbf45);
 }
-.evidence-stage { position:relative; aspect-ratio:8/5; isolation:isolate; overflow:hidden; border-radius:12px; background:var(--linen) }
-.evidence-stage img,#projection { position:absolute; inset:0; width:100%; height:100% }
-.evidence-stage img { opacity:0; transform:scale(1.024); pointer-events:none }
-.evidence-stage img.show { opacity:1; transform:none }
-#projection { touch-action:pan-y; z-index:1 }
-#trace,#signals { cursor:ew-resize; touch-action:pan-y; user-select:none }
-#trace { box-shadow:inset 0 0 0 1px var(--border); height:70px }
+#signals { cursor:ew-resize; touch-action:pan-y; user-select:none }
 .architecture button { position:relative; isolation:isolate }
 .architecture button::after {
   content:""; position:absolute; inset:0; border-radius:inherit; opacity:0; pointer-events:none;
@@ -36,7 +30,6 @@
 .bar-group:is(:hover,:focus) text { font-weight:750; fill:var(--pine-text); paint-order:stroke; stroke:var(--surface); stroke-width:3 }
 #abc .scoreline strong { font-variant-numeric:tabular-nums; min-width:2.2em }
 @media (prefers-reduced-motion:no-preference) {
-  .evidence-stage img { transition:opacity .44s ease,transform .66s cubic-bezier(.2,.67,.25,1) }
   .architecture button::after,.architecture button::before { transition:opacity .3s,border-color .32s,box-shadow .42s }
   .architecture button:hover::after { opacity:1 }
   .architecture button:not(:first-child)::before {
