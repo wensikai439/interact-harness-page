@@ -38,43 +38,132 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
       ['Qwen 结合近期图像与历史动作摘要逐步规划。每一步结束后，执行器把结果反馈给模型。','Qwen plans from recent views and a summary of earlier actions. The executor reports the outcome after each step.']
     ][i]);
   });
-  const slider=$('#pi-kv-slider');
-  bind('#policies',i=>{
-    function budget() {
-      const t=+slider.value, old=Math.max(t-3,0);
-      $('#pi-kv-turn').textContent=tr('第 '+t+' 轮','Turn '+t);
-      const blocks=$('#pi-kv-blocks');
-      const previous=new Set([...blocks.children].map(el=>el.textContent));
-      blocks.replaceChildren();
-      function add(name,cls='') {
-        const tag=document.createElement('span');
-        tag.className=cls; tag.textContent=name;
-        if(!previous.has(name))tag.classList.add('changed');
-        blocks.append(tag);
-      }
-      add(tr('指令','Instruction'));
-      if(i) {
-        add(tr('首帧','Frame 0'));
-        if(old)add('T1–'+old+tr(' · 压缩摘要',' · summary'),'fold');
-        for(let n=old+1;n<=t;n++)add('T'+n+' · RGB + BEV');
-      } else {
-        add(tr('递归状态','Recurrent state'));
-        if(t>1)add('T1–'+(t-1)+tr(' · 动作 KV 已释放',' · action KV evicted'),'past');
-        if(t>=5)add(tr('对话','Dialogue')+' × '+Math.floor(t/5),'fold');
-        add('T'+t+' · RGB + FSQ');
-      }
-      const raw=i?2100+t*2650:1150+t*980+Math.floor(t/5)*240;
-      const kept=i?2100+Math.min(t,3)*1650+old*42:1150+980+Math.floor(t/5)*240;
-      const meter=$('#kv-ratio');
-      meter.style.setProperty('--retained',kept/raw);
-      meter.setAttribute('aria-valuenow',Math.round(100*kept/raw));
-      meter.title=Math.round(100*kept/raw)+tr('% 已保留','% retained');
-      $('#pi-kv-note').textContent=tr('未压缩 '+raw+'，保留 '+kept+' 个词元。','Retained '+kept+' of '+raw+' tokens. ')+(i?
-        tr('保留首帧和最近三帧，较早的动作压缩为 JSON 摘要。','Keep the first frame and three recent views. Fold older actions into a JSON summary.'):
-        tr('每轮释放动作的注意力缓存，由递归状态延续运动历史。','Release the action attention cache each turn. The recurrent state carries motion history forward.'));
+  // A shared, illustrative input load keeps the two retention policies comparable.
+  const slider=$('#pi-kv-slider'), chart=$('#kv-chart'), slots=$('#kv-slots');
+  const count=Number(slider.max), format=n=>n.toLocaleString('en-US');
+  const rawCost=t=>2100+t*2650;
+  const series=[0,1].map(fold=>Array.from({length:count},(_,i)=>{
+    const t=i+1;
+    const kept=fold ? 2100+Math.min(t,3)*1650+Math.max(0,t-3)*42 : 1150+980+240;
+    return {t,raw:rawCost(t),kept};
+  }));
+  let policy=0,plotWidth=0,left,right,top,bottom;
+  const x=t=>left+(right-left)*(t-1)/(count-1);
+  const y=n=>bottom-(bottom-top)*n/85000;
+  function drawBudget(){
+    plotWidth=chart.clientWidth;
+    if(!plotWidth)return;
+    const narrow=plotWidth<550, height=narrow?235:274;
+    left=narrow?37:54;right=plotWidth-(narrow?14:24);top=31;bottom=height-30;
+    chart.setAttribute('viewBox','0 0 '+plotWidth+' '+height);
+    const rows=series[policy];
+    const points=key=>rows.map(r=>x(r.t)+','+y(r[key]));
+    const raw=points('raw'),kept=points('kept');
+    const saved='M'+raw.join(' L')+' L'+kept.slice().reverse().join(' L')+' Z';
+    let svg='<text x="2" y="13">'+tr('上下文词元','Context · tokens')+'</text>';
+    for(const n of [0,16000,32000,48000,64000,85000]){
+      const ref=n===32000||n===64000;
+      svg+='<path class="kv-grid '+(ref?'reference':'')+'" d="M'+left+' '+y(n)+'H'+right+'"/>';
+      if(ref||n===0||n===85000)svg+='<text x="'+(left-10)+'" y="'+(y(n)+4)+'" text-anchor="end">'+(n?n/1000+'k':'0')+'</text>';
     }
-    slider.oninput=budget;budget();
+    for(const {t} of rows){
+      const major=t===1||t%5===0;
+      svg+='<path class="kv-grid" d="M'+x(t)+' '+bottom+'v'+(major?6:3)+'"/>';
+      if(major)svg+='<text x="'+x(t)+'" y="'+(bottom+22)+'" text-anchor="middle">'+t+'</text>';
+    }
+    svg+='<path d="'+saved+'" fill="url(#kv-wash)"/><path d="'+saved+'" fill="url(#kv-saved)"/>'+
+      '<path d="M'+kept.join(' L')+'V'+bottom+'H'+left+'Z" fill="var(--leaf)" opacity=".19"/>'+
+      '<polyline class="kv-raw-line" points="'+raw.join(' ')+'"/>'+
+      '<polyline class="kv-kept-line" points="'+kept.join(' ')+'"/>';
+    $('#kv-plot').innerHTML=svg;
+    slider.style.paddingInline=(left-7)+'px '+(plotWidth-right-7)+'px';
+    updateBudget();
+  }
+
+  function point(selector,amount,dx,dy,label){
+    const group=$(selector),box=group.querySelector('g');
+    const width=96;
+    group.setAttribute('transform','translate('+dx+' '+y(amount)+')');
+    box.setAttribute('transform','translate('+(dx+width+14>right?-width-10:10)+' '+(dy-y(amount)-12)+')');
+    box.querySelector('rect').setAttribute('width',width);
+    const value=box.querySelector('text');
+    value.setAttribute('x',width/2);
+    value.textContent=label;
+  }
+
+  // Two persistent slots followed by one representative cell per turn.
+  const cells=Array.from({length:count+2},(_,i)=>{
+    const cell=document.createElement('i');
+    cell.setAttribute('role','img');
+    if(i>1)cell.dataset.turn=i-1;
+    slots.append(cell);
+    return cell;
   });
+  function slotMap(t){
+    const categories=[
+      ['pin',tr('指令','Prompt')],
+      ['base',policy?tr('首帧','First frame'):tr('递归状态','GDN state')],
+      ['past',policy?tr('已折叠','Folded'):tr('已回收','Evicted')],
+      ['recent',tr('近期帧','Recent')],
+      ['live',tr('当前帧','Current')],
+      ['empty',tr('未使用','Unused')]
+    ];
+    cells.forEach((cell,i)=>{
+      const turn=i-1;
+      const kind=i<2?i:turn>t?5:turn===t?4:policy&&turn>t-3?3:2;
+      const [cls,name]=categories[kind];
+      cell.className=cls;
+      cell.title=(i<2?'':'T'+turn+' · ')+name;
+      cell.setAttribute('aria-label',cell.title);
+    });
+    $('#kv-legend').innerHTML=categories.slice(0,5).map(([cls,name])=>
+      !policy&&cls==='recent'?'':'<span><i class="'+cls+'"></i>'+name+'</span>').join('');
+  }
+  function updateBudget(){
+    if(!plotWidth)return;
+    const {t,raw,kept}=series[policy][Number(slider.value)-1];
+    const turn=tr('第 '+t+' 轮','Turn '+t);
+    const saving='−'+(100*(1-kept/raw)).toFixed(1)+'% KV';
+    const usage=tr('保留 ','Retained ')+format(kept)+' / '+format(raw)+' tok';
+    $('#pi-kv-turn').textContent=turn;
+    $('#kv-saving').textContent=saving;
+    $('#kv-count').textContent=usage;
+    $('#kv-desc').textContent=turn+' · '+usage;
+    slider.setAttribute('aria-valuetext',turn+' · '+usage);
+    slider.style.setProperty('--turn',100*(t-1)/(count-1)+'%');
+    const dx=x(t),hair=$('#kv-hair');
+    hair.setAttribute('x1',dx);hair.setAttribute('x2',dx);
+    hair.setAttribute('y1',top-6);hair.setAttribute('y2',bottom);
+    // Split the two dots at their midline when the curves nearly coincide.
+    const gap=y(kept)-y(raw);
+    const inset=Math.max(0,4.5-gap/2);
+    $('#kv-raw circle').style.clipPath=inset?'inset(-2px -2px '+inset+'px) fill-box':'none';
+    $('#kv-kept circle').style.clipPath=inset?'inset('+inset+'px -2px -2px) fill-box':'none';
+    const lower=Math.min(bottom-13,y(kept));
+    point('#kv-raw',raw,dx,Math.min(y(raw),lower-29),tr('原始 ','Raw ')+format(raw));
+    point('#kv-kept',kept,dx,lower,tr('保留 ','Kept ')+format(kept));
+    slotMap(t);
+  }
+  function inspectTurn(e){
+    if(!plotWidth)return;
+    const bounds=chart.getBoundingClientRect();
+    const local=(e.clientX-bounds.left)*plotWidth/bounds.width;
+    const turn=1+Math.round((count-1)*Math.min(1,Math.max(0,(local-left)/(right-left))));
+    if(turn!==Number(slider.value)){slider.value=turn;updateBudget()}
+  }
+  chart.onpointerdown=e=>{
+    if(e.isPrimary&&e.button===0){chart.setPointerCapture(e.pointerId);inspectTurn(e)}
+  };
+  chart.onpointermove=e=>{if(e.isPrimary)inspectTurn(e)};
+  slider.oninput=updateBudget;
+  bind('#policies',i=>{
+    policy=i;
+    $('#pi-kv-note').textContent=tr('模拟基线为 2,100 + 每轮 2,650 个词元。','Modelled input · 2,100 tokens plus 2,650 per turn. ')+(i?
+      tr('保留首帧和最近三轮，每个更早的回合折叠为 42 个词元。','Keep the first frame and three recent turns. Fold each older turn into 42 tokens.'):
+      tr('Ora 保留指令和当前轮，另为对话预留 240 个词元。GDN 递归状态的大小不随轮次增长。','Ora keeps the prompt and current turn, plus 240 tokens for dialogue. The GDN state uses constant space.'));
+    drawBudget();
+  });
+  new ResizeObserver(drawBudget).observe(chart);
 
   // Only show a comparison where both arms of the experiment were measured.
   function charts() {

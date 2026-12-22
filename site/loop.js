@@ -31,10 +31,14 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       routes=[...networks[mode].querySelectorAll('[data-at]')]
         .filter(path=>!path.closest(fold?'#ora-state':'#qwen-state'))
         .map(path=>{
-          const token=document.createElementNS(flow.namespaceURI,'rect');
-          token.setAttribute('width',8);token.setAttribute('height',8);token.setAttribute('rx',2);
-          token.setAttribute('fill',path.classList.contains('rollback')?'#d9583e':
-            path.matches('.side,.route')?'#98c080':path.dataset.at==='23'?'#e6947a':'#a3c1e0');
+          const token=document.createElementNS(flow.namespaceURI,'g');
+          token.setAttribute('class',path.classList.contains('rollback')?'cut-pulse':
+            path.matches('.side,.route')?'memory-pulse':'input-pulse');
+          for(const radius of [7,4.5,3]){
+            const dot=document.createElementNS(flow.namespaceURI,'circle');
+            dot.setAttribute('r',radius);
+            token.append(dot);
+          }
           packetLayer.append(token);
           return {path,token,length:path.getTotalLength(),
             delay:Number(path.dataset.delay||0),once:path.hasAttribute('data-once')};
@@ -74,20 +78,21 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     // All geometry is a function of video time, so rewind restores the queue.
     if(mode===0){
       const removal=motion.matches?Number(phase>0):gate;
-      cut.style.strokeDashoffset=51*(1-clamp(removal*8));
+      cut.style.strokeDashoffset=46*(1-clamp(removal*8));
       queue.forEach((block,i)=>block.classList.toggle('cancelled',removal>(2-i)*.25));
     }
     const elapsed=time-clip.marks[phase];
     for(const {active,path,token,length,delay,once} of routes){
       if(!active)continue;
-      const travel=phase===1?gate:once?elapsed:elapsed%1;
+      const travel=phase===1?gate:once?elapsed:(elapsed/Math.max(.85,length/165))%1;
       const p=motion.matches ? .5:(travel-delay)/(1-delay);
       token.style.display=p<0||p>1?'none':'';
       if(p<0||p>1)continue;
-      const pos=path.getPointAtLength(length*p);
-      token.setAttribute('x',pos.x-4);token.setAttribute('y',pos.y-4);
+      const pos=path.getPointAtLength(4+(length-8)*p);
+      token.setAttribute('transform','translate('+pos.x+' '+pos.y+')');
+      token.style.opacity=Math.min(1,p*8,(1-p)*8);
     }
-    $('#state-dot').setAttribute('cx',204+180*progress);
+    $('#state-dot').setAttribute('cx',162+245*progress);
   }
   function slot(parent){
     const b=document.createElement('button');

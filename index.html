@@ -6,26 +6,26 @@
   <meta name="theme-color" content="#f9f8f5">
   <meta name="description" content="Interact-Harness studies how robots use operator feedback during manipulation.">
   <title>Interact-Harness · Act for You</title>
-  <link rel="icon" type="image/svg+xml" href="./site/art/mark.svg?v=20261222d">
-  <link rel="stylesheet" href="./site/layout.css?v=20261222d">
-  <link rel="stylesheet" href="./site/research.css?v=20261222d">
-  <link rel="stylesheet" href="./site/pi-theme.css?v=20261222d">
-  <link rel="stylesheet" href="./site/motion.css?v=20261222d">
-  <link rel="stylesheet" href="./site/figures.css?v=20261222d">
-  <script src="./site/appearance.js?v=20261222d"></script>
+  <link rel="icon" type="image/svg+xml" href="./site/art/mark.svg?v=20261222f">
+  <link rel="stylesheet" href="./site/layout.css?v=20261222f">
+  <link rel="stylesheet" href="./site/research.css?v=20261222f">
+  <link rel="stylesheet" href="./site/pi-theme.css?v=20261222f">
+  <link rel="stylesheet" href="./site/motion.css?v=20261222f">
+  <link rel="stylesheet" href="./site/figures.css?v=20261222f">
+  <script src="./site/appearance.js?v=20261222f"></script>
   <script src="./site/vendor/three.min.js" defer></script>
-  <script src="./site/pairs.js?v=20261222d" defer></script>
-  <script src="./site/results.js?v=20261222d" defer></script>
-  <script src="./site/art/living-room-3d.js?v=20261222d" defer></script>
-  <script src="./site/cleaning.js?v=20261222d" defer></script>
-  <script src="./site/instruments.js?v=20261222d" defer></script>
-  <script src="./site/twin.js?v=20261222d" defer></script>
-  <script src="./site/loop.js?v=20261222d" defer></script>
-  <script src="./site/interrupt.js?v=20261222d" defer></script>
-  <script src="./site/study.js?v=20261222d" defer></script>
-  <script src="./site/bench.js?v=20261222d" defer></script>
-  <script src="./site/pi-modules.js?v=20261222d" defer></script>
-  <script src="./site/main.js?v=20261222d" defer></script>
+  <script src="./site/pairs.js?v=20261222f" defer></script>
+  <script src="./site/results.js?v=20261222f" defer></script>
+  <script src="./site/art/living-room-3d.js?v=20261222f" defer></script>
+  <script src="./site/cleaning.js?v=20261222f" defer></script>
+  <script src="./site/instruments.js?v=20261222f" defer></script>
+  <script src="./site/twin.js?v=20261222f" defer></script>
+  <script src="./site/loop.js?v=20261222f" defer></script>
+  <script src="./site/interrupt.js?v=20261222f" defer></script>
+  <script src="./site/study.js?v=20261222f" defer></script>
+  <script src="./site/bench.js?v=20261222f" defer></script>
+  <script src="./site/pi-modules.js?v=20261222f" defer></script>
+  <script src="./site/main.js?v=20261222f" defer></script>
 </head>
 <body id="top">
   <a href="#scene" class="skip" data-en="Skip to 3D room">跳到三维客厅</a>
@@ -180,129 +180,146 @@
           <div class="flow-stage">
             <svg viewBox="0 0 550 275" id="flow" role="img" aria-label="交互门控与策略数据流">
               <defs>
-                <marker id="flow-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1 7 4 1 7" fill="none" stroke="#423f35"/></marker>
-                <marker id="flow-back" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1 7 4 1 7" fill="none" stroke="#ae412b"/></marker>
-                <marker id="flow-side" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1 7 4 1 7" fill="none" stroke="#477040"/></marker>
-                <pattern id="cancel-hatch" width="7" height="7" patternUnits="userSpaceOnUse">
-                  <rect width="7" height="7" fill="#fbe6db"/><path d="M0 7 7 0" stroke="#ce8069"/>
+                <marker id="flow-end" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M3 1.8 8 5 3 8.2"/></marker>
+                <marker id="flow-back" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M3 1.8 8 5 3 8.2"/></marker>
+                <marker id="flow-side" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M3 1.8 8 5 3 8.2"/></marker>
+                <pattern id="cancel-hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <rect width="6" height="6"/><path d="M0 6 6 0"/>
                 </pattern>
+                <g id="view-icon" class="detail">
+                  <rect x="-7" y="-5" width="14" height="10" rx="2"/><circle r="2.5"/>
+                </g>
+                <g id="lock-icon" class="detail">
+                  <rect x="-5" y="-1" width="10" height="8" rx="2"/><path d="M-3-1V-4a3 3 0 0 1 6 0v3M0 2v2"/>
+                </g>
               </defs>
 
               <g id="steer-flow" class="topology">
                 <g class="wires">
-                  <path d="M136 27H180" data-at="0" class="queue-link"/>
-                  <path d="M339 46V69H70V47" data-at="1" class="rollback"/>
-                  <path d="M72 133V184" data-at="0123"/>
-                  <path d="M260 133V184" data-at="12" class="route"/>
-                  <path d="M355 112H382" data-at="1"/>
-                  <path d="M294 206H323" data-at="23"/>
-                  <path d="M406 206H432" data-at="23"/>
+                  <path d="M122 28H167" data-at="0" class="queue-link"/>
+                  <path d="M313 44V56Q313 66 303 66H75Q65 66 65 56V47" data-at="1" class="rollback"/>
+                  <path d="M65 130V181" data-at="0123"/>
+                  <path d="M248 130V181" data-at="12" class="route"/>
+                  <path d="M334 112H387" data-at="1"/>
+                  <path d="M278 205H323" data-at="23"/>
+                  <path d="M404 205H445" data-at="23"/>
                 </g>
-                <rect class="box kept" x="6" y="8" width="130" height="38"/>
-                <text x="71" y="32" data-en="Keep · 81">保留 · 81</text>
+                <rect class="box kept" x="8" y="12" width="114" height="32" rx="7"/>
+                <circle class="status" cx="24" cy="28" r="3"/>
+                <text x="70" y="32" data-en="Keep · 81">保留 · 81</text>
                 <g class="queued">
-                  <rect class="box" x="181" y="8" width="55" height="38"/>
-                  <rect class="box" x="243" y="8" width="55" height="38"/>
-                  <rect class="box" x="305" y="8" width="55" height="38"/>
-                  <text x="208" y="32">82</text><text x="270" y="32">83</text><text x="332" y="32">84</text>
+                  <rect class="box" x="170" y="12" width="46" height="32" rx="7"/>
+                  <rect class="box" x="229" y="12" width="46" height="32" rx="7"/>
+                  <rect class="box" x="288" y="12" width="46" height="32" rx="7"/>
+                  <text x="193" y="32">82</text><text x="252" y="32">83</text><text x="311" y="32">84</text>
                 </g>
-                <text id="queue-status" x="454" y="32" class="strong"></text>
+                <text id="queue-status" x="466" y="32"></text>
                 <g class="rollback">
-                  <text x="445" y="74" data-en="Roll back branch">回滚错误分支</text>
-                  <path id="cut-line" d="M158 2V53"/>
-                  <path class="cut-x" d="M150 19 166 35M166 19 150 35"/>
+                  <text class="path-label" x="466" y="69" data-en="Roll back branch">回滚错误分支</text>
+                  <path id="cut-line" d="M146 5V51"/>
+                  <path class="cut-x" d="M141 23 151 33M151 23 141 33"/>
                 </g>
-                <rect class="box camera-node" x="6" y="91" width="130" height="42"/>
-                <text x="71" y="117" data-en="Live view">当前画面</text>
-                <rect class="box point-node" x="161" y="91" width="194" height="42"/>
-                <text x="258" y="117" class="strong" data-en="Click + frame ID">点选坐标 + 帧号</text>
-                <rect class="box" id="scope-seal" x="383" y="96" width="161" height="32" rx="16"/>
-                <text x="463" y="117" id="scope-name"></text>
-                <text class="path-label" x="325" y="164" data-en="New target">新目标</text>
-                <rect class="box frozen" x="6" y="185" width="288" height="43"/>
-                <text class="model" x="150" y="212" data-en="Frozen · Ora 9B">冻结基座 · Ora 9B</text>
-                <rect class="box" x="324" y="185" width="82" height="43"/>
-                <text x="365" y="212">FSQ</text>
-                <rect class="box output" x="433" y="185" width="111" height="43"/>
-                <text x="488" y="212" id="steer-target"></text>
+                <rect class="box camera-node" x="8" y="94" width="114" height="36" rx="8"/>
+                <use href="#view-icon" x="28" y="112"/>
+                <text x="75" y="116" data-en="Live view">当前画面</text>
+                <rect class="box point-node" x="162" y="94" width="172" height="36" rx="8"/>
+                <circle class="status" cx="180" cy="112" r="3.5"/>
+                <text x="254" y="116" data-en="Click + frame ID">点选坐标 + 帧号</text>
+                <rect class="box" id="scope-seal" x="390" y="98" width="152" height="28" rx="14"/>
+                <text x="466" y="116" id="scope-name"></text>
+                <text class="path-label" x="295" y="159" data-en="New target">新目标</text>
+                <rect class="box frozen" x="8" y="184" width="270" height="42" rx="8"/>
+                <use href="#lock-icon" x="27" y="205"/>
+                <text class="model" x="143" y="210" data-en="Frozen · Ora 9B">冻结基座 · Ora 9B</text>
+                <rect class="box" x="326" y="188" width="78" height="34" rx="7"/>
+                <text x="365" y="209">FSQ</text>
+                <rect class="box output" x="448" y="188" width="94" height="34" rx="7"/>
+                <text x="495" y="209" id="steer-target"></text>
               </g>
 
               <g id="probe-flow" class="topology" style="display:none">
-                <rect class="side-enclosure" x="222" y="4" width="322" height="173" rx="10"/>
+                <rect class="side-enclosure" x="212" y="4" width="330" height="179" rx="13"/>
                 <g class="wires">
-                  <path d="M100 46V76" data-at="01"/>
-                  <path d="M100 119V188" data-at="023"/>
-                  <path d="M194 98H210V34H241" class="side" data-at="1"/>
-                  <path d="M312 54V90" class="side" data-at="1" data-delay=".45"/>
-                  <path d="M470 54V90" class="side" data-at="2" data-once=""/>
-                  <path d="M312 144V162H100" class="route" data-at="2" data-once=""/>
-                  <path d="M194 210H334" data-at="23"/>
+                  <path d="M86 48V79" data-at="01"/>
+                  <path d="M86 118V191" data-at="023"/>
+                  <path d="M164 100H177Q188 100 188 89V49Q188 38 199 38H229" class="side" data-at="1"/>
+                  <path d="M300 56V93" class="side" data-at="1" data-delay=".45"/>
+                  <path d="M456 56V93" class="side" data-at="2" data-once=""/>
+                  <path d="M300 144V155Q300 166 289 166H91" class="route" data-at="2" data-once=""/>
+                  <path d="M164 213H313" data-at="23"/>
                 </g>
-                <rect class="box camera-node" x="6" y="6" width="188" height="40"/>
-                <text x="100" y="31" data-en="View + request">画面 + 指令</text>
-                <rect class="box" x="6" y="77" width="188" height="42"/>
-                <text class="strong" x="100" y="103" data-en="Unclear or stuck?">歧义 / 卡壳门控</text>
-                <circle cx="100" cy="162" r="4" fill="#477040"/>
-                <text x="158" y="153" class="path-label" data-en="Answer only">仅回答</text>
-                <rect class="box kept" x="242" y="14" width="282" height="40"/>
-                <text x="334" y="39" class="strong" data-en="Isolated Tape()">独立旁路 Tape()</text>
-                <text x="266" y="77" data-en="Unsure">不确定</text>
-                <text x="432" y="77" data-en="Clear">已明确</text>
-                <rect class="box question" x="233" y="91" width="158" height="53"/>
-                <text x="312" y="111" class="strong" data-en="Ask which bowl">向人提问</text>
-                <text x="273" y="134" id="ask-left" data-en="1 Left">1 左碗</text>
-                <text x="351" y="134" id="ask-right" data-en="2 Right">2 右碗</text>
-                <rect class="box discard" x="405" y="91" width="129" height="53"/>
-                <text x="469" y="112" data-en="Discard">直接丢弃</text>
-                <text x="469" y="133" data-en="Main KV +0">主缓存 +0</text>
-                <rect class="box frozen" x="6" y="189" width="188" height="42"/>
-                <text class="model" x="100" y="216" data-en="Frozen · Ora 9B">冻结 · Ora 9B</text>
-                <text x="264" y="201" class="path-label" data-en="Decode">解码</text>
-                <rect class="box output" x="335" y="189" width="209" height="42"/>
-                <text x="439" y="216" id="probe-target"></text>
+                <rect class="box camera-node" x="8" y="12" width="156" height="36" rx="8"/>
+                <use href="#view-icon" x="28" y="30"/>
+                <text x="96" y="34" data-en="View + request">画面 + 指令</text>
+                <rect class="box" x="8" y="82" width="156" height="36" rx="8"/>
+                <text x="86" y="104" data-en="Unclear or stuck?">歧义 / 受阻判断</text>
+                <circle class="status" cx="86" cy="166" r="3.5"/>
+                <text x="147" y="155" class="path-label" data-en="Answer only">仅回传回答</text>
+                <rect class="box kept" x="232" y="20" width="290" height="36" rx="8"/>
+                <text x="324" y="42" data-en="Isolated Tape()">独立旁路 Tape()</text>
+                <text class="path-label" x="262" y="79" data-en="Unsure">不确定</text>
+                <text class="path-label" x="421" y="79" data-en="Clear">已明确</text>
+                <rect class="box question" x="232" y="96" width="136" height="48" rx="8"/>
+                <text x="300" y="115" data-en="Ask which bowl">向人提问</text>
+                <text x="268" y="134" id="ask-left" data-en="1 Left">1 左碗</text>
+                <text x="332" y="134" id="ask-right" data-en="2 Right">2 右碗</text>
+                <rect class="box discard" x="390" y="96" width="132" height="48" rx="8"/>
+                <text x="456" y="115" data-en="Discard probe">丢弃探测记录</text>
+                <text x="456" y="134" class="path-label" data-en="Main KV +0">主缓存 +0</text>
+                <rect class="box frozen" x="8" y="194" width="156" height="38" rx="8"/>
+                <use href="#lock-icon" x="24" y="213"/>
+                <text class="model" x="96" y="218" data-en="Frozen · Ora 9B">冻结 · Ora 9B</text>
+                <text x="239" y="204" class="path-label" data-en="Decode">解码</text>
+                <rect class="box output" x="316" y="196" width="226" height="34" rx="8"/>
+                <text x="429" y="217" id="probe-target"></text>
               </g>
 
               <g id="transfer-flow" class="topology" style="display:none">
-                <rect class="store-shell" x="181" y="2" width="220" height="114" rx="9"/>
+                <rect class="store-shell" x="157" y="4" width="192" height="111" rx="12"/>
                 <g class="wires">
-                  <path d="M130 31H192" class="side" data-at="0"/>
-                  <path d="M130 88H192" class="side" data-at="0"/>
-                  <path d="M283 49V65H388V128H319V141" class="route" data-at="12"/>
-                  <path d="M372 88H388" class="route" data-at="1"/>
-                  <path d="M284 177V198" class="route" data-at="12" data-delay=".65"/>
-                  <path d="M481 49V198" data-at="0123"/>
+                  <path d="M98 34H166" class="side" data-at="0"/>
+                  <path d="M98 85H166" class="side" data-at="0"/>
+                  <path d="M337 34H368Q380 34 380 46V117Q380 133 364 133H267Q253 133 253 147" class="route" data-at="12"/>
+                  <path d="M337 85H375" class="route" data-at="1"/>
+                  <path d="M253 182V201" class="route" data-at="12" data-delay=".65"/>
+                  <path d="M480 77V201" data-at="0123"/>
                 </g>
-                <text x="62" y="36" data-en="Earlier view">本局早期画面</text>
-                <text x="62" y="93" data-en="Last episode">上一局指令</text>
-                <text x="159" y="21" class="path-label" data-en="Write">写入</text>
-                <text x="159" y="78" class="path-label" data-en="Write">写入</text>
-                <rect class="box kept" x="193" y="13" width="179" height="36"/>
-                <text x="282" y="36" id="episode-store"></text>
-                <rect class="box rule" x="193" y="70" width="179" height="36"/>
-                <text x="282" y="93" data-en="Saved preference">跨局偏好卡</text>
-                <rect class="box camera-node" x="419" y="13" width="125" height="36"/>
-                <text x="481" y="36" data-en="Live view">当前画面</text>
-                <text x="429" y="133" class="path-label" data-en="Recall">检索</text>
-                <rect class="box recalled" x="193" y="142" width="179" height="35"/>
-                <text x="282" y="165" class="strong" id="recall-op"></text>
+                <circle cx="380" cy="85" r="3.25" class="status"/>
+                <text x="50" y="38" data-en="Earlier view">本局早期画面</text>
+                <text x="50" y="89" data-en="Last episode">上一局指令</text>
+                <text x="126" y="24" class="path-label" data-en="Write">写入</text>
+                <text x="126" y="75" class="path-label" data-en="Write">写入</text>
+                <rect class="box kept" x="169" y="16" width="168" height="36" rx="7"/>
+                <circle cx="185" cy="34" r="3" class="status"/>
+                <text x="259" y="38" id="episode-store"></text>
+                <rect class="box rule" x="169" y="67" width="168" height="36" rx="7"/>
+                <circle cx="185" cy="85" r="3" class="status"/>
+                <text x="259" y="89" data-en="Saved preference">跨局偏好卡</text>
+                <rect class="box camera-node" x="418" y="41" width="124" height="36" rx="8"/>
+                <use href="#view-icon" x="438" y="59"/>
+                <text x="489" y="63" data-en="Live view">当前画面</text>
+                <text x="417" y="136" class="path-label" data-en="Recall">检索</text>
+                <rect class="box recalled" x="169" y="150" width="168" height="32" rx="7"/>
+                <text x="253" y="170" id="recall-op"></text>
                 <g id="ora-state">
-                  <path class="wires route" d="M193 226H8V154H176V208H192" data-at="23"/>
-                  <text x="95" y="194" data-en="Recurrent state">递归状态</text>
+                  <path class="wires route" d="M169 230H23Q8 230 8 215V166Q8 151 23 151H126Q141 151 141 166V204Q141 216 153 216H166" data-at="23"/>
+                  <text class="path-label" x="74" y="194" data-en="Recurrent state">递归状态</text>
                 </g>
                 <g id="qwen-state" style="display:none">
-                  <text x="90" y="121" data-en="Past turns">历史对话</text>
-                  <path class="wires route" d="M90 127V146" data-at="12"/>
-                  <path class="wires route" d="M90 180V218H192" data-at="12"/>
-                  <path class="fold-shape" d="M12 147H168L134 180H46Z"/>
-                  <text x="90" y="168" data-en="Fold window">窗口折叠</text>
+                  <text class="path-label" x="74" y="134" data-en="Past turns">历史对话</text>
+                  <path class="wires route" d="M74 141V156" data-at="12"/>
+                  <path class="wires route" d="M74 192V206Q74 221 89 221H166" data-at="12"/>
+                  <path class="fold-shape" d="M17 159H131Q143 159 135 168L115 188Q111 192 105 192H43Q37 192 33 188L13 168Q5 159 17 159Z"/>
+                  <text x="74" y="179" data-en="Fold window">窗口折叠</text>
                 </g>
-                <rect class="box frozen" x="193" y="199" width="351" height="38"/>
-                <text class="model" id="transfer-model" x="368" y="224"></text>
+                <rect class="box frozen" x="169" y="204" width="373" height="36" rx="8"/>
+                <use href="#lock-icon" x="189" y="222"/>
+                <text class="model" id="transfer-model" x="356" y="227"></text>
               </g>
-              <text id="cache-name" x="6" y="264" text-anchor="start"></text>
-              <path d="M204 259H384" stroke="#769960" stroke-width="4"/>
-              <circle id="state-dot" r="5" cy="259" fill="#edf9d9" stroke="#35482b"/>
-              <text id="state-name" x="544" y="264" text-anchor="end"></text>
+              <text id="cache-name" x="8" y="265" text-anchor="start"></text>
+              <path class="state-track" d="M162 261H407"/>
+              <circle id="state-dot" r="3.75" cy="261"/>
+              <text id="state-name" x="542" y="265" text-anchor="end"></text>
               <g id="packets"></g>
             </svg>
             <div id="probe-lane" hidden><div id="probe-tokens"></div></div>
@@ -372,12 +389,44 @@
         <div><b data-en="Check the outcome">用观测核验结果</b><p data-en="Use the wrist view and gripper state to verify a grasp. Repeated failure can trigger a new approach or a question.">根据腕部画面和夹爪状态检查抓取。连续失败时再尝试其他策略或提问。</p></div>
       </aside>
     </div>
-    <article id="budget" class="paper">
-      <h4 data-en="KV cache budget simulator">KV 缓存预算模拟</h4>
-      <div class="tabs" id="policies"><button aria-pressed="true" data-en="Ora 9B · Attention eviction">Ora 9B · 注意力缓存回收</button><button aria-pressed="false" data-en="Qwen 27B · Window folding">Qwen 27B · 历史窗口折叠</button></div>
-      <div class="controls"><label for="pi-kv-slider" id="pi-kv-turn"></label><input id="pi-kv-slider" type="range" min="1" max="30" value="8"></div>
-      <div id="pi-kv-blocks"></div><div id="kv-ratio" role="meter" aria-label="保留比例" data-en-label="Retained context" aria-valuemin="0" aria-valuemax="100"><i></i></div><p id="pi-kv-note"></p>
-      <small data-en="Estimates assume a fixed cost per turn. Actual usage varies with the input.">按固定的每轮开销估算，实际占用随输入变化。</small>
+    <article id="budget" class="figure">
+      <header class="fig-head">
+        <h4 data-en="KV cache budget simulator">KV 缓存预算模拟</h4>
+        <output id="kv-readout" for="pi-kv-slider"><span id="pi-kv-turn"></span><b id="kv-saving"></b></output>
+      </header>
+      <div class="kv-toolbar">
+        <div id="policies" role="group" aria-label="缓存策略" data-en-label="Cache policy">
+          <button aria-pressed="true"><b>Ora 9B</b><span data-en="Attention eviction">注意力缓存回收</span></button>
+          <button aria-pressed="false"><b>Qwen 27B</b><span data-en="Window folding">历史窗口折叠</span></button>
+        </div>
+        <div class="kv-key"><span class="raw-key" data-en="Raw">未压缩</span><span class="kept-key" data-en="Retained">保留</span></div>
+      </div>
+      <svg id="kv-chart" role="img" aria-labelledby="kv-title kv-desc">
+        <title id="kv-title" data-en="Estimated context over 30 turns">30 轮上下文预算估算</title>
+        <desc id="kv-desc"></desc>
+        <defs>
+          <pattern id="kv-saved" width="7" height="7" patternUnits="userSpaceOnUse">
+            <path d="M0 7L7 0" stroke="var(--rust)" stroke-opacity=".23" stroke-width=".8"/>
+          </pattern>
+          <linearGradient id="kv-wash" x2="0" y2="1">
+            <stop stop-color="var(--rust)" stop-opacity=".13"/>
+            <stop offset="1" stop-color="var(--rust)" stop-opacity=".025"/>
+          </linearGradient>
+        </defs>
+        <g id="kv-plot"></g>
+        <g id="kv-cursor">
+          <line id="kv-hair"/>
+          <g id="kv-raw" class="kv-point"><circle r="4.5"/><g><rect rx="6" height="23"/><text y="16"></text></g></g>
+          <g id="kv-kept" class="kv-point"><circle r="4.5"/><g><rect rx="6" height="23"/><text y="16"></text></g></g>
+        </g>
+      </svg>
+      <input id="pi-kv-slider" aria-label="轮次" data-en-label="Turn" type="range" min="1" max="30" value="30">
+      <div class="kv-map">
+        <div class="kv-caption"><b data-en="Context slots">缓存布局</b><span id="kv-count"></span></div>
+        <div id="kv-slots"></div>
+        <div id="kv-legend"></div>
+      </div>
+      <small id="pi-kv-note"></small>
     </article></section>
     <section id="benchmarks" class="chapter">
     <div class="intro"><span class="number">04</span><div><h2 data-en="Matched evaluations">同种子配对评测</h2>

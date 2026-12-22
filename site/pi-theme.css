@@ -61,3 +61,59 @@
   .explorer { padding:8px }
   .bench-selector { gap:1px }
 }
+
+/* Context budget • plot and slot colors share the mechanism plate palette. */
+#budget { --raw-ink:color-mix(in srgb,var(--rust) 73%,var(--wire)) }
+#budget :is(.kv-toolbar,.kv-caption,#kv-readout,.kv-key,#kv-legend) { display:flex; align-items:center; flex-wrap:wrap; gap:10px 18px }
+#budget :is(.kv-toolbar,.kv-caption) { justify-content:space-between }
+#budget #kv-readout { background:var(--node); border:1px solid var(--border); border-radius:30px; padding:6px 12px; gap:10px; font-size:12px }
+#kv-readout b { color:var(--leaf); border-left:1px solid var(--grid); padding-left:10px }
+.kv-toolbar { margin:16px 0 }
+#policies { display:grid; grid-template-columns:1fr 1fr; padding:3px; gap:3px; border-radius:10px; border:1px solid var(--border); background:var(--linen) }
+#policies button { border:1px solid transparent; background:none; border-radius:7px; font:12px/1.45 var(--font-sans); color:var(--muted); padding:7px 12px }
+#policies button:hover { color:var(--ink) }
+#policies button[aria-pressed=true] { background:var(--node); color:var(--ink); border-color:var(--grid); box-shadow:0 1px 3px #28231512 }
+#policies button[aria-pressed=true] b::before { background:var(--ochre) }
+#policies b::before { content:""; display:inline-block; width:7px; height:7px; margin:0 7px 1px 0; border-radius:50%; background:var(--grid) }
+#policies b { margin-right:7px }
+.kv-key,#kv-legend { font:11px/1.4 var(--font-mono); color:var(--muted) }
+.kv-key span,#kv-legend span { display:inline-flex; align-items:center; gap:7px }
+.kv-key span::before { content:""; width:22px; border-top:2px solid var(--leaf) }
+.kv-key .raw-key::before { border-top:2px dashed var(--raw-ink) }
+#kv-chart { display:block; width:100%; height:auto; margin:0; cursor:crosshair; touch-action:pan-y; user-select:none; font:11px var(--font-mono); fill:var(--muted) }
+#kv-chart .kv-grid { stroke:var(--grid); stroke-width:.8 }
+#kv-chart .reference { stroke:var(--wire); stroke-dasharray:3 5; opacity:.6 }
+#kv-chart polyline { fill:none; stroke-width:2.3; stroke-linejoin:round; stroke-linecap:round; stroke:var(--leaf) }
+#kv-chart .kv-raw-line { stroke:var(--raw-ink); stroke-width:1.7; stroke-dasharray:6 5 }
+#kv-hair { stroke:var(--ink); stroke-width:1; opacity:.8 }
+#kv-raw { color:var(--raw-ink) }
+#kv-kept { color:var(--leaf) }
+.kv-point circle { stroke:var(--node); stroke-width:2; fill:currentColor }
+.kv-point rect { fill:var(--node); stroke:currentColor; stroke-opacity:.65; filter:drop-shadow(0 1px 2px #20180510) }
+.kv-point text { font-weight:600; fill:currentColor; text-anchor:middle }
+#pi-kv-slider { display:block; width:100%; margin:6px 0 16px; appearance:none; height:22px; cursor:ew-resize; background:none }
+#pi-kv-slider::-webkit-slider-runnable-track { background:linear-gradient(90deg,var(--leaf) var(--turn),var(--grid) var(--turn)); height:3px; border-radius:3px }
+#pi-kv-slider::-webkit-slider-thumb { appearance:none; width:14px; height:14px; margin-top:-5.5px; background:var(--honey); border:1px solid #856a24; box-shadow:0 0 0 3px var(--paper); border-radius:50% }
+#pi-kv-slider::-moz-range-track { height:3px; background:var(--grid) }
+#pi-kv-slider::-moz-range-progress { height:3px; background:var(--leaf) }
+#pi-kv-slider::-moz-range-thumb { width:12px; height:12px; background:var(--honey); border:1px solid #856a24; border-radius:50% }
+.kv-map { border-top:1px solid var(--border); padding-top:14px }
+.kv-caption { font:13px var(--font-sans) }
+#kv-count { color:var(--leaf); font:12px var(--font-mono) }
+#kv-slots { display:grid; grid-template-columns:repeat(32,minmax(0,1fr)); gap:clamp(2px,.35vw,6px); margin:13px 0 10px }
+.kv-map i { display:block; height:18px; border:1px solid var(--line); border-radius:3px }
+#kv-legend i { height:10px; width:13px; border-radius:2px }
+.kv-map .pin { background:var(--honey) }
+.kv-map .base { background:var(--camera); border-color:var(--blue-ink) }
+.kv-map .past { background:repeating-linear-gradient(-45deg,var(--linen) 0 3px,var(--grid) 3px 4px); border-color:var(--grid) }
+.kv-map .recent { background:var(--leaf-bg); border-color:var(--leaf) }
+.kv-map .live { background:var(--leaf); border-color:var(--leaf) }
+.kv-map .empty { border:1px dashed var(--grid) }
+#budget #pi-kv-note { color:var(--muted); margin-top:13px; font:12px/1.6 var(--font-sans) }
+@media(max-width:700px) {
+  #policies { width:100% }
+  #policies b { display:block; margin:0 }
+  #policies button { padding:6px 3px }
+  #budget #kv-legend { gap:8px 12px }
+  .kv-map i { height:16px; border-radius:2px }
+}
