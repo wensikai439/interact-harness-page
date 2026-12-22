@@ -10,7 +10,9 @@ window.createStudy = function ({ $, tr, onLanguage }) {
       change(i);
     });
   }
-  createWalkthrough($);
+  if (typeof window.createWalkthrough === 'function') {
+    try { window.createWalkthrough($); } catch (err) { console.error(err); }
+  }
 
   const tip=$('#fig-tip');
   function tooltip(e,txt) {
