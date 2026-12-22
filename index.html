@@ -87,16 +87,17 @@
     <div class="results-strip">
       <a href="#benchmarks" data-panel="abc"><span id="headline-abc"></span><strong><b id="start-rate"></b>% → <b id="end-rate"></b>%</strong><small id="headline-gain"></small></a>
       <a href="#benchmarks" data-panel="robodojo"><span data-en="RoboDojo · 11 pairs · Qwen 27B">RoboDojo · 11 组 · Qwen 27B</span><strong>0/11 → <b>7</b>/11</strong><small data-en="Align 4/4 · Stack 3/3 · −38% time">排列 4/4 · 堆叠 3/3 · 用时 −38%</small></a>
-      <a href="#benchmarks" data-panel="behavior"><span>BEHAVIOR-1K · R1 Pro</span><strong>Q 0 → <b>0.25</b></strong><small data-en="31× habit recall · 39/40 anchor frames">开发集调用 31 次 · 留出集锚点 39/40</small></a>
+      <a href="#benchmarks" data-panel="behavior"><span>BEHAVIOR-1K · R1 Pro</span><strong>Q 0 → <b>0.25</b></strong><small data-en="Dev 0.25 · 310 1/6 · 4-task frozen 0/4 (−29% calls)">开发 0.25 · 310 1/6 · 4任务冻结 0/4（推理 −29%）</small></a>
       <a href="#interrupt"><span data-en="Mid-flight redirect">中途改向</span><strong><b>864</b> ms</strong><small data-en="Ora 9B · 1× demo · Frozen weights">Ora 9B · 原速演示 · 权重冻结</small></a>
     </div>
     <div class="intro"><span class="number">01</span><div><h2 data-en="Demo spotlight">仿真演示</h2>
-    <p data-en="The living room illustrates the interaction. These four unedited simulation runs show what the policies did.">客厅展示交互方式。下面四段未经剪辑的仿真录像记录了策略的实际表现。</p></div></div>
+    <p data-en="The living room illustrates the interaction. These five simulation runs show what the policies did.">客厅展示交互方式。下面五段仿真录像记录了策略的实际表现。</p></div></div>
     <div class="pi1-dotted-frame"><div class="paper">
       <div class="spotlight">
       <video id="pi-video" controls controlslist="nodownload" playsinline preload="none" poster="./qwen%20harness/docs/stack.jpg" src="./qwen%20harness/demo/Qwen-Stack.mp4"></video>
         <div id="films">
           <button aria-pressed="true"><img src="./qwen%20harness/docs/stack.jpg" alt="" loading="lazy"><span><small>Qwen 27B</small><b data-en="Stack in order">按顺序堆叠</b></span></button>
+          <button aria-pressed="false"><img src="./qwen%20harness/docs/r1-books.jpg" alt="" loading="lazy"><span><small>Qwen 27B · R1</small><b data-en="Box the books">图书装箱</b></span></button>
           <button aria-pressed="false"><img src="./omni%20harness/demo/Ora.jpg" alt="" loading="lazy"><span><small>Ora 9B</small><b data-en="Choose a bowl">确认碗的偏好</b></span></button>
           <button aria-pressed="false"><img src="./omni%20harness/demo/Ora.jpg" alt="" loading="lazy"><span><small>Ora 9B</small><b data-en="Redirect a grasp">中途改向</b></span></button>
           <button aria-pressed="false"><img src="./omni%20harness/demo/Demo4.jpg" alt="" loading="lazy"><span><small>Ora 9B</small><b data-en="Recall a drawer">找回抽屉</b></span></button>
@@ -255,7 +256,7 @@
     <div class="bench-selector" role="group" aria-label="选择基准明细" data-en-label="Choose benchmark detail">
     <button type="button" data-panel="abc" aria-pressed="true" aria-controls="abc">ABC <span class="tab-sub">100</span></button>
     <button type="button" data-panel="robodojo" aria-pressed="false" aria-controls="robodojo">RoboDojo <span class="tab-sub">11</span></button>
-    <button type="button" data-panel="behavior" aria-pressed="false" aria-controls="behavior">BEHAVIOR-1K <span class="tab-sub">3</span></button>
+    <button type="button" data-panel="behavior" aria-pressed="false" aria-controls="behavior">BEHAVIOR-1K <span class="tab-sub">4+3</span></button>
   </div>
 
   <article class="benchmark" id="abc" aria-label="ABC">
@@ -331,32 +332,36 @@
     <p class="run-name">FlashRobo-27B-NVFP4 × R1 Pro <span data-en="Mobile manipulation">轮式双臂移动操作</span></p>
     <div class="results-top">
       <div class="scoreline">
-        <div><span data-en="Baseline Q">基础模型 Q</span><strong>0</strong></div>
-        <div><span>+ Harness Q</span><strong>0.25</strong></div>
+        <div><span data-en="Dev / 303 / 310">开发 / 回归 / 对照</span><strong>0 → 0.25</strong></div>
+        <div><span data-en="Frozen 4-task">4 任务冻结复测</span><strong>0<small>/4</small></strong></div>
       </div>
-      <p data-en="Mean Q was 0.25 across the two development instances. In holdout 303, with task-specific rules removed, Q rose from 0 to 1/6 with 7 inputs. Duration fell from 589.8 s to 456.7 s.">两个开发实例的平均 Q 为 0.25。去掉任务专用规则后，留出实例 303 接受 7 次输入，Q 从 0 升至 1/6，用时从 589.8 秒降至 456.7 秒。</p>
+      <p data-en="On the 2026-12-22 frozen 4-task pairing (310/308/309/306, 1,800 steps), all 8 runs finished natively with Q = 0 on both arms (55 grasp attempts, 5 closes, 0 verified lifts). Action calls fell 29.3%, tokens fell 14.6%, and net time fell 12.8%. In a separate 310 experience-card pair, both arms placed one book (Q = 1/6 vs 1/6, 201.2 s vs 200.3 s net); dev 301/302 averaged 0.25 and regression 303 reached 1/6.">2026-12-22 冻结版四任务正式配对（310/308/309/306，1,800 步）8 局全部拿到原生终局，两组 Q 均为 0（55 段抓取仅 5 次合爪、0 次试提持稳）；+Harness 动作推理少 29.3%、token 少 14.6%、扣等待净用时少 12.8%。独立 310 经验对照两组均放进 1 本书（Q = 1/6 vs 1/6，净用时 201.2 → 200.3 秒）。历史开发 301/302 均值 0.25，回归 303 为 1/6。</p>
     </div>
     <div class="table-wrap">
       <table class="scores behavior-table">
         <thead>
           <tr>
-            <th scope="col" data-en="Instance">实例</th>
+            <th scope="col" data-en="Task / Cohort">任务与口径</th>
             <th scope="col" data-en="Baseline Q">基础模型 Q</th>
             <th scope="col">+ Harness Q</th>
-            <th scope="col" data-en="Inputs¹">输入¹</th>
+            <th scope="col" data-en="Calls / Inputs¹">推理与输入¹</th>
           </tr>
         </thead>
         <tbody>
-          <tr><th scope="row" data-en="301 · Coffee (dev)">301 · 咖啡角（开发）</th><td>0</td><td>2/6</td><td>20</td></tr>
-          <tr><th scope="row" data-en="302 · Coffee (dev)">302 · 咖啡角（开发）</th><td>0</td><td>1/6</td><td>19</td></tr>
-          <tr><th scope="row" data-en="303 · Coffee (holdout)">303 · 咖啡角（留出）</th><td>0</td><td>1/6</td><td>7</td></tr>
+          <tr><th scope="row" data-en="310 · Box books (frozen)">310 · 图书装箱（冻结）</th><td>0</td><td>0</td><td>60→18 · 9</td></tr>
+          <tr><th scope="row" data-en="308 · Shoes on rack (frozen)">308 · 鞋子上架（冻结）</th><td>0</td><td>0</td><td>137→120 · 8</td></tr>
+          <tr><th scope="row" data-en="309 · Tidy desk (frozen)">309 · 整理书桌（冻结）</th><td>0</td><td>0</td><td>50→26 · 10</td></tr>
+          <tr><th scope="row" data-en="306 · Pick trash (frozen)">306 · 捡拾垃圾（冻结）</th><td>0</td><td>0</td><td>43→41 · 4</td></tr>
+          <tr><th scope="row" data-en="310 · Card off / on (ablation)">310 · 经验卡关 / 开（对照）</th><td>1/6</td><td>1/6</td><td>6→6 · 8</td></tr>
+          <tr><th scope="row" data-en="301 / 302 · Coffee (dev mean)">301 / 302 · 咖啡角（开发均值）</th><td>0</td><td>0.25</td><td>31× recall · 19.5</td></tr>
+          <tr><th scope="row" data-en="303 · Coffee (regression)">303 · 咖啡角（回归）</th><td>0</td><td>1/6</td><td>23 · 7</td></tr>
         </tbody>
         <tfoot>
-          <tr><th scope="row" data-en="Dev 301/302 mean">301/302 均值</th><td>0</td><td>0.25</td><td>19.5</td></tr>
+          <tr><th scope="row" data-en="Frozen 4-task summary">4 任务冻结汇总</th><td>0/4</td><td>0/4</td><td>290→205 (−29.3%) · 7.75</td></tr>
         </tfoot>
       </table>
     </div>
-    <p class="meta-note" data-en="¹ Q measures native BEHAVIOR-1K subgoal progress. A separate test of when to ask in natural Chinese yielded 19/20 correct decisions and 9/9 precision.">¹ Q 为 BEHAVIOR-1K 原生子目标进度分。另测的 20 条中文指令中，系统有 19 次正确判断是否需要提问，提出的 9 个问题均有必要。</p>
+    <p class="meta-note" data-en="¹ Q is native BEHAVIOR-1K subgoal progress. Frozen 4-task runs used 4× RTX 5090 (fingerprint 0739dc281134, 131K tokens); net time fell 555.2 → 484.2 s (−12.8%, wall time +25.9% incl. wait). Natural Chinese probing test: 19/20 accuracy, 9/9 precision.">¹ Q 为 BEHAVIOR-1K 原生子目标进度分。4 任务冻结复测运行在 4× RTX 5090（指纹 0739dc281134，131K token），扣等待净用时 555.2 → 484.2 秒（−12.8%，含等待 +25.9%）。中文提问判断测试：准确率 19/20，精确率 9/9。</p>
   </article>
     </section>
     <div class="closing" lang="en">Interact with you. <em>Act for you.</em></div>

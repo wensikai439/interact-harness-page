@@ -11,17 +11,18 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
     onLanguage(()=>render(index,false));
   }
   const films=[
-    ['Qwen 27B × RoboDojo','Qwen-Stack','stack','操作者框出黄块并说明顺序，双臂随后用 17 步完成堆叠并复位。','The operator marks the yellow block and specifies the order. The arms stack the blocks and reset in 17 actions.'],
-    ['Ora 9B × ABC','Ora','Ora','指令没有说用哪个碗。Ora 询问后把红果放到左碗，并记住了这个选择。','The instruction leaves the bowl unspecified. Ora asks, puts the fruit in the left bowl and saves that choice.'],
-    ['Ora 9B × ABC','Point','Ora','夹爪还没松开，操作者点了粉碗。原速录像中，这次改向用时 864 ms。','Before the gripper opens above the purple bowl, the operator selects the pink bowl. This redirect took 864 ms at 1× speed.'],
-    ['Ora 9B × ABC','Demo4','Demo4','抽屉已经关上。操作者确认之前保存的局部图像后，机械臂直接回到土豆所在的抽屉。','The drawer is closed again. After the operator confirms the saved view, the arm returns to the drawer containing the potato.']
+    ['Qwen 27B × RoboDojo','./qwen%20harness/demo/Qwen-Stack.mp4','./qwen%20harness/docs/stack.jpg','操作者框出黄块并说明顺序，双臂随后用 17 步完成堆叠并复位。','The operator marks the yellow block and specifies the order. The arms stack the blocks and reset in 17 actions.'],
+    ['Qwen 27B × R1 Pro','./qwen%20harness/demo/R1-Books.mp4','./qwen%20harness/docs/r1-books.jpg','BEHAVIOR-1K 图书装箱（布局 9，经验对照局）：指认、抓书、持物绕行并放入白色收纳箱，终局原生 Q = 1/6 (0.167)。','BEHAVIOR-1K book boxing (layout 9, experience ablation): point, grasp, carry around obstacles, and place one book into the box (native Q = 1/6, 0.167).'],
+    ['Ora 9B × ABC','./omni%20harness/demo/Ora.mp4','./omni%20harness/demo/Ora.jpg','指令没有说用哪个碗。Ora 询问后把红果放到左碗，并记住了这个选择。','The instruction leaves the bowl unspecified. Ora asks, puts the fruit in the left bowl and saves that choice.'],
+    ['Ora 9B × ABC','./omni%20harness/demo/Point.mp4','./omni%20harness/demo/Ora.jpg','夹爪还没松开，操作者点了粉碗。原速录像中，这次改向用时 864 ms。','Before the gripper opens above the purple bowl, the operator selects the pink bowl. This redirect took 864 ms at 1× speed.'],
+    ['Ora 9B × ABC','./omni%20harness/demo/Demo4.mp4','./omni%20harness/demo/Demo4.jpg','抽屉已经关上。操作者确认之前保存的局部图像后，机械臂直接回到土豆所在的抽屉。','The drawer is closed again. After the operator confirms the saved view, the arm returns to the drawer containing the potato.']
   ];
   bind('#films',(i,reload)=>{
     const [title,src,poster,z,e]=films[i], v=$('#pi-video');
     if(reload) {
       v.pause();
-      v.poster=(i?'./omni%20harness/demo/':'./qwen%20harness/docs/')+poster+'.jpg';
-      v.src=(i?'./omni%20harness/demo/':'./qwen%20harness/demo/')+src+'.mp4';
+      v.poster=poster;
+      v.src=src;
       v.play().catch(()=>{ /* Keep native controls if playback is blocked. */ });
     }
     $('#film-name').textContent=title;
@@ -82,12 +83,12 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
       return [tr(z,['Drawer','Count','Rack','Sort','Clutter'][i]),tasks[i].baseRate,tasks[i].rate];
     });
     const dojo=[[tr('排列','Align'),0,100],[tr('堆叠','Stack'),0,100],[tr('拾取','Pick up'),0,0]];
-    const r1=[[tr('开发','Dev'),0,25],['303',0,100/6]];
+    const r1=[[tr('开发','Dev'),0,25],['303',0,100/6],[tr('310对照','310 Ab'),100/6,100/6],[tr('4任务','4-Task'),0,0]];
     return [
       [tr('交互后，成功率变了多少？','How much did success change?'),tr('ABC 新增 '+gains.length+' 局成功，退步 '+regressions+' 局。RoboDojo 有 7 局从失败变为成功。','ABC gained '+gains.length+' successes with '+regressions+' regressions. RoboDojo gained seven in 11 pairs.'),tr('整局成功率','Episode success'),[['ABC',baseRate,rate],['RoboDojo',0,700/11]]],
       [tr('哪些任务仍然失败？','Which tasks still failed?'),tr('排列 4/4，堆叠 3/3，拾取 0/4。单独的拾取复测不计入这 11 组。','Align 4/4, stack 3/3, pick up 0/4. The separate pickup retest is excluded.'),tr('RoboDojo · 成功率','RoboDojo · success'),dojo],
       [tr('有多少局需要干预？','How often did the operator intervene?'),tr('ABC 有 '+noInput+' 局没有外部输入。另测中文提问判断，准确率 19/20，精确率 9/9。',noInput+' ABC episodes had no input. On a separate Chinese test, 19/20 decisions were correct and all 9 questions were warranted.'),tr('无干预比例与提问判断','Autonomy and question selection'),[[tr('无干预','No input'),null,100*noInput/count,noInput+'/'+count],[tr('准确率','Accuracy'),null,95,'19/20'],[tr('精确率','Precision'),null,100,'9/9']]],
-      [tr('移动操作完成了多少子目标？','How far did the mobile robot get?'),tr('开发实例平均 Q 为 0.25。留出实例完成了六个子目标中的一个。','Mean development Q was 0.25. On the holdout the robot achieved one of six subgoals.'),tr('R1 Pro · 子目标进度','R1 Pro · subgoal progress'),r1],
+      [tr('移动操作完成了多少子目标？','How far did the mobile robot get?'),tr('开发 301/302 均值 0.25，回归 303 和 310 对照均达 1/6；但冻结版 4 任务正式复测两组均 0/4（推理 −29.3%）。','Dev 301/302 averaged 0.25 and 303/310 ablation reached 1/6, while the frozen 4-task formal run was 0/4 on both arms (−29.3% calls).'),tr('R1 Pro · 子目标进度','R1 Pro · subgoal progress'),r1],
       ['ABC · YAM',abc,'#a5bc8d'],['RoboDojo',dojo,'#F2CB46'],['R1 Pro · Q',r1,'#e39582']
     ];
   }
