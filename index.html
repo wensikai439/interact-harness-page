@@ -7,7 +7,7 @@
   <meta name="description" content="Interact-Harness studies how robots use operator feedback during manipulation.">
   <title>Interact-Harness · Act for You</title>
   <link rel="icon" type="image/svg+xml" href="./site/art/mark.svg?v=20261223c">
-  <link rel="stylesheet" href="./site/layout.css?v=20261223m">
+  <link rel="stylesheet" href="./site/layout.css?v=20261223n">
   <link rel="stylesheet" href="./site/research.css?v=20261223c">
   <link rel="stylesheet" href="./site/pi-theme.css?v=20261223c">
   <link rel="stylesheet" href="./site/motion.css?v=20261223c">
@@ -15,13 +15,13 @@
   <script src="./site/appearance.js?v=20261223h"></script>
   <script src="./site/pairs.js?v=20261223h" defer></script>
   <script src="./site/results.js?v=20261223h" defer></script>
-  <script src="./site/hero-cinema.js?v=20261223r3" defer></script>
-  <script src="./site/loop.js?v=20261223h" defer></script>
-  <script src="./site/innovations.js?v=20261223h" defer></script>
+  <script src="./site/hero-cinema.js?v=20261223n" defer></script>
+  <script src="./site/loop.js?v=20261223n" defer></script>
+  <script src="./site/innovations.js?v=20261223n" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
   <script src="./site/bench.js?v=20261223c" defer></script>
   <script src="./site/pi-modules.js?v=20261223c" defer></script>
-  <script src="./site/main.js?v=20261223i" defer></script>
+  <script src="./site/main.js?v=20261223n" defer></script>
 </head>
 <body id="top">
   <a href="#scene" class="skip" data-en="Skip to 3D room">跳到三维客厅</a>
@@ -47,13 +47,6 @@
         <svg class="brand-mark" width="28" height="28" aria-hidden="true"><use href="#brand-mark"/></svg>
         <span class="brand-name">Interact-Harness</span>
       </a>
-
-      <nav class="toc-nav">
-        <a href="#case" data-en="Demos">演示</a>
-        <a href="#interaction" data-en="Harness">机制</a>
-        <a href="#innovations" data-en="Innovations">创新</a>
-        <a href="#benchmarks" data-en="Results">实测</a>
-      </nav>
       <div class="top-tools">
         <button type="button" class="text-toggle" id="lang-btn" aria-label="切换为中文">中文</button>
         <button type="button" class="icon-toggle" id="theme" aria-label="切换明暗" title="切换明暗">
@@ -67,6 +60,14 @@
     </div>
   </header>
 
+  <nav class="toc-nav toc-rail" aria-label="页面目录" data-en-label="Page contents">
+    <a href="#top" data-en="Top">首屏</a>
+    <a href="#case" data-en="Rollouts">录像</a>
+    <a href="#interaction" data-en="Loop">流程</a>
+    <a href="#innovations" data-en="Method">方法</a>
+    <a href="#benchmarks" data-en="Results">评测</a>
+  </nav>
+
   <main>
     <section id="scene" class="hero-cinema">
       <div class="hero-stage" aria-label="阳光厨房三维交互轮播短片：展示教一次家中独有小机关，次日零输入自主成功" data-en-label="Sunlit kitchen 3D reel showing how teaching a home's quirks once turns Day 1 failure into Day 2 zero-input autonomy.">
@@ -75,7 +76,6 @@
       </div>
       <div class="headline">
         <h1 lang="en">Interact with you. <em>Act for you.</em></h1>
-        <p data-en="Show your home's quirks once—keep policy weights frozen, turn Day 1 failure into Day 2 zero-input autonomy.">家里独有的小机关教一次就行——不改冻结权重，把第 1 天失败僵局拉成次日零输入自主成功。</p>
       </div>
       <div class="camera">
         <button id="btn-motion" type="button" aria-label="暂停轮播" data-en-label="Pause reel"><svg class="ico"><use href="#pause"/></svg></button>
@@ -83,8 +83,8 @@
       </div>
       <div class="dock hero-dock">
         <div class="dock-status">
-          <span class="dock-tag" id="dock-tag" data-kind="fail">第 1 天 · 裸策略受阻</span>
-          <span id="prompt" aria-live="polite">凹槽暗门像平拉抽屉，机器人水平硬拉打滑亮出 ?</span>
+          <span class="dock-tag" id="dock-tag" data-kind="fail">第 1 天 · 尝试失败</span>
+          <span id="prompt" aria-live="polite">面板有凹槽，机器人当成平拉抽屉硬拉打滑，亮出 ?</span>
         </div>
         <div class="hero-episodes" id="hero-episodes" role="group" aria-label="交互场景切换" data-en-label="Switch household quirk"></div>
       </div>
@@ -96,8 +96,8 @@
       <a href="#benchmarks" data-panel="behavior"><span>BEHAVIOR-1K · R1 Pro</span><strong>Q 0 → <b>3/6</b></strong><small data-en="310 guided 3/6 · zero-input 2/6 · 306 auto 1/3">310 教学 3/6 · 零输入自主 2/6 · 306 自主 1/3</small></a>
       <a href="#innovations"><span data-en="Mid-flight redirect">中途改向</span><strong><b>864</b> ms</strong><small data-en="Ora 9B · 1× demo · Frozen weights">Ora 9B · 原速演示 · 权重冻结</small></a>
     </div>
-    <div class="intro"><span class="number">01</span><div><h2 data-en="Demo spotlight">仿真演示</h2>
-    <p data-en="Above: how teaching a home's quirks once turns Day 1 stalls into Day 2 zero-input autonomy. Below: six real simulation rollouts on frozen policies.">上方展示了教一次家里独有的小机关如何带来次日零输入自主。下面六段仿真录像记录了冻结策略接入线束后的真实表现。</p></div></div>
+    <div class="intro"><span class="number">01</span><div><h2 data-en="Rollouts">仿真录像</h2>
+    <p data-en="Six simulation rollouts recorded with frozen policies inside the interaction loop.">下面六段录像记录了策略接上交互后在仿真环境里的真实运行过程。</p></div></div>
     <div class="pi1-dotted-frame"><div class="paper">
       <div class="spotlight">
       <video id="pi-video" controls controlslist="nodownload" playsinline preload="none" poster="./qwen%20harness/docs/stack.jpg" src="./qwen%20harness/demo/Qwen-Stack.mp4"></video>
@@ -115,14 +115,14 @@
     </section>
     <section id="interaction" class="chapter">
     <div class="intro"><span class="number">02</span><div>
-      <h2 data-en="Unified Interact-Harness: Steering, Probing &amp; Transferring">一套外部线束：引导、探测与迁移总览</h2>
-      <p data-en="One frozen-weight transaction harness wraps both 30 Hz streaming policies (Ora 9B) and low-frequency multimodal planners (Qwen 27B) through a single interactive loop.">一套不改权重的外部交互线束，同时接管 30 Hz 流式策略（Ora 9B）与低频决策模型（Qwen 27B）。左侧为实时流转架构，右侧为同步仿真录像。</p>
+      <h2 data-en="Steering, probing, and memory">引导、提问与记忆</h2>
+      <p data-en="Without updating weights, the same external loop wraps both a 30 Hz policy (Ora 9B) and a multimodal planner (Qwen 27B). Trace on the left, rollout on the right.">不改模型权重，用同一套外部流程接管 30 Hz 连续策略（Ora 9B）与低频决策模型（Qwen 27B）。左边看数据流，右边看对应录像。</p>
     </div></div>
     <article class="figure" id="loop">
       <header class="fig-head">
         <div><h4 data-en="From observation to action">从观测到动作</h4><p id="step-note"></p></div>
         <div class="switches">
-          <div id="modes"><button aria-pressed="true" data-en="01 Steering">01 引导</button><button aria-pressed="false" data-en="02 Probing">02 探测</button><button aria-pressed="false" data-en="03 Transferring">03 迁移</button></div>
+          <div id="modes"><button aria-pressed="true" data-en="01 Steering">01 引导</button><button aria-pressed="false" data-en="02 Probing">02 提问</button><button aria-pressed="false" data-en="03 Memory">03 记忆</button></div>
           <div id="scope"><button aria-pressed="true" data-en="Just once">仅本次</button><button aria-pressed="false" data-en="From now on">以后都这样</button></div>
           <div id="runtime-peek" hidden><button aria-pressed="true">Ora 9B</button><button aria-pressed="false">Qwen 27B</button></div>
         </div>
@@ -310,27 +310,27 @@
     </article>
     </section>
     <section id="innovations" class="chapter">
-    <div class="intro"><span class="number">03</span><div><h2 data-en="Core Innovations Behind the Gains">提分背后的三项核心创新</h2>
-    <p data-en="Only our original mechanisms—executable positive/negative control memory, dual-tier scene isolation with 2-fail auto-quarantine, and three-tier disposable sandbox probing—each paired with real rollouts.">只保留我们真正独创的三项机制：可执行正反双向控制记忆、场景隔离与 2 败自动熔断、三级节流与独立沙盒发问，每项均配真实仿真录像对照。</p></div></div>
+    <div class="intro"><span class="number">03</span><div><h2 data-en="Three key mechanisms">三个关键设计</h2>
+    <p data-en="Turning past misses into control offsets, isolating and retiring stale memory across tasks, and asking only when needed—each paired with a recorded rollout.">只展开三个真正带来提升的设计：把失败经验写成控制参数、跨任务隔离并停用失效记忆、只在必要时独立发问，每项配一段真实录像。</p></div></div>
     <article class="figure" id="inno-lab">
       <header class="fig-head">
         <div>
-          <h4 data-en="Mechanism &amp; Evidence Explorer">核心创新机制与实录对照</h4>
+          <h4 data-en="Mechanism and rollouts">机制与实录对照</h4>
           <p id="inno-caption"></p>
         </div>
         <output class="inno-badge" id="inno-badge"></output>
       </header>
       <div class="inno-tabs" id="inno-tabs" role="tablist">
-        <button type="button" aria-pressed="true"><small>01</small><b data-en="Executable Pos/Neg Memory vs RAG">可执行正反记忆 vs 纯文本 RAG</b></button>
-        <button type="button" aria-pressed="false"><small>02</small><b data-en="Scene Isolation &amp; 2-Fail Quarantine">场景隔离与 2 败自动熔断</b></button>
-        <button type="button" aria-pressed="false"><small>03</small><b data-en="3-Tier Probing &amp; Disposable Sandbox">三级克制提问与隔离沙盒</b></button>
+        <button type="button" aria-pressed="true"><small>01</small><b data-en="Control-offset memory vs text RAG">控制参数记忆 vs 纯文本提示</b></button>
+        <button type="button" aria-pressed="false"><small>02</small><b data-en="Scene isolation &amp; auto-fallback">跨任务隔离与失效回退</b></button>
+        <button type="button" aria-pressed="false"><small>03</small><b data-en="When to ask &amp; isolated dialogue">何时发问与独立对话</b></button>
       </div>
       <div class="inno-grid">
         <div class="inno-stage" id="inno-stage"></div>
         <div class="inno-vid-pane">
           <div class="inno-vid-head">
             <span id="inno-vid-tag">R1 Pro · route-310</span>
-            <span data-en="Real Rollout">真实仿真录像</span>
+            <span data-en="Recorded rollout">仿真录像</span>
           </div>
           <video id="inno-vid" src="./qwen%20harness/demo/R1-Memory.mp4" poster="./qwen%20harness/docs/r1-books.jpg" controls muted loop playsinline preload="none"></video>
           <p id="inno-vid-cap"></p>
@@ -339,10 +339,10 @@
     </article>
     <div class="runtime">
       <aside>
-        <h4 data-en="Three runtime guarantees">线束底层的三条硬保证</h4>
-        <div><b data-en="Zero weight updates, both paradigms">权重冻结 · 跨范式通用</b><p data-en="Same external interaction contract wraps 30 Hz continuous policies (Ora 9B) and low-frequency planners (Qwen 27B) with 0 finetuning.">同一套外部协议同时适配 30 Hz 连续策略（Ora 9B）与低频多模态规划器（Qwen 27B），全程零微调。</p></div>
-        <div><b data-en="Disposable probe, clean context">沙盒答完即毁 · 上下文零污染</b><p data-en="Only fork an isolated Sandbox Tape() on confirmed ambiguity or deadlock; dispose immediately after the answer so +0 dialogue tokens leak.">仅在真歧义或僵局时分叉独立沙盒，答完当场销毁，主上下文零对话污染，79/100 局 ABC 零打扰。</p></div>
-        <div><b data-en="Closed-loop verification &amp; 2-fail fuse">闭环验收写库 · 连败 2 次熔断</b><p data-en="Compile verified misses into executable wrist-servo offsets; isolate scene poses (0 cross-task leak) and auto-quarantine any card after 2 fails.">抓空与持稳经腕图随动与夹力闭环验收才写入可执行偏置；场景卡 0 串台，旧卡连败 2 次自动熔断回退。</p></div>
+        <h4 data-en="Three design constraints">三条设计约束</h4>
+        <div><b data-en="Frozen weights across paradigms">不改权重，兼容两类策略</b><p data-en="The same external interface wraps a 30 Hz continuous policy (Ora 9B) and a low-frequency planner (Qwen 27B) with no finetuning.">同一套外部接口同时适配 30 Hz 连续策略（Ora 9B）和低频规划模型（Qwen 27B），全程不微调。</p></div>
+        <div><b data-en="Quiet by default, clean context">少打扰，对话不留痕</b><p data-en="Only open a temporary dialogue on genuine ambiguity or deadlock, then discard it right away. 79 of 100 ABC runs needed zero input.">仅在无法自行消解的歧义或僵局时开临时旁路问一句，答完即丢；ABC 100 局中 79 局全程零输入。</p></div>
+        <div><b data-en="Verified writes, automatic retire">验过才记，连错两次停用</b><p data-en="Only write control offsets after wrist-view and force checks pass; keep scene poses isolated and retire any card that fails twice.">抓空与持稳经腕部画面和夹力验收后才写入控制偏置；场景站位不跨任务混用，旧条目连错 2 次自动停用。</p></div>
       </aside>
     </div>
     </section>
@@ -439,7 +439,7 @@
         <div><span data-en="310 Guided / Zero-input">310 教学 / 零输入</span><strong>3/6 · 2/6</strong></div>
         <div><span data-en="1,800-step 4-task mean">4 任务正式均值</span><strong>0 → 0.067</strong></div>
       </div>
-      <p data-en="In the 1,800-step relative-EE 4-task pairing (310/308/309/306), Baseline scored 0 on all 4 tasks while +Harness reached 1/6 on 310 and 0.10 on 308 (mean Q 0 → 0.0667, avg inputs 5.0). In separate 15,000-step multi-trial memory runs (131K token cap, 248 unit tests), route-310 reached Q = 2/6 with zero human input on trial 2, carry-310 reached Q = 3/6 with automatic grasp-retry recovery, and fresh-306 reached Q = 1/3 autonomously. Cross-task 310 → 306 verified zero scene leakage and 2-fail auto-quarantine (no cross-task score gain yet; episode success remains 0).">在 1,800 步相对末端闭环四任务正式配对（310/308/309/306）中，Baseline 四项均为 0，+Harness 在 310 图书装箱得 1/6、308 鞋子上架得 0.10（均值 0 → 0.0667，平均输入 5.0 次）。在独立口径的 15,000 步正反双向多轮记忆实验（限 131K token，248 项单测通过）中，route-310 第 2 轮实现零输入、零提问 Q = 2/6；carry-310 教学轮最高 Q = 3/6 并验证抓空后零人工自动换抓持稳；fresh-306 空库自主得 1/3；310 → 306 验证了场景卡 0 串台与连败 2 次自动隔离（跨任务提分暂未测出，整局 success 仍为 0）。</p>
+      <p data-en="In the 1,800-step 4-task pairing (310/308/309/306), Baseline scored 0 on all 4 tasks while +Harness reached 1/6 on 310 and 0.10 on 308 (mean Q 0 → 0.0667, avg inputs 5.0). In separate 15,000-step multi-trial memory runs (131K token cap, 248 unit tests), route-310 reached Q = 2/6 with zero human input on trial 2, carry-310 reached Q = 3/6 with automatic grasp retry, and fresh-306 reached Q = 1/3 autonomously. Cross-task 310 → 306 verified zero scene leakage and automatic retirement after 2 fails (no cross-task score gain yet; episode success remains 0).">在 1,800 步四任务正式配对（310/308/309/306）中，基础策略四项均为 0，+Harness 在 310 图书装箱得 1/6、308 鞋子上架得 0.10（均值 0 → 0.0667，平均输入 5.0 次）。在独立的 15,000 步多轮记忆实验（限 131K token，248 项单测通过）中，route-310 第 2 轮零输入、零提问得 Q = 2/6；carry-310 教学轮最高 Q = 3/6 并验证抓空后自动换抓；fresh-306 空库自主得 1/3；310 → 306 验证了场景站位不串台与连错 2 次自动停用（跨任务分数暂未提升，整局成功率仍为 0）。</p>
     </div>
     <div class="table-wrap">
       <table class="scores behavior-table">

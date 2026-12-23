@@ -34,7 +34,7 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
     $('.architecture').dataset.branch=i;
     $('#pi-arch-detail').textContent=tr(...[
       ['相机和帧号把点选绑定到操作者看到的那一帧。用户同时可以指定这次纠正是否适用于以后。','A point refers to the frame the operator saw. A separate scope field determines whether a correction applies to future episodes.'],
-      ['连续抓取失败时，先触发自主换抓脱困并检查提问预算；得到纠正后只回退出错分支，旧卡若连败 2 次则自动熔断隔离。','After repeated failed grasps, the controller tries autonomous recovery before spending question budget, rolls back only the failed branch, and auto-quarantines any reused card after 2 consecutive failures.'],
+      ['连续抓取失败时，先自己换点重试并检查提问次数；收到纠正后只回退出错分支，旧条目连错 2 次则自动停用。','After repeated failed grasps, the controller retries locally before spending question budget, rolls back only the failed branch, and retires any reused card after 2 consecutive failures.'],
       ['Ora 以动作块连续输出离散动作码。收到点选后，控制器在 8 ms 围栏内丢弃还没发出的旧动作，保留 GDN 连续状态。','Ora streams chunks of discrete action codes. A new point invalidates pending commands within an 8 ms fence while preserving GDN state.'],
       ['Qwen 结合近期图像、历史折叠摘要与 SQLite 正反可执行记忆逐步规划：scene 站位 0 串台，global 偏置直接改写近场腕视控制器。','Qwen plans from recent views, folded history, and dual-tier SQLite executable memory: scene poses stay isolated while global biases directly parameterize the wrist-servo controller.']
     ][i]);

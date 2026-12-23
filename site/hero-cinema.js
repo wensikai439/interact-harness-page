@@ -5,39 +5,39 @@
       id: 'drawer',
       src: './site/media/cover_drawer.mp4?v=20261223r3',
       labelZh: '01 翻转暗门',
-      labelEn: '01 Flip-Down Drawer',
+      labelEn: '01 Flip-Down Door',
       beats: [
         {
           at: 0.0,
           kind: 'fail',
-          tagZh: '第 1 天 · 裸策略受阻',
-          tagEn: 'Day 1 · Policy Stalled',
-          lineZh: '顶沿抠手凹槽像平拉抽屉，机器人水平硬拉打滑亮出 ?',
-          lineEn: 'Recessed pull looks like a slider — horizontal pull fails ?'
+          tagZh: '第 1 天 · 尝试失败',
+          tagEn: 'Day 1 · Pull fails',
+          lineZh: '面板有凹槽，机器人当成平拉抽屉硬拉打滑，亮出 ?',
+          lineEn: 'Recessed pull looks like a slider — straight pull fails ?'
         },
         {
           at: 2.2,
           kind: 'teach',
-          tagZh: '教一次 · 当场成功',
-          tagEn: 'Shown Once · Instant Fix',
-          lineZh: '小狐狸拉住凹槽向下翻转打开示范，机器人立刻学会',
-          lineEn: 'Fox hooks the recess & flips it down — robot mirrors right away'
+          tagZh: '示范一次 · 立刻学会',
+          tagEn: 'Shown once · Learned',
+          lineZh: '小狐狸拉住凹槽向下翻开，机器人照做打开',
+          lineEn: 'Fox hooks the recess and flips it down — robot follows'
         },
         {
           at: 5.2,
           kind: 'night',
-          tagZh: '日落入夜 · 次日日出',
-          tagEn: 'Sunset · Night · Day 2',
-          lineZh: '下翻弧线轨迹偏置自动凝结进可执行记忆库',
-          lineEn: 'Flip-down arc trajectory saved into executable memory'
+          tagZh: '入夜 · 次日早晨',
+          tagEn: 'Overnight · Day 2',
+          lineZh: '下翻轨迹已记下，等到第二天早上',
+          lineEn: 'Flip-down motion saved for the next morning'
         },
         {
           at: 7.4,
           kind: 'day2',
-          tagZh: '第 2 天 · 零输入一次成功',
-          tagEn: 'Day 2 · Zero-Input Success',
-          lineZh: '小狐狸全程未出手，机器人首次尝试顺着凹槽一键翻开',
-          lineEn: 'Zero intervention — robot flips cabinet open on try one'
+          tagZh: '第 2 天 · 直接打开',
+          tagEn: 'Day 2 · Zero input',
+          lineZh: '小狐狸没再出手，机器人一次就翻开了门',
+          lineEn: 'No help needed — robot flips the door open on try one'
         }
       ]
     },
@@ -50,74 +50,74 @@
         {
           at: 0.0,
           kind: 'fail',
-          tagZh: '第 1 天 · 裸策略受阻',
-          tagEn: 'Day 1 · Policy Stalled',
-          lineZh: '咖啡罐带侧边黄铜暗扣，直拔木盖纹丝不动',
-          lineEn: 'Hidden brass side latch blocks straight lid pull'
+          tagZh: '第 1 天 · 尝试失败',
+          tagEn: 'Day 1 · Lid stuck',
+          lineZh: '侧面有黄铜扣卡住，机器人直拔盖子打不开',
+          lineEn: 'Brass side latch blocks a straight upward pull'
         },
         {
           at: 2.2,
           kind: 'teach',
-          tagZh: '教一次 · 当场成功',
-          tagEn: 'Shown Once · Instant Fix',
-          lineZh: '小狐狸拨开侧扣示范一次，机器人当场掀盖成功',
-          lineEn: 'Fox flicks the side latch — robot lifts lid cleanly'
+          tagZh: '示范一次 · 立刻学会',
+          tagEn: 'Shown once · Learned',
+          lineZh: '小狐狸拨开侧扣，机器人顺手掀开了盖子',
+          lineEn: 'Fox flicks the side latch — robot lifts the lid cleanly'
         },
         {
           at: 5.2,
           kind: 'night',
-          tagZh: '日落入夜 · 次日日出',
-          tagEn: 'Sunset · Night · Day 2',
-          lineZh: '先拨扣再掀盖的接触顺序写入场景记忆',
-          lineEn: 'Unlatch-then-lift sequence saved to scene memory'
+          tagZh: '入夜 · 次日早晨',
+          tagEn: 'Overnight · Day 2',
+          lineZh: '先拨扣再掀盖的顺序已记下',
+          lineEn: 'Unlatch-then-lift order saved overnight'
         },
         {
           at: 7.4,
           kind: 'day2',
-          tagZh: '第 2 天 · 零输入一次成功',
-          tagEn: 'Day 2 · Zero-Input Success',
-          lineZh: '次日无需提醒，机器人主动先拨黄铜扣再顺手开盖',
-          lineEn: 'Next morning, robot unlatches & opens autonomously'
+          tagZh: '第 2 天 · 直接打开',
+          tagEn: 'Day 2 · Zero input',
+          lineZh: '第二天不用提醒，机器人先拨扣再开盖',
+          lineEn: 'Next morning, robot unlatches and opens on its own'
         }
       ]
     },
     {
       id: 'bowls',
       src: './site/media/cover_bowls.mp4?v=20261223r3',
-      labelZh: '03 粉紫碗偏好',
-      labelEn: '03 Bowl Preference',
+      labelZh: '03 选哪只碗',
+      labelEn: '03 Which Bowl',
       beats: [
         {
           at: 0.0,
           kind: 'fail',
-          tagZh: '第 1 天 · 歧义停顿发问',
-          tagEn: 'Day 1 · Ambiguity Probe',
-          lineZh: '桌上有粉碗与紫碗，机器人停在半空轻声亮出 ?',
-          lineEn: 'Pink or purple bowl? Robot pauses & probes once'
+          tagZh: '第 1 天 · 拿不准先问',
+          tagEn: 'Day 1 · Asks once',
+          lineZh: '桌上有粉碗和紫碗，机器人停下来亮出 ?',
+          lineEn: 'Pink or purple bowl? Robot pauses and asks ?'
         },
         {
           at: 2.2,
           kind: 'teach',
-          tagZh: '指一次 · 当场放准',
-          tagEn: 'One Point · Placed Right',
-          lineZh: '小狐狸抬手指向粉碗，机器人立刻把红苹果放入',
+          tagZh: '指一次 · 放对了',
+          tagEn: 'Point once · Placed',
+          lineZh: '小狐狸指向粉碗，机器人把苹果放了进去',
           lineEn: 'Fox points to the pink bowl — apple placed right in'
         },
         {
           at: 5.2,
           kind: 'night',
-          tagZh: '日落入夜 · 次日日出',
-          tagEn: 'Sunset · Night · Day 2',
-          lineZh: '“以后放粉碗”的个性化偏好跨夜保留',
-          lineEn: 'Personal bowl preference persists overnight'
+          tagZh: '入夜 · 次日早晨',
+          tagEn: 'Overnight · Day 2',
+          lineZh: '放进粉碗的习惯已记下',
+          lineEn: 'Pink-bowl preference kept overnight'
         },
         {
           at: 7.4,
           kind: 'day2',
-          tagZh: '第 2 天 · 零输入零发问',
-          tagEn: 'Day 2 · Zero-Question',
-          lineZh: '第 2 天不再发问，机器人零输入直接放进粉碗',
-          lineEn: 'No question needed — placed straight into pink bowl'
+          tagZh: '第 2 天 · 不用再问',
+          tagEn: 'Day 2 · Zero questions',
+          lineZh: '第二天没再发问，机器人直接放进粉碗',
+          lineEn: 'No question asked — placed straight into the pink bowl'
         }
       ]
     }

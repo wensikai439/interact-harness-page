@@ -10,9 +10,9 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
   const caption = $('#inno-caption');
   const badge = $('#inno-badge');
 
-  let tab = 0; // 0: Parameter Diff (Executable Memory vs RAG), 1: SQLite Vault & 2-Fail Fuse, 2: Ephemeral Sandbox Gate
+  let tab = 0; // 0: Control-Offset Memory vs Text RAG, 1: Scene Isolation & Auto-Fallback, 2: When to Ask & Isolated Dialogue
 
-  const memState = { trial: 2 }; // 1: Frame-137 miss -> retry; 2: Zero-input Q=2/6
+  const memState = { trial: 2 };
   const fuseState = { task: '306', fails: 2 };
   const gateState = { regime: 2, answered: null };
 
@@ -28,52 +28,47 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
     vidCap.textContent = cap;
   }
 
-  /* =========================================================
-     TAB 0: DUAL-COLUMN RUNTIME PARAMETER DIFF COMPONENT
-     (Zero hand-drawn SVG doodles — pure Stripe/Linear engineering UI)
-  ========================================================= */
   function renderMemory() {
     const isT2 = memState.trial === 2;
 
     badge.textContent = isT2
-      ? tr('零输入 Q = 2/6 · 偏置 Δx −3.5 cm · 随动 99.85%', 'Zero-input Q = 2/6 · Δx −3.5 cm · 99.85% hold')
-      : tr('第 137 帧抓空 → 自动换抓持稳 Q = 3/6', 'Frame 137 miss → auto-retry hold Q = 3/6');
+      ? tr('零输入 Q = 2/6 · 偏移 −3.5 cm · 随动 99.85%', 'Zero-input Q = 2/6 · Δx −3.5 cm · 99.85% hold')
+      : tr('第 137 帧抓空 → 自动换抓 Q = 3/6', 'Frame 137 miss → auto-retry Q = 3/6');
 
     caption.textContent = tr(
-      '纯文本 RAG 只把教训写进提示词，底层控制器接触点仍是 0.0 cm，导致反复抓空；Interact-Harness 把正反记忆直接编译进 6-DoF 腕视控制器参数，并经随动与夹力闭环验收。',
-      'Plain-text RAG injects prose hints while controller coordinates stay at 0.0 cm, repeating misses. Interact-Harness compiles verified cards directly into 6-DoF wrist-servo parameters.');
+      '纯文本提示（RAG）只把教训写进文本里，底层控制器的抓取位置还是 0.0 cm，容易反复抓空；我们把验过的抓空与成功记录直接写成 6-DoF 腕部控制偏置，再经腕图随动和夹力检查。',
+      'Plain-text RAG puts advice into the prompt while the controller contact point stays at 0.0 cm, repeating the same miss. We write verified records directly into 6-DoF wrist-servo offsets.');
 
     if (!isT2) {
       setVideo(
         './qwen%20harness/demo/R1-Retry.mp4', './qwen%20harness/docs/r1-books.jpg',
-        tr('R1 Pro · carry-310 换抓实录', 'R1 Pro · carry-310 auto-retry'),
-        tr('第 137 帧抓空写入避坑卡后，零人工介入自动换抓并以 99.85% 随动持稳（Q = 3/6）。',
-           'After frame-137 grasp miss writes an avoidance card, wrist servo auto-adjusts and holds at 99.85% tracking (Q = 3/6).')
+        tr('R1 Pro · carry-310 换抓录像', 'R1 Pro · carry-310 auto-retry'),
+        tr('第 137 帧抓空记下避坑偏置后，无需人工再干预，机械臂自己换点抓稳并入箱（Q = 3/6）。',
+           'After frame-137 grasp miss saves an avoidance offset, the arm adjusts on its own and holds at 99.85% tracking (Q = 3/6).')
       );
     } else {
       setVideo(
         './qwen%20harness/demo/R1-Memory.mp4', './qwen%20harness/docs/r1-books.jpg',
-        tr('R1 Pro · route-310 第 2 轮实录', 'R1 Pro · route-310 trial 2'),
-        tr('继承首轮正反可执行记忆：0 人工输入、0 提问，自主偏移抓稳并完成两件入箱（Q = 2/6）。',
-           'Reusing trial-1 executable memory with 0 human inputs or questions to place two books (native Q = 2/6).')
+        tr('R1 Pro · route-310 第 2 轮录像', 'R1 Pro · route-310 trial 2'),
+        tr('复用首轮留下的控制偏置：0 次输入、0 次提问，自主抓稳两本书放入箱中（Q = 2/6）。',
+           'Reusing trial-1 control offsets with zero human input or questions to place two books (native Q = 2/6).')
       );
     }
 
     stage.innerHTML = `
       <div class="inno-bar">
         <div class="inno-seg">
-          <button type="button" data-t="1" aria-pressed="${!isT2}">${tr('第 1 轮 · 137 帧抓空自动换抓', 'Trial 1 · Frame-137 auto-retry')}</button>
+          <button type="button" data-t="1" aria-pressed="${!isT2}">${tr('第 1 轮 · 抓空后自动换抓', 'Trial 1 · Auto-retry after miss')}</button>
           <button type="button" data-t="2" aria-pressed="${isT2}">${tr('第 2 轮 · 零输入复用（Q = 2/6）', 'Trial 2 · Zero-input (Q = 2/6)')}</button>
         </div>
-        <span class="inno-meta">${tr('同场景实测对比 · 权重冻结', 'Matched runs · Frozen weights')}</span>
+        <span class="inno-meta">${tr('同场景对比 · 权重冻结', 'Matched runs · Frozen weights')}</span>
       </div>
 
       <div class="diff-cols">
-        <!-- Left Column: Plain-Text RAG -->
         <div class="diff-card muted-card">
           <div class="dc-head">
-            <span>${tr('传统纯文本 RAG', 'Plain-Text RAG')}</span>
-            <span class="v-pill quarantined">${tr('听而不做', 'NO EFFECT')}</span>
+            <span>${tr('纯文本提示（RAG）', 'Plain-text RAG')}</span>
+            <span class="v-pill quarantined">${tr('未改动作', 'NO EFFECT')}</span>
           </div>
           <div class="dc-prompt">
             <small>PROMPT CONTEXT</small>
@@ -85,17 +80,16 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
             <div><dt>human_inputs</dt><dd>0</dd></div>
           </dl>
           <div class="dc-meter">
-            <div class="dm-row"><span>${tr('腕图目标随动验收', 'Wrist tracking gate')}</span><b class="bad">11.2%</b></div>
+            <div class="dm-row"><span>${tr('腕部画面随动检查', 'Wrist tracking check')}</span><b class="bad">11.2%</b></div>
             <div class="dm-track"><i class="bad" style="width:11.2%"></i></div>
           </div>
-          <div class="dc-foot bad">${tr('控制器未收到参数改写 · 沿原位滑脱（Q = 0/6）', 'Controller pose unchanged · repeats edge slip (Q = 0/6)')}</div>
+          <div class="dc-foot bad">${tr('控制器参数未变 · 仍在原位置滑脱（Q = 0/6）', 'Controller pose unchanged · repeats edge slip (Q = 0/6)')}</div>
         </div>
 
-        <!-- Right Column: Interact-Harness Executable Memory -->
         <div class="diff-card active-card">
           <div class="dc-head">
-            <span>${tr('Interact-Harness 可执行记忆', 'Interact-Harness Executable')}</span>
-            <span class="v-pill active">${isT2 ? tr('零输入编译', 'ZERO-INPUT') : tr('自动换抓', 'AUTO-RETRY')}</span>
+            <span>${tr('控制参数记忆', 'Control-offset memory')}</span>
+            <span class="v-pill active">${isT2 ? tr('直接生效', 'APPLIED') : tr('换抓重试', 'AUTO-RETRY')}</span>
           </div>
           <div class="dc-prompt ok">
             <small>SQLITE CARD · avoid_edge_137</small>
@@ -107,12 +101,12 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
             <div><dt>human_inputs</dt><dd class="ok"><b>${isT2 ? '0' : '0 (retry)'}</b></dd></div>
           </dl>
           <div class="dc-meter">
-            <div class="dm-row"><span>${tr('腕图目标随动验收', 'Wrist tracking gate')}</span><b class="ok">99.85%</b></div>
+            <div class="dm-row"><span>${tr('腕部画面随动检查', 'Wrist tracking check')}</span><b class="ok">99.85%</b></div>
             <div class="dm-track"><i class="ok" style="width:99.85%"></i></div>
           </div>
           <div class="dc-foot ok">${isT2
-            ? tr('直接编译进腕视控制器 · 零输入两件入箱（Q = 2/6）', 'Compiled into wrist servo · zero-input 2 books (Q = 2/6)')
-            : tr('第 137 帧抓空即刻偏置换抓 · 持稳得分（Q = 3/6）', 'Frame-137 miss triggers instant offset re-grasp (Q = 3/6)')}</div>
+            ? tr('直接改写腕部接触位置 · 零输入两件入箱（Q = 2/6）', 'Updates wrist contact point directly · 2 books placed (Q = 2/6)')
+            : tr('第 137 帧抓空后立即偏移重抓 · 稳住入箱（Q = 3/6）', 'Frame-137 miss triggers immediate offset re-grasp (Q = 3/6)')}</div>
         </div>
       </div>`;
 
@@ -122,37 +116,33 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
     });
   }
 
-  /* =========================================================
-     TAB 1: DUAL-TIER SCENE ISOLATION & 2-FAIL AUTO-QUARANTINE
-     Live SQLite Memory Vault Audit Table Component
-  ========================================================= */
   function renderFuse() {
     const cross = fuseState.task === '306';
     const tripped = cross && fuseState.fails >= 2;
 
     badge.textContent = !cross
-      ? tr('310 同场景 · 双层记忆正常激活（Q = 2/6）', '310 home scene · both tiers active (Q = 2/6)')
+      ? tr('310 同场景 · 站位与偏置均生效（Q = 2/6）', '310 same scene · both tiers active (Q = 2/6)')
       : tripped
-        ? tr('306 跨任务 · Scene 0 串台 · 旧卡连败 2 次已熔断', '306 cross-task · 0 leak · auto-quarantined (2/2)')
-        : tr(`306 跨任务 · Scene 0 串台 · 失败计数 ${fuseState.fails}/2`, `306 cross-task · 0 leak · fails ${fuseState.fails}/2`);
+        ? tr('306 跨任务 · 站位不串台 · 失效条目连错 2 次已停用', '306 cross-task · isolated · stale card retired (2/2)')
+        : tr(`306 跨任务 · 站位不串台 · 失败计数 ${fuseState.fails}/2`, `306 cross-task · isolated · fails ${fuseState.fails}/2`);
 
     caption.textContent = tr(
-      '把 310 图书装箱积累的 SQLite 记忆直接带入 306 走廊捡垃圾：scene 站位卡被严格隔离（0 串台）；若 global 偏置卡在新任务连败 2 次，熔断器自动将其隔离并回退空库自主（1/3）。',
-      'Carry 310 book-boxing SQLite memory straight into 306 trash pickup: scene pose cards stay isolated (0 leak), and any global bias card that fails twice auto-quarantines back to clean autonomy (1/3).');
+      '把 310 图书装箱攒下的记忆直接带到 306 捡垃圾任务：和书桌绑定的站位记录会被拦住，不会串台；通用偏置如果在新任务连续失败 2 次，就会自动停用，退回基础策略（1/3）。',
+      'Carry 310 book-boxing memory directly into 306 trash pickup: scene-bound poses stay isolated with zero leakage, and any global offset that fails twice retires back to clean autonomy (1/3).');
 
     if (cross) {
       setVideo(
         './qwen%20harness/demo/R1-Recovery.mp4', './qwen%20harness/docs/r1-books.jpg',
-        tr('R1 Pro · fresh-306 自主实录', 'R1 Pro · fresh-306 autonomy'),
-        tr('310 → 306 跨任务验证：场景卡 0 串台，错配避坑卡连败 2 次自动隔离，空库自主完成 1/3 捡拾入桶。',
-           'Cross-task 310 → 306 verification: 0 scene leakage, misfired card auto-quarantined after 2 fails, clean autonomy reaches 1/3.')
+        tr('R1 Pro · fresh-306 自主录像', 'R1 Pro · fresh-306 autonomy'),
+        tr('310 → 306 跨任务测试：旧场景站位不串台，错配偏置连错 2 次后自动停用，空库自主完成 1/3。',
+           'Cross-task 310 → 306 test: zero scene leakage, misfired offset retires after 2 fails, clean autonomy reaches 1/3.')
       );
     } else {
       setVideo(
         './qwen%20harness/demo/R1-Memory.mp4', './qwen%20harness/docs/r1-books.jpg',
-        tr('R1 Pro · route-310 第 2 轮实录', 'R1 Pro · route-310 trial 2'),
-        tr('同场景 310 第 2 轮：scene 站位卡与 global 偏置卡共同生效，零输入自主翻倍至 Q = 2/6。',
-           'Same-scene 310 trial 2: scene pose and global bias cards work together for zero-input Q = 2/6.')
+        tr('R1 Pro · route-310 第 2 轮录像', 'R1 Pro · route-310 trial 2'),
+        tr('同场景 310 第 2 轮：站位记录和抓取偏置一起生效，零输入完成 2/6。',
+           'Same-scene 310 trial 2: scene pose and grasp offset work together for zero-input Q = 2/6.')
       );
     }
 
@@ -160,34 +150,34 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
       {
         id: 'scene_310_desk_pose',
         scope: 'scene:310',
-        desc: tr('书桌靠近站位与底盘朝向', 'Desk approach pose & heading'),
+        desc: tr('书桌靠近站位与朝向', 'Desk approach pose & heading'),
         fails: '0 / 2',
         cls: cross ? 'blocked' : 'active',
-        st: cross ? tr('已隔离 · 0 串台', 'ISOLATED · 0 LEAK') : tr('生效 · 召回站位', 'ACTIVE · RECALLED')
+        st: cross ? tr('已隔离 · 不串台', 'ISOLATED') : tr('已启用', 'ACTIVE')
       },
       {
         id: 'scene_310_box_anchor',
         scope: 'scene:310',
-        desc: tr('白色收纳箱 3D 投放锚点', 'White bin 3D drop anchor'),
+        desc: tr('白色收纳箱投放位置', 'White bin drop position'),
         fails: '0 / 2',
         cls: cross ? 'blocked' : 'active',
-        st: cross ? tr('已隔离 · 0 串台', 'ISOLATED · 0 LEAK') : tr('生效 · 锁定锚点', 'ACTIVE · LOCKED')
+        st: cross ? tr('已隔离 · 不串台', 'ISOLATED') : tr('已启用', 'ACTIVE')
       },
       {
         id: 'global_edge_avoid_137',
         scope: 'global',
-        desc: tr('抓空避坑偏置 (Δx −3.5 cm)', 'Miss avoidance (Δx −3.5 cm)'),
+        desc: tr('避开边缘抓取偏置 (Δx −3.5 cm)', 'Edge-avoidance offset (Δx −3.5 cm)'),
         fails: cross ? `${fuseState.fails} / 2` : '0 / 2',
         cls: tripped ? 'quarantined' : (cross && fuseState.fails === 1 ? 'warn' : 'active'),
-        st: tripped ? tr('熔断隔离 · 已停用', 'QUARANTINED') : (cross && fuseState.fails === 1 ? tr('警告 · 失灵 1 次', 'WARN · 1 FAIL') : tr('跨任务试运行', 'TRIAL ACTIVE'))
+        st: tripped ? tr('已停用', 'RETIRED') : (cross && fuseState.fails === 1 ? tr('失灵 1 次', '1 FAIL') : tr('试运行', 'TRIAL'))
       },
       {
         id: 'fallback_empty_policy',
         scope: 'default',
-        desc: tr('冻结基座空库自主策略', 'Frozen empty-DB autonomy'),
+        desc: tr('冻结基座默认策略', 'Default frozen policy'),
         fails: '—',
         cls: tripped ? 'active' : 'standby',
-        st: tripped ? tr('已接管 · 306 得 1/3', 'ENGAGED · 1/3') : tr('热备待命', 'STANDBY')
+        st: tripped ? tr('已回退 · 306 得 1/3', 'ACTIVE · 1/3') : tr('待命', 'STANDBY')
       }
     ];
 
@@ -198,8 +188,8 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
           <button type="button" data-task="306" aria-pressed="${cross}">${tr('任务 306 · 捡拾垃圾（跨任务）', 'Task 306 · Trash (cross-task)')}</button>
         </div>
         <div class="inno-seg">
-          <button type="button" class="cta" data-fail="1" ${!cross || tripped ? 'disabled' : ''}>${tr(`记录错配失败 (${fuseState.fails}/2)`, `Log mismatch fail (${fuseState.fails}/2)`)}</button>
-          <button type="button" data-fail="0" ${!cross || fuseState.fails === 0 ? 'disabled' : ''}>${tr('复位计数', 'Reset')}</button>
+          <button type="button" class="cta" data-fail="1" ${!cross || tripped ? 'disabled' : ''}>${tr(`模拟错配失败 (${fuseState.fails}/2)`, `Log mismatch fail (${fuseState.fails}/2)`)}</button>
+          <button type="button" data-fail="0" ${!cross || fuseState.fails === 0 ? 'disabled' : ''}>${tr('重置', 'Reset')}</button>
         </div>
       </div>
 
@@ -207,11 +197,11 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
         <table class="vault-tbl">
           <thead>
             <tr>
-              <th>${tr('SQLite 记忆条目', 'SQLite Card ID')}</th>
+              <th>${tr('记忆条目', 'Card ID')}</th>
               <th>Scope</th>
-              <th>${tr('控制作用', 'Control Effect')}</th>
-              <th class="num">${tr('连败计数', 'Fails')}</th>
-              <th class="num">${tr('门控状态', 'Gate Status')}</th>
+              <th>${tr('作用', 'Effect')}</th>
+              <th class="num">${tr('失败次数', 'Fails')}</th>
+              <th class="num">${tr('状态', 'Status')}</th>
             </tr>
           </thead>
           <tbody>
@@ -229,8 +219,8 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
       </div>
 
       <div class="fuse-strip">
-        <span>${tr('熔断规则', 'Fuse rule')}</span>
-        <code>if card.scope != current_scene → block(0 leak) &nbsp;|&nbsp; if consecutive_fails ≥ 2 → quarantine() &amp; fallback()</code>
+        <span>${tr('隔离与停用规则', 'Isolation rule')}</span>
+        <code>if card.scope != current_scene → block &nbsp;|&nbsp; if consecutive_fails ≥ 2 → retire() &amp; fallback()</code>
       </div>`;
 
     stage.querySelectorAll('button[data-task]').forEach(b => b.onclick = () => {
@@ -245,61 +235,57 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
     });
   }
 
-  /* =========================================================
-     TAB 2: THREE-TIER PROBING & EPHEMERAL SANDBOX COMMAND DRAWER
-     (Zero SVG boxes — pure interactive trace + live disposable modal UI)
-  ========================================================= */
   function renderGate() {
     const regimes = [
       {
-        nameZh: '清晰无歧义', nameEn: 'Clear scene',
-        statZh: 'ABC 79/100 局零打扰', statEn: '79/100 ABC zero-input',
+        nameZh: '目标明确', nameEn: 'Clear scene',
+        statZh: 'ABC 79/100 局零输入', statEn: '79/100 ABC zero-input',
         tier: 0, budget: '0 / 2',
-        noteZh: '视觉与指令清晰时门控完全静默，直接由冻结基座自主完成，绝不打断操作者。',
-        noteEn: 'When perception and intent are clear, the gate stays silent and lets the frozen policy finish autonomously.',
+        noteZh: '画面和指令都清楚时完全不打断，直接交给冻结策略自己做完。',
+        noteEn: 'When perception and intent are clear, stay silent and let the frozen policy finish on its own.',
         vid: './omni%20harness/demo/Ora.mp4', poster: './omni%20harness/demo/Ora.jpg',
-        vTagZh: 'Ora 9B × ABC · 零打扰统计', vTagEn: 'Ora 9B × ABC · Autonomy',
-        vCapZh: '100 组配对中 79 局全程 0 外部输入，局均介入仅 0.27 次，却带来 +10 pp 净提升（0 退步）。',
-        vCapEn: '79 of 100 paired ABC runs needed zero input (0.27 avg inputs/ep) while lifting success +10 pp with 0 regressions.'
+        vTagZh: 'Ora 9B × ABC · 自主运行统计', vTagEn: 'Ora 9B × ABC · Autonomy',
+        vCapZh: '100 组配对中 79 局全程 0 外部输入，局均介入 0.27 次，净增 10 个百分点且 0 退步。',
+        vCapEn: '79 of 100 paired ABC runs needed zero input (0.27 avg inputs/ep) while gaining +10 pp with 0 regressions.'
       },
       {
-        nameZh: '遮挡 / 抓空受阻', nameEn: 'Occluded / stalled',
-        statZh: '本地先自主重试 · 0 问', statEn: 'Auto-retry first · 0 ask',
+        nameZh: '遮挡或抓空', nameEn: 'Occluded / miss',
+        statZh: '先本地重试 · 0 问', statEn: 'Retry locally · 0 ask',
         tier: 1, budget: '0 / 2',
-        noteZh: '遇到臂身遮挡、无效深度或单次抓空时，优先触发收臂重看或避坑换抓，不把能自救的问题抛给人类。',
-        noteEn: 'On self-occlusion, invalid depth, or a single miss, local recovery retries first without bothering the operator.',
+        noteZh: '遇到机械臂遮挡、深度缺失或单次抓空时，先收臂重看或换点重试，能自己解决就不问人。',
+        noteEn: 'On self-occlusion, missing depth, or a single miss, retry locally first instead of interrupting the user.',
         vid: './qwen%20harness/demo/R1-Retry.mp4', poster: './qwen%20harness/docs/r1-books.jpg',
-        vTagZh: 'Qwen 27B × R1 · 自主脱困实录', vTagEn: 'Qwen 27B × R1 · Local recovery',
-        vCapZh: 'carry-310 第 137 帧抓空后零人工介入自动换抓持稳，不消耗提问预算。',
-        vCapEn: 'After frame-137 miss in carry-310, the arm recovers and holds autonomously without spending question budget.'
+        vTagZh: 'Qwen 27B × R1 · 本地重试录像', vTagEn: 'Qwen 27B × R1 · Local retry',
+        vCapZh: 'carry-310 第 137 帧抓空后自主偏移换抓，不消耗提问次数。',
+        vCapEn: 'After frame-137 miss in carry-310, the arm adjusts and holds without spending question budget.'
       },
       {
-        nameZh: '粉紫双碗真歧义', nameEn: 'True ambiguity',
-        statZh: '独立 Sandbox Tape() · 答完即毁', statEn: 'Disposable Sandbox Tape()',
+        nameZh: '双碗歧义', nameEn: 'Two-bowl ambiguity',
+        statZh: '临时对话 · 答完即清', statEn: 'Temporary dialogue · freed',
         tier: 2, budget: '1 / 2',
-        qZh: '检测到两个有效目标碗，放进哪一个？', qEn: 'Two valid bowls detected—which one?',
+        qZh: '桌上有两个符合条件的碗，放进哪一个？', qEn: 'Two valid bowls detected—which one?',
         opt1Zh: '1 · 放左碗（粉）', opt1En: '1 · Left bowl (pink)',
         opt2Zh: '2 · 放右碗（紫）', opt2En: '2 · Right bowl (purple)',
-        noteZh: '只有靠观测无法消解的偏好歧义才分叉独立沙盒问一句；你点下选项的瞬间沙盒即销毁，主上下文 +0 词元污染。',
-        noteEn: 'Only unresolved preference ambiguity forks a disposable Sandbox Tape(); clicking an answer frees the sandbox immediately (+0 main tokens).',
+        noteZh: '只有靠画面解不开的偏好歧义，才临时开一段独立对话问一句；收到选项后立刻清掉临时记录，主上下文不增加词元。',
+        noteEn: 'Only unresolved preference ambiguity opens a temporary probe; once answered, the dialogue is discarded immediately (+0 main tokens).',
         vid: './omni%20harness/demo/Ora.mp4', poster: './omni%20harness/demo/Ora.jpg',
-        vTagZh: 'Ora 9B · 歧义沙盒提问实录', vTagEn: 'Ora 9B · Isolated probe',
-        vCapZh: '桌面出现粉紫双碗时独立沙盒仅问一句，确认左碗后立即销毁临时对话并继续执行。',
-        vCapEn: 'With two valid bowls, the isolated sandbox asks one concise question and disposes of the dialogue immediately.'
+        vTagZh: 'Ora 9B · 歧义提问录像', vTagEn: 'Ora 9B · Isolated probe',
+        vCapZh: '面对粉紫两只碗时仅问一句，确认左碗后立即清掉临时对话并继续抓取。',
+        vCapEn: 'With two valid bowls, it asks one brief question, discards the temporary dialogue, and continues.'
       },
       {
         nameZh: '中文提问评测 19/20', nameEn: 'CN eval 19/20',
-        statZh: '准率 19/20 · 精确率 9/9', statEn: '19/20 acc · 9/9 prec',
+        statZh: '准确率 19/20 · 精确率 9/9', statEn: '19/20 acc · 9/9 prec',
         tier: 2, budget: '1 / 2',
-        qZh: '前方书架通道受阻，选择哪侧绕行靠近？', qEn: 'Shelf aisle occluded—which detour side?',
-        opt1Zh: '1 · 左侧绕行', opt1En: '1 · Detour left',
-        opt2Zh: '2 · 右侧绕行', opt2En: '2 · Detour right',
-        noteZh: '在 20 例独立中文测试场景中，提问时机判断准确率 19/20（95%），发出的 9 次提问全部确有必要（精确率 9/9 = 100%）。',
+        qZh: '前方书架通道被挡住，从哪一侧绕过去？', qEn: 'Shelf aisle blocked—which detour side?',
+        opt1Zh: '1 · 从左侧绕', opt1En: '1 · Detour left',
+        opt2Zh: '2 · 从右侧绕', opt2En: '2 · Detour right',
+        noteZh: '在 20 例独立中文场景测试中，该不该问的判断准确率 19/20（95%），问出的 9 次全部确有必要（精确率 9/9）。',
         noteEn: 'Across 20 held-out Chinese test scenes, ask-vs-act gating scored 19/20 accuracy (95%) and 9/9 precision (100%).',
         vid: './qwen%20harness/demo/R1-Servo.mp4', poster: './qwen%20harness/docs/r1-books.jpg',
-        vTagZh: 'Qwen 27B × R1 · 中文门控实录', vTagEn: 'Qwen 27B × R1 · CN gating',
-        vCapZh: '过滤无效深度与自身遮挡后，仅在真正需要人工定夺的节点发起极简中文二选一提问。',
-        vCapEn: 'After filtering invalid depth and arm occlusion, the gate only prompts when human disambiguation is genuinely required.'
+        vTagZh: 'Qwen 27B × R1 · 中文提问录像', vTagEn: 'Qwen 27B × R1 · CN gating',
+        vCapZh: '过滤掉深度异常和臂身遮挡后，只在确实需要人定夺时发起一次简短二选一提问。',
+        vCapEn: 'After filtering invalid depth and arm occlusion, it only asks when human choice is genuinely needed.'
       }
     ];
 
@@ -308,15 +294,15 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
     const disposed = hasSandbox && gateState.answered !== null;
 
     badge.textContent = disposed
-      ? tr('沙盒已销毁 gc() · 主上下文 +0 词元', 'Sandbox disposed gc() · +0 main tokens')
+      ? tr('临时对话已清理 · 主上下文 +0 词元', 'Temporary dialogue freed · +0 main tokens')
       : tr(r.statZh, r.statEn);
     caption.textContent = tr(r.noteZh, r.noteEn);
     setVideo(r.vid, r.poster, tr(r.vTagZh, r.vTagEn), tr(r.vCapZh, r.vCapEn));
 
     const tiers = [
-      { n: '01', t: tr('静默直通自主执行', 'Direct Silent Autonomy'), sub: tr('ABC 79/100 局零外部输入', '79/100 ABC episodes zero-input'), st: r.tier === 0 ? 'active' : 'passed' },
-      { n: '02', t: tr('本地自主脱困（收臂重看 / 避坑换抓）', 'Local Autonomous Recovery'), sub: tr('不消耗提问预算 · 优先物理自救', 'Zero question budget · retry first'), st: r.tier === 1 ? 'active' : (r.tier > 1 ? 'passed' : 'standby') },
-      { n: '03', t: tr('独立旁路 Sandbox Tape() 发问', 'Disposable Sandbox Tape() Probe'), sub: tr('预算 ≤ 2 问/局 · 答完当场销毁', 'Budget ≤ 2/ep · freed immediately'), st: disposed ? 'disposed' : (r.tier === 2 ? 'warn' : 'standby') }
+      { n: '01', t: tr('直接自主完成', 'Direct autonomy'), sub: tr('ABC 79/100 局全程零输入', '79/100 ABC episodes zero-input'), st: r.tier === 0 ? 'active' : 'passed' },
+      { n: '02', t: tr('先自己重试（换视角 / 换抓点）', 'Local retry first'), sub: tr('不消耗提问次数，能自救就不打扰', 'Zero question budget · recover first'), st: r.tier === 1 ? 'active' : (r.tier > 1 ? 'passed' : 'standby') },
+      { n: '03', t: tr('开临时对话问一句', 'Ask in a temporary dialogue'), sub: tr('每局最多 2 问，答完当场清理', 'Budget ≤ 2/ep · freed immediately'), st: disposed ? 'disposed' : (r.tier === 2 ? 'warn' : 'standby') }
     ];
 
     stage.innerHTML = `
@@ -334,7 +320,7 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
             <span class="gs-num">${t.n}</span>
             <div class="gs-body"><b>${t.t}</b><span>${t.sub}</span></div>
             <span class="v-pill ${t.st === 'active' ? 'active' : t.st === 'warn' ? 'warn' : t.st === 'disposed' ? 'blocked' : 'standby'}">
-              ${t.st === 'active' ? tr('当前命中', 'ACTIVE') : t.st === 'warn' ? tr('沙盒挂起', 'OPEN') : t.st === 'disposed' ? tr('已销毁 gc()', 'DISPOSED') : t.st === 'passed' ? tr('已跳过', 'BYPASSED') : tr('休眠', 'IDLE')}
+              ${t.st === 'active' ? tr('当前命中', 'ACTIVE') : t.st === 'warn' ? tr('等待回答', 'OPEN') : t.st === 'disposed' ? tr('已清理', 'FREED') : t.st === 'passed' ? tr('已跳过', 'BYPASSED') : tr('休眠', 'IDLE')}
             </span>
           </div>
         `).join('')}
@@ -343,8 +329,8 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
       ${hasSandbox ? `
         <div class="sandbox-drawer${disposed ? ' disposed' : ''}">
           <div class="sd-head">
-            <code>ISOLATED SANDBOX TAPE() · ${disposed ? 'DESTROYED' : 'LIVE'}</code>
-            <span>${tr('主上下文词元变化：+0 tok', 'Main context diff: +0 tok')}</span>
+            <code>TEMPORARY PROBE · ${disposed ? 'FREED' : 'OPEN'}</code>
+            <span>${tr('主上下文增量：+0 tok', 'Main context diff: +0 tok')}</span>
           </div>
           ${!disposed ? `
             <div class="sd-body">
@@ -356,15 +342,15 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
             </div>
           ` : `
             <div class="sd-body done">
-              <p>${tr(`已回传选项 ${gateState.answered} 至冻结策略；临时沙盒对话已彻底释放，主缓存 0 污染。`,
-                      `Choice ${gateState.answered} returned to frozen policy; ephemeral sandbox freed with 0 main-KV leakage.`)}</p>
-              <button type="button" data-ans="reset">${tr('重新打开沙盒', 'Re-open sandbox')}</button>
+              <p>${tr(`已把选项 ${gateState.answered} 交给策略；临时对话记录已清空，不影响主上下文。`,
+                      `Choice ${gateState.answered} passed to the policy; temporary dialogue cleared with +0 main tokens.`)}</p>
+              <button type="button" data-ans="reset">${tr('再试一次', 'Try again')}</button>
             </div>
           `}
         </div>
       ` : `
         <div class="fuse-strip">
-          <span>${tr('门控遥测', 'Gate telemetry')}</span>
+          <span>${tr('运行统计', 'Gate stats')}</span>
           <code>questions_used: ${r.budget} &nbsp;|&nbsp; main_context_diff: +0 tok &nbsp;|&nbsp; cn_probing: 19/20 acc · 9/9 prec</code>
         </div>
       `}`;

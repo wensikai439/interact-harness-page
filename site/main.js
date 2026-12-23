@@ -52,7 +52,8 @@
   if (typeof window.createPiModules === 'function') window.createPiModules(env);
 
   const links = [...document.querySelectorAll('.toc-nav a[href^="#"]')];
-  const chapters = links.map(el => $(el.hash)).filter(Boolean);
+  const targets = links.map(el => (el.hash === '#top' ? $('#scene') || document.body : $(el.hash))).filter(Boolean);
+  const chapters = [...document.querySelectorAll('.chapter')];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const reveal=new IntersectionObserver(entries=>{
     for(const e of entries)if(e.isIntersecting){
@@ -74,7 +75,10 @@
   function onScroll() {
     const range=document.documentElement.scrollHeight-innerHeight;
     topbar.style.setProperty('--progress',Math.min(1,Math.max(0,scrollY/Math.max(1,range))));
-    const idx = chapters.reduce((last, ch, i) => (ch.getBoundingClientRect().top < 170 ? i : last), -1);
+    let idx = 0;
+    targets.forEach((el, i) => {
+      if (i > 0 && el.getBoundingClientRect().top < 200) idx = i;
+    });
     if (idx !== current) {
       current = idx;
       links.forEach((el, j) => {

@@ -54,13 +54,13 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     const qProbe=mode===1&&qwen;
     const labels=[
       tr('撤销待执行动作，点选坐标和帧号直接进入冻结基座。','Cancel queued actions and route the click and frame directly to the frozen policy.'),
-      qProbe?tr('先自主脱困，确认物理僵局后再走独立中文提问沙盒。','Try autonomous recovery first; open the isolated Chinese probe only on confirmed deadlock.'):
-        tr('独立探测。目标明确就丢弃旁路，否则只将回答送回主线。','Discard the probe if the target is clear. Otherwise only the answer returns to the policy.'),
-      fold?tr('召回场景站位与正反偏置卡，经 2 败熔断门控改写腕视控制器并折叠历史窗口。','Recall scene pose and positive/negative biases with 2-fail quarantine into the wrist servo while folding history.'):
+      qProbe?tr('先自己重试，确认卡住后再开独立中文对话提问。','Retry locally first; open an isolated Chinese question only when stuck.'):
+        tr('独立提问。目标明确就丢弃旁路，否则只把回答送回主线。','Discard the check if clear; otherwise return only the answer to the policy.'),
+      fold?tr('读取场景站位与控制偏置，按跨任务隔离和连错停用规则改写腕部控制，同时折叠历史窗口。','Load scene pose and control offsets with isolation and auto-retire checks while folding history.'):
         tr('检索抽屉快照与跨局偏好，保留递归状态。','Recall drawer views and preferences while retaining recurrent state.')
     ];
     flow.setAttribute('aria-label',labels[mode]);
-    set('state-name',fold?tr('2 败熔断 · 场景隔离','2-fail fuse · isolated'):qProbe?tr('提问准率 19/20 · 9/9','19/20 acc · 9/9 prec'):tr('递归状态 · GDN','GDN state'));
+    set('state-name',fold?tr('场景隔离 · 连错停用','Isolated · auto-retire'):qProbe?tr('提问准率 19/20 · 9/9','19/20 acc · 9/9 prec'):tr('递归状态 · GDN','GDN state'));
     set('cache-name',fold||qProbe?tr('折叠后的窗口','Folded window'):tr('全注意力缓存 · KV','Full attention KV'));
     if(mode===0){
       set('queue-status',phase?tr('✕ 撤销旧动作块','✕ Cancel queue'):tr('待执行动作块','Queued actions'));
@@ -68,8 +68,8 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       set('scope-name',habit?tr('写入长期偏好','Save preference'):tr('仅本次','Just once'));
       $('#scope-seal').classList.toggle('kept',habit);
     }else if(mode===1){
-      set('probe-gate-label',qProbe?tr('先自主脱困 · 僵局?','Auto-retry · Stuck?'):tr('歧义 / 受阻判断','Unclear or stuck?'));
-      set('probe-tape-label',qProbe?tr('独立中文提问沙盒','Isolated CN Probe'):tr('独立旁路 Tape()','Isolated Tape()'));
+      set('probe-gate-label',qProbe?tr('先重试 · 卡住了吗?','Retry · Stuck?'):tr('需要提问吗?','Need to ask?'));
+      set('probe-tape-label',qProbe?tr('独立中文对话','Isolated CN Probe'):tr('独立旁路 Tape()','Isolated Tape()'));
       set('probe-ask-label',qProbe?tr('二选一绕行提问','Ask detour choice'):tr('向人提问','Ask which bowl'));
       set('ask-left',qProbe?tr('1 左绕行','1 Left'):tr('1 左碗','1 Left'));
       set('ask-right',qProbe?tr('2 右绕行','2 Right'):tr('2 右碗','2 Right'));
@@ -79,9 +79,9 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       $('#ask-left').classList.toggle('chosen',phase>=2&&!choice);
       $('#ask-right').classList.toggle('chosen',phase>=2&&!!choice);
     }else{
-      set('episode-store',fold?tr('Scene 站位 · 0 串台','Scene pose · 0 leak'):tr('本局空间快照','Scene snapshot'));
-      set('pref-store',fold?tr('正反偏置 · 2 败熔断','Pos/Neg · 2-fail fuse'):tr('跨局偏好卡','Saved preference'));
-      set('recall-op',fold?tr('编译腕视控制器偏置','Compile servo bias'):tr('召回抽屉局部图','Recall drawer crop'));
+      set('episode-store',fold?tr('场景站位 · 不串台','Scene pose · isolated'):tr('本局空间快照','Scene snapshot'));
+      set('pref-store',fold?tr('控制偏置 · 连错停用','Control bias · auto-retire'):tr('跨局偏好卡','Saved preference'));
+      set('recall-op',fold?tr('改写腕部控制偏置','Apply wrist offset'):tr('召回抽屉局部图','Recall drawer crop'));
       set('transfer-model',tr('冻结基座 · ','Frozen backbone · ')+(fold?'Qwen 27B':'Ora 9B'));
     }
   }
@@ -168,14 +168,14 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     const pro=mode===1,transfer=mode===2,fold=transfer&&qwen,qProbe=pro&&qwen;
     const endChoice=choice?tr(qProbe?'右绕行':'右碗',qProbe?'right detour':'right bowl'):tr(qProbe?'左绕行':'左碗',qProbe?'left detour':'left bowl');
     const lines=fold?[
-      ['首轮完成抓空避坑与成功站位写入 SQLite。','Trial 1 writes verified poses and failure avoidance cards to SQLite.'],
-      ['第 2 轮零输入召回 scene 站位，跨任务 0 串台。','Trial 2 recalls scene pose with zero human input and zero cross-task leak.'],
-      ['将正反记忆直接编译为 6-DoF 腕视控制器偏置。','Compile positive/negative cards directly into 6-DoF wrist-servo bias.'],
-      ['闭环验收持稳（Q = 2/6）；错配旧卡连败 2 次自动熔断。','Verified zero-input hold (Q = 2/6); mismatched cards auto-quarantine after 2 fails.']
+      ['首轮把验过的站位和避坑偏置写进 SQLite。','Trial 1 writes verified poses and miss offsets to SQLite.'],
+      ['第 2 轮零输入读取场景站位，跨任务不串台。','Trial 2 loads scene poses with zero input and zero cross-task leakage.'],
+      ['把抓空与成功经验直接写成 6-DoF 腕部控制偏置。','Write verified records directly into 6-DoF wrist-servo offsets.'],
+      ['随动和夹力检查通过（Q = 2/6）；失效条目连错 2 次自动停用。','Verified zero-input hold (Q = 2/6); stale cards retire after 2 fails.']
     ]:qProbe?[
-      ['底盘遇障或深度无效时，先由本地控制器自主尝试脱困。','On occlusion or invalid depth, the local controller retries autonomously first.'],
-      ['确认物理僵局后，独立中文沙盒过滤遮罩并生成二选一问题。','On confirmed deadlock, the isolated Chinese probe filters masks and asks a 2-option question.'],
-      ['收到回答后销毁沙盒，主窗口零污染继续推进。','Dispose of the probe immediately after the answer; zero tokens pollute the sliding window.'],
+      ['底盘遇障或深度无效时，先由本地控制器自己重试。','On occlusion or invalid depth, the local controller retries first.'],
+      ['确认卡住后，临时开一段中文对话过滤遮挡并给出二选一问题。','When still stuck, open a temporary Chinese prompt with two clear choices.'],
+      ['收到回答后立刻清掉临时对话，不占主窗口。','Clear the temporary dialogue right after the answer; zero tokens added to main window.'],
       ['中文提问判断实测准率 19/20，精确率 9/9。','Chinese probing benchmark: 19/20 accuracy and 9/9 precision.']
     ]:mode===0?[
       ['操作者框选红果，右臂开始抓取。','The operator marks the red fruit. The right arm picks it up.'],
@@ -199,9 +199,9 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       ['新观测与点选一同输入冻结策略，5 个 FSQ 码解出下一段改向轨迹。','The frozen policy reads the view and point. Five FSQ codes specify the redirected chunk.'],
       ['红果稳妥落入粉碗。检查下一局是否仍应沿用这个目标偏好。','The fruit lands in the pink bowl. Check whether this target should persist across episodes.']
     ]:qProbe?[
-      ['先过滤自遮挡与无效深度，避免误触发提问。','Filter self-occlusion and invalid depth first to avoid false questions.'],
-      ['自主重试仍僵局时才挂起独立沙盒，与自然指令共享每局 2 次预算。','Only open the isolated probe after retries stall; shares the 2-question episode budget.'],
-      ['操作者选定'+endChoice+'，沙盒立即销毁，方向约束直接注入控制器。','Operator selects '+endChoice+'. Sandbox is disposed and direction enters the controller.'],
+      ['先过滤自遮挡和无效深度，避免误问。','Filter self-occlusion and invalid depth first to avoid false questions.'],
+      ['本地重试仍卡住时才开临时对话，每局最多问 2 次。','Only open a temporary dialogue after retries stall; max 2 questions per episode.'],
+      ['操作者选定'+endChoice+'，临时对话立刻清空，方向约束交给控制器。','Operator selects '+endChoice+'. Temporary dialogue is cleared and direction passes to the controller.'],
       ['独立中文提问评测 19/20 准确、9/9 精确，主滑动窗口新增对话词元为 0。','19/20 accuracy and 9/9 precision on Chinese probing; 0 dialogue tokens added to main window.']
     ]:pro?[
       ['左碗和右碗都符合要求，仅靠相机画面无法判断用户偏好。','Both bowls are valid. Camera views alone cannot resolve the user preference.'],
@@ -211,8 +211,8 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     ]:fold?[
       ['右侧为真实 route-310 第 2 轮录像（R1-Memory.mp4），全程 0 人工输入、0 提问。','Right: real route-310 trial 2 recording (R1-Memory.mp4) with 0 human inputs or questions.'],
       ['scene 站位卡严格按场景隔离（310 → 306 实测 0 串台），global 偏置卡跨轮复用。','Scene pose cards stay isolated (0 leakage 310 → 306); global bias cards transfer across trials.'],
-      ['正反记忆直接编译为腕视近场偏移（±3.5 cm），打破纯文本 RAG 听而不做的断点。','Positive/negative cards compile directly into wrist-servo bias, closing the text-RAG gap.'],
-      ['腕图随动与夹爪阻力闭环验收才写库；错配旧卡连败 2 次自动熔断隔离并回退默认。','Verified by wrist tracking & gripper resistance; mismatched cards auto-quarantine after 2 fails.']
+      ['抓空与成功记录直接转成腕部接触偏移（±3.5 cm），而不只是写进纯文本提示。','Verified misses and holds update wrist contact offsets (±3.5 cm) instead of staying plain text.'],
+      ['腕图随动与夹力检查通过才写库；错配旧条目连错 2 次自动停用并回退默认。','Verified by wrist tracking and gripper resistance; stale cards retire after 2 consecutive fails.']
     ]:[
       ['Ora 在搜索卷笔刀时看到了马克笔，保存局部快照。','Ora sees the marker while looking for a sharpener and saves a crop.'],
       ['任务变为寻找马克笔。记忆检索返回右边柜子的中层抽屉。','The marker is requested. Retrieval points to the middle drawer on the right.'],
@@ -224,9 +224,9 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     set('explanation',tr(...trace[phase]));
     set('state-change',mode===0?
       (habit?tr('写入偏好 · 红果 → 粉碗','Commit rule · red fruit → pink bowl'):tr('仅本局有效 · 不写入偏好','Episode only · no preference write')):
-      qProbe?(phase===1?tr('中文沙盒 · 准率 19/20','CN Probe · 19/20 acc'):tr('主滑动窗口新增词元 0','Main window · 0 probe tokens')):
+      qProbe?(phase===1?tr('中文提问 · 准率 19/20','CN Probe · 19/20 acc'):tr('主滑动窗口新增词元 0','Main window · 0 probe tokens')):
       pro?(phase===1?'Tape() · 1/2':tr('主缓存新增探测词元 0','Main KV · 0 probe tokens')):
-      fold?tr('零输入 Q = 2/6 · 2 败自动熔断','Zero-input Q = 2/6 · 2-fail quarantine'):tr('抽屉快照 · 右柜中层','Saved view · middle drawer on the right'));
+      fold?tr('零输入 Q = 2/6 · 连错 2 次停用','Zero-input Q = 2/6 · auto-retire'):tr('抽屉快照 · 右柜中层','Saved view · middle drawer on the right'));
     set('framing',fold?tr('R1 录像 ↗','R1 scene ↗'):tr('Ora 录像 ↗','Ora scene ↗'));
     circuit();
     [...marks.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===phase));
