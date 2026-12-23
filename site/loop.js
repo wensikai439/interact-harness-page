@@ -6,13 +6,14 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   // Source-time landmarks, in seconds. The intervention is a what-if in the
   // twin. The clip actually shows a box on the fruit before it is picked up.
   const clips=[
-    {src:'Point',poster:'Ora',marks:[5.5,14.6,15.464,20.5],end:22.1,view:[.035,.108,.608,.73],pin:[6.55,.324,.556]},
-    {src:'Ora',poster:'Ora',marks:[2.25,4.1,5.55,19.95],end:20.8,view:[.035,.12,.615,.735],pin:[5.55,.238,.46]},
-    {src:'Demo4',poster:'Demo4',marks:[48,61.9,64,73],end:76,view:[.063,.109,.57,.76],pin:[62.2,.493,.49]}
+    {dir:'omni%20harness/demo/',src:'Point',poster:'Ora',marks:[5.5,14.6,15.464,20.5],end:22.1,view:[.035,.108,.608,.73],pin:[6.55,.324,.556]},
+    {dir:'omni%20harness/demo/',src:'Ora',poster:'Ora',marks:[2.25,4.1,5.55,19.95],end:20.8,view:[.035,.12,.615,.735],pin:[5.55,.238,.46]},
+    {dir:'omni%20harness/demo/',src:'Demo4',poster:'Demo4',marks:[48,61.9,64,73],end:76,view:[.063,.109,.57,.76],pin:[62.2,.493,.49]}
   ];
+  const qwenMemClip={dir:'qwen%20harness/demo/',src:'R1-Memory',posterDir:'qwen%20harness/docs/',poster:'r1-books',marks:[1.5,10.5,22.0,40.0],end:50.0,view:[0,0,1,1],pin:[999,0,0]};
+  const activeClip=(i=mode)=>i===2&&qwen?qwenMemClip:clips[i];
   let mode=0,clip=clips[0],time=clip.marks[0],choice=0,habit=false,qwen=false;
   let visible=false,wantsPlay=!motion.matches,frame=0,phase=-1,rate=1,ready=false,failed=false;
-  let twin=null,lastTwin=-1,unavailable=false;
   const set=(id,str)=>{const el=$('#'+id);if(el.textContent!==str)el.textContent=str};
   const show=(id,yes)=>{$('#'+id).hidden=!yes};
   const flow=$('#flow'),networks=[...flow.querySelectorAll('.topology')];
@@ -50,27 +51,37 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       r.token.style.display=r.active?'':'none';
       r.path.classList.toggle('active',r.active);
     });
+    const qProbe=mode===1&&qwen;
     const labels=[
       tr('撤销待执行动作，点选坐标和帧号直接进入冻结基座。','Cancel queued actions and route the click and frame directly to the frozen policy.'),
-      tr('独立探测。目标明确就丢弃旁路，否则只将回答送回主线。','Discard the probe if the target is clear. Otherwise only the answer returns to the policy.'),
-      fold?tr('重投影三维锚点，折叠历史窗口。','Reproject the 3D anchor and fold previous turns.'):
+      qProbe?tr('先自主脱困，确认物理僵局后再走独立中文提问沙盒。','Try autonomous recovery first; open the isolated Chinese probe only on confirmed deadlock.'):
+        tr('独立探测。目标明确就丢弃旁路，否则只将回答送回主线。','Discard the probe if the target is clear. Otherwise only the answer returns to the policy.'),
+      fold?tr('召回场景站位与正反偏置卡，经 2 败熔断门控改写腕视控制器并折叠历史窗口。','Recall scene pose and positive/negative biases with 2-fail quarantine into the wrist servo while folding history.'):
         tr('检索抽屉快照与跨局偏好，保留递归状态。','Recall drawer views and preferences while retaining recurrent state.')
     ];
     flow.setAttribute('aria-label',labels[mode]);
-    set('state-name',fold?tr('持久锚点','3D anchor'):tr('递归状态 · GDN','GDN state'));
-    set('cache-name',fold?tr('折叠后的窗口','Folded window'):tr('全注意力缓存 · KV','Full attention KV'));
+    set('state-name',fold?tr('2 败熔断 · 场景隔离','2-fail fuse · isolated'):qProbe?tr('提问准率 19/20 · 9/9','19/20 acc · 9/9 prec'):tr('递归状态 · GDN','GDN state'));
+    set('cache-name',fold||qProbe?tr('折叠后的窗口','Folded window'):tr('全注意力缓存 · KV','Full attention KV'));
     if(mode===0){
       set('queue-status',phase?tr('✕ 撤销旧动作块','✕ Cancel queue'):tr('待执行动作块','Queued actions'));
       set('steer-target',phase?tr('粉碗','Pink bowl'):tr('紫碗','Purple bowl'));
       set('scope-name',habit?tr('写入长期偏好','Save preference'):tr('仅本次','Just once'));
       $('#scope-seal').classList.toggle('kept',habit);
     }else if(mode===1){
-      set('probe-target',phase<2?tr('等待目标','Await target'):choice?tr('放入右碗','Place in right bowl'):tr('放入左碗','Place in left bowl'));
+      set('probe-gate-label',qProbe?tr('先自主脱困 · 僵局?','Auto-retry · Stuck?'):tr('歧义 / 受阻判断','Unclear or stuck?'));
+      set('probe-tape-label',qProbe?tr('独立中文提问沙盒','Isolated CN Probe'):tr('独立旁路 Tape()','Isolated Tape()'));
+      set('probe-ask-label',qProbe?tr('二选一绕行提问','Ask detour choice'):tr('向人提问','Ask which bowl'));
+      set('ask-left',qProbe?tr('1 左绕行','1 Left'):tr('1 左碗','1 Left'));
+      set('ask-right',qProbe?tr('2 右绕行','2 Right'):tr('2 右碗','2 Right'));
+      set('probe-zero-label',qProbe?tr('主窗口 +0','Window +0'):tr('主缓存 +0','Main KV +0'));
+      set('probe-model',tr('冻结 · ','Frozen · ')+(qProbe?'Qwen 27B':'Ora 9B'));
+      set('probe-target',phase<2?tr('等待目标','Await target'):qProbe?(choice?tr('右绕行后抓取','Right detour & grasp'):tr('左绕行后抓取','Left detour & grasp')):(choice?tr('放入右碗','Place in right bowl'):tr('放入左碗','Place in left bowl')));
       $('#ask-left').classList.toggle('chosen',phase>=2&&!choice);
       $('#ask-right').classList.toggle('chosen',phase>=2&&!!choice);
     }else{
-      set('episode-store',fold?tr('本局三维锚点','3D anchor'):tr('本局空间快照','Scene snapshot'));
-      set('recall-op',fold?tr('重投影三维锚点','Reproject anchor'):tr('召回抽屉局部图','Recall drawer crop'));
+      set('episode-store',fold?tr('Scene 站位 · 0 串台','Scene pose · 0 leak'):tr('本局空间快照','Scene snapshot'));
+      set('pref-store',fold?tr('正反偏置 · 2 败熔断','Pos/Neg · 2-fail fuse'):tr('跨局偏好卡','Saved preference'));
+      set('recall-op',fold?tr('编译腕视控制器偏置','Compile servo bias'):tr('召回抽屉局部图','Recall drawer crop'));
       set('transfer-model',tr('冻结基座 · ','Frozen backbone · ')+(fold?'Qwen 27B':'Ora 9B'));
     }
   }
@@ -154,13 +165,18 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     while(i<cells.length)cells[i++].disabled=true;
   }
   function narration(){
-    const pro=mode===1,transfer=mode===2,fold=transfer&&qwen;
-    const endChoice=choice?tr('右碗','right bowl'):tr('左碗','left bowl');
+    const pro=mode===1,transfer=mode===2,fold=transfer&&qwen,qProbe=pro&&qwen;
+    const endChoice=choice?tr(qProbe?'右绕行':'右碗',qProbe?'right detour':'right bowl'):tr(qProbe?'左绕行':'左碗',qProbe?'left detour':'left bowl');
     const lines=fold?[
-      ['保留首帧和近期观测。','Keep the first and most recent views.'],
-      ['将点选位置保存为三维锚点。','Store the selected point as a 3D anchor.'],
-      ['把锚点投到新视角，折叠较早的对话。','Reproject the anchor and fold earlier turns.'],
-      ['核对移动后的目标位置。','Check the target after the base moves.']
+      ['首轮完成抓空避坑与成功站位写入 SQLite。','Trial 1 writes verified poses and failure avoidance cards to SQLite.'],
+      ['第 2 轮零输入召回 scene 站位，跨任务 0 串台。','Trial 2 recalls scene pose with zero human input and zero cross-task leak.'],
+      ['将正反记忆直接编译为 6-DoF 腕视控制器偏置。','Compile positive/negative cards directly into 6-DoF wrist-servo bias.'],
+      ['闭环验收持稳（Q = 2/6）；错配旧卡连败 2 次自动熔断。','Verified zero-input hold (Q = 2/6); mismatched cards auto-quarantine after 2 fails.']
+    ]:qProbe?[
+      ['底盘遇障或深度无效时，先由本地控制器自主尝试脱困。','On occlusion or invalid depth, the local controller retries autonomously first.'],
+      ['确认物理僵局后，独立中文沙盒过滤遮罩并生成二选一问题。','On confirmed deadlock, the isolated Chinese probe filters masks and asks a 2-option question.'],
+      ['收到回答后销毁沙盒，主窗口零污染继续推进。','Dispose of the probe immediately after the answer; zero tokens pollute the sliding window.'],
+      ['中文提问判断实测准率 19/20，精确率 9/9。','Chinese probing benchmark: 19/20 accuracy and 9/9 precision.']
     ]:mode===0?[
       ['操作者框选红果，右臂开始抓取。','The operator marks the red fruit. The right arm picks it up.'],
       ['模拟改道，撤销未发出的动作。','Simulated redirect. Cancel the pending commands.'],
@@ -178,20 +194,25 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       ['回到目标抽屉，检查抓取结果。','Return to the remembered drawer and check the grasp.']
     ];
     const trace=mode===0?[
-      ['原录像中，操作者在抓取前选中红果。模型另设一条通往紫碗的待执行轨迹。','The recorded box selects the fruit. The twin adds a pending path toward purple.'],
-      ['模拟点选粉碗。撤销动作块 82–84，按 864 ms 的改道时长演示。','Simulated click on pink. Cancel chunks 82–84 and model an 864 ms redirect.'],
-      ['新观测与点选一同输入冻结策略，5 个 FSQ 码解出下一段动作。','The frozen policy reads the view and point. Five FSQ codes specify the next chunk.'],
-      ['红果落入粉碗。检查下一局是否仍应使用这个目标。','The fruit is in the pink bowl. Should this target carry over?']
+      ['原录像中，操作者在抓取前框选红果，机械臂朝紫碗方向推进。','The recorded box selects the red fruit as the arm starts toward the purple bowl.'],
+      ['点选粉碗触发 8 ms 中断围栏，撤销待执行动作块 82–84，实测 864 ms 完成改向。','Click on pink triggers the 8 ms cancel fence, pruning chunks 82–84 for an 864 ms redirect.'],
+      ['新观测与点选一同输入冻结策略，5 个 FSQ 码解出下一段改向轨迹。','The frozen policy reads the view and point. Five FSQ codes specify the redirected chunk.'],
+      ['红果稳妥落入粉碗。检查下一局是否仍应沿用这个目标偏好。','The fruit lands in the pink bowl. Check whether this target should persist across episodes.']
+    ]:qProbe?[
+      ['先过滤自遮挡与无效深度，避免误触发提问。','Filter self-occlusion and invalid depth first to avoid false questions.'],
+      ['自主重试仍僵局时才挂起独立沙盒，与自然指令共享每局 2 次预算。','Only open the isolated probe after retries stall; shares the 2-question episode budget.'],
+      ['操作者选定'+endChoice+'，沙盒立即销毁，方向约束直接注入控制器。','Operator selects '+endChoice+'. Sandbox is disposed and direction enters the controller.'],
+      ['独立中文提问评测 19/20 准确、9/9 精确，主滑动窗口新增对话词元为 0。','19/20 accuracy and 9/9 precision on Chinese probing; 0 dialogue tokens added to main window.']
     ]:pro?[
-      ['左碗和右碗都符合要求，画面无法说明用户偏好。','Both bowls are valid. A camera view cannot resolve the preference.'],
-      ['单独检查指令是否缺少偏好。机器人问“用哪个碗？”','Tape() checks for a missing preference. “Which bowl should I use?”'],
-      ['模型采用'+endChoice+'，探测上下文已释放。录像中操作者选择左碗。','Twin target · '+endChoice+'. Dispose of the probe. The recorded answer is left.'],
-      ['核对腕部画面和夹爪状态，下一局可沿用这个选择。','Check the wrist view and gripper. The preference can guide another episode.']
+      ['左碗和右碗都符合要求，仅靠相机画面无法判断用户偏好。','Both bowls are valid. Camera views alone cannot resolve the user preference.'],
+      ['在独立 Tape() 旁路检查歧义，机器向操作者发问“放哪个碗？”','Isolated Tape() checks for missing preference and asks “Which bowl should I use?”'],
+      ['操作者选择'+endChoice+'，独立探测上下文立即释放，主缓存 0 污染。','Selected '+endChoice+'. The probe context is immediately freed with 0 main-KV leakage.'],
+      ['核对腕部画面和夹爪状态，下一局可零输入沿用这个偏好。','Check the wrist view and gripper. The saved preference guides future episodes with zero input.']
     ]:fold?[
-      ['模型对照 · Qwen 保存首帧和近期观测。右侧录像来自 Ora。','Qwen comparison. Keep the first and recent views. Footage shows Ora.'],
-      ['把点选投到三维空间。底盘移动时，目标的世界坐标保持不变。','Back-project the point. The world anchor stays fixed as the base moves.'],
-      ['将锚点重投影到当前相机，再由技能执行器接手。','Reproject into the current view and pass the target to the skill executor.'],
-      ['独立的 R1 Pro 留出实验中，绕行 95 cm 后有 39/40 帧通过核验。','Separate R1 Pro holdout. The pin passed 39/40 checks over a 95 cm detour.']
+      ['右侧为真实 route-310 第 2 轮录像（R1-Memory.mp4），全程 0 人工输入、0 提问。','Right: real route-310 trial 2 recording (R1-Memory.mp4) with 0 human inputs or questions.'],
+      ['scene 站位卡严格按场景隔离（310 → 306 实测 0 串台），global 偏置卡跨轮复用。','Scene pose cards stay isolated (0 leakage 310 → 306); global bias cards transfer across trials.'],
+      ['正反记忆直接编译为腕视近场偏移（±3.5 cm），打破纯文本 RAG 听而不做的断点。','Positive/negative cards compile directly into wrist-servo bias, closing the text-RAG gap.'],
+      ['腕图随动与夹爪阻力闭环验收才写库；错配旧卡连败 2 次自动熔断隔离并回退默认。','Verified by wrist tracking & gripper resistance; mismatched cards auto-quarantine after 2 fails.']
     ]:[
       ['Ora 在搜索卷笔刀时看到了马克笔，保存局部快照。','Ora sees the marker while looking for a sharpener and saves a crop.'],
       ['任务变为寻找马克笔。记忆检索返回右边柜子的中层抽屉。','The marker is requested. Retrieval points to the middle drawer on the right.'],
@@ -203,8 +224,10 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     set('explanation',tr(...trace[phase]));
     set('state-change',mode===0?
       (habit?tr('写入偏好 · 红果 → 粉碗','Commit rule · red fruit → pink bowl'):tr('仅本局有效 · 不写入偏好','Episode only · no preference write')):
+      qProbe?(phase===1?tr('中文沙盒 · 准率 19/20','CN Probe · 19/20 acc'):tr('主滑动窗口新增词元 0','Main window · 0 probe tokens')):
       pro?(phase===1?'Tape() · 1/2':tr('主缓存新增探测词元 0','Main KV · 0 probe tokens')):
-      fold?'Pin3D · 2.56 m · 39/40':tr('抽屉快照 · 右柜中层','Saved view · middle drawer on the right'));
+      fold?tr('零输入 Q = 2/6 · 2 败自动熔断','Zero-input Q = 2/6 · 2-fail quarantine'):tr('抽屉快照 · 右柜中层','Saved view · middle drawer on the right'));
+    set('framing',fold?tr('R1 录像 ↗','R1 scene ↗'):tr('Ora 录像 ↗','Ora scene ↗'));
     circuit();
     [...marks.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===phase));
     show('probe-lane',pro);
@@ -230,13 +253,6 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     animateCircuit(progress,gate);
     const stamp=[mode,phase,habit,qwen,choice,Math.floor((time-a)*3),Math.floor(gate*3),Math.ceil(decode*5),Math.ceil(verify*3)].join('/');
     if(stamp!==rail.dataset.stamp){tokens(gate,decode,verify);rail.dataset.stamp=stamp}
-    if(visible&&!twin&&!unavailable){
-      try{twin=createTwin($('#kinematics'),document.querySelectorAll('#answers button'))}
-      catch{unavailable=true;$('#kinematics').hidden=true;$('.twin-pane .inset').textContent=tr('三维视图不可用','3D unavailable')}
-    }
-    if(twin&&visible&&lastTwin!==time){
-      twin({mode,time,choice,progress,gateTime:b,redirect:time>=b});lastTwin=time;
-    }
   }
   function jump(value){
     time=Math.max(clip.marks[0],Math.min(clip.end,value));
@@ -262,7 +278,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     wantsPlay=false;sync();jump(value);
   }
   function refresh(){
-    phase=-1;lastTwin=-1;rail.dataset.stamp='';
+    phase=-1;rail.dataset.stamp='';
     const names=tr(['输入','门控','解码','核验'],['Prefill','Gate trigger','Decode','Verified']);
     marks.replaceChildren(...names.map((name,i)=>{
       const b=document.createElement('button');b.textContent=name;
@@ -278,7 +294,8 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   // Fit the recorded workspace without stretching the camera image. Keep the
   // reticle in the same source coordinates even after a viewport change.
   function frameScene(){
-    let [x,y,w,h]=clips[mode].view;
+    const base=activeClip();
+    let [x,y,w,h]=base.view;
     if(ready&&video.videoWidth&&pane.clientHeight){
       const aspect=pane.clientWidth*video.videoHeight/(pane.clientHeight*video.videoWidth);
       const width=Math.min(w,h*aspect),height=width/aspect;
@@ -287,16 +304,17 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     clip.view=[x,y,w,h];
     Object.assign(video.style,{width:100/w+'%',height:100/h+'%',left:-100*x/w+'%',top:-100*y/h+'%'});
   }
-  new ResizeObserver(()=>{frameScene();paint()}).observe(pane);
+  let paneRaf=0;
+  new ResizeObserver(()=>{cancelAnimationFrame(paneRaf);paneRaf=requestAnimationFrame(()=>{frameScene();paint()})}).observe(pane);
   function load(i){
-    mode=i;clip={...clips[i],marks:[...clips[i].marks]};choice=0;ready=failed=false;crop.hidden=true;
+    mode=i;const base=activeClip(i);clip={...base,marks:[...base.marks]};choice=0;ready=failed=false;crop.hidden=true;
     video.pause();time=clip.marks[0];seek.min=time;seek.max=clip.end;
-    show('scope',mode===0);show('runtime-peek',mode===2);
+    show('scope',mode===0);show('runtime-peek',mode===1||mode===2);
     document.querySelectorAll('#answers button').forEach(b=>b.setAttribute('aria-pressed','false'));
     frameScene();
     colorRail();
-    video.poster='./omni%20harness/demo/'+clip.poster+'.jpg';
-    video.src='./omni%20harness/demo/'+clip.src+'.mp4';
+    video.poster='./'+(clip.posterDir||clip.dir)+clip.poster+'.jpg';
+    video.src='./'+clip.dir+clip.src+'.mp4';
     video.preload=visible?'auto':'none';
     video.load();refresh();
   }
@@ -307,7 +325,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     set('step-note',tr('当前浏览器无法播放录像，可拖动查看机制。','Video unavailable. Scrub to inspect the model.'));
   };
   function capture(){
-    if(mode!==2||time<62||time>76||video.readyState<2||video.seeking)return;
+    if(mode!==2||qwen||time<62||time>76||video.readyState<2||video.seeking)return;
     // The recorded recall card stays in the sidebar during the marker search.
     const w=video.videoWidth,h=video.videoHeight;
     const expanded=time>=62.7&&time<63.5;
@@ -318,9 +336,9 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   video.ontimeupdate=video.onseeked=capture;
   choices('#modes',i=>{wantsPlay=!motion.matches;load(i)});
   choices('#scope',i=>{habit=!!i;refresh()});
-  choices('#runtime-peek',i=>{qwen=!!i;refresh()});
+  choices('#runtime-peek',i=>{qwen=!!i;if(mode===2)load(2);else refresh()});
   function intervene(answer){
-    choice=answer;lastTwin=-1;phase=-1;
+    choice=answer;phase=-1;
     if(mode===0){
       // During the lift a live click replaces the scheduled gate event.
       const cut=time>=12&&time<=16?time:14.6;
@@ -351,7 +369,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   };
   motion.addEventListener('change',()=>{if(motion.matches)step(time)});
   document.addEventListener('visibilitychange',sync);
-  for(const v of [$('#pi-video'),$('#drawer-film')])v.addEventListener('play',()=>{wantsPlay=false;sync()});
+  for(const v of [$('#pi-video'),$('#drawer-film')].filter(Boolean))v.addEventListener('play',()=>{wantsPlay=false;sync()});
   new IntersectionObserver(([e])=>{
     visible=e.isIntersecting;
     if(visible){

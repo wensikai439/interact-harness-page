@@ -6,26 +6,22 @@
   <meta name="theme-color" content="#f9f8f5">
   <meta name="description" content="Interact-Harness studies how robots use operator feedback during manipulation.">
   <title>Interact-Harness · Act for You</title>
-  <link rel="icon" type="image/svg+xml" href="./site/art/mark.svg?v=20261223a">
-  <link rel="stylesheet" href="./site/layout.css?v=20261223a">
-  <link rel="stylesheet" href="./site/research.css?v=20261223a">
-  <link rel="stylesheet" href="./site/pi-theme.css?v=20261223a">
-  <link rel="stylesheet" href="./site/motion.css?v=20261223a">
-  <link rel="stylesheet" href="./site/figures.css?v=20261223a">
-  <script src="./site/appearance.js?v=20261223a"></script>
-  <script src="./site/vendor/three.min.js" defer></script>
-  <script src="./site/pairs.js?v=20261223a" defer></script>
-  <script src="./site/results.js?v=20261223a" defer></script>
-  <script src="./site/art/living-room-3d.js?v=20261223a" defer></script>
-  <script src="./site/cleaning.js?v=20261223a" defer></script>
-  <script src="./site/instruments.js?v=20261223a" defer></script>
-  <script src="./site/twin.js?v=20261223a" defer></script>
-  <script src="./site/loop.js?v=20261223a" defer></script>
-  <script src="./site/interrupt.js?v=20261223a" defer></script>
-  <script src="./site/study.js?v=20261223a" defer></script>
-  <script src="./site/bench.js?v=20261223a" defer></script>
-  <script src="./site/pi-modules.js?v=20261223a" defer></script>
-  <script src="./site/main.js?v=20261223a" defer></script>
+  <link rel="icon" type="image/svg+xml" href="./site/art/mark.svg?v=20261223c">
+  <link rel="stylesheet" href="./site/layout.css?v=20261223m">
+  <link rel="stylesheet" href="./site/research.css?v=20261223c">
+  <link rel="stylesheet" href="./site/pi-theme.css?v=20261223c">
+  <link rel="stylesheet" href="./site/motion.css?v=20261223c">
+  <link rel="stylesheet" href="./site/figures.css?v=20261223h">
+  <script src="./site/appearance.js?v=20261223h"></script>
+  <script src="./site/pairs.js?v=20261223h" defer></script>
+  <script src="./site/results.js?v=20261223h" defer></script>
+  <script src="./site/hero-cinema.js?v=20261223r3" defer></script>
+  <script src="./site/loop.js?v=20261223h" defer></script>
+  <script src="./site/innovations.js?v=20261223h" defer></script>
+  <script src="./site/study.js?v=20261223c" defer></script>
+  <script src="./site/bench.js?v=20261223c" defer></script>
+  <script src="./site/pi-modules.js?v=20261223c" defer></script>
+  <script src="./site/main.js?v=20261223i" defer></script>
 </head>
 <body id="top">
   <a href="#scene" class="skip" data-en="Skip to 3D room">跳到三维客厅</a>
@@ -54,8 +50,8 @@
 
       <nav class="toc-nav">
         <a href="#case" data-en="Demos">演示</a>
-        <a href="#interaction" data-en="Method">机制</a>
-        <a href="#method" data-en="Architecture">架构</a>
+        <a href="#interaction" data-en="Harness">机制</a>
+        <a href="#innovations" data-en="Innovations">创新</a>
         <a href="#benchmarks" data-en="Results">实测</a>
       </nav>
       <div class="top-tools">
@@ -72,38 +68,43 @@
   </header>
 
   <main>
-    <section id="scene">
-      <canvas id="room-canvas" aria-label="KINO 三维客厅，可点击书架、沙发、茶几或抽屉" data-en-label="Interactive KINO living room. Choose the shelf, sofa, table or drawer."></canvas>
-      <div id="room-pins" hidden>
-        <button data-target="shelf"><kbd>1</kbd><span data-en="Shelf">书架</span></button>
-        <button data-target="sofa"><kbd>2</kbd><span data-en="Sofa">沙发</span></button>
+    <section id="scene" class="hero-cinema">
+      <div class="hero-stage" aria-label="阳光厨房三维交互轮播短片：展示教一次家中独有小机关，次日零输入自主成功" data-en-label="Sunlit kitchen 3D reel showing how teaching a home's quirks once turns Day 1 failure into Day 2 zero-input autonomy.">
+        <video id="hero-vid-a" class="hero-video is-active" muted playsinline autoplay preload="auto" poster="./site/media/cover_poster.png?v=20261223r3"></video>
+        <video id="hero-vid-b" class="hero-video" muted playsinline preload="metadata" poster="./site/media/cover_poster.png?v=20261223r3"></video>
       </div>
       <div class="headline">
         <h1 lang="en">Interact with you. <em>Act for you.</em></h1>
-        <p data-en="Show MORPHI KINO where to put the book and see what it remembers next time.">告诉 KINO 书放在哪儿，看看它下次还记不记得。</p>
+        <p data-en="Show your home's quirks once—keep policy weights frozen, turn Day 1 failure into Day 2 zero-input autonomy.">家里独有的小机关教一次就行——不改冻结权重，把第 1 天失败僵局拉成次日零输入自主成功。</p>
       </div>
       <div class="camera">
-        <div class="tabs" id="views"><button aria-pressed="true" data-en="Room">全景</button><button aria-pressed="false" data-en="Close-up">近景</button></div>
-        <button id="btn-motion" aria-label="Pause"><svg class="ico"><use href="#pause"/></svg></button>
-        <button id="btn-reset" aria-label="重置" data-en-label="Reset" title="重置" data-en-title="Reset"><svg class="ico"><use href="#again"/></svg></button>
+        <button id="btn-motion" type="button" aria-label="暂停轮播" data-en-label="Pause reel"><svg class="ico"><use href="#pause"/></svg></button>
+        <button id="btn-reset" type="button" aria-label="重播当前片段" data-en-label="Replay clip" title="重播当前片段" data-en-title="Replay clip"><svg class="ico"><use href="#again"/></svg></button>
       </div>
-      <div class="dock"><span id="prompt" aria-live="polite"></span><div id="choices"></div></div>
+      <div class="dock hero-dock">
+        <div class="dock-status">
+          <span class="dock-tag" id="dock-tag" data-kind="fail">第 1 天 · 裸策略受阻</span>
+          <span id="prompt" aria-live="polite">凹槽暗门像平拉抽屉，机器人水平硬拉打滑亮出 ?</span>
+        </div>
+        <div class="hero-episodes" id="hero-episodes" role="group" aria-label="交互场景切换" data-en-label="Switch household quirk"></div>
+      </div>
     </section>
     <section id="case" class="chapter">
     <div class="results-strip">
       <a href="#benchmarks" data-panel="abc"><span id="headline-abc"></span><strong><b id="start-rate"></b>% → <b id="end-rate"></b>%</strong><small id="headline-gain"></small></a>
       <a href="#benchmarks" data-panel="robodojo"><span data-en="RoboDojo · 11 pairs · Qwen 27B">RoboDojo · 11 组 · Qwen 27B</span><strong>0/11 → <b>7</b>/11</strong><small data-en="Align 4/4 · Stack 3/3 · −38% time">排列 4/4 · 堆叠 3/3 · 用时 −38%</small></a>
       <a href="#benchmarks" data-panel="behavior"><span>BEHAVIOR-1K · R1 Pro</span><strong>Q 0 → <b>3/6</b></strong><small data-en="310 guided 3/6 · zero-input 2/6 · 306 auto 1/3">310 教学 3/6 · 零输入自主 2/6 · 306 自主 1/3</small></a>
-      <a href="#interrupt"><span data-en="Mid-flight redirect">中途改向</span><strong><b>864</b> ms</strong><small data-en="Ora 9B · 1× demo · Frozen weights">Ora 9B · 原速演示 · 权重冻结</small></a>
+      <a href="#innovations"><span data-en="Mid-flight redirect">中途改向</span><strong><b>864</b> ms</strong><small data-en="Ora 9B · 1× demo · Frozen weights">Ora 9B · 原速演示 · 权重冻结</small></a>
     </div>
     <div class="intro"><span class="number">01</span><div><h2 data-en="Demo spotlight">仿真演示</h2>
-    <p data-en="The living room illustrates the interaction. These five simulation runs show what the policies did.">客厅展示交互方式。下面五段仿真录像记录了策略的实际表现。</p></div></div>
+    <p data-en="Above: how teaching a home's quirks once turns Day 1 stalls into Day 2 zero-input autonomy. Below: six real simulation rollouts on frozen policies.">上方展示了教一次家里独有的小机关如何带来次日零输入自主。下面六段仿真录像记录了冻结策略接入线束后的真实表现。</p></div></div>
     <div class="pi1-dotted-frame"><div class="paper">
       <div class="spotlight">
       <video id="pi-video" controls controlslist="nodownload" playsinline preload="none" poster="./qwen%20harness/docs/stack.jpg" src="./qwen%20harness/demo/Qwen-Stack.mp4"></video>
         <div id="films">
           <button aria-pressed="true"><img src="./qwen%20harness/docs/stack.jpg" alt="" loading="lazy"><span><small>Qwen 27B</small><b data-en="Stack in order">按顺序堆叠</b></span></button>
           <button aria-pressed="false"><img src="./qwen%20harness/docs/r1-books.jpg" alt="" loading="lazy"><span><small>Qwen 27B · R1</small><b data-en="Autonomous boxing">全自主装箱 2/6</b></span></button>
+          <button aria-pressed="false"><img src="./qwen%20harness/docs/r1-books.jpg" alt="" loading="lazy"><span><small>Qwen 27B · R1</small><b data-en="Auto grasp retry 3/6">抓空自动换抓 3/6</b></span></button>
           <button aria-pressed="false"><img src="./omni%20harness/demo/Ora.jpg" alt="" loading="lazy"><span><small>Ora 9B</small><b data-en="Choose a bowl">确认碗的偏好</b></span></button>
           <button aria-pressed="false"><img src="./omni%20harness/demo/Ora.jpg" alt="" loading="lazy"><span><small>Ora 9B</small><b data-en="Redirect a grasp">中途改向</b></span></button>
           <button aria-pressed="false"><img src="./omni%20harness/demo/Demo4.jpg" alt="" loading="lazy"><span><small>Ora 9B</small><b data-en="Recall a drawer">找回抽屉</b></span></button>
@@ -111,60 +112,11 @@
       </div>
       <div class="caption"><b id="film-name"></b><span id="film-note"></span></div>
     </div></div>
-    <h3 id="walk-title" data-en="Visual memory and spatial anchors">视觉记忆与空间锚点</h3>
-    <div class="pi1-dotted-frame" id="walkthrough">
-      <div class="paper">
-        <div class="walk-tabs" role="tablist" aria-labelledby="walk-title">
-          <button id="walk-ora" role="tab" aria-selected="true" aria-controls="walk-panel">
-            <small>Ora 9B × ABC</small><b data-en="Visual memory">抽屉记忆</b>
-          </button>
-          <button id="walk-r1" role="tab" aria-selected="false" tabindex="-1" aria-controls="walk-panel">
-            <small>Qwen 27B × R1 Pro</small><b data-en="Mobile anchor and delivery">移动定位与图书装箱</b>
-          </button>
-        </div>
-        <div id="walk-panel" role="tabpanel" aria-labelledby="walk-ora">
-          <div class="spread">
-            <video id="drawer-film" aria-labelledby="walk-ora" controls controlslist="nodownload" playsinline preload="none"
-              src="./omni%20harness/demo/Demo4.mp4" poster="./omni%20harness/demo/Demo4.jpg"></video>
-            <div class="events">
-              <button data-start="8">
-                <time datetime="PT8S">00:08</time><b data-en="Ask before opening">开抽屉前先问</b>
-                <span data-en="During the glue stick search, the operator asks Ora to check before opening the drawer.">找胶棒时，操作者要求 Ora 开抽屉前先征得同意。</span>
-              </button>
-              <button data-start="48">
-                <time datetime="PT48S">00:48</time><b data-en="Recall the marker">找回马克笔</b>
-                <span data-en="Ora spots a marker while looking for a sharpener. At 01:02, a saved view points back to the right cabinet.">找卷笔刀时，Ora 看到了马克笔。01:02，先前保存的快照指向右柜中层。</span>
-              </button>
-              <button data-start="96">
-                <time datetime="PT96S">01:36</time><b data-en="Retry the grasp">重新抓取</b>
-                <span data-en="The wrist camera shows the gripper changing its approach to the eraser in the bottom drawer of the middle cabinet.">腕部画面中，夹爪调整动作，再次抓取中间柜子下层的橡皮。</span>
-              </button>
-            </div>
-            <div class="events" hidden data-src="./qwen%20harness/demo/R1-Books.mp4" data-poster="./qwen%20harness/docs/r1-books.jpg">
-              <button data-start="2.334">
-                <time datetime="PT2.334S">00:02.33</time><b data-en="Approach the shelf">靠近书架</b>
-                <span data-en="The operator marks a spot on the floor, then points to the shelf as the book comes into view.">操作者先点选地面。书进入视野后，再指向书架，引导底盘靠近。</span>
-              </button>
-              <button data-start="15.709">
-                <time datetime="PT15.709S">00:15.71</time><b data-en="Grasp and turn">取书转身</b>
-                <span data-en="The operator selects the book. R1 grasps it with the left hand and turns toward the white box.">操作者点选书本。R1 用左手取出书，转身朝白色收纳箱移动。</span>
-              </button>
-              <button data-start="39.334">
-                <time datetime="PT39.334S">00:39.33</time><b data-en="Place the book">放入箱内</b>
-                <span data-en="The operator marks the box. R1 releases one book inside. Native Q = 1/6 (0.167).">操作者点选箱内位置。R1 放入一本书，原生得分 Q = 1/6（0.167）。</span>
-              </button>
-            </div>
-          </div>
-          <p class="walk-note" data-en="Separate ABC trial · Ora spotted a potato while looking for a tomato. 1,205 steps later, the operator confirmed the saved view with Enter.">独立 ABC 实验 · Ora 找番茄时看到了土豆。1,205 步后，操作者按回车确认快照，Ora 据此找回了土豆。</p>
-          <p class="walk-note" hidden data-en="Latest multi-trial R1 Pro runs · route-310 trial 2 zero-input Q = 2/6 · carry-310 guided Q = 3/6 with auto-retry hold · fresh-306 zero-input Q = 1/3">R1 Pro 最新多轮实测 · route-310 第 2 轮零输入自主 Q = 2/6 · carry-310 教学轮 Q = 3/6（抓空自动换抓持稳） · fresh-306 空库自主 Q = 1/3</p>
-        </div>
-      </div>
-    </div>
     </section>
     <section id="interaction" class="chapter">
     <div class="intro"><span class="number">02</span><div>
-      <h2 data-en="One interactive loop: Steering, Probing, and Transferring">引导、探测与迁移的实时机制</h2>
-      <p data-en="The scene is recorded. The token stream, interventions and kinematic twin illustrate how the harness works.">引导、探测和迁移共用一套交互流程。右侧是仿真录像，决策、词元和运动学模型为机制示意。</p>
+      <h2 data-en="Unified Interact-Harness: Steering, Probing &amp; Transferring">一套外部线束：引导、探测与迁移总览</h2>
+      <p data-en="One frozen-weight transaction harness wraps both 30 Hz streaming policies (Ora 9B) and low-frequency multimodal planners (Qwen 27B) through a single interactive loop.">一套不改权重的外部交互线束，同时接管 30 Hz 流式策略（Ora 9B）与低频决策模型（Qwen 27B）。左侧为实时流转架构，右侧为同步仿真录像。</p>
     </div></div>
     <article class="figure" id="loop">
       <header class="fig-head">
@@ -252,23 +204,23 @@
                 <use href="#view-icon" x="28" y="30"/>
                 <text x="96" y="34" data-en="View + request">画面 + 指令</text>
                 <rect class="box" x="8" y="82" width="156" height="36" rx="8"/>
-                <text x="86" y="104" data-en="Unclear or stuck?">歧义 / 受阻判断</text>
+                <text id="probe-gate-label" x="86" y="104" data-en="Unclear or stuck?">歧义 / 受阻判断</text>
                 <circle class="status" cx="86" cy="166" r="3.5"/>
                 <text x="147" y="155" class="path-label" data-en="Answer only">仅回传回答</text>
                 <rect class="box kept" x="232" y="20" width="290" height="36" rx="8"/>
-                <text x="324" y="42" data-en="Isolated Tape()">独立旁路 Tape()</text>
+                <text id="probe-tape-label" x="324" y="42" data-en="Isolated Tape()">独立旁路 Tape()</text>
                 <text class="path-label" x="262" y="79" data-en="Unsure">不确定</text>
                 <text class="path-label" x="421" y="79" data-en="Clear">已明确</text>
                 <rect class="box question" x="232" y="96" width="136" height="48" rx="8"/>
-                <text x="300" y="115" data-en="Ask which bowl">向人提问</text>
+                <text id="probe-ask-label" x="300" y="115" data-en="Ask which bowl">向人提问</text>
                 <text x="268" y="134" id="ask-left" data-en="1 Left">1 左碗</text>
                 <text x="332" y="134" id="ask-right" data-en="2 Right">2 右碗</text>
                 <rect class="box discard" x="390" y="96" width="132" height="48" rx="8"/>
                 <text x="456" y="115" data-en="Discard probe">丢弃探测记录</text>
-                <text x="456" y="134" class="path-label" data-en="Main KV +0">主缓存 +0</text>
+                <text id="probe-zero-label" x="456" y="134" class="path-label" data-en="Main KV +0">主缓存 +0</text>
                 <rect class="box frozen" x="8" y="194" width="156" height="38" rx="8"/>
                 <use href="#lock-icon" x="24" y="213"/>
-                <text class="model" x="96" y="218" data-en="Frozen · Ora 9B">冻结 · Ora 9B</text>
+                <text class="model" id="probe-model" x="96" y="218" data-en="Frozen · Ora 9B">冻结 · Ora 9B</text>
                 <text x="239" y="204" class="path-label" data-en="Decode">解码</text>
                 <rect class="box output" x="316" y="196" width="226" height="34" rx="8"/>
                 <text x="429" y="217" id="probe-target"></text>
@@ -294,7 +246,7 @@
                 <text x="259" y="38" id="episode-store"></text>
                 <rect class="box rule" x="169" y="67" width="168" height="36" rx="7"/>
                 <circle cx="185" cy="85" r="3" class="status"/>
-                <text x="259" y="89" data-en="Saved preference">跨局偏好卡</text>
+                <text x="259" y="89" id="pref-store" data-en="Saved preference">跨局偏好卡</text>
                 <rect class="box camera-node" x="418" y="41" width="124" height="36" rx="8"/>
                 <use href="#view-icon" x="438" y="59"/>
                 <text x="489" y="63" data-en="Live view">当前画面</text>
@@ -327,18 +279,20 @@
           <div id="tokens"></div>
         </div>
         <div class="observatory">
-          <div class="state-box"><div class="stamp"><span data-en="Harness trace · model">控制流程 · 示意</span><span id="stage-id"></span></div><p id="explanation"></p><mark id="state-change"></mark></div>
-          <div class="views">
-            <div class="viewport twin-pane">
-              <canvas id="kinematics" aria-label="运动学示意" data-en-label="Illustrative kinematic twin"></canvas>
-              <span class="inset" data-en="Kinematic twin">运动学模型</span>
+          <div class="state-box">
+            <div class="stamp"><span data-en="Harness trace · model">控制流程 · 示意</span><span id="stage-id"></span></div>
+            <p id="explanation"></p>
+            <div class="state-foot">
+              <mark id="state-change"></mark>
               <div id="answers" hidden><button data-en="1 Left">1 左碗</button><button data-en="2 Right">2 右碗</button></div>
-              <canvas id="crop" width="112" height="112" hidden></canvas>
             </div>
+          </div>
+          <div class="views">
             <div class="viewport film-pane">
               <video id="scene-film" muted playsinline preload="none" poster="./omni%20harness/demo/Ora.jpg" src="./omni%20harness/demo/Point.mp4"></video>
               <button class="inset" id="framing" aria-pressed="false" data-en-title="Toggle full recording" title="切换完整录像画面" data-en="Ora scene ↗">Ora 录像 ↗</button>
               <i id="reticle" hidden></i>
+              <canvas id="crop" width="112" height="112" hidden></canvas>
             </div>
           </div>
         </div>
@@ -355,79 +309,43 @@
       <div class="milestones" id="loop-marks"></div>
     </article>
     </section>
-    <section id="method" class="chapter">
-    <div class="intro"><span class="number">03</span><div><h2 data-en="Correcting an action in flight">执行中的纠正</h2>
-    <p data-en="A click can arrive while several actions are queued. The controller cancels pending commands and sends the point with its camera frame to the policy. Both backbones stay frozen.">点选到达时，控制器可能已排好多步动作。它先撤销队列中尚未发出的指令，再将点选和对应的相机画面交给策略。两个模型的权重始终冻结。</p></div></div>
-    <div class="pi1-dotted-frame"><div class="paper architecture">
-      <button aria-pressed="true"><b data-en="Shared interaction protocol">共享交互协议</b><span data-en="Pixel, camera, frame and instruction scope">图像坐标、相机、帧号与指令范围</span></button>
-      <button aria-pressed="false"><b data-en="Probing and rollback gate">提问与回滚</b><span data-en="Progress checks, question budget and pending actions">检查进度、提问预算与待执行动作</span></button>
-      <button aria-pressed="false"><b data-en="Ora 9B · 30 Hz Omni">Ora 9B · 30 Hz Omni</b><span data-en="Streaming action chunks">连续动作块</span></button>
-      <button aria-pressed="false"><b data-en="Qwen 27B · 1 Hz RUA">Qwen 27B · 1 Hz RUA</b><span data-en="Stepwise planning and feedback">逐步规划与反馈</span></button>
-      <p id="pi-arch-detail" aria-live="polite"></p>
-    </div></div>
-    <article class="figure" id="interrupt">
+    <section id="innovations" class="chapter">
+    <div class="intro"><span class="number">03</span><div><h2 data-en="Core Innovations Behind the Gains">提分背后的三项核心创新</h2>
+    <p data-en="Only our original mechanisms—executable positive/negative control memory, dual-tier scene isolation with 2-fail auto-quarantine, and three-tier disposable sandbox probing—each paired with real rollouts.">只保留我们真正独创的三项机制：可执行正反双向控制记忆、场景隔离与 2 败自动熔断、三级节流与独立沙盒发问，每项均配真实仿真录像对照。</p></div></div>
+    <article class="figure" id="inno-lab">
       <header class="fig-head">
-        <div><h4 data-en="Cancel-fence interrupt and selective rollback">中断围栏与选择性回滚时序</h4>
-          <p id="timing"></p></div>
-        <select id="trial" aria-label="点选记录" data-en-label="Recorded point"></select>
+        <div>
+          <h4 data-en="Mechanism &amp; Evidence Explorer">核心创新机制与实录对照</h4>
+          <p id="inno-caption"></p>
+        </div>
+        <output class="inno-badge" id="inno-badge"></output>
       </header>
-      <canvas id="signals" role="img" aria-label="点选至接收的七轨时序" data-en-label="Seven execution lanes from click to receipt"></canvas>
-      <div class="transport">
-        <button class="play" id="run"></button><output id="elapsed"></output>
-        <input type="range" step="0.01" id="scrub" aria-label="时间（毫秒）" data-en-label="Time in milliseconds">
-        <button id="rate">0.25×</button>
+      <div class="inno-tabs" id="inno-tabs" role="tablist">
+        <button type="button" aria-pressed="true"><small>01</small><b data-en="Executable Pos/Neg Memory vs RAG">可执行正反记忆 vs 纯文本 RAG</b></button>
+        <button type="button" aria-pressed="false"><small>02</small><b data-en="Scene Isolation &amp; 2-Fail Quarantine">场景隔离与 2 败自动熔断</b></button>
+        <button type="button" aria-pressed="false"><small>03</small><b data-en="3-Tier Probing &amp; Disposable Sandbox">三级克制提问与隔离沙盒</b></button>
       </div>
-      <div id="phases" class="milestones"></div>
-      <small data-en="Logged times for proposal and receipt. The 8 ms fence, queue, cache and arm targets are illustrative.">动作提议和仿真接收时间来自日志。8 ms 围栏、动作队列、缓存和双臂目标为示意。</small>
+      <div class="inno-grid">
+        <div class="inno-stage" id="inno-stage"></div>
+        <div class="inno-vid-pane">
+          <div class="inno-vid-head">
+            <span id="inno-vid-tag">R1 Pro · route-310</span>
+            <span data-en="Real Rollout">真实仿真录像</span>
+          </div>
+          <video id="inno-vid" src="./qwen%20harness/demo/R1-Memory.mp4" poster="./qwen%20harness/docs/r1-books.jpg" controls muted loop playsinline preload="none"></video>
+          <p id="inno-vid-cap"></p>
+        </div>
+      </div>
     </article>
-    <p id="mean-times"></p>
     <div class="runtime">
       <aside>
-        <h4 data-en="Three runtime invariants">执行时始终遵守的三条规则</h4>
-        <div><b data-en="Bind each click to its view">坐标随画面保存</b><p data-en="Store the pixel, frame and camera together. Reproject the 3D anchor when the base moves.">保留像素、帧号和相机信息。底盘移动后，重新投影三维锚点。</p></div>
-        <div><b data-en="Roll back only the failed branch">只撤销出错的分支</b><p data-en="Discard pending actions on the failed branch. Keep earlier observations and dialogue.">撤销尚未执行的动作，保留之前的有效观测和对话。</p></div>
-        <div><b data-en="Check the outcome">用观测核验结果</b><p data-en="Use the wrist view and gripper state to verify a grasp. Repeated failure can trigger a new approach or a question.">根据腕部画面和夹爪状态检查抓取。连续失败时再尝试其他策略或提问。</p></div>
+        <h4 data-en="Three runtime guarantees">线束底层的三条硬保证</h4>
+        <div><b data-en="Zero weight updates, both paradigms">权重冻结 · 跨范式通用</b><p data-en="Same external interaction contract wraps 30 Hz continuous policies (Ora 9B) and low-frequency planners (Qwen 27B) with 0 finetuning.">同一套外部协议同时适配 30 Hz 连续策略（Ora 9B）与低频多模态规划器（Qwen 27B），全程零微调。</p></div>
+        <div><b data-en="Disposable probe, clean context">沙盒答完即毁 · 上下文零污染</b><p data-en="Only fork an isolated Sandbox Tape() on confirmed ambiguity or deadlock; dispose immediately after the answer so +0 dialogue tokens leak.">仅在真歧义或僵局时分叉独立沙盒，答完当场销毁，主上下文零对话污染，79/100 局 ABC 零打扰。</p></div>
+        <div><b data-en="Closed-loop verification &amp; 2-fail fuse">闭环验收写库 · 连败 2 次熔断</b><p data-en="Compile verified misses into executable wrist-servo offsets; isolate scene poses (0 cross-task leak) and auto-quarantine any card after 2 fails.">抓空与持稳经腕图随动与夹力闭环验收才写入可执行偏置；场景卡 0 串台，旧卡连败 2 次自动熔断回退。</p></div>
       </aside>
     </div>
-    <article id="budget" class="figure">
-      <header class="fig-head">
-        <h4 data-en="KV cache budget simulator">KV 缓存预算模拟</h4>
-        <output id="kv-readout" for="pi-kv-slider"><span id="pi-kv-turn"></span><b id="kv-saving"></b></output>
-      </header>
-      <div class="kv-toolbar">
-        <div id="policies" role="group" aria-label="缓存策略" data-en-label="Cache policy">
-          <button aria-pressed="true"><b>Ora 9B</b><span data-en="Attention eviction">注意力缓存回收</span></button>
-          <button aria-pressed="false"><b>Qwen 27B</b><span data-en="Window folding">历史窗口折叠</span></button>
-        </div>
-        <div class="kv-key"><span class="raw-key" data-en="Raw">未压缩</span><span class="kept-key" data-en="Retained">保留</span></div>
-      </div>
-      <svg id="kv-chart" role="img" aria-labelledby="kv-title kv-desc">
-        <title id="kv-title" data-en="Estimated context over 30 turns">30 轮上下文预算估算</title>
-        <desc id="kv-desc"></desc>
-        <defs>
-          <pattern id="kv-saved" width="7" height="7" patternUnits="userSpaceOnUse">
-            <path d="M0 7L7 0" stroke="var(--rust)" stroke-opacity=".23" stroke-width=".8"/>
-          </pattern>
-          <linearGradient id="kv-wash" x2="0" y2="1">
-            <stop stop-color="var(--rust)" stop-opacity=".13"/>
-            <stop offset="1" stop-color="var(--rust)" stop-opacity=".025"/>
-          </linearGradient>
-        </defs>
-        <g id="kv-plot"></g>
-        <g id="kv-cursor">
-          <line id="kv-hair"/>
-          <g id="kv-raw" class="kv-point"><circle r="4.5"/><g><rect rx="6" height="23"/><text y="16"></text></g></g>
-          <g id="kv-kept" class="kv-point"><circle r="4.5"/><g><rect rx="6" height="23"/><text y="16"></text></g></g>
-        </g>
-      </svg>
-      <input id="pi-kv-slider" aria-label="轮次" data-en-label="Turn" type="range" min="1" max="30" value="30">
-      <div class="kv-map">
-        <div class="kv-caption"><b data-en="Context slots">缓存布局</b><span id="kv-count"></span></div>
-        <div id="kv-slots"></div>
-        <div id="kv-legend"></div>
-      </div>
-      <small id="pi-kv-note"></small>
-    </article></section>
+    </section>
     <section id="benchmarks" class="chapter">
     <div class="intro"><span class="number">04</span><div><h2 data-en="Matched evaluations">同种子配对评测</h2>
     <p data-en="Each pair starts from the same seed, with and without the harness. ABC and RoboDojo measure episode success. BEHAVIOR-1K reports the fraction of subgoals completed (Q).">每组配对实验使用相同的随机种子，比较基础策略和接入交互后的表现。ABC 与 RoboDojo 统计整局成功率，BEHAVIOR-1K 的 Q 衡量子目标完成比例。</p></div></div>

@@ -46,7 +46,7 @@
 
   const env = { $, tr, onLanguage: fn => renderers.push(fn) };
   translate();
-  if (typeof window.cleaning === 'function') window.cleaning(env);
+  if (typeof window.initHeroCinema === 'function') window.initHeroCinema(env);
   if (typeof window.createStudy === 'function') window.createStudy(env);
   if (typeof window.createBench === 'function') window.createBench(env);
   if (typeof window.createPiModules === 'function') window.createPiModules(env);

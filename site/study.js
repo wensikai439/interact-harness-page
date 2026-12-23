@@ -30,6 +30,6 @@ window.createStudy = function ({ $, tr, onLanguage }) {
     el.textContent=running?'Ⅱ':'▶';
   }
   const shared={$,tr,onLanguage,motion,choices,tooltip,playButton,clamp};
-  createInterrupt(shared);
-  createLoop(shared);
+  if (typeof window.createInnovations === 'function') createInnovations(shared);
+  if (typeof window.createLoop === 'function') createLoop(shared);
 };
