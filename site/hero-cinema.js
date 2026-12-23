@@ -3,7 +3,7 @@
   const EPISODES = [
     {
       id: 'drawer',
-      src: './site/media/cover_drawer.mp4?v=20261223r3',
+      src: './site/media/cover_drawer.mp4?v=20261223hd',
       labelZh: '01 翻翻门',
       labelEn: '01 Flip Door',
       beats: [
@@ -43,7 +43,7 @@
     },
     {
       id: 'jar',
-      src: './site/media/cover_jar.mp4?v=20261223r3',
+      src: './site/media/cover_jar.mp4?v=20261223hd',
       labelZh: '02 咖啡罐',
       labelEn: '02 Coffee Jar',
       beats: [
@@ -83,7 +83,7 @@
     },
     {
       id: 'bowls',
-      src: './site/media/cover_bowls.mp4?v=20261223r3',
+      src: './site/media/cover_bowls.mp4?v=20261223hd',
       labelZh: '03 粉碗紫碗',
       labelEn: '03 Which Bowl',
       beats: [
