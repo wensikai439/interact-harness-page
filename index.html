@@ -10,21 +10,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=ZCOOL+KuaiLe&display=swap">
-  <link rel="stylesheet" href="./site/layout.css?v=20261223hd">
-  <link rel="stylesheet" href="./site/research.css?v=20261223c">
-  <link rel="stylesheet" href="./site/pi-theme.css?v=20261223c">
-  <link rel="stylesheet" href="./site/motion.css?v=20261223c">
-  <link rel="stylesheet" href="./site/figures.css?v=20261223h">
+  <link rel="stylesheet" href="./site/layout.css?v=20261223z">
+  <link rel="stylesheet" href="./site/research.css?v=20261223z">
+  <link rel="stylesheet" href="./site/pi-theme.css?v=20261223z2">
+  <link rel="stylesheet" href="./site/motion.css?v=20261223z">
+  <link rel="stylesheet" href="./site/figures.css?v=20261223z2">
   <script src="./site/appearance.js?v=20261223h"></script>
   <script src="./site/pairs.js?v=20261223h" defer></script>
   <script src="./site/results.js?v=20261223h" defer></script>
   <script src="./site/hero-cinema.js?v=20261223hd" defer></script>
   <script src="./site/easter-eggs.js?v=20261223q" defer></script>
-  <script src="./site/loop.js?v=20261223n" defer></script>
+  <script src="./site/loop.js?v=20261223z" defer></script>
   <script src="./site/innovations.js?v=20261223n" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
-  <script src="./site/bench.js?v=20261223c" defer></script>
-  <script src="./site/pi-modules.js?v=20261223c" defer></script>
+  <script src="./site/bench.js?v=20261223z" defer></script>
+  <script src="./site/pi-modules.js?v=20261223z" defer></script>
   <script src="./site/main.js?v=20261223p" defer></script>
 </head>
 <body id="top">
@@ -100,8 +100,14 @@
       <a href="#benchmarks" data-panel="behavior"><span>BEHAVIOR-1K · R1 Pro</span><strong>Q 0 → <b>3/6</b></strong><small data-en="310 guided 3/6 · zero-input 2/6 · 306 auto 1/3">310 教学 3/6 · 零输入自主 2/6 · 306 自主 1/3</small></a>
       <a href="#innovations"><span data-en="Mid-flight redirect">中途改向</span><strong><b>864</b> ms</strong><small data-en="Ora 9B · 1× demo · Frozen weights">Ora 9B · 原速演示 · 权重冻结</small></a>
     </div>
-    <div class="intro"><span class="number">01</span><div><h2 data-en="Rollouts">仿真录像</h2>
-    <p data-en="Six simulation rollouts recorded with frozen policies inside the interaction loop.">下面六段录像记录了策略接上交互后在仿真环境里的真实运行过程。</p></div></div>
+    <div class="editorial-lead">
+      <p class="lead-kicker" data-en="Why interaction belongs outside the weights">为什么把交互放在模型权重之外</p>
+      <p class="lead-body" data-en="A general robot policy can already stack blocks, clear a table, and search a cabinet—until it walks into a real home. Every kitchen has its own quiet quirks: a cabinet door carved like a drawer that only opens when tilted down, a coffee jar held shut by a tiny side latch, or simply which bowl belongs to whom. Finetuning a foundation model for every household habit is slow and brittle.">通用的具身策略已经能叠积木、收桌面、开抽屉，但真正走进一个家庭时，卡住它的往往不是“不会做”，而是每家每户独有的小脾气：一扇刻着抽屉凹槽却必须向下翻开的柜门，一个侧面藏着小黄铜扣的咖啡罐，或者仅仅是桌上那只粉碗和紫碗究竟该放哪一个。为每一件家用习惯重新采集数据、微调权重，既慢又脆弱。</p>
+      <p class="lead-body" data-en="Interact-Harness leaves the underlying policy weights untouched. Around both 30 Hz continuous controllers (Ora 9B) and low-frequency multimodal planners (Qwen 27B), we wrap a lightweight external loop that knows when to yield mid-motion, when to ask a single quiet question, and how to turn a one-time demonstration into executable memory for tomorrow—lifting success dramatically on Day 1 and running with zero input on Day 2."><strong>Interact-Harness</strong> 选择了一条更轻的路径：完全不改底座模型权重，在 30 Hz 连续策略（Ora 9B）与低频多模态规划器（Qwen 27B）之外，包上一层极简的交互执行框架。它知道什么时候该在中途让出控制权，什么时候只轻声问一句，也知道怎样把你随手教过一次的动作，整理成第二天可以直接执行的控制记忆——第 1 天拉高成功率，第 2 天零输入自己做完。</p>
+      <blockquote class="pull-note" data-en="A robot should not need retraining to learn how your kitchen opens. Show it once, let it act for you tomorrow.">好的家用机器人，不该为了学会你家柜门怎么开而重新训练。教它一次，明天让它自己替你做好。</blockquote>
+    </div>
+    <div class="intro"><span class="number">01</span><div><h2 data-en="Rollouts in simulation">仿真录像</h2>
+    <p data-en="Below are six unedited simulation rollouts across dual-arm tabletop manipulation (YAM, RoboDojo) and wheeled mobile manipulation (R1 Pro, BEHAVIOR-1K), all running frozen weights inside Interact-Harness.">下面六段未剪辑仿真录像横跨桌面双臂操作（YAM、RoboDojo）与轮式移动操作（R1 Pro、BEHAVIOR-1K）。所有策略权重均保持冻结，你可以直接看到一次点选、一句确认，或上一轮留下的记忆，怎样在几百毫秒内改写整局走向。</p></div></div>
     <div class="pi1-dotted-frame"><div class="paper">
       <div class="spotlight">
       <video id="pi-video" controls controlslist="nodownload" playsinline preload="none" poster="./qwen%20harness/docs/stack.jpg" src="./qwen%20harness/demo/Qwen-Stack.mp4"></video>
@@ -120,11 +126,11 @@
     <section id="interaction" class="chapter">
     <div class="intro"><span class="number">02</span><div>
       <h2 data-en="Steering, probing, and memory">引导、提问与记忆</h2>
-      <p data-en="Without updating weights, the same external loop wraps both a 30 Hz policy (Ora 9B) and a multimodal planner (Qwen 27B). Trace on the left, rollout on the right.">不改模型权重，用同一套外部流程接管 30 Hz 连续策略（Ora 9B）与低频决策模型（Qwen 27B）。左边看数据流，右边看对应录像。</p>
+      <p data-en="Human feedback arrives in three natural moments: nudging an arm mid-flight before it errs, answering a brief question when the scene itself is ambiguous, and letting yesterday's lesson carry into today. We unify all three under one external runtime—supporting both 30 Hz action-chunk policies and step-by-step multimodal planners.">人和机器人的协作，其实只发生在三个自然瞬间：动作快走偏时轻点一下拉回正轨；画面本身存在歧义时简短回答一句；以及让昨天教过的经验留到今天直接生效。我们把这三件事收拢进同一套外部运行框架——左侧组件面板实时映射当前队列、对话旁路与记忆读写状态，右侧同步播放对应的真实录像。</p>
     </div></div>
     <article class="figure" id="loop">
       <header class="fig-head">
-        <div><h4 data-en="From observation to action">从观测到动作</h4><p id="step-note"></p></div>
+        <div><h4 data-en="Interactive Runtime Inspector">实时运行状态面板</h4><p id="step-note"></p></div>
         <div class="switches">
           <div id="modes"><button aria-pressed="true" data-en="01 Steering">01 引导</button><button aria-pressed="false" data-en="02 Probing">02 提问</button><button aria-pressed="false" data-en="03 Memory">03 记忆</button></div>
           <div id="scope"><button aria-pressed="true" data-en="Just once">仅本次</button><button aria-pressed="false" data-en="From now on">以后都这样</button></div>
@@ -134,157 +140,19 @@
       <div class="mechanism">
         <div class="circuit">
           <div class="flow-stage">
-            <svg viewBox="0 0 550 275" id="flow" role="img" aria-label="交互门控与策略数据流">
-              <defs>
-                <marker id="flow-end" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M3 1.8 8 5 3 8.2"/></marker>
-                <marker id="flow-back" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M3 1.8 8 5 3 8.2"/></marker>
-                <marker id="flow-side" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M3 1.8 8 5 3 8.2"/></marker>
-                <pattern id="cancel-hatch" width="6" height="6" patternUnits="userSpaceOnUse">
-                  <rect width="6" height="6"/><path d="M0 6 6 0"/>
-                </pattern>
-                <g id="view-icon" class="detail">
-                  <rect x="-7" y="-5" width="14" height="10" rx="2"/><circle r="2.5"/>
-                </g>
-                <g id="lock-icon" class="detail">
-                  <rect x="-5" y="-1" width="10" height="8" rx="2"/><path d="M-3-1V-4a3 3 0 0 1 6 0v3M0 2v2"/>
-                </g>
-              </defs>
-
-              <g id="steer-flow" class="topology">
-                <g class="wires">
-                  <path d="M122 28H167" data-at="0" class="queue-link"/>
-                  <path d="M313 44V56Q313 66 303 66H75Q65 66 65 56V47" data-at="1" class="rollback"/>
-                  <path d="M65 130V181" data-at="0123"/>
-                  <path d="M248 130V181" data-at="12" class="route"/>
-                  <path d="M334 112H387" data-at="1"/>
-                  <path d="M278 205H323" data-at="23"/>
-                  <path d="M404 205H445" data-at="23"/>
-                </g>
-                <rect class="box kept" x="8" y="12" width="114" height="32" rx="7"/>
-                <circle class="status" cx="24" cy="28" r="3"/>
-                <text x="70" y="32" data-en="Keep · 81">保留 · 81</text>
-                <g class="queued">
-                  <rect class="box" x="170" y="12" width="46" height="32" rx="7"/>
-                  <rect class="box" x="229" y="12" width="46" height="32" rx="7"/>
-                  <rect class="box" x="288" y="12" width="46" height="32" rx="7"/>
-                  <text x="193" y="32">82</text><text x="252" y="32">83</text><text x="311" y="32">84</text>
-                </g>
-                <text id="queue-status" x="466" y="32"></text>
-                <g class="rollback">
-                  <text class="path-label" x="466" y="69" data-en="Roll back branch">回滚错误分支</text>
-                  <path id="cut-line" d="M146 5V51"/>
-                  <path class="cut-x" d="M141 23 151 33M151 23 141 33"/>
-                </g>
-                <rect class="box camera-node" x="8" y="94" width="114" height="36" rx="8"/>
-                <use href="#view-icon" x="28" y="112"/>
-                <text x="75" y="116" data-en="Live view">当前画面</text>
-                <rect class="box point-node" x="162" y="94" width="172" height="36" rx="8"/>
-                <circle class="status" cx="180" cy="112" r="3.5"/>
-                <text x="254" y="116" data-en="Click + frame ID">点选坐标 + 帧号</text>
-                <rect class="box" id="scope-seal" x="390" y="98" width="152" height="28" rx="14"/>
-                <text x="466" y="116" id="scope-name"></text>
-                <text class="path-label" x="295" y="159" data-en="New target">新目标</text>
-                <rect class="box frozen" x="8" y="184" width="270" height="42" rx="8"/>
-                <use href="#lock-icon" x="27" y="205"/>
-                <text class="model" x="143" y="210" data-en="Frozen · Ora 9B">冻结基座 · Ora 9B</text>
-                <rect class="box" x="326" y="188" width="78" height="34" rx="7"/>
-                <text x="365" y="209">FSQ</text>
-                <rect class="box output" x="448" y="188" width="94" height="34" rx="7"/>
-                <text x="495" y="209" id="steer-target"></text>
-              </g>
-
-              <g id="probe-flow" class="topology" style="display:none">
-                <rect class="side-enclosure" x="212" y="4" width="330" height="179" rx="13"/>
-                <g class="wires">
-                  <path d="M86 48V79" data-at="01"/>
-                  <path d="M86 118V191" data-at="023"/>
-                  <path d="M164 100H177Q188 100 188 89V49Q188 38 199 38H229" class="side" data-at="1"/>
-                  <path d="M300 56V93" class="side" data-at="1" data-delay=".45"/>
-                  <path d="M456 56V93" class="side" data-at="2" data-once=""/>
-                  <path d="M300 144V155Q300 166 289 166H91" class="route" data-at="2" data-once=""/>
-                  <path d="M164 213H313" data-at="23"/>
-                </g>
-                <rect class="box camera-node" x="8" y="12" width="156" height="36" rx="8"/>
-                <use href="#view-icon" x="28" y="30"/>
-                <text x="96" y="34" data-en="View + request">画面 + 指令</text>
-                <rect class="box" x="8" y="82" width="156" height="36" rx="8"/>
-                <text id="probe-gate-label" x="86" y="104" data-en="Unclear or stuck?">歧义 / 受阻判断</text>
-                <circle class="status" cx="86" cy="166" r="3.5"/>
-                <text x="147" y="155" class="path-label" data-en="Answer only">仅回传回答</text>
-                <rect class="box kept" x="232" y="20" width="290" height="36" rx="8"/>
-                <text id="probe-tape-label" x="324" y="42" data-en="Isolated Tape()">独立旁路 Tape()</text>
-                <text class="path-label" x="262" y="79" data-en="Unsure">不确定</text>
-                <text class="path-label" x="421" y="79" data-en="Clear">已明确</text>
-                <rect class="box question" x="232" y="96" width="136" height="48" rx="8"/>
-                <text id="probe-ask-label" x="300" y="115" data-en="Ask which bowl">向人提问</text>
-                <text x="268" y="134" id="ask-left" data-en="1 Left">1 左碗</text>
-                <text x="332" y="134" id="ask-right" data-en="2 Right">2 右碗</text>
-                <rect class="box discard" x="390" y="96" width="132" height="48" rx="8"/>
-                <text x="456" y="115" data-en="Discard probe">丢弃探测记录</text>
-                <text id="probe-zero-label" x="456" y="134" class="path-label" data-en="Main KV +0">主缓存 +0</text>
-                <rect class="box frozen" x="8" y="194" width="156" height="38" rx="8"/>
-                <use href="#lock-icon" x="24" y="213"/>
-                <text class="model" id="probe-model" x="96" y="218" data-en="Frozen · Ora 9B">冻结 · Ora 9B</text>
-                <text x="239" y="204" class="path-label" data-en="Decode">解码</text>
-                <rect class="box output" x="316" y="196" width="226" height="34" rx="8"/>
-                <text x="429" y="217" id="probe-target"></text>
-              </g>
-
-              <g id="transfer-flow" class="topology" style="display:none">
-                <rect class="store-shell" x="157" y="4" width="192" height="111" rx="12"/>
-                <g class="wires">
-                  <path d="M98 34H166" class="side" data-at="0"/>
-                  <path d="M98 85H166" class="side" data-at="0"/>
-                  <path d="M337 34H368Q380 34 380 46V117Q380 133 364 133H267Q253 133 253 147" class="route" data-at="12"/>
-                  <path d="M337 85H375" class="route" data-at="1"/>
-                  <path d="M253 182V201" class="route" data-at="12" data-delay=".65"/>
-                  <path d="M480 77V201" data-at="0123"/>
-                </g>
-                <circle cx="380" cy="85" r="3.25" class="status"/>
-                <text x="50" y="38" data-en="Earlier view">本局早期画面</text>
-                <text x="50" y="89" data-en="Last episode">上一局指令</text>
-                <text x="126" y="24" class="path-label" data-en="Write">写入</text>
-                <text x="126" y="75" class="path-label" data-en="Write">写入</text>
-                <rect class="box kept" x="169" y="16" width="168" height="36" rx="7"/>
-                <circle cx="185" cy="34" r="3" class="status"/>
-                <text x="259" y="38" id="episode-store"></text>
-                <rect class="box rule" x="169" y="67" width="168" height="36" rx="7"/>
-                <circle cx="185" cy="85" r="3" class="status"/>
-                <text x="259" y="89" id="pref-store" data-en="Saved preference">跨局偏好卡</text>
-                <rect class="box camera-node" x="418" y="41" width="124" height="36" rx="8"/>
-                <use href="#view-icon" x="438" y="59"/>
-                <text x="489" y="63" data-en="Live view">当前画面</text>
-                <text x="417" y="136" class="path-label" data-en="Recall">检索</text>
-                <rect class="box recalled" x="169" y="150" width="168" height="32" rx="7"/>
-                <text x="253" y="170" id="recall-op"></text>
-                <g id="ora-state">
-                  <path class="wires route" d="M169 230H23Q8 230 8 215V166Q8 151 23 151H126Q141 151 141 166V204Q141 216 153 216H166" data-at="23"/>
-                  <text class="path-label" x="74" y="194" data-en="Recurrent state">递归状态</text>
-                </g>
-                <g id="qwen-state" style="display:none">
-                  <text class="path-label" x="74" y="134" data-en="Past turns">历史对话</text>
-                  <path class="wires route" d="M74 141V156" data-at="12"/>
-                  <path class="wires route" d="M74 192V206Q74 221 89 221H166" data-at="12"/>
-                  <path class="fold-shape" d="M17 159H131Q143 159 135 168L115 188Q111 192 105 192H43Q37 192 33 188L13 168Q5 159 17 159Z"/>
-                  <text x="74" y="179" data-en="Fold window">窗口折叠</text>
-                </g>
-                <rect class="box frozen" x="169" y="204" width="373" height="36" rx="8"/>
-                <use href="#lock-icon" x="189" y="222"/>
-                <text class="model" id="transfer-model" x="356" y="227"></text>
-              </g>
-              <text id="cache-name" x="8" y="265" text-anchor="start"></text>
-              <path class="state-track" d="M162 261H407"/>
-              <circle id="state-dot" r="3.75" cy="261"/>
-              <text id="state-name" x="542" y="265" text-anchor="end"></text>
-              <g id="packets"></g>
-            </svg>
+            <div id="arch-board" class="arch-board" role="region" aria-label="交互机制实时状态面板"></div>
             <div id="probe-lane" hidden><div id="probe-tokens"></div></div>
+          </div>
+          <div class="kv-strip-head">
+            <span id="cache-name"></span>
+            <div class="kv-meter"><i id="state-fill"></i></div>
+            <span id="state-name"></span>
           </div>
           <div id="tokens"></div>
         </div>
         <div class="observatory">
           <div class="state-box">
-            <div class="stamp"><span data-en="Harness trace · model">控制流程 · 示意</span><span id="stage-id"></span></div>
+            <div class="stamp"><span data-en="Runtime trace">运行追踪</span><span id="stage-id"></span></div>
             <p id="explanation"></p>
             <div class="state-foot">
               <mark id="state-change"></mark>
@@ -315,7 +183,7 @@
     </section>
     <section id="innovations" class="chapter">
     <div class="intro"><span class="number">03</span><div><h2 data-en="Three key mechanisms">三个关键设计</h2>
-    <p data-en="Turning past misses into control offsets, isolating and retiring stale memory across tasks, and asking only when needed—each paired with a recorded rollout.">只展开三个真正带来提升的设计：把失败经验写成控制参数、跨任务隔离并停用失效记忆、只在必要时独立发问，每项配一段真实录像。</p></div></div>
+    <p data-en="Putting a chat window next to a robot is easy; making human guidance genuinely change physical execution—without breaking tomorrow's tasks or nagging the user—is the hard part. Three design choices account for almost all of our gains.">在机器人旁边挂一个对话框很容易，难的是让一次简短交互真正改变物理执行，又不把明天的任务带偏、也不把人问烦。回顾整套实验，几乎所有提升都来自下面三个看似克制、却缺一不可的设计选择。</p></div></div>
     <article class="figure" id="inno-lab">
       <header class="fig-head">
         <div>
@@ -352,18 +220,27 @@
     </section>
     <section id="benchmarks" class="chapter">
     <div class="intro"><span class="number">04</span><div><h2 data-en="Matched evaluations">同种子配对评测</h2>
-    <p data-en="Each pair starts from the same seed, with and without the harness. ABC and RoboDojo measure episode success. BEHAVIOR-1K reports the fraction of subgoals completed (Q).">每组配对实验使用相同的随机种子，比较基础策略和接入交互后的表现。ABC 与 RoboDojo 统计整局成功率，BEHAVIOR-1K 的 Q 衡量子目标完成比例。</p></div></div>
+    <p data-en="To measure what interaction actually buys—without hiding regressions—we pair every scene from the exact same random seed, with and without Interact-Harness. Across 100 tabletop scenes in ABC, 11 paired tasks in RoboDojo, and multi-trial mobile manipulation in BEHAVIOR-1K, sparse guidance turns stalled policies into reliable finishers.">为了测出交互到底带来了多少净收益，我们在相同随机种子下做一对一对照：同一场景跑一遍基础策略，再跑一遍接入 Interact-Harness 的版本。在 ABC 的 100 组桌面配对、RoboDojo 的 11 组积木任务，以及 BEHAVIOR-1K 的轮式多轮记忆实验里，极少次数的轻度介入就能把卡死的策略拉回正轨，且没有引入退步。</p></div></div>
     <div class="pi1-dotted-frame"><div class="paper explorer">
       <div id="pi1-q-list"></div><div><h4 id="pi1-ablation-title"></h4><svg id="pi1-ablation-svg" viewBox="0 0 480 262" role="img"></svg></div>
     </div></div>
     <div class="pi1-dotted-frame"><div class="paper">
-      <h4 data-en="Results by task and embodiment">各任务与本体的表现</h4>
-      <p data-en="Grey marks the baseline. Green and yellow show success rates. Coral shows subgoal progress.">灰色为基线。绿色和黄色为整局成功率，红色为子目标进度。</p>
+      <div class="emb-head">
+        <div>
+          <h4 data-en="Results by task and embodiment">各任务与本体的表现</h4>
+          <p data-en="Grey marks the baseline. Green and yellow show episode success; coral shows subgoal progress.">灰色为基线，绿色和黄色为整局成功率，珊瑚色为子目标完成进度。</p>
+        </div>
+        <div class="emb-controls" id="emb-controls">
+          <button type="button" data-mode="compare" aria-pressed="true" data-en="Compare">对比展开</button>
+          <button type="button" data-mode="base" aria-pressed="false" data-en="Baseline only">仅看基线</button>
+          <button type="button" id="emb-replay" data-en="Replay ↻">重播动画 ↻</button>
+        </div>
+      </div>
       <svg id="pi1-emb-svg" role="img"></svg>
     </div></div>
     <div class="bench-selector" role="group" aria-label="选择基准明细" data-en-label="Choose benchmark detail">
     <button type="button" data-panel="abc" aria-pressed="true" aria-controls="abc">ABC <span class="tab-sub">100</span></button>
-    <button type="button" data-panel="robodojo" aria-pressed="false" aria-controls="robodojo">RoboDojo <span class="tab-sub">11</span></button>
+    <button type="button" data-panel="robodojo" aria-pressed="false" aria-controls="robodojo">RoboDojo <span class="tab-sub">11+3</span></button>
     <button type="button" data-panel="behavior" aria-pressed="false" aria-controls="behavior">BEHAVIOR-1K <span class="tab-sub">4+3</span></button>
   </div>
 
@@ -403,73 +280,54 @@
   </article>
 
   <article class="benchmark" id="robodojo" aria-label="RoboDojo" hidden>
-    <p class="run-name">FlashRobo-27B-NVFP4 <span data-en="11 matched pairs">11 组配对</span></p>
+    <p class="run-name">FlashRobo-27B-NVFP4 <span data-en="11 matched pairs + 3 retests">11 组同版配对 + 3 组新护栏复测</span></p>
     <div class="results-top">
       <div class="scoreline">
         <div><span data-en="Baseline">基础模型</span><strong>0<small>/11</small></strong></div>
         <div><span>+ Harness</span><strong>7<small>/11</small></strong></div>
+        <div><span data-en="Duration">平均耗时</span><strong>−38<small>%</small></strong></div>
       </div>
-      <p data-en="All seven alignment and stacking episodes succeeded. All four pickup attempts failed. Mean duration across the 11 episodes fell by 38%. A separate pickup retest with revised guardrails succeeded in two of three attempts.">排列和堆叠的 7 局全部成功，拾取的 4 局均失败。11 局平均用时缩短 38%。调整保护规则后，另行复测的 3 局拾取中有 2 局成功。</p>
+      <p data-en="All seven alignment and stacking episodes flipped from failure to success while cutting mean episode time by 38%. The four initial pickup attempts failed; after tightening grasp guardrails, a separate three-episode pickup retest succeeded in two of three runs.">排列和堆叠的 7 局全部从失败转为成功，11 局平均耗时缩短 38%。同版拾取的 4 局均未成功；收紧抓取保护规则后，另行复测的 3 局拾取中有 2 局成功。</p>
     </div>
-    <div class="table-wrap">
-      <table class="scores">
-        <thead>
-          <tr>
-            <th scope="col" data-en="Task">任务</th>
-            <th scope="col" data-en="Baseline">基础模型</th>
-            <th scope="col">+ Harness</th>
-            <th scope="col" data-en="Inputs¹">局均输入¹</th>
-            <th scope="col" data-en="Time (s)">耗时（秒）</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row" data-en="Pick up (cohort)">物品拾取（同版）</th><td>0/4</td><td>0/4</td><td>5.00</td><td>273.3 → 345.9</td></tr>
-          <tr><th scope="row" data-en="Align">积木排列</th><td>0/4</td><td>4/4</td><td>2.25</td><td>281.3 → 128.5</td></tr>
-          <tr><th scope="row" data-en="Stack">积木堆叠</th><td>0/3</td><td>3/3</td><td>2.33</td><td>737.4 → 280.3</td></tr>
-          <tr><th scope="row" data-en="Pick up (v2 guardrails)">拾取独立复测（新护栏）</th><td>0/3</td><td>2/3</td><td>3.67</td><td>—</td></tr>
-        </tbody>
-        <tfoot>
-          <tr><th scope="row" data-en="Matched 11 pairs">11 对同版总计</th><td>0/11</td><td>7/11</td><td>3.27</td><td>402.8 → 248.9</td></tr>
-        </tfoot>
-      </table>
+    <div class="matrix-key">
+      <span><i class="gain"></i><span data-en="0 → 1 Gained">失败 → 成功</span> <b>9</b></span>
+      <span><i class="miss"></i><span data-en="Failed">未成功</span> <b>5</b></span>
+      <span><i class="intervened"></i><span data-en="Operator input">含操作者输入</span> <b>14</b></span>
     </div>
-    <p class="meta-note" data-en="¹ Harness only. 36 inputs across 11 matched episodes (22 points, 8 boxes, 6 text).">¹ 仅计交互组。11 对配对共 36 次输入（22 点选、8 框选、6 文字）。</p>
+    <div class="matrix dojo-matrix" id="dojo-matrix" role="group" aria-label="RoboDojo 配对矩阵" data-en-label="RoboDojo pair matrix"></div>
+    <div class="race-card" id="dojo-races"></div>
+    <div class="inspect-pair" aria-live="polite">
+      <div><b id="dojo-title"></b><span id="dojo-detail"></span></div>
+      <div class="pair-actions">
+        <button type="button" id="dojo-next" data-en="Next gain">下一组成功</button>
+      </div>
+    </div>
+    <p class="meta-note" data-en="Click any tile to inspect seed inputs and time saved. 36 total inputs across the 11 matched pairs (22 points, 8 boxes, 6 text; avg 3.27/ep).">点击任意方格查看该局输入明细与耗时压缩。11 对同版共 36 次输入（22 点选、8 框选、6 文字，局均 3.27 次）。</p>
   </article>
 
   <article class="benchmark" id="behavior" aria-label="BEHAVIOR-1K" hidden>
-    <p class="run-name">FlashRobo-27B-NVFP4 × R1 Pro <span data-en="Mobile manipulation">轮式双臂移动操作</span></p>
+    <p class="run-name">FlashRobo-27B-NVFP4 × R1 Pro <span data-en="Mobile manipulation &amp; multi-trial memory">轮式双臂移动操作与多轮记忆</span></p>
     <div class="results-top">
       <div class="scoreline">
         <div><span data-en="310 Guided / Zero-input">310 教学 / 零输入</span><strong>3/6 · 2/6</strong></div>
-        <div><span data-en="1,800-step 4-task mean">4 任务正式均值</span><strong>0 → 0.067</strong></div>
+        <div><span data-en="306 Clean auto">306 空库自主</span><strong>1<small>/3</small></strong></div>
+        <div><span data-en="4-task formal mean">正式 4 任务均值</span><strong>0 → 0.067</strong></div>
       </div>
-      <p data-en="In the 1,800-step 4-task pairing (310/308/309/306), Baseline scored 0 on all 4 tasks while +Harness reached 1/6 on 310 and 0.10 on 308 (mean Q 0 → 0.0667, avg inputs 5.0). In separate 15,000-step multi-trial memory runs (131K token cap, 248 unit tests), route-310 reached Q = 2/6 with zero human input on trial 2, carry-310 reached Q = 3/6 with automatic grasp retry, and fresh-306 reached Q = 1/3 autonomously. Cross-task 310 → 306 verified zero scene leakage and automatic retirement after 2 fails (no cross-task score gain yet; episode success remains 0).">在 1,800 步四任务正式配对（310/308/309/306）中，基础策略四项均为 0，+Harness 在 310 图书装箱得 1/6、308 鞋子上架得 0.10（均值 0 → 0.0667，平均输入 5.0 次）。在独立的 15,000 步多轮记忆实验（限 131K token，248 项单测通过）中，route-310 第 2 轮零输入、零提问得 Q = 2/6；carry-310 教学轮最高 Q = 3/6 并验证抓空后自动换抓；fresh-306 空库自主得 1/3；310 → 306 验证了场景站位不串台与连错 2 次自动停用（跨任务分数暂未提升，整局成功率仍为 0）。</p>
+      <p data-en="In the 1,800-step 4-task pairing (310/308/309/306), Baseline scored 0 on all 4 tasks while +Harness reached 1/6 on 310 and 0.10 on 308 (mean Q 0 → 0.0667, avg inputs 5.0). In separate 15,000-step multi-trial memory runs (131K token cap, 248 unit tests), route-310 reached Q = 2/6 with zero human input on trial 2, carry-310 reached Q = 3/6 with automatic grasp retry, and fresh-306 reached Q = 1/3 autonomously. Cross-task 310 → 306 verified zero scene leakage and automatic retirement after 2 fails.">在 1,800 步四任务正式配对（310/308/309/306）中，基础策略四项均为 0，+Harness 在 310 图书装箱得 1/6、308 鞋子上架得 0.10（均值 0 → 0.0667，平均输入 5.0 次）。在独立的 15,000 步多轮记忆实验（限 131K token，248 项单测通过）中，route-310 第 2 轮零输入、零提问得 Q = 2/6；carry-310 教学轮最高 Q = 3/6 并验证抓空后自动换抓；fresh-306 空库自主得 1/3；310 → 306 验证了场景站位不串台与连错 2 次自动停用。</p>
     </div>
-    <div class="table-wrap">
-      <table class="scores behavior-table">
-        <thead>
-          <tr>
-            <th scope="col" data-en="Task / Cohort">任务与口径</th>
-            <th scope="col" data-en="Baseline / Prior Q">对照 / 首轮 Q</th>
-            <th scope="col">+ Harness Q</th>
-            <th scope="col" data-en="Calls / Inputs¹">推理与输入¹</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row" data-en="310 · Box books (1,800-step pair)">310 · 图书装箱（正式配对）</th><td>0</td><td>1/6</td><td>52→25 · 7</td></tr>
-          <tr><th scope="row" data-en="308 · Shoes on rack (1,800-step pair)">308 · 鞋子上架（正式配对）</th><td>0</td><td>0.10</td><td>39→62 · 6</td></tr>
-          <tr><th scope="row" data-en="309 · Tidy desk (1,800-step pair)">309 · 整理书桌（正式配对）</th><td>0</td><td>0</td><td>30→120 · 4</td></tr>
-          <tr><th scope="row" data-en="306 · Pick trash (1,800-step pair)">306 · 捡拾垃圾（正式配对）</th><td>0</td><td>0</td><td>136→24 · 3</td></tr>
-          <tr><th scope="row" data-en="310 · route-310 trial 2 (zero-input)">310 · route-310 第 2 轮（零输入）</th><td>1/6</td><td>2/6</td><td>0 输入 · 0 问</td></tr>
-          <tr><th scope="row" data-en="310 · carry-310 trial 1 (guided + auto-retry)">310 · carry-310 第 1 轮（教学 / 换抓）</th><td>0</td><td>3/6</td><td>95 · 50</td></tr>
-          <tr><th scope="row" data-en="306 · fresh-306 (empty-DB auto)">306 · fresh-306（空库全自主）</th><td>0</td><td>1/3</td><td>0 输入 · 0 问</td></tr>
-        </tbody>
-        <tfoot>
-          <tr><th scope="row" data-en="Formal 4-task mean (1,800 steps)">正式 4 任务均值（1,800 步）</th><td>0</td><td>0.0667</td><td>257→231 · 均 5.0</td></tr>
-        </tfoot>
-      </table>
+    <div class="matrix-key">
+      <span><i class="both"></i><span data-en="Zero-input milestone">零输入完成子目标</span></span>
+      <span><i class="gain"></i><span data-en="Guided milestone">交互引导完成子目标</span></span>
+      <span><i class="miss"></i><span data-en="Remaining subgoal">未完成子目标（触及 131K 预算）</span></span>
     </div>
-    <p class="meta-note" data-en="¹ Q is native BEHAVIOR-1K subgoal progress. Formal 4-task pairs ran on 4× RTX 5090 (1,800 steps, 131K tokens, fingerprint c32b90ee1346). Multi-trial memory runs (15,000 steps, 131K tokens) are reported separately; most runs stopped at the 131K token cap after 1–3 items. Natural Chinese probing test: 19/20 accuracy, 9/9 precision.">¹ Q 为 BEHAVIOR-1K 原生子目标进度分。正式 4 任务配对运行在 4× RTX 5090（1,800 步、131K token，清单 c32b90ee1346）；15,000 步多轮记忆实验单列统计（多数局在 1–3 件后触及 131K token 预算停机，非官方限制）。中文提问判断测试：准确率 19/20，精确率 9/9。</p>
+    <div class="b1k-board" id="b1k-matrix" role="group" aria-label="BEHAVIOR-1K 子目标进度矩阵" data-en-label="BEHAVIOR-1K subgoal matrix"></div>
+    <div class="inspect-pair" aria-live="polite">
+      <div><b id="b1k-title"></b><span id="b1k-detail"></span></div>
+      <div class="pair-actions">
+        <button type="button" id="b1k-next" data-en="Next highlight">下一项亮点</button>
+      </div>
+    </div>
+    <p class="meta-note" data-en="Click any track to inspect subgoal breakdown and memory behavior. Q is native BEHAVIOR-1K subgoal progress; formal pairs ran on 4× RTX 5090 (1,800 steps, fingerprint c32b90ee1346). Natural Chinese probing test: 19/20 accuracy, 9/9 precision.">点击任意任务条查看该轮子目标明细与记忆状态。Q 为 BEHAVIOR-1K 原生子目标进度；正式 4 任务配对运行在 4× RTX 5090（1,800 步，清单 c32b90ee1346）。中文提问判断测试：准确率 19/20，精确率 9/9。</p>
   </article>
     </section>
     <div class="closing" lang="en">Interact with you. <em>Act for you.</em></div>

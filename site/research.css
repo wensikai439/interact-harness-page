@@ -1,4 +1,9 @@
 .chapter { width:min(1120px,92%); margin:auto; padding:clamp(60px,8vw,122px) 0 }
+.editorial-lead { max-width:74ch; margin:0 auto clamp(52px,6.5vw,88px); display:grid; gap:18px }
+.lead-kicker { font:600 12.5px/1.2 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--pine-text) }
+.lead-body { font-size:clamp(16.5px,1.35vw,19.5px); line-height:1.85; color:var(--ink-body) }
+.lead-body strong { color:var(--ink); font-weight:650 }
+.pull-note { margin:8px 0 0; padding:14px 20px; border-left:3px solid var(--pine); background:color-mix(in srgb,var(--linen) 55%,transparent); border-radius:0 10px 10px 0; font:450 clamp(17px,1.5vw,21px)/1.55 var(--font-serif); color:var(--ink) }
 .chapter+.chapter { border-top:1px solid var(--border-strong) }
 .intro { display:flex; gap:clamp(14px,3vw,48px); margin-bottom:42px }
 .number { font:14px var(--font-mono); color:var(--pine-text); border-top:2px solid; padding:9px 24px 0 0; margin-top:7px; flex:none }

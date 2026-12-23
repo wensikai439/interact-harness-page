@@ -2,9 +2,7 @@
 window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,clamp}){
   const root=$('#loop'),video=$('#scene-film'),seek=$('#loop-seek'),play=$('#loop-play');
   const trigger=$('#trigger'),pane=$('.film-pane'),reticle=$('#reticle'),crop=$('#crop');
-  const rail=$('#tokens'),marks=$('#loop-marks'),speed=$('#speed');
-  // Source-time landmarks, in seconds. The intervention is a what-if in the
-  // twin. The clip actually shows a box on the fruit before it is picked up.
+  const rail=$('#tokens'),marks=$('#loop-marks'),speed=$('#speed'),board=$('#arch-board');
   const clips=[
     {dir:'omni%20harness/demo/',src:'Point',poster:'Ora',marks:[5.5,14.6,15.464,20.5],end:22.1,view:[.035,.108,.608,.73],pin:[6.55,.324,.556]},
     {dir:'omni%20harness/demo/',src:'Ora',poster:'Ora',marks:[2.25,4.1,5.55,19.95],end:20.8,view:[.035,.12,.615,.735],pin:[5.55,.238,.46]},
@@ -14,97 +12,9 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   const activeClip=(i=mode)=>i===2&&qwen?qwenMemClip:clips[i];
   let mode=0,clip=clips[0],time=clip.marks[0],choice=0,habit=false,qwen=false;
   let visible=false,wantsPlay=!motion.matches,frame=0,phase=-1,rate=1,ready=false,failed=false;
-  const set=(id,str)=>{const el=$('#'+id);if(el.textContent!==str)el.textContent=str};
-  const show=(id,yes)=>{$('#'+id).hidden=!yes};
-  const flow=$('#flow'),networks=[...flow.querySelectorAll('.topology')];
-  const packetLayer=$('#packets'),cut=$('#cut-line'),queue=[...flow.querySelectorAll('.queued rect')];
-  let routes=[],layout='';
-  function circuit(){
-    const fold=mode===2&&qwen;
-    const key=mode+'/'+fold;
-    // Only measure the displayed paths, after switching the SVG groups.
-    if(layout!==key){
-      layout=key;
-      networks.forEach((g,i)=>g.style.display=i===mode?'':'none');
-      $('#ora-state').style.display=fold?'none':'';
-      $('#qwen-state').style.display=fold?'':'none';
-      packetLayer.replaceChildren();
-      routes=[...networks[mode].querySelectorAll('[data-at]')]
-        .filter(path=>!path.closest(fold?'#ora-state':'#qwen-state'))
-        .map(path=>{
-          const token=document.createElementNS(flow.namespaceURI,'g');
-          token.setAttribute('class',path.classList.contains('rollback')?'cut-pulse':
-            path.matches('.side,.route')?'memory-pulse':'input-pulse');
-          for(const radius of [7,4.5,3]){
-            const dot=document.createElementNS(flow.namespaceURI,'circle');
-            dot.setAttribute('r',radius);
-            token.append(dot);
-          }
-          packetLayer.append(token);
-          return {path,token,length:path.getTotalLength(),
-            delay:Number(path.dataset.delay||0),once:path.hasAttribute('data-once')};
-        });
-    }
-    flow.dataset.phase=phase;
-    routes.forEach(r=>{
-      r.active=r.path.dataset.at.includes(phase);
-      r.token.style.display=r.active?'':'none';
-      r.path.classList.toggle('active',r.active);
-    });
-    const qProbe=mode===1&&qwen;
-    const labels=[
-      tr('撤销待执行动作，点选坐标和帧号直接进入冻结基座。','Cancel queued actions and route the click and frame directly to the frozen policy.'),
-      qProbe?tr('先自己重试，确认卡住后再开独立中文对话提问。','Retry locally first; open an isolated Chinese question only when stuck.'):
-        tr('独立提问。目标明确就丢弃旁路，否则只把回答送回主线。','Discard the check if clear; otherwise return only the answer to the policy.'),
-      fold?tr('读取场景站位与控制偏置，按跨任务隔离和连错停用规则改写腕部控制，同时折叠历史窗口。','Load scene pose and control offsets with isolation and auto-retire checks while folding history.'):
-        tr('检索抽屉快照与跨局偏好，保留递归状态。','Recall drawer views and preferences while retaining recurrent state.')
-    ];
-    flow.setAttribute('aria-label',labels[mode]);
-    set('state-name',fold?tr('场景隔离 · 连错停用','Isolated · auto-retire'):qProbe?tr('提问准率 19/20 · 9/9','19/20 acc · 9/9 prec'):tr('递归状态 · GDN','GDN state'));
-    set('cache-name',fold||qProbe?tr('折叠后的窗口','Folded window'):tr('全注意力缓存 · KV','Full attention KV'));
-    if(mode===0){
-      set('queue-status',phase?tr('✕ 撤销旧动作块','✕ Cancel queue'):tr('待执行动作块','Queued actions'));
-      set('steer-target',phase?tr('粉碗','Pink bowl'):tr('紫碗','Purple bowl'));
-      set('scope-name',habit?tr('写入长期偏好','Save preference'):tr('仅本次','Just once'));
-      $('#scope-seal').classList.toggle('kept',habit);
-    }else if(mode===1){
-      set('probe-gate-label',qProbe?tr('先重试 · 卡住了吗?','Retry · Stuck?'):tr('需要提问吗?','Need to ask?'));
-      set('probe-tape-label',qProbe?tr('独立中文对话','Isolated CN Probe'):tr('独立旁路 Tape()','Isolated Tape()'));
-      set('probe-ask-label',qProbe?tr('二选一绕行提问','Ask detour choice'):tr('向人提问','Ask which bowl'));
-      set('ask-left',qProbe?tr('1 左绕行','1 Left'):tr('1 左碗','1 Left'));
-      set('ask-right',qProbe?tr('2 右绕行','2 Right'):tr('2 右碗','2 Right'));
-      set('probe-zero-label',qProbe?tr('主窗口 +0','Window +0'):tr('主缓存 +0','Main KV +0'));
-      set('probe-model',tr('冻结 · ','Frozen · ')+(qProbe?'Qwen 27B':'Ora 9B'));
-      set('probe-target',phase<2?tr('等待目标','Await target'):qProbe?(choice?tr('右绕行后抓取','Right detour & grasp'):tr('左绕行后抓取','Left detour & grasp')):(choice?tr('放入右碗','Place in right bowl'):tr('放入左碗','Place in left bowl')));
-      $('#ask-left').classList.toggle('chosen',phase>=2&&!choice);
-      $('#ask-right').classList.toggle('chosen',phase>=2&&!!choice);
-    }else{
-      set('episode-store',fold?tr('场景站位 · 不串台','Scene pose · isolated'):tr('本局空间快照','Scene snapshot'));
-      set('pref-store',fold?tr('控制偏置 · 连错停用','Control bias · auto-retire'):tr('跨局偏好卡','Saved preference'));
-      set('recall-op',fold?tr('改写腕部控制偏置','Apply wrist offset'):tr('召回抽屉局部图','Recall drawer crop'));
-      set('transfer-model',tr('冻结基座 · ','Frozen backbone · ')+(fold?'Qwen 27B':'Ora 9B'));
-    }
-  }
-  function animateCircuit(progress,gate){
-    // All geometry is a function of video time, so rewind restores the queue.
-    if(mode===0){
-      const removal=motion.matches?Number(phase>0):gate;
-      cut.style.strokeDashoffset=46*(1-clamp(removal*8));
-      queue.forEach((block,i)=>block.classList.toggle('cancelled',removal>(2-i)*.25));
-    }
-    const elapsed=time-clip.marks[phase];
-    for(const {active,path,token,length,delay,once} of routes){
-      if(!active)continue;
-      const travel=phase===1?gate:once?elapsed:(elapsed/Math.max(.85,length/165))%1;
-      const p=motion.matches ? .5:(travel-delay)/(1-delay);
-      token.style.display=p<0||p>1?'none':'';
-      if(p<0||p>1)continue;
-      const pos=path.getPointAtLength(4+(length-8)*p);
-      token.setAttribute('transform','translate('+pos.x+' '+pos.y+')');
-      token.style.opacity=Math.min(1,p*8,(1-p)*8);
-    }
-    $('#state-dot').setAttribute('cx',162+245*progress);
-  }
+  const set=(id,str)=>{const el=$('#'+id);if(el&&el.textContent!==str)el.textContent=str};
+  const show=(id,yes)=>{const el=$('#'+id);if(el)el.hidden=!yes};
+
   function slot(parent){
     const b=document.createElement('button');
     b.disabled=true;
@@ -118,52 +28,207 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   }
   const cells=Array.from({length:26},()=>slot(rail));
   const isolated=Array.from({length:4},()=>slot($('#probe-tokens')));
-  function tokens(gate,decode,verify){
-    const transfer=mode===2,fold=transfer&&qwen;
-    const kindNames={
-      prompt:tr('任务指令','Task instruction'),obs:tr('相机观测','Camera observation'),
-      memory:tr('上下文','Context'),action:fold?tr('技能调用','Skill call'):tr('FSQ 动作码','FSQ action code'),
-      evict:fold?tr('早期观测已折叠到摘要','Older view folded into a summary'):tr('已从全注意力缓存释放，递归状态保留','Evicted from full attention. Recurrent state retained.'),
-      prune:tr('错误分支已回滚，保留之前 75 轮','Stalled branch pruned. 75 prior turns kept.'),
-      tape:tr('独立探测，不写入主缓存','Isolated probe, excluded from main KV')
+  function tip(kind,index){
+    const names={
+      prompt:tr('任务指令 · 固定在缓存开头','Task prompt · pinned at the front of the cache'),
+      obs:tr('相机观测 · 只保留最近几帧','Camera observation · recent frames only'),
+      memory:mode===1?tr('操作者回答 · 仅此项回到主缓存','Operator answer · the only probe token kept'):
+        tr('记忆条目 · 来自早期画面或偏好卡','Memory item · earlier view or saved rule'),
+      action:tr('已解码动作块 · 发往机械臂','Decoded action chunk · sent to the arm'),
+      evict:tr('已释放的旧观测 · 防止缓存无限增长','Evicted old frame · keeps context bounded'),
+      prune:tr('已回滚的旧分支 · 点选后从主缓存移除','Rolled-back branch · removed after redirect'),
+      tape:tr('独立旁路 Tape() · 仅用于提问检查，用完即清空','Isolated Tape() · used for probe checks, then freed')
     };
-    const obs=fold?tr(['RGB','俯视图','状态'],['RGB','BEV','state']):tr(['头部','左腕','右腕'],['head','left wrist','right wrist']);
-    let i=0;
-    function emit(kind,detail){
-      const b=cells[i++];
-      b.className=kind;
-      const tip=String(i).padStart(2,'0')+' · '+kindNames[kind]+(detail?' · '+detail:'');
-      b.dataset.tip=tip;b.setAttribute('aria-label',tip);b.disabled=false;
-    }
-    emit('prompt');emit('prompt');
-    obs.forEach(v=>emit(gate>.4?'evict':'obs','t−1 / '+v));
-    for(let j=0;j<5;j++)emit(gate>.15?(mode===0?'prune':'evict'):'action','t−1 / '+(j+1));
-    if(fold)emit('memory',tr('历史窗口摘要','Folded window'));
-    obs.slice(0,1+Math.floor(2*clamp((time-clip.marks[0])/.65))).forEach(v=>emit('obs','t / '+v));
-    // A probe runs on its own tape. Only the resolved answer enters the policy context.
-    isolated.forEach((b,k)=>{
-      b.disabled=mode!==1||gate===0||decode>0||k>Math.floor(gate*4);
-      b.className='tape';
-      b.dataset.tip='Tape() · '+(k+1)+' · '+kindNames.tape;
-      b.setAttribute('aria-label',b.dataset.tip);
-    });
-    if(mode===1){
-      if(decode>0)emit('memory',choice?tr('右碗','right bowl'):tr('左碗','left bowl'));
-    }else if(gate>0){
-      const context=mode===0?
-        tr(['点选坐标','帧号','相机视角',habit?'长期偏好':'仅本次'],
-           ['Click coordinates','Frame ID','Camera view',habit?'Persistent scope':'This episode']):
-        [tr('当前任务','Current task'),fold?tr('三维锚点','3D anchor'):tr('抽屉快照','Drawer crop'),
-          tr('跨局偏好卡','Saved preference'),fold?tr('重投影位置','Reprojected point'):tr('抽屉位置','Drawer location')];
-      context.slice(0,1+Math.floor(gate*3)).forEach(detail=>emit('memory',detail));
-    }
-    if(decode>0){
-      for(let j=0;j<Math.ceil(decode*(fold?2:5));j++)emit(verify>.42?'evict':'action',fold?tr(['规划','执行'],['plan','execute'])[j]:(j+1)+' / 5');
-      if(mode===0&&habit)emit('memory',tr('长期规则 · 红果 → 粉碗','Persistent rule · fruit → pink'));
-    }
-    if(verify>0)obs.slice(0,Math.ceil(verify*3)).forEach(v=>emit('obs','t+1 / '+v));
-    while(i<cells.length)cells[i++].disabled=true;
+    return (index?index+' · ':'')+names[kind];
   }
+  function paintLane(buttons,list){
+    buttons.forEach((b,i)=>{
+      const kind=list[i];b.disabled=!kind;
+      if(!kind){b.className='';b.dataset.tip='';b.removeAttribute('aria-label');return}
+      b.className=kind;b.dataset.tip=tip(kind,i+1);b.setAttribute('aria-label',b.dataset.tip);
+    });
+  }
+  function tokens(gate,decode,verify){
+    const out=['prompt','prompt'];
+    if(mode===0){
+      const cut=phase>0,done=phase>1,steps=Math.min(5,1+Math.floor((time-clip.marks[0])/2.2));
+      for(let i=0;i<steps;i++)out.push(i<steps-1?'evict':'obs');
+      for(let i=0;i<4;i++)out.push(cut?'prune':'action');
+      if(cut)out.push('obs','memory');
+      if(done)for(let i=0;i<Math.ceil(decode*5);i++)out.push('action');
+      if(phase===3)for(let i=0;i<Math.ceil(verify*2);i++)out.push('obs');
+      paintLane(isolated,[]);
+    }else if(mode===1){
+      out.push('obs','obs');
+      if(phase===1)paintLane(isolated,['obs','tape','tape',gate>.55?'tape':''].filter(Boolean));
+      else paintLane(isolated,[]);
+      if(phase>=2){
+        out.push('memory');
+        for(let i=0;i<Math.ceil(decode*4);i++)out.push('action');
+      }
+      if(phase===3)out.push('obs');
+    }else{
+      if(qwen){
+        out.push('evict','evict','memory','memory','obs');
+        if(phase>=1)out.push('memory');
+        if(phase>=2)for(let i=0;i<Math.ceil(decode*4);i++)out.push('action');
+        if(phase===3)out.push('obs');
+      }else{
+        out.push('evict','evict','evict','memory','obs');
+        if(phase>=1)out.push('memory');
+        if(phase>=2)for(let i=0;i<Math.ceil(decode*5);i++)out.push('action');
+        if(phase===3)out.push('obs');
+      }
+      paintLane(isolated,[]);
+    }
+    paintLane(cells,out);
+  }
+
+  /* Pure Component-Driven Runtime Inspector (ZERO hand-drawn SVG flowcharts!) */
+  function renderBoard(progress,gate){
+    if(!board)return;
+    const fold=mode===2&&qwen, qProbe=mode===1&&qwen;
+    const fill=$('#state-fill');
+    if(fill)fill.style.width=(clamp(progress)*100).toFixed(1)+'%';
+
+    set('state-name',fold?tr('场景隔离 · 连错停用','Isolated · auto-retire'):qProbe?tr('提问准率 19/20 · 9/9','19/20 acc · 9/9 prec'):tr('递归状态 · GDN','GDN state'));
+    set('cache-name',fold||qProbe?tr('折叠窗口 · Token 轨道','Folded window · tokens'):tr('注意力缓存 · KV 轨道','Attention KV · tokens'));
+
+    const key=[mode,phase,habit,qwen,choice,document.documentElement.lang].join('|');
+    if(board.dataset.key===key){
+      if(mode===0){
+        const removal=motion.matches?Number(phase>0):gate;
+        board.querySelectorAll('.ab-chunk.queued').forEach((el,i)=>{
+          el.classList.toggle('cancelled',removal>(2-i)*.25);
+        });
+      }
+      return;
+    }
+    board.dataset.key=key;
+
+    if(mode===0){
+      const cut=phase>0;
+      const decoded=phase>=2;
+      const targetTxt=cut?tr('粉碗（新目标）','Pink bowl (new)'):tr('紫碗（旧轨迹）','Purple bowl (old)');
+      const scopeTxt=habit?tr('写入长期偏好 · 以后都这样','Save preference · always'):tr('仅本局有效 · 不写长期记忆','Episode only · no write');
+      board.innerHTML=`
+        <div class="ab-card ${cut?'ab-warn':''}">
+          <div class="ab-head">
+            <span class="ab-kicker">01 · ${tr('动作队列与 8 ms 围栏','Action Queue & 8 ms Fence')}</span>
+            <span class="v-pill ${cut?'quarantined':'active'}">${cut?tr('已撤销 #82–84 · 864 ms 改向','CANCELLED #82–84 · 864 ms'):tr('30 Hz 连续输出中','30 Hz STREAMING')}</span>
+          </div>
+          <div class="ab-chunks">
+            <span class="ab-chunk kept"><b>#81</b><small>${tr('保留执行','KEEP')}</small></span>
+            <span class="ab-fence ${cut?'live':''}">${cut?tr('8 ms 围栏','8 ms FENCE'):'→'}</span>
+            <span class="ab-chunk queued ${cut?'cancelled':''}"><b>#82</b><small>${cut?tr('撤销','DROP'):tr('排队','QUEUE')}</small></span>
+            <span class="ab-chunk queued ${cut?'cancelled':''}"><b>#83</b><small>${cut?tr('撤销','DROP'):tr('排队','QUEUE')}</small></span>
+            <span class="ab-chunk queued ${cut?'cancelled':''}"><b>#84</b><small>${cut?tr('撤销','DROP'):tr('排队','QUEUE')}</small></span>
+          </div>
+        </div>
+        <div class="ab-split">
+          <div class="ab-card ${phase===1?'ab-focus':''}">
+            <div class="ab-head"><span class="ab-kicker">02 · ${tr('输入与作用域绑定','Input & Scope Binding')}</span></div>
+            <dl class="ab-kv">
+              <div><dt>${tr('绑定帧','Frame')}</dt><dd><code>cam_head · #146</code></dd></div>
+              <div><dt>${tr('点选坐标','Click')}</dt><dd><code>${cut?'(u: 0.24, v: 0.45)':'—'}</code></dd></div>
+              <div class="${habit?'hi':''}"><dt>${tr('生效范围','Scope')}</dt><dd>${scopeTxt}</dd></div>
+            </dl>
+          </div>
+          <div class="ab-card ${decoded?'ab-ok':''}">
+            <div class="ab-head">
+              <span class="ab-kicker">03 · ${tr('冻结基座解码','Frozen Policy Decode')}</span>
+              <span class="v-pill ${decoded?'active':'standby'}">Ora 9B · Frozen</span>
+            </div>
+            <div class="ab-fsq">
+              <span>FSQ</span>
+              ${[62,88,45,94,76].map((h,i)=>`<i class="${decoded?'live':''}" style="--h:${decoded?h:26}%;--d:${i*60}ms"></i>`).join('')}
+            </div>
+            <div class="ab-target ${decoded?'ok':''}">
+              <span>${tr('执行目标','Target')}</span>
+              <b>${targetTxt}</b>
+            </div>
+          </div>
+        </div>`;
+    }else if(mode===1){
+      const asked=phase===1, resolved=phase>=2;
+      const optA=qProbe?tr('1 左绕行','1 Left detour'):tr('1 左碗（粉）','1 Left bowl');
+      const optB=qProbe?tr('2 右绕行','2 Right detour'):tr('2 右碗（紫）','2 Right bowl');
+      const targetOut=phase<2?tr('等待操作者确认…','Awaiting operator…'):
+        qProbe?(choice?tr('右绕行后抓取','Right detour & grasp'):tr('左绕行后抓取','Left detour & grasp')):
+        (choice?tr('放入右碗（紫）','Place in right bowl'):tr('放入左碗（粉）','Place in left bowl'));
+      board.innerHTML=`
+        <div class="ab-card ${asked?'ab-focus':''}">
+          <div class="ab-head">
+            <span class="ab-kicker">01 · ${tr('三级触发门控','Three-Tier Ask Gate')}</span>
+            <span class="v-pill ${asked?'warn':resolved?'active':'standby'}">${asked?tr('命中真歧义 / 僵局','TRIGGERED'):resolved?tr('已放行','CLEARED'):tr('监测中','WATCHING')}</span>
+          </div>
+          <div class="ab-steps">
+            <span class="ab-step ${phase===0?'on':'done'}"><b>01</b> ${tr('清晰直通','Direct')}</span>
+            <span class="ab-step ${phase===0?'':'done'}"><b>02</b> ${tr('本地先重试','Retry')}</span>
+            <span class="ab-step ${asked?'warn':resolved?'done':''}"><b>03</b> ${tr('临时问一句','Ask once')}</span>
+          </div>
+        </div>
+        <div class="ab-card ab-drawer ${asked?'open':resolved?'freed':''}">
+          <div class="ab-head">
+            <span class="ab-kicker">02 · ${qProbe?tr('独立中文对话旁路','Isolated CN Dialogue'):'Isolated Tape()'}</span>
+            <span class="v-pill ${asked?'warn':resolved?'active':'standby'}">${asked?tr('打开中 · 1/2 预算','OPEN · 1/2'):resolved?tr('已销毁 · 主缓存 +0','FREED · +0 TOK'):tr('休眠','IDLE')}</span>
+          </div>
+          <div class="ab-prompt-row">
+            <span class="ab-q">${qProbe?tr('前方通道被挡住，选哪侧绕行？','Aisle blocked—which detour side?'):tr('检测到两只有效碗，放哪一个？','Two valid bowls—which one?')}</span>
+            <div class="ab-opts">
+              <span class="ab-opt ${resolved&&!choice?'chosen':''}">${optA}</span>
+              <span class="ab-opt ${resolved&&!!choice?'chosen':''}">${optB}</span>
+            </div>
+          </div>
+        </div>
+        <div class="ab-card ${resolved?'ab-ok':''}">
+          <div class="ab-head">
+            <span class="ab-kicker">03 · ${tr('仅回传回答至冻结策略','Answer-Only Policy Handoff')}</span>
+            <span class="v-pill ${resolved?'active':'standby'}">${qProbe?'Qwen 27B · 19/20':'Ora 9B · Frozen'}</span>
+          </div>
+          <div class="ab-target ${resolved?'ok':''}">
+            <span>${tr('执行指令','Action')}</span>
+            <b>${targetOut}</b>
+          </div>
+        </div>`;
+    }else{
+      const recalled=phase>=1, applied=phase>=2;
+      board.innerHTML=`
+        <div class="ab-split">
+          <div class="ab-card ${recalled?'ab-focus':''}">
+            <div class="ab-head">
+              <span class="ab-kicker">01 · ${tr('双层记忆库','Dual-Tier Memory Store')}</span>
+              <span class="v-pill ${recalled?'active':'standby'}">${recalled?tr('已召回','RECALLED'):tr('待检索','READY')}</span>
+            </div>
+            <dl class="ab-kv">
+              <div class="${recalled?'hi':''}"><dt>${fold?'scene:310':tr('本局快照','Episode')}</dt><dd>${fold?tr('书桌站位 · 0 串台','Desk pose · 0 leak'):tr('右柜中层局部图','Right-mid drawer crop')}</dd></div>
+              <div class="${applied?'hi':''}"><dt>${fold?'global':tr('偏好卡','Habit')}</dt><dd>${fold?tr('Δx −3.5 cm · 连错停用','Δx −3.5 cm · auto-retire'):tr('跨局物品位置规则','Cross-episode rule')}</dd></div>
+            </dl>
+          </div>
+          <div class="ab-card ${applied?'ab-ok':''}">
+            <div class="ab-head">
+              <span class="ab-kicker">02 · ${fold?tr('腕部控制器注入','Wrist-Servo Injection'):tr('递归状态保持','Recurrent State')}</span>
+              <span class="v-pill ${applied?'active':'standby'}">${fold?'Qwen 27B':'Ora 9B'}</span>
+            </div>
+            <dl class="ab-kv">
+              <div class="${applied?'hi':''}"><dt>${fold?tr('接触偏置','Bias'):tr('画面核对','Verify')}</dt><dd><code>${fold?'dx:-3.5cm dz:-1.2cm':tr('当前把手重定位','Live handle check')}</code></dd></div>
+              <div><dt>${fold?tr('窗口控制','History'):tr('状态空间','State')}</dt><dd>${fold?tr('历史折叠 · 0 输入','Folded · 0 input'):tr('GDN 常量递归','Constant GDN')}</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="ab-card ${phase===3?'ab-ok':''}">
+          <div class="ab-head">
+            <span class="ab-kicker">03 · ${tr('物理结果验收','Closed-Loop Verification')}</span>
+            <span class="v-pill ${phase===3?'active':'standby'}">${phase===3?tr('验收通过','PASSED'):tr('执行中','RUNNING')}</span>
+          </div>
+          <div class="ab-target ${phase===3?'ok':''}">
+            <span>${fold?tr('实测结果','Measured'):tr('复用方式','Reuse')}</span>
+            <b>${fold?tr('零输入两件入箱 · 随动 99.85%（Q = 2/6）','Zero-input 2 books · 99.85% hold (Q = 2/6)'):tr('复用抽屉位置，抓取动作按当前画面现算','Reuse drawer location, plan fresh grasp live')}</b>
+          </div>
+        </div>`;
+    }
+  }
+
   function narration(){
     const pro=mode===1,transfer=mode===2,fold=transfer&&qwen,qProbe=pro&&qwen;
     const endChoice=choice?tr(qProbe?'右绕行':'右碗',qProbe?'right detour':'right bowl'):tr(qProbe?'左绕行':'左碗',qProbe?'left detour':'left bowl');
@@ -228,12 +293,12 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       pro?(phase===1?'Tape() · 1/2':tr('主缓存新增探测词元 0','Main KV · 0 probe tokens')):
       fold?tr('零输入 Q = 2/6 · 连错 2 次停用','Zero-input Q = 2/6 · auto-retire'):tr('抽屉快照 · 右柜中层','Saved view · middle drawer on the right'));
     set('framing',fold?tr('R1 录像 ↗','R1 scene ↗'):tr('Ora 录像 ↗','Ora scene ↗'));
-    circuit();
     [...marks.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===phase));
     show('probe-lane',pro);
     show('answers',pro&&phase===1);
     if(mode!==2||phase===0)crop.hidden=true;
   }
+
   function paint(){
     const [a,b,d,v]=clip.marks;
     const progress=clamp((time-a)/(clip.end-a));
@@ -250,7 +315,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       reticle.style.left=100*(x-l)/w+'%';reticle.style.top=100*(y-t)/h+'%';
       reticle.style.scale=motion.matches?'1':String(.9+Math.abs(time-pin)*.6);
     }
-    animateCircuit(progress,gate);
+    renderBoard(progress,gate);
     const stamp=[mode,phase,habit,qwen,choice,Math.floor((time-a)*3),Math.floor(gate*3),Math.ceil(decode*5),Math.ceil(verify*3)].join('/');
     if(stamp!==rail.dataset.stamp){tokens(gate,decode,verify);rail.dataset.stamp=stamp}
   }
@@ -274,11 +339,9 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     }else video.pause();
     playButton(play,wantsPlay);
   }
-  function step(value){
-    wantsPlay=false;sync();jump(value);
-  }
+  function step(value){wantsPlay=false;sync();jump(value)}
   function refresh(){
-    phase=-1;rail.dataset.stamp='';
+    phase=-1;rail.dataset.stamp='';if(board)board.dataset.key='';
     const names=tr(['输入','门控','解码','核验'],['Prefill','Gate trigger','Decode','Verified']);
     marks.replaceChildren(...names.map((name,i)=>{
       const b=document.createElement('button');b.textContent=name;
@@ -291,8 +354,6 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     const pct=t=>100*(t-a)/(clip.end-a)+'%';
     seek.style.setProperty('--rail','linear-gradient(90deg,#a3c1e0 '+pct(b)+',#f4cd5c '+pct(b)+' '+pct(d)+',#e6947a '+pct(d)+' '+pct(v)+',#a5c78e '+pct(v)+')');
   }
-  // Fit the recorded workspace without stretching the camera image. Keep the
-  // reticle in the same source coordinates even after a viewport change.
   function frameScene(){
     const base=activeClip();
     let [x,y,w,h]=base.view;
@@ -311,8 +372,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     video.pause();time=clip.marks[0];seek.min=time;seek.max=clip.end;
     show('scope',mode===0);show('runtime-peek',mode===1||mode===2);
     document.querySelectorAll('#answers button').forEach(b=>b.setAttribute('aria-pressed','false'));
-    frameScene();
-    colorRail();
+    frameScene();colorRail();
     video.poster='./'+(clip.posterDir||clip.dir)+clip.poster+'.jpg';
     video.src='./'+clip.dir+clip.src+'.mp4';
     video.preload=visible?'auto':'none';
@@ -326,7 +386,6 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   };
   function capture(){
     if(mode!==2||qwen||time<62||time>76||video.readyState<2||video.seeking)return;
-    // The recorded recall card stays in the sidebar during the marker search.
     const w=video.videoWidth,h=video.videoHeight;
     const expanded=time>=62.7&&time<63.5;
     const [x,y,size]=expanded?[.716,.49,.15]:[.68,.64,.056];
@@ -340,7 +399,6 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   function intervene(answer){
     choice=answer;phase=-1;
     if(mode===0){
-      // During the lift a live click replaces the scheduled gate event.
       const cut=time>=12&&time<=16?time:14.6;
       clip.marks[1]=cut;clip.marks[2]=cut+.864;
       colorRail();
@@ -350,10 +408,8 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   }
   choices('#answers',intervene);
   trigger.onclick=()=>{
-    if(mode===1){
-      phase=-1;
-      step(clip.marks[1]+.83);
-    }else intervene(0);
+    if(mode===1){phase=-1;step(clip.marks[1]+.83)}
+    else intervene(0);
   };
   $('#framing').onclick=e=>{
     e.currentTarget.setAttribute('aria-pressed',pane.classList.toggle('full'));paint();
