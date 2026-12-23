@@ -92,8 +92,8 @@
   --plan-sage: #365C4E;
 
   /* Typography */
-  --font-serif: 'Fraunces', 'Songti SC', 'STSong', 'PingFang SC', 'Microsoft YaHei', Georgia, serif;
-  --font-sans: 'Space Grotesk', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  --font-serif: 'Fraunces', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+  --font-sans: 'Space Grotesk', 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --bar-h: 62px;
