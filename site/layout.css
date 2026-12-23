@@ -215,25 +215,52 @@ em { color:var(--pine-text); font-weight:400 }
 .camera { position:absolute; right:22px; top:18px; z-index:3; padding:4px; gap:2px; background:color-mix(in srgb,var(--surface) 74%,transparent); border:1px solid color-mix(in srgb,var(--border-strong) 45%,#ffffff66); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-radius:40px; opacity:.82; color:var(--ink) }
 .camera:hover { opacity:1 }
 .camera button { font-size:12px; padding:6px 8px; border-radius:25px }
-.dock.hero-dock { position:absolute; bottom:22px; left:50%; transform:translateX(-50%); z-index:3; width:min(94%, 1020px); justify-content:space-between; background:color-mix(in srgb,var(--surface) 82%,transparent); border:1px solid color-mix(in srgb,var(--border-strong) 48%,#ffffff70); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); box-shadow:0 10px 36px rgba(34,22,10,.14); border-radius:40px; padding:7px 9px 7px 14px; gap:14px }
-html[data-theme="dark"] .dock.hero-dock { box-shadow:0 12px 40px rgba(0,0,0,.48) }
-.dock-status { gap:10px; min-width:0; flex:1 1 auto }
-#prompt { font-size:13.5px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
-.dock-tag { font:600 11.5px/1 var(--font-mono); letter-spacing:.01em; padding:6px 11px; border-radius:20px; background:var(--pine-soft); color:var(--pine-text); white-space:nowrap; flex:none; transition:background .25s, color .25s }
-.dock-tag[data-kind="fail"] { background:rgba(196,62,36,0.14); color:#a6341d }
-.dock-tag[data-kind="teach"] { background:rgba(216,155,30,0.18); color:#7b5508 }
-.dock-tag[data-kind="night"] { background:rgba(46,56,96,0.16); color:#2e3a68 }
-.dock-tag[data-kind="day2"] { background:rgba(44,108,82,0.16); color:#1f5e45 }
+.dock.hero-dock { position:absolute; bottom:22px; left:50%; transform:translateX(-50%); z-index:4; width:min(94%, 1020px); justify-content:space-between; background:color-mix(in srgb,var(--surface) 88%,transparent); border:1.5px solid color-mix(in srgb,var(--border-strong) 48%,#ffffff85); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); box-shadow:0 12px 38px rgba(34,22,10,.13), inset 0 1px 0 rgba(255,255,255,.65); border-radius:40px; padding:8px 10px 8px 14px; gap:14px; font-family:'Fredoka','ZCOOL KuaiLe','Hiragino Maru Gothic ProN','YouYuan','PingFang SC',sans-serif }
+html[data-theme="dark"] .dock.hero-dock { box-shadow:0 12px 40px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.08) }
+.dock-status { gap:11px; min-width:0; flex:1 1 auto }
+#prompt { font-size:15px; letter-spacing:.025em; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.dock-tag { font:500 13px/1.1 'Fredoka','ZCOOL KuaiLe','Hiragino Maru Gothic ProN','YouYuan','PingFang SC',sans-serif; letter-spacing:.03em; padding:7px 13px; border-radius:22px; background:var(--pine-soft); color:var(--pine-text); white-space:nowrap; flex:none; transition:background .25s, color .25s, transform .25s var(--ease) }
+.dock-tag[data-kind="fail"] { background:rgba(224,96,68,0.14); color:#b03c22 }
+.dock-tag[data-kind="teach"] { background:rgba(240,174,46,0.20); color:#825706 }
+.dock-tag[data-kind="night"] { background:rgba(70,84,148,0.16); color:#323f7a }
+.dock-tag[data-kind="day2"] { background:rgba(56,138,104,0.16); color:#1f6448 }
 html[data-theme="dark"] .dock-tag[data-kind="fail"] { background:rgba(239,141,119,0.20); color:#f3a391 }
-html[data-theme="dark"] .dock-tag[data-kind="teach"] { background:rgba(242,203,70,0.20); color:#f2cb46 }
-html[data-theme="dark"] .dock-tag[data-kind="night"] { background:rgba(142,162,232,0.20); color:#b8c7ff }
-html[data-theme="dark"] .dock-tag[data-kind="day2"] { background:rgba(110,178,148,0.22); color:#8bd1b4 }
-.hero-episodes { gap:4px; flex:none; padding:2px; border-radius:28px; background:color-mix(in srgb,var(--linen) 72%,transparent); border:1px solid color-mix(in srgb,var(--border) 75%,transparent) }
-.hero-ep-btn { position:relative; overflow:hidden; border:none; background:transparent; color:var(--muted); border-radius:24px; padding:7px 13px; font-size:12.5px; font-weight:580; white-space:nowrap; transition:background .2s, color .2s }
-.hero-ep-btn:hover { background:color-mix(in srgb,var(--surface) 78%,transparent); color:var(--ink) }
+html[data-theme="dark"] .dock-tag[data-kind="teach"] { background:rgba(242,203,70,0.22); color:#f6d464 }
+html[data-theme="dark"] .dock-tag[data-kind="night"] { background:rgba(142,162,232,0.22); color:#c2d0ff }
+html[data-theme="dark"] .dock-tag[data-kind="day2"] { background:rgba(110,178,148,0.24); color:#92d9bc }
+.hero-episodes { gap:4px; flex:none; padding:3px; border-radius:30px; background:color-mix(in srgb,var(--linen) 78%,transparent); border:1px solid color-mix(in srgb,var(--border) 75%,transparent) }
+.hero-ep-btn { position:relative; overflow:hidden; border:none; background:transparent; color:var(--muted); border-radius:24px; padding:7px 14px; font-size:13.5px; font-weight:500; letter-spacing:.025em; white-space:nowrap; transition:background .2s, color .2s, transform .2s var(--ease) }
+.hero-ep-btn:hover { background:color-mix(in srgb,var(--surface) 84%,transparent); color:var(--ink); transform:translateY(-1px) }
 .hero-ep-btn[aria-pressed="true"] { background:var(--ink); color:var(--page) }
-.hero-ep-btn .ep-bar { position:absolute; left:10px; right:10px; bottom:3px; height:2px; border-radius:2px; background:currentColor; opacity:.45; transform-origin:left center; transform:scaleX(0); pointer-events:none }
+.hero-ep-btn .ep-bar { position:absolute; left:11px; right:11px; bottom:3px; height:2px; border-radius:2px; background:currentColor; opacity:.48; transform-origin:left center; transform:scaleX(0); pointer-events:none }
 .closing { text-align:center; padding:12vh 12px; font-size:clamp(36px,5vw,78px); border-block:1px solid var(--border) }
+.closing.egg-closing { cursor:pointer; user-select:none }
+.egg-closing-note { display:block; margin-top:16px; font:500 15px/1.4 'Fredoka','ZCOOL KuaiLe','Hiragino Maru Gothic ProN','YouYuan','PingFang SC',sans-serif; letter-spacing:.03em; color:var(--pine-text); opacity:0; transform:translateY(6px); transition:opacity .35s var(--ease), transform .35s var(--ease); min-height:22px }
+.egg-closing-note.show { opacity:1; transform:none }
+
+/* Subtle Interactive Easter Eggs (0 clutter when idle!) */
+.egg-hotspots { position:absolute; inset:0; z-index:2; pointer-events:none }
+.egg-zone { position:absolute; pointer-events:auto; background:transparent; border:none; padding:0; border-radius:28px; cursor:pointer }
+.egg-zone:hover { background:transparent }
+.egg-zone:focus-visible { outline:2px dashed var(--pine-text); outline-offset:2px }
+.zone-window { left:10%; top:21%; width:33%; height:19% }
+.zone-fox { left:16%; top:39%; width:19%; height:44% }
+.zone-apple { left:48%; top:43%; width:16%; height:14% }
+.zone-robot { left:58%; top:27%; width:26%; height:52% }
+.egg-bubble { position:absolute; z-index:5; transform:translate(-50%,-100%) scale(.88); opacity:0; pointer-events:none; background:color-mix(in srgb,var(--surface) 94%,transparent); color:var(--ink); border:1.5px solid color-mix(in srgb,var(--border-strong) 70%,#fff); border-radius:20px; padding:8px 15px; font:500 14px/1.35 'Fredoka','ZCOOL KuaiLe','Hiragino Maru Gothic ProN','YouYuan','PingFang SC',sans-serif; letter-spacing:.02em; box-shadow:0 10px 28px rgba(34,22,10,.15); white-space:nowrap; transition:opacity .26s var(--ease), transform .32s var(--ease) }
+.egg-bubble::after { content:""; position:absolute; left:50%; bottom:-6px; width:10px; height:10px; background:inherit; border-right:1.5px solid color-mix(in srgb,var(--border-strong) 70%,#fff); border-bottom:1.5px solid color-mix(in srgb,var(--border-strong) 70%,#fff); transform:translateX(-50%) rotate(45deg) }
+.egg-bubble.show { opacity:1; transform:translate(-50%,-112%) scale(1) }
+.egg-toast { position:fixed; right:22px; top:128px; z-index:20; pointer-events:none; opacity:0; transform:translateY(-8px) scale(.96); background:color-mix(in srgb,var(--surface) 92%,transparent); color:var(--ink); border:1px solid var(--border-strong); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-radius:26px; padding:9px 16px; font:500 13.5px/1.35 'Fredoka','ZCOOL KuaiLe','Hiragino Maru Gothic ProN','YouYuan','PingFang SC',sans-serif; letter-spacing:.02em; box-shadow:0 10px 30px rgba(34,22,10,.16); transition:opacity .28s var(--ease), transform .3s var(--ease) }
+.egg-toast.show { opacity:1; transform:none }
+.egg-sparkle { position:fixed; z-index:30; pointer-events:none; font-size:16px; line-height:1; animation:egg-pop .92s cubic-bezier(.16,1,.3,1) forwards }
+@keyframes egg-pop { 0% { opacity:0; transform:translate(-50%,-50%) scale(.4) rotate(0deg) } 18% { opacity:1 } 100% { opacity:0; transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot)) } }
+.brand-mark.egg-spin { animation:egg-spin .65s cubic-bezier(.22,1,.36,1) }
+@keyframes egg-spin { 0% { transform:rotate(0deg) scale(1) } 50% { transform:rotate(200deg) scale(1.18) } 100% { transform:rotate(360deg) scale(1) } }
+.egg-notebook { position:fixed; left:24px; top:76px; z-index:25; width:min(320px, calc(100vw - 48px)); background:var(--surface); border:1.5px solid var(--border-strong); border-radius:18px; padding:14px 16px; box-shadow:0 18px 46px rgba(34,22,10,.18); font-family:'Fredoka','ZCOOL KuaiLe','Hiragino Maru Gothic ProN','YouYuan','PingFang SC',sans-serif }
+.egg-notebook .en-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; font-size:15px; color:var(--ink) }
+.egg-notebook .en-close { padding:2px 8px; border-radius:12px; font-size:16px; line-height:1; color:var(--muted) }
+.egg-notebook .en-list { margin:0; padding:0; list-style:none; display:grid; gap:7px; font-size:13.5px; color:var(--ink-body) }
+.egg-notebook .en-foot { margin-top:11px; padding-top:9px; border-top:1px dashed var(--border-strong); font-size:12px; color:var(--pine-text) }
 @media(max-width:1020px) {
   .dock.hero-dock { flex-direction:column; align-items:stretch; border-radius:22px; padding:10px 14px; gap:8px; width:min(94%, 680px) }
   .dock-status { justify-content:center }

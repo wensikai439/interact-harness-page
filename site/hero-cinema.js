@@ -4,120 +4,120 @@
     {
       id: 'drawer',
       src: './site/media/cover_drawer.mp4?v=20261223r3',
-      labelZh: '01 翻转暗门',
-      labelEn: '01 Flip-Down Door',
+      labelZh: '01 翻翻门',
+      labelEn: '01 Flip Door',
       beats: [
         {
           at: 0.0,
           kind: 'fail',
-          tagZh: '第 1 天 · 尝试失败',
-          tagEn: 'Day 1 · Pull fails',
-          lineZh: '面板有凹槽，机器人当成平拉抽屉硬拉打滑，亮出 ?',
-          lineEn: 'Recessed pull looks like a slider — straight pull fails ?'
+          tagZh: 'Day 1 · 咦，拉不开？',
+          tagEn: 'Day 1 · Huh? Stuck?',
+          lineZh: '看起来像抽屉，机器人直拉两下愣住了：？',
+          lineEn: 'Looks like a slider — robot pulls twice and goes ?'
         },
         {
           at: 2.2,
           kind: 'teach',
-          tagZh: '示范一次 · 立刻学会',
-          tagEn: 'Shown once · Learned',
-          lineZh: '小狐狸拉住凹槽向下翻开，机器人照做打开',
-          lineEn: 'Fox hooks the recess and flips it down — robot follows'
+          tagZh: '小狐狸示范一下',
+          tagEn: 'Fox shows once',
+          lineZh: '「要抠着往下翻啦～」机器人照做立刻打开！',
+          lineEn: '"Hook it and flip down~" — robot copies right away!'
         },
         {
           at: 5.2,
           kind: 'night',
-          tagZh: '入夜 · 次日早晨',
-          tagEn: 'Overnight · Day 2',
-          lineZh: '下翻轨迹已记下，等到第二天早上',
-          lineEn: 'Flip-down motion saved for the next morning'
+          tagZh: '天黑啦 · 睡一觉',
+          tagEn: 'Starry night · Zzz',
+          lineZh: '记在小本本里了，窗外星星亮起，等天亮～',
+          lineEn: 'Jotted into memory while stars twinkle outside~'
         },
         {
           at: 7.4,
           kind: 'day2',
-          tagZh: '第 2 天 · 直接打开',
-          tagEn: 'Day 2 · Zero input',
-          lineZh: '小狐狸没再出手，机器人一次就翻开了门',
-          lineEn: 'No help needed — robot flips the door open on try one'
+          tagZh: '第 2 天 · 秒开！',
+          tagEn: 'Day 2 · Nailed it!',
+          lineZh: '小狐狸叉腰看戏，机器人自己一次就翻开啦 ✨',
+          lineEn: 'Fox just watches — robot flips it open on try one ✨'
         }
       ]
     },
     {
       id: 'jar',
       src: './site/media/cover_jar.mp4?v=20261223r3',
-      labelZh: '02 侧扣咖啡罐',
-      labelEn: '02 Side-Latch Jar',
+      labelZh: '02 咖啡罐',
+      labelEn: '02 Coffee Jar',
       beats: [
         {
           at: 0.0,
           kind: 'fail',
-          tagZh: '第 1 天 · 尝试失败',
-          tagEn: 'Day 1 · Lid stuck',
-          lineZh: '侧面有黄铜扣卡住，机器人直拔盖子打不开',
-          lineEn: 'Brass side latch blocks a straight upward pull'
+          tagZh: 'Day 1 · 盖子卡住啦',
+          tagEn: 'Day 1 · Lid stuck!',
+          lineZh: '侧面藏着小黄铜扣，机器人硬拔半天纹丝不动：？',
+          lineEn: 'Tiny brass side latch keeps the lid locked tight ?'
         },
         {
           at: 2.2,
           kind: 'teach',
-          tagZh: '示范一次 · 立刻学会',
-          tagEn: 'Shown once · Learned',
-          lineZh: '小狐狸拨开侧扣，机器人顺手掀开了盖子',
-          lineEn: 'Fox flicks the side latch — robot lifts the lid cleanly'
+          tagZh: '踩上小凳教一次',
+          tagEn: 'Step-stool lesson',
+          lineZh: '小狐狸踩上木凳「啪」地拨开侧扣，盖子轻松掀开！',
+          lineEn: 'Fox hops onto the stool, flicks the latch — pop!'
         },
         {
           at: 5.2,
           kind: 'night',
-          tagZh: '入夜 · 次日早晨',
-          tagEn: 'Overnight · Day 2',
-          lineZh: '先拨扣再掀盖的顺序已记下',
-          lineEn: 'Unlatch-then-lift order saved overnight'
+          tagZh: '天黑啦 · 睡一觉',
+          tagEn: 'Starry night · Zzz',
+          lineZh: '「先拨扣、再开盖」，偷偷背下来啦～',
+          lineEn: '"Unlatch first, then lift" — safely remembered~'
         },
         {
           at: 7.4,
           kind: 'day2',
-          tagZh: '第 2 天 · 直接打开',
-          tagEn: 'Day 2 · Zero input',
-          lineZh: '第二天不用提醒，机器人先拨扣再开盖',
-          lineEn: 'Next morning, robot unlatches and opens on its own'
+          tagZh: '第 2 天 · 自己搞定！',
+          tagEn: 'Day 2 · All set!',
+          lineZh: '第二天不用教，先拨扣再掀盖，一气呵成 ✨',
+          lineEn: 'Next morning: unlatch, lift, zero help needed ✨'
         }
       ]
     },
     {
       id: 'bowls',
       src: './site/media/cover_bowls.mp4?v=20261223r3',
-      labelZh: '03 选哪只碗',
+      labelZh: '03 粉碗紫碗',
       labelEn: '03 Which Bowl',
       beats: [
         {
           at: 0.0,
           kind: 'fail',
-          tagZh: '第 1 天 · 拿不准先问',
-          tagEn: 'Day 1 · Asks once',
-          lineZh: '桌上有粉碗和紫碗，机器人停下来亮出 ?',
-          lineEn: 'Pink or purple bowl? Robot pauses and asks ?'
+          tagZh: 'Day 1 · 放哪只呀？',
+          tagEn: 'Day 1 · Which one?',
+          lineZh: '粉碗还是紫碗？机器人举着红苹果小心发问：？',
+          lineEn: 'Pink or purple? Robot holds the apple and asks ?'
         },
         {
           at: 2.2,
           kind: 'teach',
-          tagZh: '指一次 · 放对了',
-          tagEn: 'Point once · Placed',
-          lineZh: '小狐狸指向粉碗，机器人把苹果放了进去',
-          lineEn: 'Fox points to the pink bowl — apple placed right in'
+          tagZh: '指一下就懂了',
+          tagEn: 'One happy point',
+          lineZh: '小狐狸开心指指粉碗，红苹果稳稳落进去啦！',
+          lineEn: 'Fox points happily to pink — apple lands right in!'
         },
         {
           at: 5.2,
           kind: 'night',
-          tagZh: '入夜 · 次日早晨',
-          tagEn: 'Overnight · Day 2',
-          lineZh: '放进粉碗的习惯已记下',
-          lineEn: 'Pink-bowl preference kept overnight'
+          tagZh: '天黑啦 · 睡一觉',
+          tagEn: 'Starry night · Zzz',
+          lineZh: '「以后苹果都放粉碗」，悄悄记住主人偏好～',
+          lineEn: '"Apples go in the pink bowl" — tucked away overnight~'
         },
         {
           at: 7.4,
           kind: 'day2',
-          tagZh: '第 2 天 · 不用再问',
-          tagEn: 'Day 2 · Zero questions',
-          lineZh: '第二天没再发问，机器人直接放进粉碗',
-          lineEn: 'No question asked — placed straight into the pink bowl'
+          tagZh: '第 2 天 · 默契满分！',
+          tagEn: 'Day 2 · Zero asks!',
+          lineZh: '第二天都不用问，直接放进最爱的粉碗 ✨',
+          lineEn: 'No question asked — straight into the pink bowl ✨'
         }
       ]
     }
@@ -339,6 +339,22 @@
     const p0 = vidA.play();
     if (p0 && typeof p0.catch === 'function') p0.catch(() => {});
     preloadNext(0);
+
+    // Expose clean API for interactive Easter eggs (switch episode, peek starry night!)
+    window.__heroCinema = {
+      loadEpisode: (i) => loadEpisode(i, true),
+      peekNight: () => {
+        const v = currentVideo();
+        try { v.currentTime = 6.02; } catch (_) {}
+        paused = false;
+        const p = v.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+        syncMotionIcon();
+        lastBeatKey = '';
+        updateTelemetry();
+      },
+      getActiveIndex: () => activeIdx
+    };
 
     syncLabels();
     env.onLanguage(syncLabels);
