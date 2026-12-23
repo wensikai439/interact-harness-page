@@ -98,7 +98,7 @@
     const hotspotsWrap = document.createElement('div');
     hotspotsWrap.className = 'egg-hotspots';
     hotspotsWrap.innerHTML = `
-      <button type="button" class="egg-zone zone-window" aria-label="偷看窗外星空" data-en-label="Peek at starry night"></button>
+      <button type="button" class="egg-zone zone-window" aria-label="看看窗外天气" data-en-label="Check window weather"></button>
       <button type="button" class="egg-zone zone-fox" aria-label="轻拍小狐狸" data-en-label="Pat the little fox"></button>
       <button type="button" class="egg-zone zone-apple" aria-label="点一下红苹果" data-en-label="Tap the red apple"></button>
       <button type="button" class="egg-zone zone-robot" aria-label="和机器人打招呼" data-en-label="Say hi to the robot"></button>
@@ -119,16 +119,21 @@
       unlockEgg('fox', '和伙伴互动', 'Kitchen Buddy');
     });
 
+    const winLines = [
+      ['☀️ 阳光真好！等会儿太阳落山就会亮起星空和吊灯哦～', '☀️ Sunny morning! Watch the stars & brass lamp appear at dusk~'],
+      ['☁️ 云朵慢慢飘过去，一觉醒来就到第二天啦', '☁️ Clouds drift by—soon it will be Day 2 morning!']
+    ];
+    let winIdx = 0;
+
     hotspotsWrap.querySelector('.zone-window').addEventListener('click', (e) => {
-      if (window.__heroCinema) window.__heroCinema.peekNight();
-      popBubble(28, 22, env.tr('🌙 跳过白天，偷看窗外星空！', '🌙 Skipping ahead to starry night!'));
-      spawnSparkles(e.clientX, e.clientY, ['🌙', '✨', '★'], 7);
-      unlockEgg('window', '偷看窗外星空', 'Starry Night Peek');
+      const line = winLines[winIdx++ % winLines.length];
+      popBubble(28, 22, env.tr(line[0], line[1]));
+      spawnSparkles(e.clientX, e.clientY, ['☀️', '☁️', '✨'], 6);
+      unlockEgg('window', '看看窗外天气', 'Window Weather');
     });
 
     hotspotsWrap.querySelector('.zone-apple').addEventListener('click', (e) => {
-      if (window.__heroCinema) window.__heroCinema.loadEpisode(2);
-      popBubble(54, 41, env.tr('🍎 记住啦：苹果放粉碗！', '🍎 Remembered: pink bowl!'));
+      popBubble(54, 41, env.tr('🍎 偷偷告诉你：小狐狸最喜欢粉碗！', '🍎 Secret: Fox loves the pink bowl!'));
       spawnSparkles(e.clientX, e.clientY, ['🍎', '✨', '🩷'], 6);
       unlockEgg('fox', '厨房小机关互动', 'Kitchen Secret');
     });
@@ -207,10 +212,9 @@
     }
 
     /* =========================================================
-       EGG #4: Keyboard Secret ("fox" + shortcuts 1/2/3 & N)
+       EGG #4: Keyboard Secret ("fox" -> Fox Patrol celebration!)
     ========================================================= */
     let keyBuf = '';
-    let shortcutsUnlocked = false;
     document.addEventListener('keydown', (e) => {
       if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -218,22 +222,12 @@
       if (k.length === 1 && /[a-z]/.test(k)) {
         keyBuf = (keyBuf + k).slice(-8);
         if (keyBuf.endsWith('fox')) {
-          shortcutsUnlocked = true;
           keyBuf = '';
-          spawnSparkles(window.innerWidth * 0.5, window.innerHeight * 0.35, ['🦊', '✨', '★', '🌙'], 14);
+          spawnSparkles(window.innerWidth * 0.5, window.innerHeight * 0.35, ['🦊', '✨', '★', '💛'], 14);
           unlockEgg('foxkey', '暗号 fox', 'Secret code "fox"',
-            '🦊 暗号 fox 命中！快捷键已解锁：按 1/2/3 切场景，按 N 偷看星空',
-            '🦊 Secret "fox" unlocked! Press 1/2/3 to switch scenes, N for starry night');
-          return;
+            '🦊 暗号 fox 命中！小狐狸挥挥尾巴向你问好～',
+            '🦊 Secret "fox" found! Little Fox waves her fluffy tail~');
         }
-      }
-      if (k === 'n') {
-        if (window.__heroCinema) window.__heroCinema.peekNight();
-        unlockEgg('window', '快捷键偷看星空', 'Night Peek Shortcut',
-          '🌙 已切到窗外星空与暖光吊灯瞬间',
-          '🌙 Jumped to starry night & glowing brass pendant');
-      } else if (shortcutsUnlocked && (k === '1' || k === '2' || k === '3')) {
-        if (window.__heroCinema) window.__heroCinema.loadEpisode(Number(k) - 1);
       }
     });
 

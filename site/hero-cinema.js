@@ -340,22 +340,6 @@
     if (p0 && typeof p0.catch === 'function') p0.catch(() => {});
     preloadNext(0);
 
-    // Expose clean API for interactive Easter eggs (switch episode, peek starry night!)
-    window.__heroCinema = {
-      loadEpisode: (i) => loadEpisode(i, true),
-      peekNight: () => {
-        const v = currentVideo();
-        try { v.currentTime = 6.02; } catch (_) {}
-        paused = false;
-        const p = v.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-        syncMotionIcon();
-        lastBeatKey = '';
-        updateTelemetry();
-      },
-      getActiveIndex: () => activeIdx
-    };
-
     syncLabels();
     env.onLanguage(syncLabels);
     tick();
