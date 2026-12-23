@@ -10,20 +10,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap">
-  <link rel="stylesheet" href="./site/layout.css?v=20261224a">
-  <link rel="stylesheet" href="./site/research.css?v=20261224a">
-  <link rel="stylesheet" href="./site/pi-theme.css?v=20261224a">
-  <link rel="stylesheet" href="./site/motion.css?v=20261224a">
-  <link rel="stylesheet" href="./site/figures.css?v=20261224a">
+  <link rel="stylesheet" href="./site/layout.css?v=20261224c">
+  <link rel="stylesheet" href="./site/research.css?v=20261224c">
+  <link rel="stylesheet" href="./site/pi-theme.css?v=20261224c">
+  <link rel="stylesheet" href="./site/motion.css?v=20261224c">
+  <link rel="stylesheet" href="./site/figures.css?v=20261224d">
   <script src="./site/appearance.js?v=20261223h"></script>
   <script src="./site/pairs.js?v=20261223h" defer></script>
   <script src="./site/results.js?v=20261223h" defer></script>
   <script src="./site/hero-cinema.js?v=20261223hd" defer></script>
   <script src="./site/easter-eggs.js?v=20261223q" defer></script>
-  <script src="./site/loop.js?v=20261224b" defer></script>
+  <script src="./site/loop.js?v=20261224d" defer></script>
   <script src="./site/innovations.js?v=20261223n" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
-  <script src="./site/bench.js?v=20261223z" defer></script>
+  <script src="./site/bench.js?v=20261224c" defer></script>
   <script src="./site/pi-modules.js?v=20261223z" defer></script>
   <script src="./site/main.js?v=20261223p" defer></script>
 </head>
@@ -97,14 +97,14 @@
     <div class="results-strip">
       <a href="#benchmarks" data-panel="abc"><span id="headline-abc"></span><strong><b id="start-rate"></b>% → <b id="end-rate"></b>%</strong><small id="headline-gain"></small></a>
       <a href="#benchmarks" data-panel="robodojo"><span data-en="RoboDojo · 11 pairs · Qwen 27B">RoboDojo · 11 组 · Qwen 27B</span><strong>0/11 → <b>7</b>/11</strong><small data-en="Align 4/4 · Stack 3/3 · −38% time">排列 4/4 · 堆叠 3/3 · 用时 −38%</small></a>
-      <a href="#benchmarks" data-panel="behavior"><span>BEHAVIOR-1K · R1 Pro</span><strong>Q 0 → <b>3/6</b></strong><small data-en="310 guided 3/6 · zero-input 2/6 · 306 auto 1/3">310 教学 3/6 · 零输入自主 2/6 · 306 自主 1/3</small></a>
-      <a href="#innovations"><span data-en="Mid-flight redirect">中途改向</span><strong><b>864</b> ms</strong><small data-en="Ora 9B · 1× demo · Frozen weights">Ora 9B · 原速演示 · 权重冻结</small></a>
+      <a href="#benchmarks" data-panel="behavior"><span>BEHAVIOR-1K · Qwen 27B</span><strong>Q 0 → <b>3/6</b></strong><small data-en="310 guided 3/6 · zero-input 2/6 · 306 auto 1/3">310 教学 3/6 · 零输入自主 2/6 · 306 自主 1/3</small></a>
+      <a href="#benchmarks" data-panel="gpt"><span data-en="GPT / Codex · MCP Harness">GPT / Codex · MCP 协议</span><strong><b>6</b> Tools</strong><small data-en="ephemeral stdio · depth-verified · eval queued">独立会话 · 深度核验 · 真实仿真待跑</small></a>
     </div>
     <div class="editorial-lead">
       <div class="lead-rule" aria-hidden="true"></div>
       <h2 class="lead-title" data-en="Why interaction belongs outside the weights">为什么把交互放在模型权重之外</h2>
       <p class="lead-body" data-en="A general robot policy can already stack blocks, clear a table, and search a cabinet—until it walks into a real home. Every kitchen has its own quiet quirks: a cabinet door carved like a drawer that only opens when tilted down, a coffee jar held shut by a tiny side latch, or simply which bowl belongs to whom. Finetuning a foundation model for every household habit is slow and brittle.">通用的具身策略已经能叠积木、收桌面、开抽屉，但真正走进一个家庭时，卡住它的往往不是“不会做”，而是每家每户独有的小脾气：一扇刻着抽屉凹槽却必须向下翻开的柜门，一个侧面藏着小黄铜扣的咖啡罐，或者仅仅是桌上那只粉碗和紫碗究竟该放哪一个。为每一件家用习惯重新采集数据、微调权重，既慢又脆弱。</p>
-      <p class="lead-body" data-en="Interact-Harness leaves the underlying policy weights untouched. Around both 30 Hz continuous controllers (Ora 9B) and low-frequency multimodal planners (Qwen 27B), we wrap a lightweight external loop that knows when to yield mid-motion, when to ask a single quiet question, and how to turn a one-time demonstration into executable memory for tomorrow—lifting success dramatically on Day 1 and running with zero input on Day 2."><strong>Interact-Harness</strong> 选择了一条更轻的路径：完全不改底座模型权重，在 30 Hz 连续策略（Ora 9B）与低频多模态规划器（Qwen 27B）之外，包上一层极简的交互执行框架。它知道什么时候该在中途让出控制权，什么时候只轻声问一句，也知道怎样把你随手教过一次的动作，整理成第二天可以直接执行的控制记忆——第 1 天拉高成功率，第 2 天零输入自己做完。</p>
+      <p class="lead-body" data-en="Interact-Harness leaves the underlying policy weights untouched. Around three distinct model families—30 Hz continuous policies (Ora 9B), low-frequency multimodal planners (Qwen 27B), and frontier agentic models (GPT / Codex via stdio MCP)—we wrap one lightweight external loop that knows when to yield mid-motion, when to ask a single quiet question, and how to turn a one-time demonstration into executable memory for tomorrow."><strong>Interact-Harness</strong> 选择了一条更轻的路径：完全不改底座模型权重，在三类代表性路线——30 Hz 连续策略（<strong>Ora 9B</strong>）、低频多模态规划器（<strong>Qwen 27B</strong>）以及前沿闭源智能体（<strong>GPT / Codex MCP</strong>）——之外，包上同一套极简的交互执行框架。它知道什么时候该在中途让出控制权，什么时候只轻声问一句，也知道怎样把你随手教过一次的动作，整理成第二天可以直接执行的控制记忆。</p>
       <blockquote class="pull-note" data-en="A robot should not need retraining to learn how your kitchen opens. Show it once, let it act for you tomorrow.">好的家用机器人，不该为了学会你家柜门怎么开而重新训练。教它一次，明天让它自己替你做好。</blockquote>
     </div>
     <div class="intro"><span class="number">01</span><div><h2 data-en="Rollouts in simulation">仿真录像</h2>
@@ -126,25 +126,59 @@
     </section>
     <section id="interaction" class="chapter">
     <div class="intro"><span class="number">02</span><div>
-      <h2 data-en="Steering, probing, and memory">引导、提问与记忆</h2>
-      <p data-en="Human feedback arrives in three natural moments: nudging an arm mid-flight before it errs, answering a brief question when the scene itself is ambiguous, and letting yesterday's lesson carry into today. We unify all three under one external runtime—supporting both 30 Hz action-chunk policies and step-by-step multimodal planners.">人和机器人的协作，其实只发生在三个自然瞬间：动作快走偏时轻点一下拉回正轨；画面本身存在歧义时简短回答一句；以及让昨天教过的经验留到今天直接生效。我们把这三件事收拢进同一套外部运行框架——左侧实时呈现轨迹改向、临时旁路分叉与记忆偏置的动态原理，右侧同步播放对应的真实录像。</p>
+      <h2 data-en="One harness across Ora, Qwen, and GPT">一套框架接入 Ora、Qwen 与 GPT</h2>
+      <p data-en="Human feedback arrives in three natural moments: nudging an arm mid-flight before it errs, answering a brief question when the scene itself is ambiguous, and letting yesterday's lesson carry into today. Below, real camera frames from our rollouts sit directly inside the control loop—showing how the same protocol wraps 30 Hz continuous policies (Ora 9B), multimodal planners (Qwen 27B), and Codex over stdio MCP (GPT).">人和机器人的协作，其实只发生在三个自然瞬间：动作快走偏时轻点一下拉回正轨；画面本身存在歧义时简短回答一句；以及让昨天教过的经验留到今天直接生效。下图直接把真实仿真相机帧嵌入控制链路——左侧展示三类路线各自的真实机制，右侧同步播放对应录像。</p>
     </div></div>
+
+    <div class="tri-routes" id="tri-routes" aria-label="三条模型路线架构对照">
+      <div class="tri-route">
+        <div class="tri-head"><span class="tri-idx">01</span><b>Ora 9B</b><span class="tri-rate">30 Hz · YAM</span></div>
+        <div class="tri-flow">
+          <img src="./site/media/mech/ora_steer_pre.jpg" alt="Ora head camera" loading="lazy">
+          <span class="tri-op">→</span>
+          <div class="tri-core frozen"><b>Ora 9B</b><small data-en="Frozen · GDN + KV">权重冻结 · GDN</small></div>
+          <span class="tri-op">→</span>
+          <div class="tri-out"><code>8 ms fence</code><code>864 ms</code></div>
+        </div>
+        <p data-en="Continuous action-chunk policy. Cancels queued chunks #82–84 mid-flight and decodes 5 FSQ codes toward the clicked target.">连续动作块策略。中途撤销未执行动作块 #82–84，864 ms 改向新目标；用 GDN 常量递归维持跨步记忆。</p>
+      </div>
+      <div class="tri-route">
+        <div class="tri-head"><span class="tri-idx">02</span><b>Qwen 27B</b><span class="tri-rate">FlashRobo · R1</span></div>
+        <div class="tri-flow">
+          <img src="./site/media/mech/qwen_r1_cam.jpg" alt="Qwen R1 camera" loading="lazy">
+          <span class="tri-op">→</span>
+          <div class="tri-core frozen"><b>Qwen 27B</b><small data-en="NVFP4 · Folded">折叠窗口 · 冻结</small></div>
+          <span class="tri-op">→</span>
+          <div class="tri-out"><code>Δx −3.5 cm</code><code>Q = 2/6</code></div>
+        </div>
+        <p data-en="Low-frequency VLM planner. Writes verified misses into 6-DoF wrist offsets, isolates scene poses in SQLite, and retires after 2 fails.">低频规划模型。将验过的抓空记录写成腕部 6-DoF 偏置，SQLite 场景站位隔离，连错 2 次自动停用。</p>
+      </div>
+      <div class="tri-route">
+        <div class="tri-head"><span class="tri-idx">03</span><b>GPT / Codex</b><span class="tri-rate">stdio MCP</span></div>
+        <div class="tri-flow">
+          <img src="./site/media/mech/qwen_stack_cam.jpg" alt="Codex MCP camera" loading="lazy">
+          <span class="tri-op">→</span>
+          <div class="tri-core mcp"><b>Codex CLI</b><small data-en="Ephemeral · 6 tools">独立会话 · 6 工具</small></div>
+          <span class="tri-op">→</span>
+          <div class="tri-out"><code>observe/act</code><code>ask/review</code></div>
+        </div>
+        <p data-en="Frontier model via stdio MCP (no API key in repo). Python owns simulation, depth verification, human takeover, and SQLite memory.">通过本机 stdio MCP 接入前沿模型（仓库免配 API Key）。Python 独占仿真、深度核验、接管与记忆。</p>
+      </div>
+    </div>
+
     <article class="figure" id="loop">
       <header class="fig-head">
-        <div><h4 data-en="Live Mechanism Diagram">交互机制动态原理图</h4><p id="step-note"></p></div>
+        <div><h4 data-en="Interactive mechanism walkthrough">机制与实帧对照</h4><p id="step-note"></p></div>
         <div class="switches">
           <div id="modes"><button aria-pressed="true" data-en="01 Steering">01 引导</button><button aria-pressed="false" data-en="02 Probing">02 提问</button><button aria-pressed="false" data-en="03 Memory">03 记忆</button></div>
           <div id="scope"><button aria-pressed="true" data-en="Just once">仅本次</button><button aria-pressed="false" data-en="From now on">以后都这样</button></div>
-          <div id="runtime-peek" hidden><button aria-pressed="true">Ora 9B</button><button aria-pressed="false">Qwen 27B</button></div>
+          <div id="runtime-peek" hidden><button aria-pressed="true">Ora 9B</button><button aria-pressed="false">Qwen 27B</button><button aria-pressed="false">GPT / Codex</button></div>
         </div>
       </header>
       <div class="mechanism">
         <div class="circuit">
           <div class="flow-stage">
-            <div class="mech-canvas-wrap">
-              <canvas id="mech-canvas" aria-label="交互机制动态原理图"></canvas>
-            </div>
-            <div class="mech-readout" id="mech-readout"></div>
+            <div id="mech-plate" class="mech-plate" role="region" aria-label="交互机制实帧原理图"></div>
             <div id="probe-lane" hidden><div id="probe-tokens"></div></div>
           </div>
           <div class="kv-strip-head">
@@ -243,9 +277,10 @@
       <svg id="pi1-emb-svg" role="img"></svg>
     </div></div>
     <div class="bench-selector" role="group" aria-label="选择基准明细" data-en-label="Choose benchmark detail">
-    <button type="button" data-panel="abc" aria-pressed="true" aria-controls="abc">ABC <span class="tab-sub">100</span></button>
-    <button type="button" data-panel="robodojo" aria-pressed="false" aria-controls="robodojo">RoboDojo <span class="tab-sub">11+3</span></button>
-    <button type="button" data-panel="behavior" aria-pressed="false" aria-controls="behavior">BEHAVIOR-1K <span class="tab-sub">4+3</span></button>
+    <button type="button" data-panel="abc" aria-pressed="true" aria-controls="abc">ABC <span class="tab-sub">Ora 100</span></button>
+    <button type="button" data-panel="robodojo" aria-pressed="false" aria-controls="robodojo">RoboDojo <span class="tab-sub">Qwen 11+3</span></button>
+    <button type="button" data-panel="behavior" aria-pressed="false" aria-controls="behavior">BEHAVIOR-1K <span class="tab-sub">Qwen 4+3</span></button>
+    <button type="button" data-panel="gpt" aria-pressed="false" aria-controls="gpt">GPT / Codex <span class="tab-sub">MCP</span></button>
   </div>
 
   <article class="benchmark" id="abc" aria-label="ABC">
@@ -332,6 +367,27 @@
       </div>
     </div>
     <p class="meta-note" data-en="Click any track to inspect subgoal breakdown and memory behavior. Q is native BEHAVIOR-1K subgoal progress; formal pairs ran on 4× RTX 5090 (1,800 steps, fingerprint c32b90ee1346). Natural Chinese probing test: 19/20 accuracy, 9/9 precision.">点击任意任务条查看该轮子目标明细与记忆状态。Q 为 BEHAVIOR-1K 原生子目标进度；正式 4 任务配对运行在 4× RTX 5090（1,800 步，清单 c32b90ee1346）。中文提问判断测试：准确率 19/20，精确率 9/9。</p>
+  </article>
+
+  <article class="benchmark" id="gpt" aria-label="GPT / Codex" hidden>
+    <p class="run-name">InteractiveRUA · Codex <span data-en="Standalone stdio MCP harness">独立 stdio MCP 交互控制层</span></p>
+    <div class="results-top">
+      <div class="scoreline">
+        <div><span data-en="MCP tools">受控工具</span><strong>6<small> ops</small></strong></div>
+        <div><span data-en="Mode">会话隔离</span><strong>ephemeral</strong></div>
+        <div><span data-en="Sim eval">真实仿真</span><strong>待跑</strong></div>
+      </div>
+      <p data-en="GPT / Codex connects over local stdio MCP (codex exec --ephemeral) with shell and web tools disabled, keeping the model strictly focused on visual reasoning across 6 pre-approved tools while Python owns simulation, depth verification, manual takeover, and SQLite memory. Verified on CPU mock frames and unit tests; real RoboDojo and BEHAVIOR-1K runs are queued next.">GPT / Codex 通过本机 <code>stdio MCP</code>（<code>codex exec --ephemeral</code>）接入，关闭 Shell 与网页搜索，仅开放 6 个预先批准的机器人工具；Python 独占仿真、深度数据核验、人工接管与 SQLite 长期记忆，避免闭源 Agent 污染上下文或越权改写。目前已完成协议与 CPU 替身单元测试，RoboDojo / BEHAVIOR-1K 真实仿真配对结果待回填。</p>
+    </div>
+    <div class="gpt-tool-grid">
+      <div class="gt-card"><code>start_episode</code><span data-en="Launch locked plan &amp; layout">锁定计划、布局与模式开局</span></div>
+      <div class="gt-card"><code>observe</code><span data-en="Return RGB-D &amp; console state">读取相机帧与当前接管状态</span></div>
+      <div class="gt-card"><code>act</code><span data-en="Execute depth-checked action">执行经深度核验的动作与地标</span></div>
+      <div class="gt-card"><code>ask</code><span data-en="Prompt up to 2× in guided mode">guided 模式最多主动提问 2 次</span></div>
+      <div class="gt-card"><code>review</code><span data-en="Distill verified recovery cards">局末基于真实证据复盘记忆</span></div>
+      <div class="gt-card"><code>cancel</code><span data-en="Clean stop without false pass">安全中止，不产生虚假成功</span></div>
+    </div>
+    <p class="meta-note" data-en="Source: GPT harness/ (ported cleanly from commit 7e006e6). Zero API keys stored in repository; formal comparison opens a fresh ephemeral Codex session per trial to prevent cross-episode context leakage.">源码目录：<code>GPT harness/</code>（从 <code>7e006e6</code> 独立移植，仓库无需配置 OpenAI API Key；正式对照每局启动全新 <code>ephemeral</code> 会话防止跨局上下文泄漏）。</p>
   </article>
     </section>
     <div class="closing" lang="en">Interact with you. <em>Act for you.</em></div>

@@ -138,27 +138,178 @@ html[data-theme="dark"] #loop button:hover { outline:1px solid var(--honey) }
 #budget #policies button { background:transparent; color:var(--muted); border-color:transparent }
 #budget #policies button:hover { background:transparent; color:var(--ink); border-color:transparent }
 #budget #policies button[aria-pressed=true] { background:var(--node); color:var(--ink); border-color:var(--grid); box-shadow:0 1px 3px #28231518 }
-.flow-stage { position:relative; display:flex; flex-direction:column; gap:8px }
-/* Section 02 Publication-Grade Animated Mechanism Canvas */
-.mech-canvas-wrap {
-  position:relative; width:100%; border-radius:10px; overflow:hidden;
-  border:1px solid var(--border);
-  background:var(--node);
-  box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 60%,transparent), 0 6px 22px rgba(24,23,20,.04);
+.flow-stage { position:relative; display:flex; flex-direction:column; gap:10px }
+
+/* Section 02 Top Overview: 3-Route Architecture Strip (PI π0.5 / Helix style, real camera crops!) */
+.tri-routes {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;
+  margin-bottom:26px;
 }
-html[data-theme="dark"] .mech-canvas-wrap {
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.04), 0 8px 24px rgba(0,0,0,.28);
+.tri-route {
+  border:1px solid var(--border); border-radius:12px; background:var(--surface);
+  padding:14px 15px; display:flex; flex-direction:column; gap:12px;
+  transition:border-color .2s, transform .2s;
 }
-#mech-canvas { display:block; width:100%; height:auto; aspect-ratio:580/336 }
-.mech-readout {
-  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 14px;
-  padding:2px 4px; font:500 11.5px/1.45 var(--font-mono); color:var(--muted);
+.tri-route:hover { border-color:var(--border-strong); transform:translateY(-2px) }
+.tri-head { display:flex; align-items:baseline; gap:8px; padding-bottom:9px; border-bottom:1px solid var(--border) }
+.tri-idx { font:600 11px var(--font-mono); color:var(--pine-text) }
+.tri-head b { font:600 16px var(--font-serif); color:var(--ink) }
+.tri-rate { margin-left:auto; font:500 10.5px var(--font-mono); color:var(--muted) }
+.tri-flow { display:flex; align-items:center; justify-content:space-between; gap:7px }
+.tri-flow img {
+  width:68px; height:48px; object-fit:cover; border-radius:6px;
+  border:1px solid var(--border-strong); flex:none;
 }
-.mech-readout .mr-item { display:inline-flex; align-items:center; gap:6px }
-.mech-readout .mr-dot { width:7px; height:7px; border-radius:50%; background:var(--leaf); flex:none }
-.mech-readout .mr-dot.warn { background:var(--ochre) }
-.mech-readout .mr-dot.cut { background:var(--rust) }
-.mech-readout b { color:var(--ink); font-weight:650 }
+.tri-op { font:600 13px var(--font-mono); color:var(--muted); flex:none }
+.tri-core {
+  flex:1; min-width:0; padding:7px 8px; border-radius:7px; text-align:center;
+  border:1px solid #d4a644; background:linear-gradient(180deg,#fdf2cf,#f7e2a2); color:#36290d;
+}
+.tri-core.mcp {
+  border-color:#7ea1ba; background:linear-gradient(180deg,#eaf2f7,#d7e6f0); color:#1f3848;
+}
+html[data-theme="dark"] .tri-core { border-color:#b89238; background:rgba(218,170,60,.18); color:#f7e09b }
+html[data-theme="dark"] .tri-core.mcp { border-color:#6e9bb8; background:rgba(110,155,184,.18); color:#b9dcf2 }
+.tri-core b { display:block; font:650 11.5px/1.2 var(--font-sans) }
+.tri-core small { display:block; font:500 9.5px/1.2 var(--font-mono); opacity:.8; margin-top:2px }
+.tri-out { display:flex; flex-direction:column; gap:3px; flex:none }
+.tri-out code {
+  font:600 9.5px/1.3 var(--font-mono); padding:2px 6px; border-radius:4px;
+  background:var(--linen); color:var(--ink); white-space:nowrap; text-align:center;
+}
+.tri-route p { font:400 12.5px/1.6 var(--font-sans); color:var(--ink-body); margin:0 }
+@media(max-width:980px) { .tri-routes { grid-template-columns:1fr } }
+
+/* Section 02 Real-Frame Mechanism Plates (PI RTC + π0.5 + FAST + Anthropic style — ZERO cartoon canvas!) */
+.mech-plate { display:flex; flex-direction:column; gap:11px; padding:4px 0 }
+
+/* Photo overlay frame (PI RTC signature) */
+.mp-hero-frame {
+  position:relative; width:100%; aspect-ratio:16/10; border-radius:10px; overflow:hidden;
+  border:1px solid var(--border); background:#181715;
+  box-shadow:0 8px 24px rgba(24,22,18,.08);
+}
+.mp-hero-frame img { width:100%; height:100%; object-fit:cover; display:block }
+.mp-hero-frame svg.mp-ov {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+.mp-hero-frame .mp-tag {
+  position:absolute; left:10px; top:10px; padding:3px 8px; border-radius:5px;
+  background:rgba(20,19,17,.78); color:#f8f6f0; backdrop-filter:blur(8px);
+  font:600 10px/1.2 var(--font-mono); letter-spacing:.02em;
+}
+.mp-hero-frame .mp-tag.right { left:auto; right:10px; background:rgba(46,106,82,.9) }
+.mp-hero-frame .mp-tag.warn { left:auto; right:10px; background:rgba(198,139,27,.92) }
+.mp-ov-pulse { animation:mp-dash 1.6s linear infinite }
+@keyframes mp-dash { to { stroke-dashoffset:-28 } }
+
+/* Inline Action-Chunk Strip (PI RTC discrete chunk timeline) */
+.mp-chunk-rail {
+  display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:10px;
+  padding:8px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+}
+.mp-rail-lbl { font:600 10px var(--font-mono); color:var(--muted); white-space:nowrap }
+.mp-chunks { display:flex; align-items:center; gap:5px; flex-wrap:wrap }
+.mp-chip {
+  font:600 10.5px/1 var(--font-mono); padding:6px 9px; border-radius:5px;
+  border:1px solid var(--border); background:var(--node); color:var(--ink);
+  transition:all .22s ease;
+}
+.mp-chip.keep { background:var(--leaf-bg); border-color:color-mix(in srgb,var(--leaf) 55%,transparent); color:var(--leaf) }
+.mp-chip.drop {
+  background:repeating-linear-gradient(-45deg,var(--rose) 0 4px,color-mix(in srgb,var(--rust) 20%,transparent) 4px 5px);
+  border-color:var(--rust); color:var(--rust); text-decoration:line-through;
+}
+.mp-chip.new { background:var(--cream); border-color:var(--ochre); color:var(--gold-ink) }
+.mp-fence {
+  font:700 10px/1 var(--font-mono); padding:5px 6px; border-radius:4px;
+  background:var(--rose); color:var(--rust); border:1px dashed var(--rust);
+}
+.mp-metric { font:700 11px var(--font-mono); color:var(--leaf); white-space:nowrap }
+
+/* Signal row directly on dot-grid paper (PI π0.5 style) */
+.mp-pipe {
+  display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+  padding-top:2px; font:500 11px var(--font-sans); color:var(--ink-body);
+}
+.mp-pin { display:inline-flex; align-items:center; gap:5px }
+.mp-pin code {
+  font:600 10px var(--font-mono); padding:3px 6px; border-radius:4px;
+  background:var(--linen); color:var(--ink);
+}
+.mp-pin.hi code { background:var(--leaf-bg); color:var(--leaf) }
+.mp-pin.lock code { background:var(--cream); color:var(--gold-ink) }
+
+/* Mode 02: Anthropic-style 3-Row Causal Intervention Rows */
+.mp-causal { display:flex; flex-direction:column; gap:10px }
+.mp-crow {
+  display:grid; grid-template-columns:116px 1fr; gap:12px; align-items:center;
+  padding:10px 0; border-bottom:1px solid var(--border);
+  transition:opacity .25s ease;
+}
+.mp-crow:last-child { border-bottom:none; padding-bottom:2px }
+.mp-crow.dim { opacity:.42 }
+.mp-cthumb {
+  position:relative; aspect-ratio:16/11; border-radius:7px; overflow:hidden;
+  border:1px solid var(--border); background:#181715;
+}
+.mp-cthumb img { width:100%; height:100%; object-fit:cover }
+.mp-cbadge {
+  display:flex; align-items:center; justify-content:center; height:100%;
+  background:var(--linen); font:600 10.5px var(--font-mono); color:var(--muted);
+  border-radius:7px; padding:8px; text-align:center; border:1px dashed var(--grid);
+}
+.mp-cbadge.open { background:var(--cream); border-color:var(--ochre); color:var(--gold-ink) }
+.mp-cbadge.freed { background:var(--leaf-bg); border-style:solid; border-color:var(--leaf); color:var(--leaf) }
+.mp-cbody { display:flex; flex-direction:column; gap:5px }
+.mp-ckick { font:600 10px var(--font-mono); color:var(--muted); text-transform:uppercase; letter-spacing:.03em }
+.mp-ctext { font:550 13px/1.45 var(--font-sans); color:var(--ink) }
+.mp-cchips { display:flex; gap:6px; flex-wrap:wrap }
+.mp-pill {
+  font:600 10.5px var(--font-mono); padding:3px 8px; border-radius:4px;
+  background:var(--linen); color:var(--ink-body); border:1px solid transparent;
+}
+.mp-pill.hi { background:var(--cream); border-color:var(--ochre); color:var(--gold-ink) }
+.mp-pill.ok { background:var(--leaf-bg); border-color:color-mix(in srgb,var(--leaf) 45%,transparent); color:var(--leaf) }
+.mp-pill.bad { background:var(--rose); border-color:var(--rust); color:var(--rust) }
+
+/* Mode 03: Real-Frame Memory Pair + PI FAST-style Sparse Control Matrix */
+.mp-mem-pair { display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center }
+.mp-mem-card { display:flex; flex-direction:column; gap:5px; margin:0 }
+.mp-mem-card .mp-hero-frame { aspect-ratio:4/3 }
+.mp-mem-card figcaption {
+  font:600 10.5px/1.3 var(--font-sans); color:var(--muted); display:flex; justify-content:space-between; gap:6px;
+}
+.mp-mem-card figcaption b { color:var(--ink) }
+.mp-mem-arrow { font:600 18px var(--font-mono); color:var(--leaf) }
+.mp-matrix {
+  width:100%; border-collapse:collapse; font:11px/1.4 var(--font-mono);
+  border-top:1px solid var(--border);
+}
+.mp-matrix td { padding:6px 6px; border-bottom:1px solid var(--border); color:var(--ink-body) }
+.mp-matrix td:first-child { color:var(--muted); width:38% }
+.mp-matrix td:last-child { text-align:right; color:var(--ink); font-weight:600 }
+.mp-matrix tr.hi td { background:color-mix(in srgb,var(--leaf-bg) 55%,transparent) }
+.mp-matrix tr.hi td:last-child { color:var(--leaf) }
+.mp-matrix tr.block td:last-child { color:var(--rust) }
+
+/* GPT / Codex 6-tool grid in Section 04 */
+.gpt-tool-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:22px 0 8px;
+}
+.gt-card {
+  border:1px solid var(--border); border-radius:9px; background:var(--surface);
+  padding:12px 14px; display:flex; flex-direction:column; gap:4px;
+}
+.gt-card code { font:650 12.5px var(--font-mono); color:var(--pine-text) }
+.gt-card span { font:400 12.5px/1.45 var(--font-sans); color:var(--ink-body) }
+@media(max-width:720px) {
+  .mp-mem-pair { grid-template-columns:1fr }
+  .mp-mem-arrow { transform:rotate(90deg); text-align:center }
+  .mp-crow { grid-template-columns:1fr }
+  .gpt-tool-grid { grid-template-columns:1fr 1fr }
+}
+
 .kv-strip-head { display:flex; align-items:center; gap:10px; margin:8px 2px 4px; font:11px var(--font-mono); color:var(--muted) }
 .kv-meter { flex:1; height:4px; border-radius:4px; background:var(--linen); overflow:hidden }
 .kv-meter i { display:block; height:100%; width:0%; background:var(--leaf); transition:width .16s linear }
