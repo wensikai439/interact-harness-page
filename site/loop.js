@@ -20,12 +20,12 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   const set=(id,str)=>{const el=$('#'+id);if(el&&el.textContent!==str)el.textContent=str};
   const show=(id,yes)=>{const el=$('#'+id);if(el)el.hidden=!yes};
 
-  /* ---------- Sync Top Codex Architecture Atlas Hotspots & Core Label ---------- */
+  /* ---------- Sync Top Codex Architecture Atlas Hotspots, Core Label & 6-Module Tool Strip ---------- */
   function syncAtlas(){
     const coreMeta=[
-      ['Ora 9B',tr('权重冻结 · 30 Hz','Frozen · 30 Hz')],
-      ['Qwen 27B',tr('NVFP4 · 折叠窗口','NVFP4 · Folded')],
-      ['GPT / Codex',tr('stdio MCP · 6 工具','stdio MCP · 6 tools')]
+      ['Ora 9B','30 Hz · YAM'],
+      ['Qwen 27B','NVFP4 · R1'],
+      ['GPT / Codex','stdio MCP']
     ][route];
     set('ac-name',coreMeta[0]);
     set('ac-sub',coreMeta[1]);
@@ -35,6 +35,43 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     document.querySelectorAll('#atlas-routes button').forEach((b,i)=>{
       b.setAttribute('aria-pressed',i===route);
     });
+    const toolsEl=$('#harness-tools');
+    if(toolsEl){
+      const key=route+'|'+mode+'|'+document.documentElement.lang;
+      if(toolsEl.dataset.key!==key){
+        toolsEl.dataset.key=key;
+        const specs=route===2?[
+          {m:0,t:tr('01 打断与中止','01 Cancel'),c:'cancel()',d:tr('随时中止执行并回滚未发指令，不产生虚假成功标记。','Stop mid-episode cleanly without false success.')},
+          {m:0,t:tr('02 视觉与深度核验','02 Observe & Ground'),c:'observe()',d:tr('返回 RGB-D 与接管状态，按头部百分数核验地标深度。','Return RGB-D & verify head-% landmarks via depth.')},
+          {m:1,t:tr('03 克制提问旁路','03 Guided Ask'),c:'ask() · ≤2',d:tr('仅缺关键偏好时暂停询问最多 2 次，隔离会话防泄漏。','Prompt up to 2× in guided mode inside ephemeral ctx.')},
+          {m:2,t:tr('04 锁定开局与隔离','04 Session Lock'),c:'start_episode()',d:tr('锁定任务计划、布局与模式，每局新开独立 Codex 会话。','Lock plan, layout & mode with a fresh ephemeral run.')},
+          {m:2,t:tr('05 受控动作执行','05 Checked Act'),c:'act()',d:tr('仅执行经深度核验的动作与地标，拒绝未看清的猜点。','Execute depth-checked actions; reject blind guesses.')},
+          {m:2,t:tr('06 证据复盘入库','06 Evidence Review'),c:'review()',d:tr('局末基于真实恢复证据挑选策略写入命名 SQLite 库。','Distill verified recovery cards into named SQLite.')}
+        ]:route===1?[
+          {m:0,t:tr('01 打断与改向','01 Redirect'),c:'esc / point',d:tr('执行途中随时暂停改口、重选点或重画红框，立即丢弃旧计划。','Pause mid-step via text, click, or box; drop old plan.')},
+          {m:0,t:tr('02 标注与深度校验','02 Visual Ground'),c:'RGB-D check',d:tr('在原帧副本上标出准星或红框，结合深度过滤自遮挡误指。','Annotate raw frame copy and filter occluded depth.')},
+          {m:1,t:tr('03 独立中文旁路','03 CN Probing'),c:'19/20 · 9/9',d:tr('先本地自救，仍卡住才开临时中文二选一，答完即清空。','Retry locally first; clear temporary CN prompt on reply.')},
+          {m:2,t:tr('04 场景站位隔离','04 Scene Vault'),c:'0 leak',d:tr('scene 站位卡按任务隔离保存，310 → 306 实测零串台。','Isolate scene poses per task; 0 leakage 310 → 306.')},
+          {m:2,t:tr('05 腕部控制偏置','05 Control Bias'),c:'Δx −3.5 cm',d:tr('把验过的抓空与成功记录写成 6-DoF 偏置，而非纯文本。','Write verified misses into 6-DoF wrist-servo offsets.')},
+          {m:2,t:tr('06 验收与停用回退','06 Verify & Retire'),c:'2-fail off',d:tr('腕图随动与夹力双检通过才写库；连错 2 次自动停用。','Require wrist+force check; retire card after 2 fails.')}
+        ]:[
+          {m:0,t:tr('01 动作队列围栏','01 Interrupt Fence'),c:'8 ms · 864 ms',d:tr('执行中途撤销待发动作块 #82–84，原速 864 ms 改向新目标。','Cancel queued chunks #82–84 in 8 ms; 864 ms redirect.')},
+          {m:0,t:tr('02 帧绑定指认','02 Frame Ground'),c:'cam_head (u,v)',d:tr('点选与框选严格绑定按下时刻的高清原帧与局部裁片。','Bind clicks and boxes to exact frame timestamp & crop.')},
+          {m:1,t:tr('03 独立旁路探测','03 Tape() Fork'),c:'+0 tok',d:tr('在独立 Tape() 检查歧义，答完即释放，ABC 79/100 局零输入。','Check ambiguity on disposable Tape(); 79/100 zero-input.')},
+          {m:2,t:tr('04 常量递归状态','04 GDN Memory'),c:'O(1) state',d:tr('用 GDN 递归与局部抽屉快照维持跨步线索，不膨胀 KV。','Track cues via GDN recurrence & crops without KV bloat.')},
+          {m:2,t:tr('05 偏好作用域','05 Scope Split'),c:'Once / Always',d:tr('严格区分“仅本次”纠偏与“以后都这样”长期偏好写入。','Separate one-off corrections from persistent habits.')},
+          {m:2,t:tr('06 位置复用现算','06 Live Re-grasp'),c:'Fresh grasp',d:tr('召回物体所在抽屉位置，抓取动作按当前画面重新生成。','Recall drawer location and plan fresh grasp from live view.')}
+        ];
+        toolsEl.innerHTML=specs.map(s=>`<button type="button" class="ht-item" data-mode="${s.m}" aria-current="${s.m===mode}"><div class="ht-top"><b>${s.t}</b><code>${s.c}</code></div><span>${s.d}</span></button>`).join('');
+        toolsEl.querySelectorAll('button').forEach(btn=>{
+          btn.onclick=()=>{
+            wantsPlay=!motion.matches;
+            load(Number(btn.dataset.mode));
+            root.scrollIntoView({behavior:'smooth',block:'nearest'});
+          };
+        });
+      }
+    }
   }
 
   /* ---------- Token Strip (User-approved bottom KV/Token track) ---------- */

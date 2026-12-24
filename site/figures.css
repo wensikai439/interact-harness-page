@@ -158,61 +158,83 @@ html[data-theme="dark"] .atlas-canvas {
 html[data-theme="dark"] .atlas-canvas img { mix-blend-mode:normal; filter:none }
 
 .atlas-shell-tag {
-  position:absolute; left:48.6%; top:18.2%; transform:translateX(-50%);
-  font:650 clamp(8px,0.85vw,10.5px)/1 var(--font-mono); letter-spacing:.08em;
+  position:absolute; left:49.5%; top:9.2%; transform:translateX(-50%);
+  font:700 clamp(8.5px,0.9vw,11px)/1 var(--font-mono); letter-spacing:.14em;
   color:#365C4E; opacity:.92; white-space:nowrap; pointer-events:none;
 }
 .atlas-label {
   position:absolute; transform:translateX(-50%); text-align:center; pointer-events:none;
   display:flex; flex-direction:column; gap:1px;
 }
-.atlas-label b { font:650 clamp(10px,1.05vw,13px)/1.2 var(--font-sans); color:#1E1D1A; white-space:nowrap }
-.atlas-label span { font:500 clamp(8.5px,0.85vw,10.5px)/1.2 var(--font-mono); color:#666156; white-space:nowrap }
-.lbl-human { left:10.5%; top:52.2% }
-.lbl-cam { left:10.5%; top:81% }
-.lbl-out { left:85.5%; top:82% }
+.atlas-label b { font:650 clamp(10px,1.02vw,12.5px)/1.2 var(--font-sans); color:#1E1D1A; white-space:nowrap }
+.atlas-label span { font:500 clamp(8.5px,0.82vw,10px)/1.2 var(--font-mono); color:#666156; white-space:nowrap }
+.lbl-point { left:11.0%; top:34.2% }
+.lbl-text { left:11.0%; top:60.0% }
+.lbl-cam { left:11.0%; top:85.2% }
+.lbl-out { left:89.5%; top:81.2% }
 
 .atlas-hotspot {
   position:absolute; transform:translate(-50%,-50%);
   display:inline-flex; align-items:center; gap:5px;
-  padding:4px 10px; border-radius:999px;
-  font:650 clamp(9px,0.88vw,11px)/1.1 var(--font-mono);
+  padding:3px 9px; border-radius:999px;
+  font:650 clamp(8.5px,0.82vw,10.5px)/1.1 var(--font-mono);
   background:rgba(255,253,248,.94); color:#24231F;
   border:1.5px solid #365C4E66;
-  box-shadow:0 3px 12px rgba(24,22,18,.10);
+  box-shadow:0 3px 10px rgba(24,22,18,.08);
   white-space:nowrap; cursor:pointer;
   transition:transform .18s var(--ease), background .18s, border-color .18s, box-shadow .18s;
 }
 .atlas-hotspot:hover { transform:translate(-50%,-50%) scale(1.04); border-color:#24231F; background:#fffdf8 }
 .atlas-hotspot[aria-pressed="true"] {
   background:#F2CB46; border-color:#24231F; color:#1B1A16;
-  box-shadow:0 0 0 3px rgba(242,203,70,.38), 0 6px 16px rgba(24,22,18,.14);
+  box-shadow:0 0 0 3px rgba(242,203,70,.36), 0 6px 14px rgba(24,22,18,.12);
 }
-.atlas-hotspot .hs-dot { width:7px; height:7px; border-radius:50%; background:#C9684F; flex:none }
-.hs-steer { left:30.2%; top:62.5% }
+.atlas-hotspot .hs-dot { width:6.5px; height:6.5px; border-radius:50%; background:#C9684F; flex:none }
+.atlas-hotspot .hs-dot.blue { background:#5E8FAD }
 .hs-probe {
-  left:48.6%; top:27.8%; background:transparent; border-color:transparent; box-shadow:none;
-  color:#2E2B22; padding:2px 6px;
-  font-size:clamp(7.5px,0.72vw,9.4px); letter-spacing:-.02em;
+  left:49.6%; top:24.8%; background:transparent; border-color:transparent; box-shadow:none;
+  color:#2E2B22; padding:4px 12px;
+  font-size:clamp(8.5px,0.85vw,10.5px); letter-spacing:.01em;
 }
 .hs-probe:hover { background:rgba(242,203,70,.28); border-color:#d4a644 }
 .hs-probe[aria-pressed="true"] { background:#F2CB46; border-color:#24231F }
-.hs-mem-scene { left:39.2%; top:71.8% }
-.hs-mem-bias { left:55.8%; top:71.8% }
+.hs-steer { left:33.1%; top:37.2% }
+.hs-ground { left:33.1%; top:66.6% }
+.hs-bay-scene { left:38.2%; top:84.8% }
+.hs-bay-bias { left:49.6%; top:84.8% }
+.hs-bay-verify { left:61.2%; top:84.8% }
 
 .atlas-core-slot {
-  position:absolute; left:48.6%; top:43.8%; transform:translate(-50%,-50%);
+  position:absolute; left:52.2%; top:44.0%; transform:translate(-50%,-50%);
   display:flex; flex-direction:column; align-items:center; gap:2px;
   pointer-events:none; text-align:center;
 }
 .atlas-core-slot .ac-name {
-  font:700 clamp(12px,1.45vw,18px)/1.1 var(--font-serif); color:#2B200B;
-  text-shadow:0 1px 0 rgba(255,255,255,.45);
+  font:700 clamp(12px,1.55vw,20px)/1.08 var(--font-serif); color:#2B200B;
 }
 .atlas-core-slot .ac-sub {
   font:600 clamp(8px,0.78vw,10px)/1.1 var(--font-mono); color:#4F3B12;
   white-space:nowrap;
 }
+
+/* Crisp 6-Module Harness Tool Anatomy Grid directly beneath route switcher */
+.harness-tools {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-top:10px;
+}
+.ht-item {
+  border:1px solid var(--border); border-radius:9px; background:var(--surface);
+  padding:10px 12px; display:flex; flex-direction:column; gap:3px;
+  text-align:left; font-family:var(--font-sans); cursor:pointer;
+  transition:border-color .18s, background .18s;
+}
+.ht-item:hover { border-color:var(--border-strong); background:var(--linen) }
+.ht-item[aria-current="true"] { border-color:var(--pine); background:color-mix(in srgb,var(--pine-soft) 55%,var(--surface)) }
+.ht-top { display:flex; align-items:center; justify-content:space-between; gap:6px }
+.ht-top b { font:650 12.5px/1.25 var(--font-sans); color:var(--ink) }
+.ht-top code { font:600 9.8px/1.2 var(--font-mono); color:var(--pine-text); background:var(--pine-soft); padding:2px 6px; border-radius:4px; white-space:nowrap }
+.ht-item span { font:400 11.5px/1.45 var(--font-sans); color:var(--ink-body) }
+@media(max-width:900px) { .harness-tools { grid-template-columns:1fr 1fr } }
+@media(max-width:600px) { .harness-tools { grid-template-columns:1fr } }
 
 .atlas-routes {
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:12px;

@@ -10,20 +10,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap">
-  <link rel="stylesheet" href="./site/layout.css?v=20261224h">
-  <link rel="stylesheet" href="./site/research.css?v=20261224h">
-  <link rel="stylesheet" href="./site/pi-theme.css?v=20261224h">
-  <link rel="stylesheet" href="./site/motion.css?v=20261224h">
-  <link rel="stylesheet" href="./site/figures.css?v=20261224j">
+  <link rel="stylesheet" href="./site/layout.css?v=20261224k">
+  <link rel="stylesheet" href="./site/research.css?v=20261224k">
+  <link rel="stylesheet" href="./site/pi-theme.css?v=20261224k">
+  <link rel="stylesheet" href="./site/motion.css?v=20261224k">
+  <link rel="stylesheet" href="./site/figures.css?v=20261224k">
   <script src="./site/appearance.js?v=20261223h"></script>
   <script src="./site/pairs.js?v=20261223h" defer></script>
   <script src="./site/results.js?v=20261223h" defer></script>
   <script src="./site/hero-cinema.js?v=20261223hd" defer></script>
   <script src="./site/easter-eggs.js?v=20261223q" defer></script>
-  <script src="./site/loop.js?v=20261224h" defer></script>
+  <script src="./site/loop.js?v=20261224k" defer></script>
   <script src="./site/innovations.js?v=20261223n" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
-  <script src="./site/bench.js?v=20261224h" defer></script>
+  <script src="./site/bench.js?v=20261224k" defer></script>
   <script src="./site/pi-modules.js?v=20261223z" defer></script>
   <script src="./site/main.js?v=20261223p" defer></script>
 </head>
@@ -104,7 +104,7 @@
       <div class="lead-rule" aria-hidden="true"></div>
       <h2 class="lead-title" data-en="Teaching frozen robots in the loop">不改模型权重，让机器人边做边学</h2>
       <p class="lead-body" data-en="When a chatbot misunderstands you, you send another message. When a home robot grabs the wrong bowl or freezes at an unfamiliar latch, the entire episode fails. Generalist policies can already stack blocks and open drawers, yet real homes are full of unwritten preferences, occluded objects, and edge-case failures—re-collecting demonstrations and fine-tuning weights for each one does not scale.">聊天模型答偏了，重问一句就行；家用机器人拿错了东西，或者在陌生卡扣前停住，代价就是整局失败。今天的通用策略已经能叠积木、开抽屉，但真正落到具体场景里，仍然会被个人偏好、遮挡线索和细微失误反复绊倒——为每一种新情况重新采数据、微调权重，既慢也不可持续。</p>
-      <p class="lead-body" data-en="We introduce Interact-Harness: a lightweight, model-agnostic runtime that wraps frozen policies across three distinct families—30 Hz continuous action-chunk models (Ora 9B), multimodal VLM planners (Qwen 27B), and frontier agentic models via stdio MCP (GPT / Codex). It intervenes only when needed: canceling pending commands within 8 ms to redirect mid-motion (864 ms measured), opening a disposable side-context to ask a single question on genuine ambiguity (79/100 ABC runs needed zero input), and writing verified misses directly into executable control offsets—lifting ABC from 72% to 82%, RoboDojo from 0/11 to 7/11, and reaching Q = 2/6 zero-input on BEHAVIOR-1K.">我们构建了 <strong>Interact-Harness</strong>：一套轻量、模型无关的外部交互运行层，直接包在冻结策略之外，统一适配三类路线——30 Hz 连续动作块策略（<strong>Ora 9B</strong>）、低频多模态规划器（<strong>Qwen 27B</strong>）以及通过本机 <code>stdio MCP</code> 接入的前沿智能体（<strong>GPT / Codex</strong>）。它只在必要瞬间介入：动作走偏时 8 ms 内撤销待发队列并改向（实测 864 ms）；遇到真歧义才开用完即毁的临时旁路问一句（ABC 100 局中 79 局零输入）；经腕部画面与夹力核验的成功和抓空记录直接写成可执行的控制偏置，将 <strong>ABC 提升至 72% → 82%</strong>、<strong>RoboDojo 11 组配对从 0/11 → 7/11</strong>，并在 <strong>BEHAVIOR-1K 第 2 轮零输入自主达到 Q = 2/6</strong>。</p>
+      <p class="lead-body" data-en="We introduce Interact-Harness: a lightweight, model-agnostic runtime that wraps three distinct policy families—30 Hz continuous action-chunk models (Ora 9B), multimodal VLM planners (Qwen 27B), and frontier agentic models via stdio MCP (GPT / Codex). It intervenes only when needed: canceling pending commands within 8 ms to redirect mid-motion (864 ms measured), opening a disposable side-context to ask a single question on genuine ambiguity (79/100 ABC runs needed zero input), and writing verified misses directly into executable control offsets—lifting ABC from 72% to 82%, RoboDojo from 0/11 to 7/11, and reaching Q = 2/6 zero-input on BEHAVIOR-1K.">我们构建了 <strong>Interact-Harness</strong>：一套轻量、模型无关的外部交互运行层，统一适配三类路线——30 Hz 连续动作块策略（<strong>Ora 9B</strong>）、低频多模态规划器（<strong>Qwen 27B</strong>）以及通过本机 <code>stdio MCP</code> 接入的前沿智能体（<strong>GPT / Codex</strong>）。它只在必要瞬间介入：动作走偏时 8 ms 内撤销待发队列并改向（实测 864 ms）；遇到真歧义才开用完即毁的临时旁路问一句（ABC 100 局中 79 局零输入）；经腕部画面与夹力核验的成功和抓空记录直接写成可执行的控制偏置，将 <strong>ABC 提升至 72% → 82%</strong>、<strong>RoboDojo 11 组配对从 0/11 → 7/11</strong>，并在 <strong>BEHAVIOR-1K 第 2 轮零输入自主达到 Q = 2/6</strong>。</p>
     </div>
     <div class="intro"><span class="number">01</span><div><h2 data-en="Rollouts in simulation">仿真录像</h2>
     <p data-en="Below are six unedited simulation rollouts across dual-arm tabletop manipulation (YAM, RoboDojo) and wheeled mobile manipulation (R1 Pro, BEHAVIOR-1K), all running frozen weights inside Interact-Harness.">下面六段未剪辑仿真录像横跨桌面双臂操作（YAM、RoboDojo）与轮式移动操作（R1 Pro、BEHAVIOR-1K）。所有策略权重均保持冻结，你可以直接看到一次点选、一句确认，或上一轮留下的记忆，怎样在几百毫秒内改写整局走向。</p></div></div>
@@ -126,42 +126,62 @@
     <section id="interaction" class="chapter">
     <div class="intro"><span class="number">02</span><div>
       <h2 data-en="One harness across Ora, Qwen, and GPT">一套框架接入 Ora、Qwen 与 GPT</h2>
-      <p data-en="We wrap the frozen policy inside one lightweight external shell: an 8 ms interrupt gate for mid-flight steering, an ephemeral side-context for restrained probing, and a two-bay SQLite memory cartridge for isolated scene poses and executable control offsets. Click any highlighted module below to jump straight into its synchronized walkthrough and real rollout video.">我们把冻结底座策略包进同一层极简外部运行壳：左侧拦截走偏动作（8 ms 撤销改向），上方在真歧义时弹出用完即毁的临时旁路（主上下文 +0 tok），下方以双舱记忆隔离场景站位并沉淀可执行的控制偏置。点击架构图上的任意模块，下方即刻切换对应原理与真实录像。</p>
+      <p data-en="Three independent inputs feed into Interact-Harness: operator clicks/boxes, short natural-language instructions, and live RGB-D observations. Six compact modules wrap the policy core (snowflake marks static weights)—handling real-time redirect, visual grounding, ephemeral probing, isolated scene memory, control-offset writes, and closed-loop verification.">三条独立输入接入 <strong>Interact-Harness</strong>：<strong>人工点选</strong>、<strong>文字描述</strong>与<strong>实时观测</strong>。中间运行层由六个职责单一的工具模块组成，环绕底座策略核心（❄ 表示静态权重）协作运行。点击任意模块即可联动切换下方原理说明与单路录像。</p>
     </div></div>
 
     <div class="arch-atlas" id="arch-atlas">
       <div class="atlas-canvas">
-        <img src="./site/media/arch_overview.png?v=20261224h" alt="Interact-Harness 整体架构示意：左侧人工指认与 RGB-D 观测，中间外部运行壳包裹冻结底座核心（中断围栏、独立旁路与双舱记忆），右侧物理执行" width="1672" height="941">
-        <div class="atlas-label lbl-human">
-          <b data-en="Human Input">人工输入</b>
-          <span data-en="Point · Box · 1 line">点选 · 框选 · 一句话</span>
+        <img src="./site/media/arch_overview.webp?v=20261224k" alt="Interact-Harness 整体架构：左侧人工点选、文字描述与实时观测三条独立输入；中间六大工具模块环绕雪花标识的策略核心；右侧暖白笑脸机器人闭环执行" width="2400" height="1350">
+        <span class="atlas-shell-tag">INTERACT-HARNESS</span>
+
+        <!-- Three clearly SEPARATED left input labels -->
+        <div class="atlas-label lbl-point">
+          <b data-en="Point / Box">人工点选</b>
+          <span data-en="Click · Region">坐标 · 框选</span>
+        </div>
+        <div class="atlas-label lbl-text">
+          <b data-en="Text Note">文字描述</b>
+          <span data-en="Task · Habit">指令 · 偏好</span>
         </div>
         <div class="atlas-label lbl-cam">
           <b data-en="Live Vision">实时观测</b>
           <span>RGB-D · Wrist</span>
         </div>
+
+        <!-- Six clearly separated interactive tool hotspots inside Harness shell -->
+        <button type="button" class="atlas-hotspot hs-probe" data-mode="1" aria-pressed="false">
+          <b data-en="03 Ephemeral Probe · Tape() · +0 tok">03 临时提问旁路 · Tape() · +0 tok</b>
+        </button>
         <button type="button" class="atlas-hotspot hs-steer" data-mode="0" aria-pressed="true">
           <span class="hs-dot"></span>
-          <b data-en="01 Steer · 8 ms">01 引导 · 8 ms</b>
+          <b data-en="01 Cancel · 8 ms">01 打断 · 8 ms</b>
         </button>
-        <button type="button" class="atlas-hotspot hs-probe" data-mode="1" aria-pressed="false">
-          <b data-en="Tape() · +0 tok">Tape() · +0 tok</b>
+        <button type="button" class="atlas-hotspot hs-ground" data-mode="0" aria-pressed="false">
+          <span class="hs-dot blue"></span>
+          <b data-en="02 Depth Ground">02 深度核验</b>
         </button>
+
+        <!-- Clean central policy core title sitting strictly in the gold upper band (snowflake stays visible below!) -->
         <div class="atlas-core-slot" id="atlas-core-slot">
           <span class="ac-name" id="ac-name">Ora 9B</span>
-          <span class="ac-sub" id="ac-sub" data-en="Frozen · 30 Hz">权重冻结 · 30 Hz</span>
+          <span class="ac-sub" id="ac-sub">30 Hz · YAM</span>
         </div>
-        <button type="button" class="atlas-hotspot hs-mem-scene" data-mode="2" aria-pressed="false">
-          <b data-en="scene · 0 leak">scene · 0 串台</b>
+
+        <!-- Bottom 3-bay dock tags positioned neatly below the 3 bays inside the green shell -->
+        <button type="button" class="atlas-hotspot hs-bay-scene" data-mode="2" aria-pressed="false">
+          <b data-en="04 Scene Isolation">04 场景隔离</b>
         </button>
-        <button type="button" class="atlas-hotspot hs-mem-bias" data-mode="2" aria-pressed="false">
-          <b data-en="Δx −3.5 cm">Δx −3.5 cm</b>
+        <button type="button" class="atlas-hotspot hs-bay-bias" data-mode="2" aria-pressed="false">
+          <b data-en="05 Control Offsets">05 控制偏置</b>
         </button>
+        <button type="button" class="atlas-hotspot hs-bay-verify" data-mode="2" aria-pressed="false">
+          <b data-en="06 Verify &amp; Retire">06 验收停用</b>
+        </button>
+
         <div class="atlas-label lbl-out">
           <b data-en="Closed-Loop Act">闭环执行</b>
           <span data-en="Day 1 fix · Day 2 auto">首轮纠偏 · 次轮自主</span>
         </div>
-        <span class="atlas-shell-tag" data-en="INTERACT-HARNESS RUNTIME · WEIGHTS FROZEN">INTERACT-HARNESS 运行层 · 不改底座权重</span>
       </div>
       <div class="atlas-routes" id="atlas-routes" role="group" aria-label="切换底座路线">
         <button type="button" data-route="0" aria-pressed="true">
@@ -177,6 +197,7 @@
           <span data-en="6 pre-approved MCP tools, ephemeral sessions, depth-verified landmarks.">独立 ephemeral 会话 · 6 工具受控 · 深度核验地标</span>
         </button>
       </div>
+      <div class="harness-tools" id="harness-tools" aria-label="Harness 六大模块说明"></div>
     </div>
 
     <article class="figure" id="loop">
