@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Interact-Harness · Act for You
+   Warm Architectural Atelier Design System (Alabaster Stone + Evening Lounge)
+   Typography: Self-hosted Fraunces Optical Serif + Space Grotesk (OFL-1.1)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('fonts/fraunces.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('fonts/fraunces-it.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('fonts/spacegrotesk.woff2') format('woff2');
+}
+
+/* ---------- Warm Gallery Paper + Obsidian Monochrome Light Palette ---------- */
+:root {
+  color-scheme: light;
+  --page: #F9F8F5;
+  --surface: #FFFFFF;
+  --linen: #F1EFEA;
+  --linen-deep: #E6E3DC;
+  --ink: #141413;
+  --ink-body: #3A3834;
+  --muted: #6E6A63;
+  --faint: #9E9990;
+  --border: #E5E2DB;
+  --border-strong: #D2CEC4;
+  --header-bg: rgba(249, 248, 245, 0.90);
+  --shadow-warm: rgba(18, 17, 15, 0.08);
+  --selection-bg: #E2DFD7;
+
+  /* Architectural Obsidian + Muted Mineral Sage Accent System */
+  --terra: #181715;
+  --terra-hover: #2E2C28;
+  --terra-text: #181715;
+  --terra-soft: rgba(24, 23, 21, 0.065);
+  --accent-fg: #FAF9F6;
+  --title-em: #69645C;
+
+  --pine: #365C4E;
+  --pine-hover: #27473B;
+  --pine-text: #2C4F42;
+  --pine-soft: rgba(54, 92, 78, 0.09);
+
+  --amber: #8E7958;
+  --amber-soft: rgba(142, 121, 88, 0.11);
+
+  /* 3D Architectural Apartment Diorama Tokens (Light) */
+  --room-wall: #F0ECE6;
+  --room-wall-trim: #E3DDD4;
+  --room-floor: #E8E1D5;
+  --room-walnut: #99795A;
+  --room-walnut-dark: #664D36;
+  --room-walnut-light: #BEA386;
+  --room-sofa: #E2DDD5;       /* Warm limestone bouclé */
+  --room-sofa-seat: #ECE8E1;
+  --room-pillow-a: #292725;   /* Matte obsidian accent cushion */
+  --room-pillow-b: #4B6B5E;   /* Muted mineral sage cushion */
+  --room-rug: #F6F4EF;
+  --room-leaf: #476854;
+  --room-pot: #383532;        /* Matte charcoal stoneware planter */
+  --room-brass: #B89860;
+  --room-sky: #FBF6EC;
+  --room-ground: #D9D2C5;
+  --room-key: #FFF7E8;        /* Soft architectural daylight */
+  --room-fill: #EEEAE4;
+  --room-rim: #F8EFE0;
+  --room-shadow: #1D1A16;
+  --robot-shell: #f2f1ec;
+  --robot-alloy: #BEB9B1;
+  --robot-joint: #2E2C29;
+  --robot-visor: #141314;
+  --robot-dot: #C9A974;       /* Warm champagne-brass antenna glow */
+  --trace-base: #365C4E;
+  --trace-hand: #2E2C28;
+  --plan-default: #292725;
+  --plan-approach: #857459;
+  --plan-sage: #365C4E;
+
+  /* Typography */
+  --font-serif: 'Fraunces', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+  --font-sans: 'Space Grotesk', 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --bar-h: 62px;
+  --wide-max: 1320px;
+  --read-max: 920px;
+  --gutter: clamp(16px, 3vw, 40px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Cozy Obsidian Gallery Dark Palette ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #111110;
+  --surface: #1A1917;
+  --linen: #21201D;
+  --linen-deep: #2B2925;
+  --ink: #F4F2ED;
+  --ink-body: #CFCBC3;
+  --muted: #938E84;
+  --faint: #666159;
+  --border: #2D2B27;
+  --border-strong: #403D37;
+  --header-bg: rgba(17, 17, 16, 0.90);
+  --shadow-warm: rgba(0, 0, 0, 0.52);
+  --selection-bg: #3A3732;
+
+  --terra: #ECE9E2;
+  --terra-hover: #FFFFFF;
+  --terra-text: #F4F2ED;
+  --terra-soft: rgba(236, 233, 226, 0.10);
+  --accent-fg: #141413;
+  --title-em: #9B958B;
+
+  --pine: #6E9E8B;
+  --pine-hover: #83B3A0;
+  --pine-text: #85B5A2;
+  --pine-soft: rgba(110, 158, 139, 0.14);
+
+  --amber: #C9AE7E;
+  --amber-soft: rgba(201, 174, 126, 0.14);
+
+  /* 3D Cozy Obsidian Apartment Diorama Tokens (Dark) */
+  --room-wall: #1F1E1B;
+  --room-wall-trim: #2C2A26;
+  --room-floor: #23201C;
+  --room-walnut: #6B523C;
+  --room-walnut-dark: #453324;
+  --room-walnut-light: #896B50;
+  --room-sofa: #555049;
+  --room-sofa-seat: #656058;
+  --room-pillow-a: #242220;
+  --room-pillow-b: #3B6052;
+  --room-rug: #2A2824;
+  --room-leaf: #3E6650;
+  --room-pot: #2C2A28;
+  --room-brass: #CCA96B;
+  --room-sky: #2E3446;
+  --room-ground: #23201B;
+  --room-key: #FFE6BF;       /* Warm evening lamp + twilight contrast */
+  --room-fill: #646B7E;
+  --room-rim: #E5BA82;
+  --room-shadow: #080706;
+  --robot-shell: #f2f1ec;
+  --robot-alloy: #9B958C;
+  --robot-joint: #363330;
+  --robot-visor: #0C0C0D;
+  --robot-dot: #DFBF86;
+  --trace-base: #7AB09C;
+  --trace-hand: #CFC8BC;
+  --plan-default: #D8D2C8;
+  --plan-approach: #B7A484;
+  --plan-sage: #7AB09C;
+}
+* { box-sizing:border-box; min-width:0 }
+[hidden],.symbols { display:none!important }
+html { scroll-padding-top:88px }
+.chapter, article.figure { scroll-margin-top:84px }
+body { margin:0; background:var(--page); color:var(--ink); font:16px/1.55 var(--font-sans); overflow-wrap:anywhere }
+:lang(zh-CN) body { line-height:1.75 }
+a { color:inherit; text-decoration:none }
+button,select,input { font:inherit; color:inherit; cursor:pointer; max-width:100%; accent-color:var(--pine) }
+button,select { background:none; border:1px solid transparent; padding:8px 13px; border-radius:9px; font-size:14px; font-weight:550; transition:background .18s,color .18s,border-color .18s }
+button:hover,select:hover { background:var(--pine-soft) }
+:focus-visible { outline:3px solid #cc9322; outline-offset:3px }
+h1,h2,h3,h4,p { margin:0 }
+p { color:var(--ink-body) }
+small,.meta-note { font-size:13px; color:var(--muted) }
+img,canvas,video { display:block; max-width:100%; height:auto }
+.ico { display:block; width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+.skip { position:fixed; top:-100px; z-index:9 }
+.skip:focus { top:0; background:var(--surface) }
+.topbar { position:sticky; top:0; z-index:5; background:var(--header-bg); backdrop-filter:blur(22px); border-bottom:1px solid var(--border) }
+.topbar-inner,.foot-inner,.brand,.top-tools,.repo-link,.toc-nav,.foot-links,.foot-links a { display:flex; align-items:center; gap:10px }
+.topbar-inner,.foot-inner { height:var(--bar-h); padding:0 4vw; justify-content:space-between }
+.brand { font-weight:670; font-size:18px; letter-spacing:-.04em; --mark-ink:#1f3a2e; --mark-jaw:#6a9055; --mark-dot:#e5b528 }
+.brand-mark { display:block; flex:none }
+html[data-theme="dark"] .brand { --mark-ink:#f9f8f5; --mark-jaw:#a5c78e; --mark-dot:#f2cb46 }
+.toc-rail { position:fixed; left:clamp(12px,1.4vw,24px); top:50%; transform:translateY(-50%); z-index:4; display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:10px 6px 10px 0; border-left:1px solid color-mix(in srgb,var(--border-strong) 70%,transparent) }
+.toc-rail a { position:relative; padding:5px 8px 5px 12px; font-size:12.5px; font-weight:500; color:var(--muted); border-radius:0 8px 8px 0; white-space:nowrap; transition:color .18s, background .18s }
+.toc-rail a::before { content:""; position:absolute; left:-1.5px; top:50%; width:2px; height:0; border-radius:2px; background:var(--pine-text); transform:translateY(-50%); transition:height .22s var(--ease) }
+.toc-rail a:hover { color:var(--ink) }
+.toc-rail a[aria-current] { color:var(--pine-text); font-weight:620 }
+.toc-rail a[aria-current]::before { height:16px }
+@media(max-width:1360px) { .toc-rail { display:none } }
+.top-tools,.foot-links { font-size:14px; gap:8px }
+.top-tools button { padding:6px }
+.repo-link,.foot-links a+a { margin-left:8px; border-left:1px solid var(--border-strong); padding-left:20px }
+#scene.hero-cinema { height:calc(100svh - var(--bar-h)); min-height:620px; max-height:980px; position:relative; isolation:isolate; background:var(--page); overflow:hidden }
+#scene.hero-cinema .hero-stage { position:absolute; inset:0; width:100%; height:100%; z-index:-2; overflow:hidden; background:var(--page) }
+#scene.hero-cinema .hero-video { position:absolute; inset:0; width:100%; height:100%; max-height:none; border-radius:0; background:transparent; object-fit:cover; object-position:center 52%; opacity:0; transition:opacity .45s var(--ease); pointer-events:none }
+#scene.hero-cinema .hero-video.is-active { opacity:1 }
+#scene.hero-cinema::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:-1; background:linear-gradient(180deg, var(--page) 0%, color-mix(in srgb,var(--page) 74%,transparent) 8%, color-mix(in srgb,var(--page) 24%,transparent) 17%, transparent 25%, transparent 90%, color-mix(in srgb,var(--page) 58%,transparent) 96%, var(--page) 100%) }
+.headline { position:relative; z-index:2; text-align:center; padding:clamp(18px,2.8vh,40px) 20px 0; max-width:none; margin:0 auto; pointer-events:none }
+h1,.closing { font:420 clamp(32px,min(4.2vw,6.2vh),68px)/1.06 var(--font-serif); font-variation-settings:"opsz" 72,"SOFT" 20,"WONK" 0; letter-spacing:-.015em; word-spacing:.04em; text-wrap:balance; text-shadow:0 2px 24px color-mix(in srgb,var(--page) 65%,transparent) }
+@media(min-width:760px) { .headline h1 { white-space:nowrap } }
+h1 em,.closing em { color:var(--pine-text); font-weight:400; letter-spacing:-.005em; word-spacing:.06em; padding-left:.08em; white-space:nowrap }
+em { color:var(--pine-text); font-weight:400 }
+.headline p { margin:8px auto 0; font-size:clamp(14px,1.12vw,17px); text-wrap:balance; color:color-mix(in srgb,var(--ink) 74%,var(--muted)); text-shadow:0 1px 14px color-mix(in srgb,var(--page) 80%,transparent) }
+.camera,.dock,.tabs,.dock-status,.hero-episodes { display:flex; align-items:center; gap:6px }
+.camera { position:absolute; right:22px; top:18px; z-index:3; padding:4px; gap:2px; background:color-mix(in srgb,var(--surface) 74%,transparent); border:1px solid color-mix(in srgb,var(--border-strong) 45%,#ffffff66); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-radius:40px; opacity:.82; color:var(--ink) }
+.camera:hover { opacity:1 }
+.camera button { font-size:12px; padding:6px 8px; border-radius:25px }
+.dock.hero-dock { position:absolute; bottom:22px; left:50%; transform:translateX(-50%); z-index:4; width:min(94%, 1020px); justify-content:space-between; background:color-mix(in srgb,var(--surface) 88%,transparent); border:1.5px solid color-mix(in srgb,var(--border-strong) 48%,#ffffff85); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); box-shadow:0 12px 38px rgba(34,22,10,.13), inset 0 1px 0 rgba(255,255,255,.65); border-radius:40px; padding:8px 10px 8px 14px; gap:14px; font-family:'Fredoka','ZCOOL KuaiLe','Hiragino Maru Gothic ProN','YouYuan','PingFang SC',sans-serif }
+html[data-theme="dark"] .dock.hero-dock { box-shadow:0 12px 40px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.08) }
+.dock-status { gap:11px; min-width:0; flex:1 1 auto }
+#prompt { font-size:15px; letter-spacing:.025em; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.dock-tag { font:500 13px/1.1 'Fredoka','ZCOOL KuaiLe','Hiragino Maru Gothic ProN','YouYuan','PingFang SC',sans-serif; letter-spacing:.03em; padding:7px 13px; border-radius:22px; background:var(--pine-soft); color:var(--pine-text); white-space:nowrap; flex:none; transition:background .25s, color .25s, transform .25s var(--ease) }
+.dock-tag[data-kind="fail"] { background:rgba(224,96,68,0.14); color:#b03c22 }
+.dock-tag[data-kind="teach"] { background:rgba(240,174,46,0.20); color:#825706 }
+.dock-tag[data-kind="night"] { background:rgba(70,84,148,0.16); color:#323f7a }
+.dock-tag[data-kind="day2"] { background:rgba(56,138,104,0.16); color:#1f6448 }
+html[data-theme="dark"] .dock-tag[data-kind="fail"] { background:rgba(239,141,119,0.20); color:#f3a391 }
+html[data-theme="dark"] .dock-tag[data-kind="teach"] { background:rgba(242,203,70,0.22); color:#f6d464 }
+html[data-theme="dark"] .dock-tag[data-kind="night"] { background:rgba(142,162,232,0.22); color:#c2d0ff }
+html[data-theme="dark"] .dock-tag[data-kind="day2"] { background:rgba(110,178,148,0.24); color:#92d9bc }
+.hero-episodes { gap:4px; flex:none; padding:3px; border-radius:30px; background:color-mix(in srgb,var(--linen) 78%,transparent); border:1px solid color-mix(in srgb,var(--border) 75%,transparent) }
+.hero-ep-btn { position:relative; overflow:hidden; border:none; background:transparent; color:var(--muted); border-radius:24px; padding:7px 14px; font-size:13.5px; font-weight:500; letter-spacing:.025em; white-space:nowrap; transition:background .2s, color .2s, transform .2s var(--ease) }
+.hero-ep-btn:hover { background:color-mix(in srgb,var(--surface) 84%,transparent); color:var(--ink); transform:translateY(-1px) }
+.hero-ep-btn[aria-pressed="true"] { background:var(--ink); color:var(--page) }
+.hero-ep-btn .ep-bar { position:absolute; left:11px; right:11px; bottom:3px; height:2px; border-radius:2px; background:currentColor; opacity:.48; transform-origin:left center; transform:scaleX(0); pointer-events:none }
+.closing { text-align:center; padding:12vh 12px; font-size:clamp(36px,5vw,78px); border-block:1px solid var(--border) }
+.closing.egg-closing { cursor:pointer; user-select:none }
+.egg-closing-note { display:block; margin-top:16px; font:500 15px/1.4 'Fredoka','ZCOOL KuaiLe','Hiragino Maru Gothic ProN','YouYuan','PingFang SC',sans-serif; letter-spacing:.03em; color:var(--pine-text); opacity:0; transform:translateY(6px); transition:opacity .35s var(--ease), transform .35s var(--ease); min-height:22px }
+.egg-closing-note.show { opacity:1; transform:none }
+
+/* Subtle Interactive Easter Eggs (0 clutter when idle!) */
+.egg-hotspots { position:absolute; inset:0; z-index:2; pointer-events:none }
+.egg-zone { position:absolute; pointer-events:auto; background:transparent; border:none; padding:0; border-radius:28px; cursor:pointer }
+.egg-zone:hover { background:transparent }
+.egg-zone:focus-visible { outline:2px dashed var(--pine-text); outline-offset:2px }
+.zone-window { left:10%; top:21%; width:33%; height:19% }
+.zone-fox { left:16%; top:39%; width:19%; height:44% }
+.zone-apple { left:48%; top:43%; width:16%; height:14% }
+.zone-robot { left:58%; top:27%; width:26%; height:52% }
+.egg-bubble { position:absolute; z-index:5; transform:translate(-50%,-100%) scale(.88); opacity:0; pointer-events:none; background:color-mix(in srgb,var(--surface) 94%,transparent); color:var(--ink); border:1.5px solid color-mix(in srgb,var(--border-strong) 70%,#fff); border-radius:20px; padding:8px 15px; font:500 14px/1.35 'Fredoka','ZCOOL KuaiLe','Hiragino Maru Gothic ProN','YouYuan','PingFang SC',sans-serif; letter-spacing:.02em; box-shadow:0 10px 28px rgba(34,22,10,.15); white-space:nowrap; transition:opacity .26s var(--ease), transform .32s var(--ease) }
+.egg-bubble::after { content:""; position:absolute; left:50%; bottom:-6px; width:10px; height:10px; background:inherit; border-right:1.5px solid color-mix(in srgb,var(--border-strong) 70%,#fff); border-bottom:1.5px solid color-mix(in srgb,var(--border-strong) 70%,#fff); transform:translateX(-50%) rotate(45deg) }
+.egg-bubble.show { opacity:1; transform:translate(-50%,-112%) scale(1) }
+.egg-toast { position:fixed; right:22px; top:128px; z-index:20; pointer-events:none; opacity:0; transform:translateY(-8px) scale(.96); background:color-mix(in srgb,var(--surface) 92%,transparent); color:var(--ink); border:1px solid var(--border-strong); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-radius:26px; padding:9px 16px; font:500 13.5px/1.35 'Fredoka','ZCOOL KuaiLe','Hiragino Maru Gothic ProN','YouYuan','PingFang SC',sans-serif; letter-spacing:.02em; box-shadow:0 10px 30px rgba(34,22,10,.16); transition:opacity .28s var(--ease), transform .3s var(--ease) }
+.egg-toast.show { opacity:1; transform:none }
+.egg-sparkle { position:fixed; z-index:30; pointer-events:none; font-size:16px; line-height:1; animation:egg-pop .92s cubic-bezier(.16,1,.3,1) forwards }
+@keyframes egg-pop { 0% { opacity:0; transform:translate(-50%,-50%) scale(.4) rotate(0deg) } 18% { opacity:1 } 100% { opacity:0; transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot)) } }
+.brand-mark.egg-spin { animation:egg-spin .65s cubic-bezier(.22,1,.36,1) }
+@keyframes egg-spin { 0% { transform:rotate(0deg) scale(1) } 50% { transform:rotate(200deg) scale(1.18) } 100% { transform:rotate(360deg) scale(1) } }
+.egg-notebook { position:fixed; left:24px; top:76px; z-index:25; width:min(320px, calc(100vw - 48px)); background:var(--surface); border:1.5px solid var(--border-strong); border-radius:18px; padding:14px 16px; box-shadow:0 18px 46px rgba(34,22,10,.18); font-family:'Fredoka','ZCOOL KuaiLe','Hiragino Maru Gothic ProN','YouYuan','PingFang SC',sans-serif }
+.egg-notebook .en-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; font-size:15px; color:var(--ink) }
+.egg-notebook .en-close { padding:2px 8px; border-radius:12px; font-size:16px; line-height:1; color:var(--muted) }
+.egg-notebook .en-list { margin:0; padding:0; list-style:none; display:grid; gap:7px; font-size:13.5px; color:var(--ink-body) }
+.egg-notebook .en-foot { margin-top:11px; padding-top:9px; border-top:1px dashed var(--border-strong); font-size:12px; color:var(--pine-text) }
+@media(max-width:1020px) {
+  .dock.hero-dock { flex-direction:column; align-items:stretch; border-radius:22px; padding:10px 14px; gap:8px; width:min(94%, 680px) }
+  .dock-status { justify-content:center }
+  #prompt { white-space:normal; text-align:center }
+  .hero-episodes { justify-content:center; flex-wrap:wrap }
+}
+@media(max-width:850px) {
+  .toc-nav { display:none }
+  .headline p { max-width:36em }
+}
+@media(max-width:580px) {
+  .brand { font-size:16px; gap:6px }
+  .repo-link span,.foot-links a:first-child { display:none }
+  .repo-link { padding-left:12px; margin-left:0 }
+  .headline h1 em { display:block }
+  .headline p { font-size:13.5px; margin-top:6px }
+  .camera { top:10px; right:10px }
+  .hero-ep-btn { font-size:12px; padding:6px 10px }
+}
+@media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth } }
