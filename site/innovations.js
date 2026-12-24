@@ -148,36 +148,36 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
 
     const rows = [
       {
-        id: 'scene_310_desk_pose',
+        id: 'desk_pose',
         scope: 'scene:310',
         desc: tr('书桌靠近站位与朝向', 'Desk approach pose & heading'),
         fails: '0 / 2',
         cls: cross ? 'blocked' : 'active',
-        st: cross ? tr('已隔离 · 不串台', 'ISOLATED') : tr('已启用', 'ACTIVE')
+        st: cross ? tr('已隔离', 'ISOLATED') : tr('已启用', 'ACTIVE')
       },
       {
-        id: 'scene_310_box_anchor',
+        id: 'bin_anchor',
         scope: 'scene:310',
-        desc: tr('白色收纳箱投放位置', 'White bin drop position'),
+        desc: tr('收纳箱投放锚点', 'Bin drop anchor'),
         fails: '0 / 2',
         cls: cross ? 'blocked' : 'active',
-        st: cross ? tr('已隔离 · 不串台', 'ISOLATED') : tr('已启用', 'ACTIVE')
+        st: cross ? tr('已隔离', 'ISOLATED') : tr('已启用', 'ACTIVE')
       },
       {
-        id: 'global_edge_avoid_137',
+        id: 'edge_avoid_137',
         scope: 'global',
-        desc: tr('避开边缘抓取偏置 (Δx −3.5 cm)', 'Edge-avoidance offset (Δx −3.5 cm)'),
+        desc: tr('边缘避让偏置 (Δx −3.5 cm)', 'Edge offset (Δx −3.5 cm)'),
         fails: cross ? `${fuseState.fails} / 2` : '0 / 2',
         cls: tripped ? 'quarantined' : (cross && fuseState.fails === 1 ? 'warn' : 'active'),
         st: tripped ? tr('已停用', 'RETIRED') : (cross && fuseState.fails === 1 ? tr('失灵 1 次', '1 FAIL') : tr('试运行', 'TRIAL'))
       },
       {
-        id: 'fallback_empty_policy',
+        id: 'default_policy',
         scope: 'default',
-        desc: tr('冻结基座默认策略', 'Default frozen policy'),
+        desc: tr('静态基座默认策略', 'Default static policy'),
         fails: '—',
         cls: tripped ? 'active' : 'standby',
-        st: tripped ? tr('已回退 · 306 得 1/3', 'ACTIVE · 1/3') : tr('待命', 'STANDBY')
+        st: tripped ? tr('回退 · 1/3', 'ACTIVE · 1/3') : tr('待命', 'STANDBY')
       }
     ];
 
@@ -200,7 +200,7 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
               <th>${tr('记忆条目', 'Card ID')}</th>
               <th>Scope</th>
               <th>${tr('作用', 'Effect')}</th>
-              <th class="num">${tr('失败次数', 'Fails')}</th>
+              <th class="num">${tr('失败', 'Fails')}</th>
               <th class="num">${tr('状态', 'Status')}</th>
             </tr>
           </thead>

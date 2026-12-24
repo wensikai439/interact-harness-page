@@ -10,18 +10,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap">
-  <link rel="stylesheet" href="./site/layout.css?v=20261224p">
-  <link rel="stylesheet" href="./site/research.css?v=20261224p">
-  <link rel="stylesheet" href="./site/pi-theme.css?v=20261224p">
-  <link rel="stylesheet" href="./site/motion.css?v=20261224p">
-  <link rel="stylesheet" href="./site/figures.css?v=20261224q">
+  <link rel="stylesheet" href="./site/layout.css?v=20261224v3">
+  <link rel="stylesheet" href="./site/research.css?v=20261224v3">
+  <link rel="stylesheet" href="./site/pi-theme.css?v=20261224v3">
+  <link rel="stylesheet" href="./site/motion.css?v=20261224v3">
+  <link rel="stylesheet" href="./site/figures.css?v=20261224v3">
   <script src="./site/appearance.js?v=20261223h"></script>
   <script src="./site/pairs.js?v=20261223h" defer></script>
   <script src="./site/results.js?v=20261223h" defer></script>
   <script src="./site/hero-cinema.js?v=20261223hd" defer></script>
   <script src="./site/easter-eggs.js?v=20261223q" defer></script>
-  <script src="./site/loop.js?v=20261224p" defer></script>
-  <script src="./site/innovations.js?v=20261224p" defer></script>
+  <script src="./site/loop.js?v=20261224v3" defer></script>
+  <script src="./site/innovations.js?v=20261224v3" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
   <script src="./site/bench.js?v=20261224n" defer></script>
   <script src="./site/pi-modules.js?v=20261223z" defer></script>
@@ -106,7 +106,7 @@
       <p class="lead-body" data-en="We introduce Interact-Harness: a lightweight, model-agnostic runtime that wraps three distinct policy families—30 Hz continuous action-chunk models (Ora 9B), multimodal VLM planners (Qwen 27B), and frontier agentic models via stdio MCP (GPT / Codex). It intervenes only when needed: canceling pending commands within 8 ms to redirect mid-motion (864 ms measured), opening a disposable side-context to ask a single question on genuine ambiguity (79/100 ABC runs needed zero input), and writing verified misses directly into executable control offsets—lifting ABC from 72% to 82%, RoboDojo from 0/11 to 7/11, and reaching Q = 2/6 zero-input on BEHAVIOR-1K.">我们构建了 <strong>Interact-Harness</strong>：一套轻量、模型无关的外部交互运行层，统一适配三类路线——30 Hz 连续动作块策略（<strong>Ora 9B</strong>）、低频多模态规划器（<strong>Qwen 27B</strong>）以及通过本机 <code>stdio MCP</code> 接入的前沿智能体（<strong>GPT / Codex</strong>）。它只在必要瞬间介入：动作走偏时 8 ms 撤销待发队列并改向（实测 864 ms）；遇到真歧义才开用完即毁的临时旁路问一句（ABC 100 局中 79 局零输入）；经腕部画面与夹力核验的成功和抓空记录直接写成可执行的控制偏置，将 <strong>ABC 提升至 72% → 82%</strong>、<strong>RoboDojo 11 组配对从 0/11 → 7/11</strong>，并在 <strong>BEHAVIOR-1K 第 2 轮零输入自主达到 Q = 2/6</strong>。</p>
     </div>
     <div class="intro"><span class="number">01</span><div><h2 data-en="Rollouts in simulation">仿真录像</h2>
-    <p data-en="Six unedited moments across dual-arm tabletops and wheeled mobile manipulation—watch how a single click, one quiet answer, or yesterday's memory changes the arc of a rollout.">六段未剪辑的仿真片段，横跨桌面双臂与轮式移动操作。一次轻点、一句回应，或昨天留下的一点记性，都足以改写整局的走向。</p></div></div>
+    <p data-en="Six unedited clips spanning dual-arm tabletops and wheeled mobile manipulation. Watch how clicks, quick answers, or prior-run memory alter the trajectory.">六段未剪辑的仿真录像，涵盖桌面双臂和轮式移动操作。点选、提问或复用上一轮记忆后，动作轨迹怎么变，可以直接看。</p></div></div>
     <div class="pi1-dotted-frame"><div class="paper">
       <div class="spotlight">
       <video id="pi-video" controls controlslist="nodownload" playsinline preload="none" poster="./qwen%20harness/docs/stack.jpg" src="./qwen%20harness/demo/Qwen-Stack.mp4"></video>
@@ -125,12 +125,12 @@
     <section id="interaction" class="chapter">
     <div class="intro"><span class="number">02</span><div>
       <h2 data-en="One harness across Ora, Qwen, and GPT">一以贯之</h2>
-      <p data-en="Clicks, words, and live vision enter through separate doors—passing through one quiet runtime around the policy core (❄ marks static weights) before every motion reaches the arm."><strong>人工点选</strong>、<strong>文字描述</strong>与<strong>实时观测</strong>各自推门而入，围绕策略核心（❄ 表示静态权重）经过同一套克制的工具层，再化作稳妥的伸手与落位。点击图中的任意组件，即可在下方同步查看它的原理与单路实录。</p>
+      <p data-en="Clicks, text, and live camera views enter separately around a static policy core (❄). Click any module in the diagram to inspect its step-by-step behavior below.">点选、文字和相机画面分三路进入外层框架，策略权重保持不动（❄）。点击图中任意模块，可在下方查看对应的机制和实录。</p>
     </div></div>
 
     <div class="arch-atlas" id="arch-atlas">
       <div class="atlas-canvas">
-        <img src="./site/media/arch_overview.webp?v=20261224k" alt="Interact-Harness 整体架构：左侧人工点选、文字描述与实时观测三条独立输入；中间六大工具模块环绕雪花标识的策略核心；右侧暖白笑脸机器人闭环执行" width="2400" height="1350">
+        <img src="./site/media/arch_overview.webp?v=20261224v3" alt="Interact-Harness 架构示意图：左侧人工点选、文字描述与实时观测三条独立输入；中间浅绿虚线框内为打断围栏、深度核验、临时提问旁路、雪花标识策略核心与底部闭环反馈记忆模块；右侧暖白双臂机器人闭环执行" width="1774" height="887">
         <span class="atlas-shell-tag">INTERACT-HARNESS</span>
 
         <!-- Three clearly SEPARATED left input labels -->
@@ -243,7 +243,7 @@
     </section>
     <section id="innovations" class="chapter">
     <div class="intro"><span class="number">03</span><div><h2 data-en="Three key mechanisms">三个关键设计</h2>
-    <p data-en="Putting a chat box beside a robot is effortless. The craft lies in letting a brief word genuinely move the hand—without clouding tomorrow's tasks or troubling the person in the room.">在机器人旁挂一个对话框并不难。真正费心思的，是让轻轻一句指引，真切地落到指尖的几厘米上——既不扰乱明天的记忆，也不打扰此刻的人。</p></div></div>
+    <p data-en="Adding a chat box beside a robot is rarely enough. These three choices solve distinct problems: applying fixes straight to control offsets, isolating scenes so memories never leak, and keeping questions rare.">只给机器人挂一个对话框通常没用。下面三处设计各管一件事：让纠偏直接改到动作参数、防止不同场景的记忆互相干扰，以及尽量少打扰人。</p></div></div>
     <article class="figure" id="inno-lab">
       <header class="fig-head">
         <div>
@@ -280,7 +280,7 @@
     </section>
     <section id="benchmarks" class="chapter">
     <div class="intro"><span class="number">04</span><div><h2 data-en="Matched evaluations">同种子配对评测</h2>
-    <p data-en="Same seed, same scene, with and without Interact-Harness—every gain and every failure laid side by side across ABC, RoboDojo, and BEHAVIOR-1K, plus the standalone GPT / Codex MCP protocol.">同样的随机种子，同样的房间。把有无 Interact-Harness 的每一次成败摊开对照，看看那极少的几次轻声协作，究竟换来了怎样的改变。</p></div></div>
+    <p data-en="Using the same random seeds, compare each baseline policy side by side against Interact-Harness across ABC, RoboDojo, BEHAVIOR-1K, plus the unit-tested GPT / Codex MCP protocol.">同一批随机种子下，逐局对比基线策略和接入 Interact-Harness 后的表现，覆盖 ABC、RoboDojo、BEHAVIOR-1K，以及已完成协议单测的 GPT / Codex MCP。</p></div></div>
     <div class="pi1-dotted-frame"><div class="paper explorer">
       <div id="pi1-q-list"></div><div><h4 id="pi1-ablation-title"></h4><svg id="pi1-ablation-svg" viewBox="0 0 480 262" role="img"></svg></div>
     </div></div>
