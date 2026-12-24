@@ -5,8 +5,6 @@
 :lang(en) .lead-title { font-weight:500; font-variation-settings:"opsz" 48,"SOFT" 20,"WONK" 0; line-height:1.18 }
 .lead-body { font:400 clamp(16px,1.18vw,17.5px)/1.92 var(--font-sans); letter-spacing:.012em; color:var(--ink-body); text-rendering:optimizeLegibility }
 .lead-body strong { color:var(--ink); font-weight:650 }
-.pull-note { position:relative; margin:14px 0 2px; padding:22px 0 22px 30px; border-top:1px solid var(--border-strong); border-bottom:1px solid var(--border); font:500 clamp(18.5px,1.72vw,23px)/1.62 var(--font-serif); letter-spacing:-.005em; color:var(--ink) }
-.pull-note::before { content:"“"; position:absolute; left:0; top:14px; font:600 40px/1 var(--font-serif); color:var(--pine-text); opacity:.55 }
 .chapter+.chapter { border-top:1px solid var(--border-strong) }
 .intro { display:flex; gap:clamp(14px,3vw,48px); margin-bottom:44px }
 .number { font:500 13.5px var(--font-mono); color:var(--pine-text); border-top:2px solid; padding:9px 24px 0 0; margin-top:8px; flex:none }

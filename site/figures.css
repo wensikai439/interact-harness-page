@@ -183,12 +183,14 @@ html[data-theme="dark"] .tri-core.mcp { border-color:#6e9bb8; background:rgba(11
 /* Section 02 Real-Frame Mechanism Plates (PI RTC + π0.5 + FAST + Anthropic style — ZERO cartoon canvas!) */
 .mech-plate { display:flex; flex-direction:column; gap:11px; padding:4px 0 }
 
-/* Photo overlay frame (PI RTC signature) */
+/* Photo overlay frame (PI RTC signature — exact native aspect ratios, pixel-locked SVG viewBox!) */
 .mp-hero-frame {
-  position:relative; width:100%; aspect-ratio:16/10; border-radius:10px; overflow:hidden;
+  position:relative; width:100%; margin:0; aspect-ratio:952/640; border-radius:10px; overflow:hidden;
   border:1px solid var(--border); background:#181715;
   box-shadow:0 8px 24px rgba(24,22,18,.08);
 }
+.mp-hero-frame.ratio-drawer { aspect-ratio:1104/718 }
+.mp-hero-frame.ratio-bowls { aspect-ratio:864/504 }
 .mp-hero-frame img { width:100%; height:100%; object-fit:cover; display:block }
 .mp-hero-frame svg.mp-ov {
   position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
@@ -198,10 +200,35 @@ html[data-theme="dark"] .tri-core.mcp { border-color:#6e9bb8; background:rgba(11
   background:rgba(20,19,17,.78); color:#f8f6f0; backdrop-filter:blur(8px);
   font:600 10px/1.2 var(--font-mono); letter-spacing:.02em;
 }
-.mp-hero-frame .mp-tag.right { left:auto; right:10px; background:rgba(46,106,82,.9) }
+.mp-hero-frame .mp-tag.right { left:auto; right:10px; background:rgba(46,106,82,.92) }
 .mp-hero-frame .mp-tag.warn { left:auto; right:10px; background:rgba(198,139,27,.92) }
-.mp-ov-pulse { animation:mp-dash 1.6s linear infinite }
+.mp-ov-pulse { animation:mp-dash 1.8s linear infinite }
 @keyframes mp-dash { to { stroke-dashoffset:-28 } }
+
+/* Mode 01 Side-by-Side Contact Sheet (keeps full #loop card inside one 1440×900 viewport!) */
+.mp-steer-grid {
+  display:grid; grid-template-columns:minmax(0,1fr) 92px; gap:8px; align-items:stretch;
+}
+.mp-filmstrip {
+  display:grid; grid-template-rows:repeat(3,minmax(0,1fr)); gap:6px;
+}
+.mp-frame-cell {
+  margin:0; border-radius:7px; overflow:hidden; border:1px solid var(--border);
+  background:var(--node); display:flex; flex-direction:column; transition:border-color .2s;
+}
+.mp-frame-cell.active { border-color:var(--leaf); box-shadow:0 0 0 1.5px var(--leaf) }
+.mp-frame-cell.warn { border-color:var(--ochre); box-shadow:0 0 0 1.5px var(--ochre) }
+.mp-frame-cell img { width:100%; flex:1 1 auto; min-height:0; object-fit:cover; display:block }
+.mp-frame-cell figcaption {
+  padding:2px 5px; font:600 9px/1.25 var(--font-mono); color:var(--muted);
+  display:flex; justify-content:space-between; gap:2px; background:var(--surface); flex:none;
+}
+.mp-frame-cell.active figcaption { color:var(--leaf) }
+.mp-frame-cell.warn figcaption { color:var(--gold-ink) }
+@media(max-width:640px) {
+  .mp-steer-grid { grid-template-columns:1fr }
+  .mp-filmstrip { grid-template-rows:none; grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
 
 /* Inline Action-Chunk Strip (PI RTC discrete chunk timeline) */
 .mp-chunk-rail {

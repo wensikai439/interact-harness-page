@@ -103,37 +103,61 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     if(plate.dataset.key===key)return;
     plate.dataset.key=key;
 
-    /* 01 引导 — PI RTC Style: Real camera frame + crisp SVG dual-chunk trajectory + chunk rail */
+    /* 01 引导 — PI RTC Style: Exact pixel-measured real-frame bead trajectories + 3-frame physical filmstrip */
     if(mode===0){
       const cut=phase>0, done=phase>=2;
-      const imgSrc=done?'./site/media/mech/ora_steer_post.jpg':'./site/media/mech/ora_steer_pre.jpg';
+      const imgSrc=done?'./site/media/mech/ora_steer_arc.jpg':'./site/media/mech/ora_steer_pre.jpg';
       plate.innerHTML=`
-        <figure class="mp-hero-frame">
-          <img src="${imgSrc}" alt="${tr('Ora 头部相机真实帧','Ora real head camera frame')}">
-          <span class="mp-tag">cam_head · ${cut?'#146 → #152':'#146'}</span>
-          <span class="mp-tag ${cut?'right':'warn'}">${cut?tr('864 ms 改向粉碗','864 ms → Pink bowl'):tr('原计划 → 紫碗','Queued → Purple')}</span>
-          <svg class="mp-ov" viewBox="0 0 640 400" preserveAspectRatio="none" aria-hidden="true">
-            <!-- Old queued branch toward Purple bowl (dashed red when cancelled) -->
-            <path d="M 305 235 C 335 190, 385 162, 428 148"
-                  fill="none" stroke="${cut?'#e56b53':'#b79ce0'}" stroke-width="3.2"
-                  stroke-dasharray="${cut?'8 7':'0'}" stroke-opacity="${cut?'0.9':'0.85'}"/>
-            ${cut?`
-              <g stroke="#e56b53" stroke-width="2.6" stroke-linecap="round">
-                <path d="M358 175 l10 10 M368 175 l-10 10"/>
-                <path d="M398 153 l10 10 M408 153 l-10 10"/>
-              </g>
-              <!-- Redirected smooth trajectory toward Pink bowl -->
-              <path class="mp-ov-pulse" d="M 305 235 C 275 195, 248 165, 212 142"
-                    fill="none" stroke="#4fd1a5" stroke-width="4" stroke-dasharray="10 6" stroke-linecap="round"/>
-              <circle cx="212" cy="142" r="14" fill="none" stroke="#f4cd5c" stroke-width="2.6"/>
-              <circle cx="212" cy="142" r="4.5" fill="#f4cd5c"/>
-              <circle cx="305" cy="235" r="7" fill="#e56b53" stroke="#fff" stroke-width="2.2"/>
-            `:`
-              <circle cx="428" cy="148" r="11" fill="none" stroke="#b79ce0" stroke-width="2.4"/>
-              <circle cx="305" cy="235" r="6" fill="#fff" stroke="#7b5ca3" stroke-width="2.2"/>
-            `}
-          </svg>
-        </figure>
+        <div class="mp-steer-grid">
+          <figure class="mp-hero-frame">
+            <img src="${imgSrc}" alt="${tr('Ora 头部相机真实帧','Ora real head camera frame')}">
+            <span class="mp-tag">Point.mp4 · ${done?'16.80 s':'14.60 s'}</span>
+            <span class="mp-tag ${cut?'right':'warn'}">${cut?tr('8 ms 撤销 · 864 ms 改向','8 ms · 864 ms'):tr('原计划 → 紫碗','Queued → Purple')}</span>
+            <svg class="mp-ov" viewBox="0 0 952 640" aria-hidden="true">
+              <!-- Exact measured centers on 952x640: gripper@14.6=(452,336), mid@16.8=(375,286), pink=(314,240), purple=(650,212) -->
+              <path d="M 452 336 Q 542 268 650 212"
+                    fill="none" stroke="${cut?'#e56b53':'#c3adf0'}" stroke-width="4.5"
+                    stroke-dasharray="${cut?'11 10':'0'}" stroke-opacity="${cut?'0.94':'0.92'}"/>
+              ${cut?`
+                <!-- Cancelled queued beads (#82, #83, #84) on old purple branch -->
+                <circle cx="518" cy="288" r="7.5" fill="#fff0ec" stroke="#e56b53" stroke-width="2.5"/>
+                <circle cx="584" cy="249" r="7.5" fill="#fff0ec" stroke="#e56b53" stroke-width="2.5"/>
+                <g stroke="#e56b53" stroke-width="3.2" stroke-linecap="round">
+                  <path d="M638 200 l24 24 M662 200 l-24 24"/>
+                </g>
+                <!-- Redirected real trajectory beads into Pink bowl -->
+                <path d="M 452 336 Q 388 296 314 240"
+                      fill="none" stroke="#3aa87c" stroke-width="5.5" stroke-linecap="round"/>
+                <circle cx="412" cy="311" r="7.5" fill="#4fd1a5" stroke="#fff" stroke-width="2.5"/>
+                <circle cx="375" cy="286" r="7.5" fill="#4fd1a5" stroke="#fff" stroke-width="2.5"/>
+                <circle cx="342" cy="262" r="7.5" fill="#4fd1a5" stroke="#fff" stroke-width="2.5"/>
+                <circle cx="314" cy="240" r="19" fill="none" stroke="#f4cd5c" stroke-width="3.5"/>
+                <circle cx="314" cy="240" r="6" fill="#f4cd5c"/>
+                <circle cx="452" cy="336" r="10" fill="#e56b53" stroke="#fff" stroke-width="3"/>
+              `:`
+                <circle cx="518" cy="288" r="7" fill="#ece3fb" stroke="#6f4fa0" stroke-width="2"/>
+                <circle cx="584" cy="249" r="7" fill="#ece3fb" stroke="#6f4fa0" stroke-width="2"/>
+                <circle cx="650" cy="212" r="16" fill="none" stroke="#e7dcff" stroke-width="3"/>
+                <circle cx="650" cy="212" r="4.5" fill="#fff"/>
+                <circle cx="452" cy="336" r="9" fill="#fff" stroke="#6f4fa0" stroke-width="3"/>
+              `}
+            </svg>
+          </figure>
+          <div class="mp-filmstrip">
+            <figure class="mp-frame-cell ${phase===0?'warn':''}">
+              <img src="./site/media/mech/ora_steer_pre.jpg" alt="14.6s queued toward purple" loading="lazy">
+              <figcaption><span>14.6s</span><span>${tr('原','Q')}</span></figcaption>
+            </figure>
+            <figure class="mp-frame-cell ${phase===1||phase===2?'active':''}">
+              <img src="./site/media/mech/ora_steer_arc.jpg" alt="16.8s redirecting to pink" loading="lazy">
+              <figcaption><span>16.8s</span><span>${tr('转','R')}</span></figcaption>
+            </figure>
+            <figure class="mp-frame-cell ${phase===3?'active':''}">
+              <img src="./site/media/mech/ora_steer_post.jpg" alt="18.2s placed in pink bowl" loading="lazy">
+              <figcaption><span>18.2s</span><span>${tr('落','✓')}</span></figcaption>
+            </figure>
+          </div>
+        </div>
         <div class="mp-chunk-rail">
           <span class="mp-rail-lbl">${tr('动作队列','Chunks')}</span>
           <div class="mp-chunks">
@@ -215,13 +239,19 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
           </figure>
           <span class="mp-mem-arrow">→</span>
           <figure class="mp-mem-card">
-            <div class="mp-hero-frame">
+            <div class="mp-hero-frame ratio-drawer">
               <img src="./site/media/mech/ora_drawer_live.jpg" alt="${tr('当前真实抽屉画面','Live drawer view')}">
               <span class="mp-tag ${rec?'right':''}">${rec?tr('重定位把手','Re-grounded'):tr('当前画面','Live view')}</span>
-              ${rec?`<svg class="mp-ov" viewBox="0 0 640 420" preserveAspectRatio="none" aria-hidden="true">
-                <rect x="462" y="138" width="128" height="128" rx="8" fill="none" stroke="#4fd1a5" stroke-width="3" stroke-dasharray="8 5"/>
-                <circle cx="526" cy="202" r="9" fill="none" stroke="#f4cd5c" stroke-width="2.5"/>
-                <circle cx="526" cy="202" r="3" fill="#f4cd5c"/>
+              ${rec?`<svg class="mp-ov" viewBox="0 0 1104 718" aria-hidden="true">
+                <!-- Exact measured open middle drawer on 1104x718: (802, 278, 162, 160) -->
+                <g fill="none" stroke="#4fd1a5" stroke-width="6" stroke-linecap="round">
+                  <path d="M802 316 V278 H840"/>
+                  <path d="M926 278 H964 V316"/>
+                  <path d="M802 400 V438 H840"/>
+                  <path d="M926 438 H964 V400"/>
+                </g>
+                <circle cx="883" cy="358" r="14" fill="none" stroke="#f4cd5c" stroke-width="4"/>
+                <circle cx="883" cy="358" r="4.5" fill="#f4cd5c"/>
               </svg>`:''}
             </div>
             <figcaption><b>${tr('当前观测','Live view')}</b><span>${tr('抓取现算','Fresh grasp')}</span></figcaption>

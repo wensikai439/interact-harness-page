@@ -10,20 +10,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap">
-  <link rel="stylesheet" href="./site/layout.css?v=20261224c">
-  <link rel="stylesheet" href="./site/research.css?v=20261224c">
-  <link rel="stylesheet" href="./site/pi-theme.css?v=20261224c">
-  <link rel="stylesheet" href="./site/motion.css?v=20261224c">
-  <link rel="stylesheet" href="./site/figures.css?v=20261224d">
+  <link rel="stylesheet" href="./site/layout.css?v=20261224e">
+  <link rel="stylesheet" href="./site/research.css?v=20261224e">
+  <link rel="stylesheet" href="./site/pi-theme.css?v=20261224e">
+  <link rel="stylesheet" href="./site/motion.css?v=20261224e">
+  <link rel="stylesheet" href="./site/figures.css?v=20261224g">
   <script src="./site/appearance.js?v=20261223h"></script>
   <script src="./site/pairs.js?v=20261223h" defer></script>
   <script src="./site/results.js?v=20261223h" defer></script>
   <script src="./site/hero-cinema.js?v=20261223hd" defer></script>
   <script src="./site/easter-eggs.js?v=20261223q" defer></script>
-  <script src="./site/loop.js?v=20261224d" defer></script>
+  <script src="./site/loop.js?v=20261224f" defer></script>
   <script src="./site/innovations.js?v=20261223n" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
-  <script src="./site/bench.js?v=20261224c" defer></script>
+  <script src="./site/bench.js?v=20261224e" defer></script>
   <script src="./site/pi-modules.js?v=20261223z" defer></script>
   <script src="./site/main.js?v=20261223p" defer></script>
 </head>
@@ -102,10 +102,9 @@
     </div>
     <div class="editorial-lead">
       <div class="lead-rule" aria-hidden="true"></div>
-      <h2 class="lead-title" data-en="Why interaction belongs outside the weights">为什么把交互放在模型权重之外</h2>
-      <p class="lead-body" data-en="A general robot policy can already stack blocks, clear a table, and search a cabinet—until it walks into a real home. Every kitchen has its own quiet quirks: a cabinet door carved like a drawer that only opens when tilted down, a coffee jar held shut by a tiny side latch, or simply which bowl belongs to whom. Finetuning a foundation model for every household habit is slow and brittle.">通用的具身策略已经能叠积木、收桌面、开抽屉，但真正走进一个家庭时，卡住它的往往不是“不会做”，而是每家每户独有的小脾气：一扇刻着抽屉凹槽却必须向下翻开的柜门，一个侧面藏着小黄铜扣的咖啡罐，或者仅仅是桌上那只粉碗和紫碗究竟该放哪一个。为每一件家用习惯重新采集数据、微调权重，既慢又脆弱。</p>
-      <p class="lead-body" data-en="Interact-Harness leaves the underlying policy weights untouched. Around three distinct model families—30 Hz continuous policies (Ora 9B), low-frequency multimodal planners (Qwen 27B), and frontier agentic models (GPT / Codex via stdio MCP)—we wrap one lightweight external loop that knows when to yield mid-motion, when to ask a single quiet question, and how to turn a one-time demonstration into executable memory for tomorrow."><strong>Interact-Harness</strong> 选择了一条更轻的路径：完全不改底座模型权重，在三类代表性路线——30 Hz 连续策略（<strong>Ora 9B</strong>）、低频多模态规划器（<strong>Qwen 27B</strong>）以及前沿闭源智能体（<strong>GPT / Codex MCP</strong>）——之外，包上同一套极简的交互执行框架。它知道什么时候该在中途让出控制权，什么时候只轻声问一句，也知道怎样把你随手教过一次的动作，整理成第二天可以直接执行的控制记忆。</p>
-      <blockquote class="pull-note" data-en="A robot should not need retraining to learn how your kitchen opens. Show it once, let it act for you tomorrow.">好的家用机器人，不该为了学会你家柜门怎么开而重新训练。教它一次，明天让它自己替你做好。</blockquote>
+      <h2 class="lead-title" data-en="Teaching frozen robots in the loop">不改模型权重，让机器人边做边学</h2>
+      <p class="lead-body" data-en="When a chatbot misunderstands you, you send another message. When a home robot grabs the wrong bowl or freezes at an unfamiliar latch, the entire episode fails. Generalist policies can already stack blocks and open drawers, yet real homes are full of unwritten preferences, occluded objects, and edge-case failures—re-collecting demonstrations and fine-tuning weights for each one does not scale.">聊天模型答偏了，重问一句就行；家用机器人拿错了东西，或者在陌生卡扣前停住，代价就是整局失败。今天的通用策略已经能叠积木、开抽屉，但真正落到具体场景里，仍然会被个人偏好、遮挡线索和细微失误反复绊倒——为每一种新情况重新采数据、微调权重，既慢也不可持续。</p>
+      <p class="lead-body" data-en="We introduce Interact-Harness: a lightweight, model-agnostic runtime that wraps frozen policies across three distinct families—30 Hz continuous action-chunk models (Ora 9B), multimodal VLM planners (Qwen 27B), and frontier agentic models via stdio MCP (GPT / Codex). It intervenes only when needed: canceling pending commands within 8 ms to redirect mid-motion (864 ms measured), opening a disposable side-context to ask a single question on genuine ambiguity (79/100 ABC runs needed zero input), and writing verified misses directly into executable control offsets—lifting ABC from 72% to 82%, RoboDojo from 0/11 to 7/11, and reaching Q = 2/6 zero-input on BEHAVIOR-1K.">我们构建了 <strong>Interact-Harness</strong>：一套轻量、模型无关的外部交互运行层，直接包在冻结策略之外，统一适配三类路线——30 Hz 连续动作块策略（<strong>Ora 9B</strong>）、低频多模态规划器（<strong>Qwen 27B</strong>）以及通过本机 <code>stdio MCP</code> 接入的前沿智能体（<strong>GPT / Codex</strong>）。它只在必要瞬间介入：动作走偏时 8 ms 内撤销待发队列并改向（实测 864 ms）；遇到真歧义才开用完即毁的临时旁路问一句（ABC 100 局中 79 局零输入）；经腕部画面与夹力核验的成功和抓空记录直接写成可执行的控制偏置，将 <strong>ABC 提升至 72% → 82%</strong>、<strong>RoboDojo 11 组配对从 0/11 → 7/11</strong>，并在 <strong>BEHAVIOR-1K 第 2 轮零输入自主达到 Q = 2/6</strong>。</p>
     </div>
     <div class="intro"><span class="number">01</span><div><h2 data-en="Rollouts in simulation">仿真录像</h2>
     <p data-en="Below are six unedited simulation rollouts across dual-arm tabletop manipulation (YAM, RoboDojo) and wheeled mobile manipulation (R1 Pro, BEHAVIOR-1K), all running frozen weights inside Interact-Harness.">下面六段未剪辑仿真录像横跨桌面双臂操作（YAM、RoboDojo）与轮式移动操作（R1 Pro、BEHAVIOR-1K）。所有策略权重均保持冻结，你可以直接看到一次点选、一句确认，或上一轮留下的记忆，怎样在几百毫秒内改写整局走向。</p></div></div>
