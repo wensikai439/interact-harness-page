@@ -240,157 +240,50 @@ html[data-theme="dark"] .atlas-canvas img { mix-blend-mode:normal; filter:none }
   .atlas-label,.atlas-core-slot,.atlas-hotspot { display:none }
 }
 
-/* Section 02 Left Panel: Flagship Interactive Vector Mechanism Stages (Light & Dark safe) */
-@keyframes mpIn { from { opacity:0; transform:translateY(5px) } to { opacity:1; transform:none } }
-@keyframes mpDash { to { stroke-dashoffset:-28 } }
-@keyframes mpDraw { from { stroke-dashoffset:260 } to { stroke-dashoffset:0 } }
-@keyframes mpFencePulse {
-  0%,100% { box-shadow:0 0 0 0 color-mix(in srgb,var(--rust) 36%,transparent) }
-  50% { box-shadow:0 0 0 5px color-mix(in srgb,var(--rust) 0%,transparent) }
+/* Section 02 Left Panel: Physical-Intelligence RTC-Style Studio Plate + Beaded Trajectory Overlays (ZERO AI bento/pill/donut slop!) */
+@keyframes rtcDraw { from { stroke-dashoffset:1600 } to { stroke-dashoffset:0 } }
+@keyframes rtcDash { to { stroke-dashoffset:-48 } }
+@keyframes rtcBead { from { opacity:0; transform:scale(.45) } to { opacity:1; transform:scale(1) } }
+@keyframes rtcPulse {
+  0%,100% { transform:scale(1); opacity:.95 }
+  50% { transform:scale(1.38); opacity:.42 }
 }
-@keyframes mpGateGlow {
-  0%,100% { box-shadow:0 0 0 0 color-mix(in srgb,var(--ochre) 38%,transparent) }
-  50% { box-shadow:0 0 0 4px color-mix(in srgb,var(--ochre) 0%,transparent) }
+@keyframes rtcCone {
+  0%,100% { opacity:.32 }
+  50% { opacity:.62 }
 }
-@keyframes mpRadar {
-  0% { transform:rotate(-22deg); opacity:.85 }
-  50% { transform:rotate(22deg); opacity:1 }
-  100% { transform:rotate(-22deg); opacity:.85 }
+.mech-plate { display:flex; flex-direction:column; gap:10px; padding:0 }
+.rtc-stage {
+  position:relative; width:100%; aspect-ratio:16/9; border-radius:10px; overflow:hidden;
+  background:transparent;
 }
-@keyframes mpDotPulse {
-  0%,100% { r:4.5; opacity:1 }
-  50% { r:7; opacity:.45 }
+.rtc-stage img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+  mix-blend-mode:multiply; filter:brightness(1.035) contrast(1.03);
+  user-select:none; pointer-events:none;
 }
-@keyframes mpLift {
-  0%,100% { transform:translateY(0) }
-  50% { transform:translateY(-6px) }
+html[data-theme="dark"] .rtc-stage {
+  background:#EFECE4; border:1px solid var(--border-strong);
+  box-shadow:0 8px 26px rgba(0,0,0,.35);
 }
-.mech-plate { display:flex; flex-direction:column; gap:10px; padding:2px 0 }
-.mech-plate .mp-block {
-  border-bottom:1px solid var(--border); padding-bottom:9px;
-  display:flex; flex-direction:column; gap:7px;
-  animation:mpIn .26s var(--ease) both;
+html[data-theme="dark"] .rtc-stage img { mix-blend-mode:multiply; filter:brightness(1.02) contrast(1.02) }
+.rtc-stage svg {
+  position:absolute; inset:0; width:100%; height:100%; display:block; overflow:visible; pointer-events:none;
 }
-.mech-plate .mp-block:nth-child(2) { animation-delay:.05s }
-.mech-plate .mp-block:nth-child(3) { animation-delay:.09s }
-.mp-block:last-child { border-bottom:none; padding-bottom:2px }
-.mp-khead { display:flex; align-items:center; justify-content:space-between; gap:8px }
-.mp-khead span { font:650 10.5px var(--font-mono); color:var(--muted); letter-spacing:.03em; text-transform:uppercase }
-.mp-khead b { font:650 10.5px var(--font-mono); color:var(--pine-text); white-space:nowrap }
-
-/* Blueprint Vector Stage Card */
-.mp-canvas {
-  position:relative; border:1px solid var(--border); border-radius:10px;
-  background:
-    radial-gradient(color-mix(in srgb,var(--grid) 38%,transparent) 1px, transparent 1px) 0 0/14px 14px,
-    var(--surface);
-  padding:8px 10px 6px; overflow:hidden;
+.rtc-draw { stroke-dasharray:1600; stroke-dashoffset:0; animation:rtcDraw .95s var(--ease) both }
+.rtc-dash { stroke-dasharray:14 10; animation:rtcDash 1.5s linear infinite }
+.rtc-bead { transform-box:fill-box; transform-origin:center; animation:rtcBead .35s var(--ease) both }
+.rtc-pulse { transform-box:fill-box; transform-origin:center; animation:rtcPulse 1.6s ease-in-out infinite }
+.rtc-cone { animation:rtcCone 2.2s ease-in-out infinite }
+.rtc-note {
+  margin:0; padding:2px 2px 0;
+  font:400 12.2px/1.6 var(--font-sans); color:var(--muted);
+  display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px 14px;
 }
-.mp-canvas svg { display:block; width:100%; height:auto; overflow:visible }
-.mp-flow-dash { stroke-dasharray:5 5; animation:mpDash 1.25s linear infinite }
-.mp-draw-path { stroke-dasharray:260; stroke-dashoffset:0; animation:mpDraw .85s var(--ease) both }
-.mp-radar-sweep { transform-box:fill-box; transform-origin:50% 100%; animation:mpRadar 2.4s ease-in-out infinite }
-.mp-arm-lift { transform-box:fill-box; animation:mpLift 2s ease-in-out infinite }
-.mp-live-dot { animation:mpDotPulse 1.5s ease-in-out infinite }
-
-/* Clause Input Highlight Ribbon (Qwen semantic.py) */
-.mp-clause {
-  display:flex; align-items:center; flex-wrap:wrap; gap:5px;
-  padding:6px 9px; border-radius:7px; background:var(--paper); border:1px solid var(--border);
-  font:550 11px/1.35 var(--font-sans); color:var(--ink-body);
-}
-.mp-clause .hl-act { background:var(--cream); color:var(--gold-ink); border:1px solid color-mix(in srgb,var(--ochre) 65%,transparent); padding:1px 6px; border-radius:4px; font-weight:650 }
-.mp-clause .hl-obj { background:var(--leaf-bg); color:var(--leaf); border:1px solid color-mix(in srgb,var(--leaf) 55%,transparent); padding:1px 6px; border-radius:4px; font-weight:650 }
-.mp-clause small { font:650 9.5px var(--font-mono); color:var(--muted); margin-right:2px }
-
-/* Compact KPI Chips Strip */
-.mp-pills { display:flex; align-items:center; flex-wrap:wrap; gap:6px }
-.mp-pill {
-  display:inline-flex; align-items:center; gap:5px;
-  padding:4px 8px; border-radius:999px; border:1px solid var(--border);
-  background:var(--node); font:600 10.2px/1.2 var(--font-mono); color:var(--ink-body); white-space:nowrap;
-}
-.mp-pill.ok { background:var(--leaf-bg); border-color:color-mix(in srgb,var(--leaf) 48%,transparent); color:var(--leaf) }
-.mp-pill.warn { background:var(--cream); border-color:var(--ochre); color:var(--gold-ink) }
-.mp-pill.bad { background:var(--rose); border-color:var(--rust); color:var(--rust) }
-.mp-pill i { width:6px; height:6px; border-radius:50%; background:currentColor }
-
-/* Action Chunk Queue Strip */
-.mp-chunks { display:flex; align-items:center; gap:5px; flex-wrap:wrap }
-.mp-chip {
-  font:650 10.5px/1 var(--font-mono); padding:6px 8px; border-radius:5px;
-  border:1px solid var(--border); background:var(--node); color:var(--ink);
-  transition:all .24s var(--ease);
-}
-.mp-chip.now { background:var(--cream); border-color:var(--ochre); color:var(--gold-ink); animation:mpGateGlow 1.7s ease-in-out infinite }
-.mp-chip.keep { background:var(--leaf-bg); border-color:color-mix(in srgb,var(--leaf) 55%,transparent); color:var(--leaf) }
-.mp-chip.drop {
-  background:repeating-linear-gradient(-45deg,var(--rose) 0 4px,color-mix(in srgb,var(--rust) 22%,transparent) 4px 5px);
-  border-color:var(--rust); color:var(--rust); text-decoration:line-through;
-}
-.mp-chip.new { background:var(--cream); border-color:var(--ochre); color:var(--gold-ink); animation:mpIn .3s var(--ease) both }
-.mp-fence {
-  font:700 10px/1 var(--font-mono); padding:6px 8px; border-radius:5px;
-  background:var(--rose); color:var(--rust); border:1.5px dashed var(--rust);
-  animation:mpFencePulse 1.5s ease-in-out infinite;
-}
-
-/* Latency Race Bars */
-.mp-compare { display:grid; gap:6px }
-.mp-cbar { display:grid; grid-template-columns:126px 1fr auto; align-items:center; gap:8px; font:500 11px var(--font-sans) }
-.mp-cbar > span { color:var(--muted); white-space:nowrap }
-.mp-cbar.ours > span { color:var(--ink); font-weight:650 }
-.mp-track { height:8px; border-radius:5px; background:var(--linen); overflow:hidden }
-.mp-track i { display:block; height:100%; border-radius:5px; background:var(--grid); transition:width .45s var(--ease) }
-.mp-cbar.ours .mp-track i { background:var(--leaf) }
-.mp-cbar.warn .mp-track i { background:var(--rust) }
-.mp-cbar b { font:650 10.8px var(--font-mono); color:var(--ink); white-space:nowrap }
-.mp-cbar.ours b { color:var(--leaf) }
-
-/* Visual Dot-Matrix Evidence Grids (CN 19/20, ABC 79/100) */
-.mp-dotbar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:6px 9px; border-radius:8px; background:var(--paper); border:1px solid var(--border) }
-.mp-dotmeta { display:flex; flex-direction:column; gap:1px }
-.mp-dotmeta b { font:650 11.5px var(--font-mono); color:var(--ink) }
-.mp-dotmeta span { font:500 10px var(--font-sans); color:var(--muted) }
-.mp-dots-20 { display:grid; grid-template-columns:repeat(10,7px); gap:3px }
-.mp-dots-20 i { width:7px; height:7px; border-radius:2px; background:var(--leaf); display:block }
-.mp-dots-20 i.miss { background:var(--rust) }
-.mp-dots-50 { display:grid; grid-template-columns:repeat(25,5px); gap:2.5px }
-.mp-dots-50 i { width:5px; height:5px; border-radius:1.5px; background:var(--leaf); display:block }
-.mp-dots-50 i.ask { background:var(--ochre) }
-
-/* Dual Honest Gauges for Memory (Radial Ring + 6-Book Slots!) */
-.mp-dual-gauge { display:grid; grid-template-columns:1fr 1fr; gap:8px }
-.mp-gcard {
-  display:flex; align-items:center; gap:9px;
-  padding:7px 10px; border-radius:8px; border:1px solid var(--border); background:var(--paper);
-}
-.mp-ring, .mp-canvas .mp-ring, svg.mp-ring { width:44px!important; height:44px!important; min-width:44px; max-width:44px; flex:0 0 44px; display:block }
-.mp-gtxt { display:flex; flex-direction:column; gap:1px; min-width:0 }
-.mp-gtxt small { font:600 9.5px var(--font-mono); color:var(--muted); text-transform:uppercase; white-space:nowrap }
-.mp-gtxt b { font:700 12.5px var(--font-mono); color:var(--ink); white-space:nowrap }
-.mp-gtxt span { font:500 10px var(--font-sans); color:var(--muted); white-space:nowrap }
-.mp-books { display:flex; gap:3.5px; margin-top:2px }
-.mp-books i { width:11px; height:15px; border-radius:2px; border:1px solid var(--border-strong); background:var(--linen); display:block; transition:all .3s var(--ease) }
-.mp-books i.done { background:var(--leaf); border-color:var(--leaf) }
-.mp-books i.rag { background:color-mix(in srgb,var(--rust) 35%,var(--linen)); border-color:var(--rust) }
-
-/* Dual-Bowl Posterior Split (Ora Probing) */
-.mp-prob { display:grid; gap:5px }
-.mp-prob-row { display:grid; grid-template-columns:56px 1fr 34px; align-items:center; gap:8px; font:600 10.5px var(--font-mono) }
-.mp-prob-row .mp-track { height:10px }
-.mp-prob-row.pink .mp-track i { background:#C86A87 }
-.mp-prob-row.purple .mp-track i { background:#6D5E9B }
-
-/* Fuse 3-pip */
-.mp-fuse { display:inline-flex; align-items:center; gap:4px; font:600 10px var(--font-mono); color:var(--muted) }
-.mp-fuse i { width:12px; height:5px; border-radius:2px; background:var(--linen); border:1px solid var(--border-strong); display:block }
-.mp-fuse i.on { background:var(--leaf); border-color:var(--leaf) }
-.mp-fuse i.warn { background:var(--ochre); border-color:var(--ochre) }
-.mp-fuse i.trip { background:var(--rust); border-color:var(--rust) }
-
+.rtc-note b { font-weight:600; color:var(--ink) }
+.rtc-note span.rtc-mono { font:500 11px var(--font-mono); color:var(--pine-text) }
 @media(prefers-reduced-motion:reduce) {
-  .mp-flow-dash,.mp-draw-path,.mp-radar-sweep,.mp-arm-lift,.mp-live-dot,.mp-fence,.mp-chip.now,.mech-plate .mp-block { animation:none!important }
+  .rtc-draw,.rtc-dash,.rtc-bead,.rtc-pulse,.rtc-cone { animation:none!important }
 }
 
 /* GPT / Codex 6-tool grid in Section 04 */

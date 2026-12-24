@@ -4,7 +4,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   const trigger=$('#trigger'),pane=$('.film-pane'),reticle=$('#reticle'),crop=$('#crop');
   const rail=$('#tokens'),marks=$('#loop-marks'),speed=$('#speed'),plate=$('#mech-plate');
 
-  // R1 web-ui recordings are 1536x920; crop onto the shelf & robot arms (aspect ~1.53:1 matches 16:10 pane!)
+  // R1 web-ui recordings are 1536x920; crop onto shelf & arms (aspect ~1.53:1 fits 16:10 pane)
   const r1CamView=[.118,.36,.476,.52];
   const clips={
     oraSteer:{dir:'omni%20harness/demo/',src:'Point',poster:'Ora',marks:[5.5,14.6,15.464,20.5],end:22.1,view:[.035,.108,.608,.73],pin:[6.55,.324,.556]},
@@ -23,7 +23,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     return r===1?clips.qwenMem:clips.oraMem;
   }
 
-  // DEFAULT route = 1 (Qwen 27B flagship universal harness!)
+  // Default route = 1 (Qwen 27B)
   let mode=0,route=1,clip=activeClip(0,1),time=clip.marks[0],choice=0,habit=false;
   let visible=false,wantsPlay=!motion.matches,frame=0,phase=-1,rate=1,ready=false,failed=false;
 
@@ -116,17 +116,29 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     paintLane(cells,out);
   }
 
-  /* ---------- Small SVG Helpers ---------- */
-  const dots20=(ok=19)=>{
-    let s='';for(let i=0;i<20;i++)s+=`<i${i>=ok?' class="miss"':''}></i>`;
-    return `<div class="mp-dots-20" aria-hidden="true">${s}</div>`;
-  };
-  const dots50=(silent=40)=>{
-    let s='';for(let i=0;i<50;i++)s+=`<i${i>=silent?' class="ask"':''}></i>`;
-    return `<div class="mp-dots-50" aria-hidden="true">${s}</div>`;
-  };
+  /* ---------- Physical-Intelligence RTC Beaded Spline Helpers (1600×900 space) ---------- */
+  const GREEN='#3B7A54', GREEN_DARK='#265439', CORAL='#C9684F', CORAL_SOFT='#E7A694', SLATE='#557E9B', INK='#2E332F', MUTED='#6A665C';
 
-  /* ---------- Rich Animated Interactive Mechanism Stages (3 Modes × 3 Routes) ---------- */
+  // Render crisp PI-RTC circular trajectory beads with delicate rim & staggered pop-in
+  function beads(pts, fill, stroke, op=1, delayBase=0, r=14){
+    return pts.map(([x,y],i)=>`
+      <circle class="rtc-bead" cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="3.2"
+        opacity="${op}" style="animation-delay:${(delayBase+i*0.055).toFixed(2)}s"/>`).join('');
+  }
+
+  // Minimal hairline vertical callout tick + plain editorial label (ZERO boxes!)
+  function tickLabel(x, y, dir, text, color=INK, sub='', anchor='middle'){
+    const y2=dir==='up'?y-42:y+42;
+    const ty=dir==='up'?y2-14:y2+28;
+    const sy=dir==='up'?ty-30:ty+30;
+    return `
+      <line x1="${x}" y1="${y}" x2="${x}" y2="${y2}" stroke="${color}" stroke-width="2.2" opacity=".72"/>
+      <polygon points="${x},${y} ${x-6},${y+(dir==='up'?-10:10)} ${x+6},${y+(dir==='up'?-10:10)}" fill="${color}" opacity=".75"/>
+      <text x="${x}" y="${ty}" text-anchor="${anchor}" font-family="var(--font-sans)" font-size="27" font-weight="600" fill="${color}">${text}</text>
+      ${sub?`<text x="${x}" y="${sy}" text-anchor="${anchor}" font-family="var(--font-mono)" font-size="22" font-weight="500" fill="${MUTED}">${sub}</text>`:''}`;
+  }
+
+  /* ---------- Physical-Intelligence RTC-Style Visual Mechanism Plates ---------- */
   function renderPlate(progress){
     if(!plate)return;
     const fill=$('#state-fill');
@@ -152,182 +164,103 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
        MODE 01 · 引导 (Steering)
        ============================================================ */
     if(mode===0){
-      /* Qwen 27B DEFAULT: semantic.py Live Compiler + RGB-D Depth Radar */
+      /* Qwen 27B DEFAULT: Studio gripper + bookcase (mech_probe_bg) + RGB-D depth cone + compiled subgoal arc */
       if(route===1){
         const st=phase;
+        const pts=[[575,555],[675,522],[785,498],[900,492],[1015,500],[1130,520],[1245,542],[1355,558]];
+        const shown=st===0?pts.slice(0,2):st===1?pts.slice(0,4):pts;
         plate.innerHTML=`
-          <div class="mp-block">
-            <div class="mp-khead">
-              <span>01 · ${tr('通用意图编译 · 实时拆解流','Intent Compiler · Live Stream')}</span>
-              <b>semantic.py</b>
-            </div>
-            <div class="mp-clause">
-              <small>CN/EN →</small>
-              <span class="hl-act">${tr('原地向右转 90°','turn right 90°')}</span>
-              <span>${tr('，再抓','then grab')}</span>
-              <span class="hl-obj">${tr('右边书架那本','shelf book')}</span>
-            </div>
-            <div class="mp-canvas">
-              <svg viewBox="0 0 460 132" role="img" aria-label="semantic.py compile flow">
-                <defs>
-                  <linearGradient id="radCone" x1="0" y1="1" x2="0" y2="0">
-                    <stop offset="0%" stop-color="#5E8BAA" stop-opacity=".42"/>
-                    <stop offset="100%" stop-color="#5E8BAA" stop-opacity=".04"/>
-                  </linearGradient>
-                </defs>
-                <!-- Left: RGB-D Depth Radar -->
-                <rect x="8" y="14" width="122" height="104" rx="8" fill="var(--paper)" stroke="var(--border-strong)"/>
-                <text x="18" y="30" font-family="var(--font-mono)" font-size="9" font-weight="650" fill="var(--muted)">RGB-D GATE</text>
-                <g opacity=".45" stroke="var(--border-strong)" stroke-width=".7">
-                  <line x1="20" y1="54" x2="118" y2="54"/><line x1="20" y1="74" x2="118" y2="74"/><line x1="20" y1="94" x2="118" y2="94"/>
-                  <line x1="44" y1="38" x2="44" y2="108"/><line x1="69" y1="38" x2="69" y2="108"/><line x1="94" y1="38" x2="94" y2="108"/>
-                </g>
-                <polygon class="${st>=1?'mp-radar-sweep':''}" points="69,106 38,38 100,38" fill="url(#radCone)"/>
-                <circle cx="52" cy="68" r="3.5" fill="var(--leaf)"/>
-                <circle cx="84" cy="62" r="3.5" fill="var(--leaf)"/>
-                <circle cx="76" cy="88" r="3.5" fill="var(--rust)"/>
-                <text x="84" y="91" font-family="var(--font-mono)" font-size="8" fill="var(--rust)">mask</text>
-                <text x="18" y="111" font-family="var(--font-mono)" font-size="8.5" font-weight="600" fill="${st>=1?'var(--leaf)':'var(--muted)'}">${st>=1?'depth_ok: true':'scan...'}</text>
+          <div class="rtc-stage">
+            <img src="./site/media/mech_probe_bg.webp?v=20261224rtc" alt="">
+            <svg viewBox="0 0 1600 900" role="img" aria-label="Qwen 27B semantic compiler and depth check">
+              <defs>
+                <linearGradient id="qDepth" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#557E9B" stop-opacity=".34"/>
+                  <stop offset="100%" stop-color="#557E9B" stop-opacity=".02"/>
+                </linearGradient>
+              </defs>
+              <!-- Subtle RGB-D cone directly from the real wrist lens (406, 444) -->
+              <polygon class="${st>=1?'rtc-cone':''}" points="414,444 1030,300 1030,660" fill="url(#qDepth)" opacity="${st>=1?'.85':'.22'}"/>
 
-                <!-- Flow lines from Radar -> Compiler -->
-                <path d="M130 66 C152 66, 152 44, 170 44" fill="none" stroke="${st>=1?'var(--leaf)':'var(--grid)'}" stroke-width="1.6" class="${st>=1?'mp-flow-dash':''}"/>
-                <path d="M130 66 C152 66, 152 95, 170 95" fill="none" stroke="${st>=2?'var(--ochre)':'var(--grid)'}" stroke-width="1.6" class="${st>=2?'mp-flow-dash':''}"/>
+              <!-- Minimal editorial compile line floating cleanly in upper whitespace -->
+              <text x="108" y="138" font-family="var(--font-sans)" font-size="27" fill="${MUTED}">${tr('自然语言：“向右转 90°，抓书架上的书”','Note: "turn right 90°, pick the shelf book"')}</text>
+              <line x1="108" y1="168" x2="1480" y2="168" stroke="#D8D4C9" stroke-width="2"/>
+              <text x="108" y="216" font-family="var(--font-mono)" font-size="25" font-weight="600" fill="${st>=2?GREEN_DARK:INK}">current_subgoal_en: "turn right 90 deg"</text>
+              <text x="880" y="216" font-family="var(--font-mono)" font-size="23" fill="${st>=3?GREEN:MUTED}">→ pending: ["pick book"]</text>
 
-                <!-- Center: Atomic Subgoal Card -->
-                <rect x="170" y="18" width="174" height="52" rx="8" fill="${st>=2?'var(--cream)':'var(--node)'}" stroke="${st>=2?'var(--ochre)':'var(--border-strong)'}" stroke-width="${st>=2?'1.6':'1'}"/>
-                <text x="181" y="34" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="${st>=2?'var(--gold-ink)':'var(--muted)'}">CURRENT_SUBGOAL_EN</text>
-                <text x="181" y="53" font-family="var(--font-mono)" font-size="10.8" font-weight="700" fill="var(--ink)">"turn right 90 deg"</text>
-
-                <!-- Center-Bottom: Pending Queue -->
-                <rect x="170" y="76" width="174" height="38" rx="7" fill="var(--paper)" stroke="var(--border-strong)" stroke-dasharray="${st>=3?'none':'4 3'}"/>
-                <text x="181" y="92" font-family="var(--font-mono)" font-size="8" font-weight="650" fill="var(--muted)">PENDING_STEPS</text>
-                <text x="181" y="106" font-family="var(--font-mono)" font-size="9.6" font-weight="600" fill="${st>=3?'var(--leaf)':'var(--ink-body)'}">["pick shelf book"] ${st>=3?'→ RUN':''}</text>
-
-                <!-- Out to Dual Embodiments (wider pills so relative_ee stays on 1 clean line!) -->
-                <path d="M344 44 L368 44" fill="none" stroke="var(--leaf)" stroke-width="1.6" class="mp-flow-dash"/>
-                <path d="M344 95 L368 95" fill="none" stroke="var(--leaf)" stroke-width="1.6" class="mp-flow-dash"/>
-                <rect x="368" y="26" width="84" height="34" rx="6" fill="var(--leaf-bg)" stroke="var(--leaf)" stroke-opacity=".55"/>
-                <text x="410" y="46" text-anchor="middle" font-family="var(--font-mono)" font-size="9.2" font-weight="700" fill="var(--leaf)">relative_ee</text>
-                <rect x="368" y="78" width="84" height="34" rx="6" fill="var(--leaf-bg)" stroke="var(--leaf)" stroke-opacity=".55"/>
-                <text x="410" y="98" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--leaf)">skills</text>
-              </svg>
-            </div>
-          </div>
-          <div class="mp-pills">
-            <span class="mp-pill ok"><i></i>${tr('零任务正则','0 task regex')}</span>
-            <span class="mp-pill">❄ Qwen 27B · ${tr('静态未微调','static')}</span>
-            <span class="mp-pill ${st>=1?'ok':'warn'}">contact: surface · arm: left</span>
-          </div>`;
-        return;
-      }
-
-      /* GPT / Codex: Sandboxed 6-Tool Firewall Bus */
-      if(route===2){
-        const st=phase;
-        plate.innerHTML=`
-          <div class="mp-block">
-            <div class="mp-khead">
-              <span>01 · ${tr('MCP 沙盒总线 · 越权隔离','MCP Sandbox Bus · Hard Guardrail')}</span>
-              <b>stdio MCP</b>
-            </div>
-            <div class="mp-canvas">
-              <svg viewBox="0 0 460 132" role="img" aria-label="GPT Codex MCP firewall bus">
-                <rect x="8" y="24" width="96" height="84" rx="9" fill="var(--cream)" stroke="var(--ochre)" stroke-width="1.4"/>
-                <text x="56" y="58" text-anchor="middle" font-family="var(--font-serif)" font-size="12.5" font-weight="700" fill="var(--gold-ink)">Codex</text>
-                <text x="56" y="75" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" fill="var(--muted)">ephemeral</text>
-                <text x="56" y="90" text-anchor="middle" font-family="var(--font-mono)" font-size="8" fill="var(--muted)">per episode</text>
-
-                <!-- Blocked Shell/Web -->
-                <path d="M104 34 L162 34" stroke="var(--rust)" stroke-width="1.5" stroke-dasharray="3 3"/>
-                <rect x="162" y="18" width="94" height="30" rx="6" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.3"/>
-                <text x="209" y="37" text-anchor="middle" font-family="var(--font-mono)" font-size="9" font-weight="700" fill="var(--rust)">✕ Shell / Web</text>
-
-                <!-- Allowed 6 Tools -->
-                <path d="M104 78 L162 78" stroke="var(--leaf)" stroke-width="1.8" class="mp-flow-dash"/>
-                <rect x="162" y="56" width="166" height="58" rx="8" fill="var(--leaf-bg)" stroke="var(--leaf)" stroke-opacity=".6"/>
-                <text x="245" y="73" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="var(--leaf)">6 ALLOWED MCP TOOLS</text>
-                <text x="245" y="89" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--ink)">start · observe · cancel</text>
-                <text x="245" y="103" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--ink)">act · ask · review</text>
-
-                <!-- Python Owner -->
-                <path d="M328 85 L358 85" stroke="var(--leaf)" stroke-width="1.8" class="mp-flow-dash"/>
-                <rect x="358" y="34" width="94" height="78" rx="8" fill="var(--paper)" stroke="var(--border-strong)" stroke-width="1.4"/>
-                <text x="405" y="60" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">Python</text>
-                <text x="405" y="76" text-anchor="middle" font-family="var(--font-sans)" font-size="9.5" fill="var(--muted)">${tr('仿真 · 深度','Sim · Depth')}</text>
-                <text x="405" y="92" text-anchor="middle" font-family="var(--font-sans)" font-size="9.5" fill="${st>=2?'var(--leaf)':'var(--muted)'}">${tr('接管 · SQLite','Takeover · DB')}</text>
-              </svg>
-            </div>
-          </div>
-          <div class="mp-pills">
-            <span class="mp-pill ok"><i></i>${tr('协议单测通过','Unit tests pass')}</span>
-            <span class="mp-pill warn"><i></i>${tr('真实仿真待跑','Sim eval queued')}</span>
-            <span class="mp-pill">${tr('零 API Key 入库','0 API keys in repo')}</span>
-          </div>`;
-        return;
-      }
-
-      /* Ora 9B: Live Action-Chunk Interrupt Trajectory Fork Oscilloscope */
-      const cut=phase>0,done=phase>=2;
-      plate.innerHTML=`
-        <div class="mp-block">
-          <div class="mp-khead">
-            <span>01 · ${tr('30 Hz 轨迹分叉与 8 ms 围栏','30 Hz Trajectory Fork & 8 ms Fence')}</span>
-            <b>${cut?tr('已撤销 #82–84','PRUNED #82–84'):'30 Hz LIVE'}</b>
-          </div>
-          <div class="mp-canvas">
-            <svg viewBox="0 0 460 124" role="img" aria-label="Ora 9B 8ms steering trajectory fork">
-              <!-- Axes/Grid -->
-              <line x1="16" y1="112" x2="444" y2="112" stroke="var(--border-strong)" stroke-width=".9"/>
-              <text x="20" y="20" font-family="var(--font-mono)" font-size="8.8" font-weight="600" fill="var(--ink-body)">#80</text>
-              <text x="90" y="20" font-family="var(--font-mono)" font-size="8.8" font-weight="600" fill="var(--ink-body)">#81</text>
-              <text x="228" y="20" font-family="var(--font-mono)" font-size="8.8" font-weight="600" fill="var(--ink-body)">#82</text>
-              <text x="302" y="20" font-family="var(--font-mono)" font-size="8.8" font-weight="600" fill="var(--ink-body)">#83</text>
-              <text x="372" y="20" font-family="var(--font-mono)" font-size="8.8" font-weight="600" fill="var(--ink-body)">#84</text>
-
-              <!-- Executed trunk #80 -> #81 -->
-              <path d="M20 74 C68 70, 118 66, 166 62" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
-
-              <!-- Old branch to purple bowl (label well ABOVE endpoint!) -->
-              <path d="M166 62 C244 54, 326 42, 422 34" fill="none" stroke="${cut?'var(--rust)':'#6D5E9B'}" stroke-width="2" stroke-dasharray="${cut?'5 5':'none'}" opacity="${cut?'.58':'.95'}"/>
-              <circle cx="422" cy="34" r="4.8" fill="${cut?'var(--rust)':'#6D5E9B'}" opacity="${cut?'.55':'1'}"/>
-              <text x="430" y="20" text-anchor="end" font-family="var(--font-sans)" font-size="9.5" font-weight="650" fill="${cut?'var(--rust)':'#6D5E9B'}">${cut?tr('紫碗（已撤销）','Purple (pruned)'):tr('紫碗（原计划）','Purple (old)')}</text>
-
-              <!-- Fence vertical bar -->
-              ${cut?`<line x1="166" y1="18" x2="166" y2="112" stroke="var(--rust)" stroke-width="2" stroke-dasharray="4 3"/>
-              <rect x="142" y="3" width="48" height="16" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1"/>
-              <text x="166" y="14" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="var(--rust)">8 ms</text>`:''}
-
-              <!-- New FSQ×5 curve to pink bowl (label well BELOW curve!) -->
-              ${done?`<path class="mp-draw-path" d="M166 62 C230 66, 294 82, 422 82" fill="none" stroke="var(--leaf)" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="422" cy="82" r="5" fill="var(--leaf)"/>
-              <text x="430" y="102" text-anchor="end" font-family="var(--font-sans)" font-size="9.5" font-weight="700" fill="var(--leaf)">${tr('粉碗 · 864 ms 接管','Pink · 864 ms')}</text>`:''}
-
-              <!-- Playhead marker cleanly away from labels -->
-              <circle class="mp-live-dot" cx="${phase===0?96:done?296:166}" cy="${phase===0?67:done?76:62}" r="4.5" fill="${done?'var(--leaf)':cut?'var(--rust)':'var(--ochre)'}"/>
+              <!-- Beaded emerald trajectory from gripper tip straight to the cream book -->
+              <path class="${st>=2?'rtc-draw':''}" d="M575 555 C760 475, 1020 480, 1355 558" fill="none" stroke="${GREEN}" stroke-width="5" opacity="${st>=1?'.92':'.32'}"/>
+              ${beads(shown, GREEN, GREEN_DARK, st>=1?1:.45, 0, 13)}
+              ${st>=1?tickLabel(765, 524, 'down', tr('深度核验通过','Depth check OK'), SLATE, 'mask filtered'):''}
+              ${st>=2?tickLabel(955, 474, 'up', tr('原子子目标执行','Atomic step'), GREEN_DARK, 'relative_ee / skills'):''}
             </svg>
           </div>
-          <div class="mp-chunks">
-            <span class="mp-chip ${phase===0?'now':'keep'}">#80</span>
-            <span class="mp-chip ${phase===0?'':'keep'}">#81</span>
-            ${cut?'<span class="mp-fence">8 ms</span>':''}
-            <span class="mp-chip ${cut?'drop':''}">#82</span>
-            <span class="mp-chip ${cut?'drop':''}">#83</span>
-            <span class="mp-chip ${cut?'drop':''}">#84</span>
-            ${done?`<span class="mp-chip new">${tr('FSQ×5 → 新轨迹','FSQ×5 → Redirect')}</span>`:''}
+          <p class="rtc-note">
+            <span><b>semantic.py</b> ${tr('将任意中英长句拆为单步短指令与待办队列，不再写死任务正则。','Compiles free-form notes into atomic subgoals with zero hardcoded regexes.')}</span>
+            <span class="rtc-mono">❄ Qwen 27B · ${tr('静态未微调','static')}</span>
+          </p>`;
+        return;
+      }
+
+      /* Ora 9B: Pure Physical-Intelligence RTC Trajectory Fork over studio gripper + lavender/rose bowls! */
+      if(route===0){
+        const cut=phase>0,done=phase>=2;
+        const trunk=[[536,450],[618,450],[700,450],[782,446]];
+        const oldPts=[[860,418],[942,374],[1026,330],[1112,294],[1198,272],[1272,262]];
+        const newPts=[[864,484],[946,536],[1028,588],[1114,628],[1200,650],[1272,658]];
+        plate.innerHTML=`
+          <div class="rtc-stage">
+            <img src="./site/media/mech_steer_bg.webp?v=20261224rtc" alt="">
+            <svg viewBox="0 0 1600 900" role="img" aria-label="Ora 9B 8ms real-time redirect fork">
+              <!-- Executed trunk #80 -> #81 -->
+              <path d="M536 450 L782 446" fill="none" stroke="${GREEN}" stroke-width="5.5"/>
+              ${beads(trunk, GREEN, GREEN_DARK, 1, 0, 13)}
+
+              <!-- Upper branch (old plan -> lavender bowl): solid before cut, faded coral once cancelled! -->
+              <path d="M782 446 C930 375, 1085 282, 1272 262" fill="none" stroke="${cut?CORAL:INK}" stroke-width="4.5" stroke-dasharray="${cut?'14 10':'none'}" opacity="${cut?'.42':'.72'}"/>
+              ${beads(oldPts, cut?CORAL_SOFT:'#D8D4C9', cut?CORAL:INK, cut?.42:.85, 0, 12)}
+              <text x="1030" y="218" text-anchor="middle" font-family="var(--font-sans)" font-size="26" font-weight="600" fill="${cut?CORAL:MUTED}">${cut?tr('原计划 #82–84（已撤销）','Pruned #82–84'):tr('原计划（紫碗）','Initial path')}</text>
+
+              <!-- 8 ms hairline fence -->
+              ${cut?`
+                <line x1="782" y1="310" x2="782" y2="590" stroke="${CORAL}" stroke-width="3" stroke-dasharray="10 8" opacity=".85"/>
+                ${tickLabel(782, 304, 'up', tr('点选介入 · 8 ms 撤销','Click · 8 ms cancel'), CORAL)}
+              `:''}
+
+              <!-- Lower branch (FSQ×5 redirected curve -> dusty-rose bowl) -->
+              ${done?`
+                <path class="rtc-draw" d="M782 446 C935 538, 1085 642, 1272 658" fill="none" stroke="${GREEN}" stroke-width="5.5"/>
+                ${beads(newPts, GREEN, GREEN_DARK, 1, 0.08, 13)}
+                ${tickLabel(1030, 624, 'down', tr('FSQ×5 改向 · 864 ms 接管','FSQ×5 redirect · 864 ms'), GREEN_DARK)}
+              `:''}
+            </svg>
           </div>
+          <p class="rtc-note">
+            <span>${tr('中途点选后 <b>8 ms</b> 撤回待发块，实测 <b>864 ms</b> 转向粉碗（等整段需 3–6 s）。','Cancels pending chunks in <b>8 ms</b> and redirects in <b>864 ms</b> (vs 3–6 s full chunk).')}</span>
+            <span class="rtc-mono">${habit?tr('写入长期偏好','persist habit'):tr('仅本局有效','episode only')}</span>
+          </p>`;
+        return;
+      }
+
+      /* GPT / Codex: Minimal hairline MCP waypoints over studio plate */
+      const st=phase;
+      const pts=[[536,450],[710,450],[895,525],[1090,618],[1272,658]];
+      plate.innerHTML=`
+        <div class="rtc-stage">
+          <img src="./site/media/mech_steer_bg.webp?v=20261224rtc" alt="">
+          <svg viewBox="0 0 1600 900" role="img" aria-label="GPT Codex stdio MCP gated execution">
+            <path class="rtc-draw" d="M536 450 C740 450, 960 610, 1272 658" fill="none" stroke="${GREEN}" stroke-width="5"/>
+            ${beads(pts.slice(0,Math.max(2,st+2)), GREEN, GREEN_DARK, 1, 0, 13)}
+            ${tickLabel(710, 428, 'up', 'observe()', SLATE, tr('深度图核验','depth check'))}
+            ${st>=1?tickLabel(895, 548, 'down', 'cancel()', CORAL, tr('随时中止','abort')):''}
+            ${st>=2?tickLabel(1090, 594, 'up', 'act()', GREEN_DARK, tr('受控执行','verified')):''}
+            <text x="116" y="138" font-family="var(--font-mono)" font-size="24" fill="${MUTED}">codex exec --ephemeral · Shell / Web disabled</text>
+          </svg>
         </div>
-        <div class="mp-compare">
-          <div class="mp-cbar warn">
-            <span>${tr('等整段动作走完','Wait chunk end')}</span>
-            <div class="mp-track"><i style="width:100%"></i></div>
-            <b>3–6 s</b>
-          </div>
-          <div class="mp-cbar ours">
-            <span>Interact-Harness</span>
-            <div class="mp-track"><i style="width:${cut?'19%':'14%'}"></i></div>
-            <b>864 ms</b>
-          </div>
-        </div>`;
+        <p class="rtc-note">
+          <span>${tr('<b>GPT / Codex</b> 仅通过 6 个本机 <b>stdio MCP</b> 工具交互，仿真与深度核验均留在 Python。','<b>GPT / Codex</b> only calls 6 local <b>stdio MCP</b> tools; Python owns sim & depth checks.')}</span>
+          <span class="rtc-mono">${tr('单测通过 · 真实仿真待跑','unit-tested · sim queued')}</span>
+        </p>`;
       return;
     }
 
@@ -336,238 +269,201 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
        ============================================================ */
     if(mode===1){
       const asked=phase===1,resolved=phase>=2;
-      const isQ=route===1,isG=route===2;
-      const forkLabel=isG?'ask() ≤ 2':isQ?tr('临时旁路 · 中文二选一','Temp fork · CN 2-choice'):'Tape() · +0 tok';
-      const endOpt=choice?(isQ?tr('右转重看','Look right'):isG?tr('目标 B','Option B'):tr('右碗','Right')):(isQ?tr('左转重看','Look left'):isG?tr('目标 A','Option A'):tr('左碗','Left'));
-      plate.innerHTML=`
-        <div class="mp-block">
-          <div class="mp-khead">
-            <span>01 · ${tr('克制提问与停滞自救回路','Decision & Stall-Recovery Circuit')}</span>
-            <b>${isG?'ask() ≤ 2':isQ?tr('CN 探测 19/20 · 9/9','CN 19/20 · 9/9'):tr('ABC 79/100 零输入','79/100 silent')}</b>
-          </div>
-          <div class="mp-canvas">
-            <svg viewBox="0 0 460 138" role="img" aria-label="Three-tier probing and stall-recovery circuit">
-              <!-- Upper dashed ephemeral Tape() fork -->
-              <path d="M124 68 C134 26, 154 26, 168 26 L316 26 C332 26, 344 44, 352 68" fill="none" stroke="${asked?'var(--ochre)':resolved?'var(--leaf)':'var(--grid)'}" stroke-width="${asked?'2':'1.4'}" stroke-dasharray="5 4" class="${asked?'mp-flow-dash':''}"/>
-              <rect x="168" y="8" width="148" height="36" rx="18" fill="${asked?'var(--cream)':resolved?'var(--leaf-bg)':'var(--paper)'}" stroke="${asked?'var(--ochre)':resolved?'var(--leaf)':'var(--border-strong)'}" stroke-dasharray="${resolved?'none':'4 3'}" stroke-width="1.3"/>
-              <text x="242" y="23" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="${asked?'var(--gold-ink)':resolved?'var(--leaf)':'var(--muted)'}">${asked?'1/2 OPEN':resolved?'FREED · +0 TOK':forkLabel}</text>
-              <text x="242" y="36" text-anchor="middle" font-family="var(--font-sans)" font-size="9" fill="var(--ink-body)">${asked?tr('二选一确认中…','Awaiting choice…'):resolved?tr('已回传：','Sent: ')+endOpt:tr('独立旁路 · 答完即毁','Disposable fork')}</text>
+      /* Qwen 27B DEFAULT: Studio gripper + wrist camera + bookcase + lift-back arc + high dashed Tape() arc */
+      if(route===1){
+        const endOpt=choice?tr('右转重看','Look right'):tr('左转重看','Look left');
+        const liftPts=[[565,555],[520,468],[535,382],[615,358]];
+        const goPts=[[615,358],[810,382],[1015,442],[1210,506],[1365,552]];
+        plate.innerHTML=`
+          <div class="rtc-stage">
+            <img src="./site/media/mech_probe_bg.webp?v=20261224rtc" alt="">
+            <svg viewBox="0 0 1600 900" role="img" aria-label="Qwen 27B lift-back recovery and temporary fork">
+              <defs>
+                <linearGradient id="pCone" x1="0" y1="0" x2="1" y2=".3">
+                  <stop offset="0%" stop-color="#557E9B" stop-opacity=".35"/>
+                  <stop offset="100%" stop-color="#557E9B" stop-opacity=".02"/>
+                </linearGradient>
+              </defs>
+              <!-- Soft wrist camera scan cone from lifted posture -->
+              <polygon class="rtc-cone" points="615,358 1120,275 1120,665" fill="url(#pCone)" opacity="${phase>=1?'.8':'.25'}"/>
 
-              <!-- Main execution rail -->
-              <line x1="96" y1="68" x2="364" y2="68" stroke="var(--border-strong)" stroke-width="1.6"/>
-              <rect x="12" y="51" width="84" height="34" rx="7" fill="${phase===0?'var(--cream)':'var(--leaf-bg)'}" stroke="${phase===0?'var(--ochre)':'var(--leaf)'}" stroke-width="1.3"/>
-              <text x="54" y="66" text-anchor="middle" font-family="var(--font-mono)" font-size="8" font-weight="700" fill="${phase===0?'var(--gold-ink)':'var(--leaf)'}">TIER 01</text>
-              <text x="54" y="78" text-anchor="middle" font-family="var(--font-sans)" font-size="9.5" font-weight="600" fill="var(--ink)">${tr('清晰直通','Direct act')}</text>
+              <!-- Tier 2: Slate-blue Lift-back recovery curve (label cleanly BELOW arc in open space!) -->
+              <path d="M565 555 C492 465, 510 355, 615 358" fill="none" stroke="${SLATE}" stroke-width="5"/>
+              ${beads(liftPts, '#DCE8F0', SLATE, 1, 0, 12)}
+              ${tickLabel(565, 608, 'down', tr('先微抬退避 + 腕视重看','Lift-back + wrist re-look'), SLATE, '2× stopped')}
 
-              <!-- Middle Lift-Back & Re-Look Recovery Arc cleanly enters LEFT/RIGHT of TIER 02 box (zero crossing!) -->
-              <g>
-                <path d="M138 68 C138 112, 152 112, 174 112" fill="none" stroke="${isQ?'#5E8BAA':'var(--grid)'}" stroke-width="1.7" class="${isQ?'mp-flow-dash':''}"/>
-                <path d="M310 112 C332 112, 344 112, 344 68" fill="none" stroke="${isQ?'#5E8BAA':'var(--grid)'}" stroke-width="1.7" class="${isQ?'mp-flow-dash':''}"/>
-                <rect x="174" y="94" width="136" height="34" rx="7" fill="var(--paper)" stroke="${isQ?'#5E8BAA':'var(--border-strong)'}" stroke-width="1.25"/>
-                <text x="242" y="109" text-anchor="middle" font-family="var(--font-mono)" font-size="8" font-weight="700" fill="${isQ?'#466F8C':'var(--muted)'}">TIER 02 · ${isQ?'2× stopped':'occlusion'}</text>
-                <text x="242" y="121" text-anchor="middle" font-family="var(--font-sans)" font-size="9" fill="var(--ink-body)">${isQ?tr('微抬退避 + 腕视重看','Lift-back + re-look'):tr('本地重试 / 滤除遮挡','Local retry first')}</text>
-              </g>
+              <!-- Tier 3: Delicate high dashed temporary bypass arc (dissolves cleanly once answered!) -->
+              <path class="${asked?'rtc-dash':''}" d="M615 358 C735 120, 1085 120, 1225 320" fill="none"
+                stroke="${asked?'#C58B1B':resolved?GREEN:'#C8C4B8'}" stroke-width="${asked?'4.5':'3'}" stroke-dasharray="14 10" opacity="${resolved?'.35':'1'}"/>
+              ${asked?`
+                <circle class="rtc-pulse" cx="920" cy="180" r="14" fill="#F2CB46" stroke="#8C620A" stroke-width="3"/>
+                <text x="920" y="132" text-anchor="middle" font-family="var(--font-sans)" font-size="28" font-weight="650" fill="#7A5408">${tr('临时旁路 · 1/2 OPEN：“微抬后仍受阻，先往哪边看？”','Temp fork · 1/2 OPEN: "Still blocked—which side?"')}</text>
+              `:resolved?`
+                <text x="920" y="148" text-anchor="middle" font-family="var(--font-mono)" font-size="24" font-weight="600" fill="${GREEN_DARK}">${tr('临时旁路已清空 · 主窗 +0 tok · 已选：','Temp fork freed · +0 tok · ')+endOpt}</text>
+              `:`
+                <text x="920" y="148" text-anchor="middle" font-family="var(--font-sans)" font-size="25" fill="${MUTED}">${tr('只有自救无果时，才在临时旁路问一句','Only ask on a disposable fork if recovery stalls')}</text>
+              `}
 
-              <!-- Right execution node -->
-              <rect x="364" y="51" width="84" height="34" rx="7" fill="${resolved?'var(--leaf-bg)':'var(--node)'}" stroke="${resolved?'var(--leaf)':'var(--border-strong)'}" stroke-width="1.3"/>
-              <text x="406" y="66" text-anchor="middle" font-family="var(--font-mono)" font-size="8" font-weight="700" fill="${resolved?'var(--leaf)':'var(--muted)'}">${resolved?'RESUME':'GATE'}</text>
-              <text x="406" y="78" text-anchor="middle" font-family="var(--font-sans)" font-size="9.5" font-weight="600" fill="var(--ink)">${resolved?endOpt:tr('继续执行','Continue')}</text>
-
-              <!-- Traveling signal dot placed on clean junction node (NEVER overlapping text!) -->
-              <circle class="mp-live-dot" cx="${phase===0?96:asked?168:resolved?364:138}" cy="${asked?26:68}" r="4.5" fill="${asked?'var(--ochre)':'var(--leaf)'}"/>
+              <!-- Resolved emerald trajectory straight to shelf book -->
+              ${resolved?`
+                <path class="rtc-draw" d="M615 358 C860 390, 1110 475, 1365 552" fill="none" stroke="${GREEN}" stroke-width="5.5"/>
+                ${beads(goPts, GREEN, GREEN_DARK, 1, 0.05, 13)}
+              `:''}
             </svg>
           </div>
-        </div>
-        ${isQ?`
-        <div class="mp-dotbar">
-          <div class="mp-dotmeta">
-            <b>${tr('19/20 准确 · 9/9 精确','19/20 acc · 9/9 prec')}</b>
-            <span>${tr('独立中文探测集 · 问出的 9 次全部确有必要','Held-out CN probing · every ask was needed')}</span>
+          <p class="rtc-note">
+            <span>${tr('先自救再发问，答完当场清空临时旁路。','Recovers locally first; clears temporary prompt right after reply.')}</span>
+            <span class="rtc-mono">${tr('中文探测 19/20 准确 · 9/9 精确','CN probe 19/20 acc · 9/9 prec')}</span>
+          </p>`;
+        return;
+      }
+
+      /* Ora 9B: Two equally valid bowls (50% / 50%) -> Tape() dashed arch -> snaps to chosen bowl! */
+      if(route===0){
+        const topPick=resolved&&choice===1, botPick=resolved&&choice===0;
+        const upPts=[[670,418],[820,362],[970,316],[1120,282],[1270,262]];
+        const dnPts=[[670,482],[820,538],[970,588],[1120,630],[1270,658]];
+        plate.innerHTML=`
+          <div class="rtc-stage">
+            <img src="./site/media/mech_steer_bg.webp?v=20261224rtc" alt="">
+            <svg viewBox="0 0 1600 900" role="img" aria-label="Ora 9B dual-bowl ambiguity and Tape() fork">
+              <path d="M536 450 C760 375, 1020 288, 1270 262" fill="none" stroke="${topPick?GREEN:MUTED}" stroke-width="${topPick?'5.5':'3.5'}" stroke-dasharray="${topPick?'none':'12 10'}" opacity="${botPick?'.18':topPick?'1':'.58'}"/>
+              ${beads(upPts, topPick?GREEN:'#E4E0D6', topPick?GREEN_DARK:MUTED, botPick?.18:topPick?1:.75, 0, 12)}
+              <text x="1030" y="218" text-anchor="middle" font-family="var(--font-mono)" font-size="24" font-weight="600" fill="${topPick?GREEN_DARK:MUTED}">${resolved?(topPick?'100%':'0%'):'50%'}</text>
+
+              <path d="M536 450 C760 525, 1020 622, 1270 658" fill="none" stroke="${botPick?GREEN:MUTED}" stroke-width="${botPick?'5.5':'3.5'}" stroke-dasharray="${botPick?'none':'12 10'}" opacity="${topPick?'.18':botPick?'1':'.58'}"/>
+              ${beads(dnPts, botPick?GREEN:'#E4E0D6', botPick?GREEN_DARK:MUTED, topPick?.18:botPick?1:.75, 0, 12)}
+              <text x="1030" y="726" text-anchor="middle" font-family="var(--font-mono)" font-size="24" font-weight="600" fill="${botPick?GREEN_DARK:MUTED}">${resolved?(botPick?'100%':'0%'):'50%'}</text>
+
+              <!-- High dashed Tape() arch -->
+              <path class="${asked?'rtc-dash':''}" d="M536 450 C610 150, 880 140, 995 225" fill="none" stroke="${asked?'#C58B1B':GREEN}" stroke-width="3.8" stroke-dasharray="14 10" opacity="${resolved?'.3':'1'}"/>
+              <text x="720" y="138" text-anchor="middle" font-family="var(--font-sans)" font-size="27" font-weight="600" fill="${asked?'#7A5408':resolved?GREEN_DARK:MUTED}">
+                ${asked?tr('Tape() 旁路：“两只碗都合规，放哪一只？”','Tape(): "Two valid bowls—which one?"'):resolved?tr('Tape() 已释放 · 主缓存 +0 tok','Tape() freed · +0 main KV tokens'):tr('两只碗先验均等（50% / 50%）','Visual tie (50% / 50%)')}
+              </text>
+            </svg>
           </div>
-          ${dots20(19)}
-        </div>`:isG?`
-        <div class="mp-pills">
-          <span class="mp-pill ok"><i></i>${tr('ephemeral 独立会话','Fresh ephemeral session')}</span>
-          <span class="mp-pill warn">ask() ${asked?'1':'0'} / 2</span>
-          <span class="mp-pill">${tr('主窗 +0 tok','Main ctx +0 tok')}</span>
-        </div>`:`
-        <div class="mp-prob">
-          <div class="mp-prob-row pink"><span>${tr('左碗(粉)','Pink')}</span><div class="mp-track"><i style="width:${resolved?(choice?0:100):50}%"></i></div><b>${resolved?(choice?'0%':'100%'):'50%'}</b></div>
-          <div class="mp-prob-row purple"><span>${tr('右碗(紫)','Purple')}</span><div class="mp-track"><i style="width:${resolved?(choice?100:0):50}%"></i></div><b>${resolved?(choice?'100%':'0%'):'50%'}</b></div>
+          <p class="rtc-note">
+            <span>${tr('仅在视觉无法分辨偏好时开临时 <b>Tape()</b>，答完即清空。','Opens disposable <b>Tape()</b> only on genuine preference ties.')}</span>
+            <span class="rtc-mono">${tr('ABC 79/100 局全程零输入','ABC 79/100 zero-input')}</span>
+          </p>`;
+        return;
+      }
+
+      /* GPT / Codex Probing */
+      plate.innerHTML=`
+        <div class="rtc-stage">
+          <img src="./site/media/mech_probe_bg.webp?v=20261224rtc" alt="">
+          <svg viewBox="0 0 1600 900" role="img" aria-label="GPT Codex ask() budget">
+            <path class="${asked?'rtc-dash':''}" d="M565 555 C690 180, 1080 180, 1265 420" fill="none" stroke="${asked?'#C58B1B':GREEN}" stroke-width="4.5" stroke-dasharray="14 10"/>
+            <text x="900" y="168" text-anchor="middle" font-family="var(--font-mono)" font-size="27" font-weight="600" fill="${asked?'#7A5408':GREEN_DARK}">
+              ${asked?'Codex ask() · 1 / 2 OPEN':resolved?'ask() resolved · ephemeral session clean':'ask() ≤ 2 · standby'}
+            </text>
+          </svg>
         </div>
-        <div class="mp-dotbar">
-          <div class="mp-dotmeta"><b>${tr('ABC 79/100 局零输入','79/100 ABC zero-input')}</b><span>${tr('绿 = 全程安静自做 · 黄 = 仅问一次','Green silent · Amber asked once')}</span></div>
-          ${dots50(40)}
-        </div>`}`;
+        <p class="rtc-note">
+          <span>${tr('<b>GPT / Codex</b> 仅缺关键偏好时触发 <code>ask()</code>（每局上限 2 次）。','<b>GPT / Codex</b> calls <code>ask()</code> only when key preferences are missing (max 2).')}</span>
+          <span class="rtc-mono">${tr('独立会话 · 真实仿真待跑','ephemeral · sim queued')}</span>
+        </p>`;
       return;
     }
 
     /* ============================================================
        MODE 03 · 记忆 (Memory)
        ============================================================ */
-    /* Qwen 27B DEFAULT: Pose-First Trajectory Morph + Dual Honest Gauges */
+    /* Qwen 27B DEFAULT: SHOWSTOPPER Pose-First hover-then-descend over real white divider wall onto cream book! */
     if(route===1){
-      const applied=phase>=2,retired=phase===3;
-      const circ=106.8,dash=(circ*(1-0.9985)).toFixed(1);
+      const applied=phase>=2, retired=phase===3;
+      // Direct collision path emerging cleanly between gripper jaws (456, 558) -> wall face (738, 526)!
+      const badPts=[[456,558],[528,550],[600,542],[672,534],[738,526]];
+      // Pose-First 3-leg spline rising cleanly from jaws over divider (top y=397 -> fly at y=218) onto cream book (1236, 574)!
+      const pfPts=[
+        [456,558],[468,446],[482,334],[498,224],
+        [620,218],[744,218],[868,218],[992,218],[1116,218],[1236,224],
+        [1236,342],[1236,460],[1236,574]
+      ];
+      const shownPf=phase===0?pfPts.slice(0,4):phase===1?pfPts.slice(0,8):pfPts;
       plate.innerHTML=`
-        <div class="mp-block">
-          <div class="mp-khead">
-            <span>01 · ${tr('Pose-First 自动沉淀 · 轨迹对比','Pose-First Synthesis · Path Morph')}</span>
-            <span class="mp-fuse">${tr('停用保险丝','Fuse')} ${retired?'2/2':'0/2'}<i class="${retired?'warn':'on'}"></i><i class="${retired?'trip':''}"></i></span>
-          </div>
-          <div class="mp-canvas">
-            <svg viewBox="0 0 460 118" role="img" aria-label="Direct collision vs Pose-First hover then descend">
-              <!-- Left Panel: Direct Fail -->
-              <rect x="6" y="6" width="212" height="106" rx="8" fill="var(--paper)" stroke="var(--border-strong)"/>
-              <text x="16" y="22" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="var(--rust)">BEFORE · DIRECT</text>
-              <rect x="112" y="48" width="16" height="58" fill="var(--linen)" stroke="var(--border-strong)"/>
-              <rect x="152" y="74" width="38" height="28" rx="3" fill="var(--cream)" stroke="var(--ochre)"/>
-              <path d="M26 88 L112 58" stroke="var(--rust)" stroke-width="2.4" stroke-dasharray="5 3"/>
-              <circle class="mp-live-dot" cx="112" cy="58" r="4.8" fill="var(--rust)"/>
-              <text x="16" y="102" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="var(--rust)">stopped ×2</text>
+        <div class="rtc-stage">
+          <img src="./site/media/mech_memory_bg.webp?v=20261224rtc" alt="">
+          <svg viewBox="0 0 1600 900" role="img" aria-label="Direct wall stop vs Pose-First hover-then-descend over divider">
+            <!-- Direct path colliding with the physical white divider wall -->
+            <path d="M456 558 L738 526" fill="none" stroke="${CORAL}" stroke-width="4.5" stroke-dasharray="14 10" opacity="${applied?'.45':'.9'}"/>
+            ${beads(badPts, CORAL_SOFT, CORAL, applied?.45:.9, 0, 11)}
+            <!-- Impact cross right on the wall face -->
+            <g stroke="${CORAL}" stroke-width="5" stroke-linecap="round" opacity="${applied?'.6':'1'}">
+              <line x1="726" y1="514" x2="750" y2="538"/><line x1="750" y1="514" x2="726" y2="538"/>
+            </g>
+            ${tickLabel(605, 610, 'down', tr('直达碰壁 · stopped ×2','Direct stall · stopped ×2'), CORAL, 'RAG Q 0/6')}
 
-              <!-- Right Panel: Pose-First 3-leg spline (ALL labels well clear of lines!) -->
-              <rect x="242" y="6" width="212" height="106" rx="8" fill="var(--leaf-bg)" fill-opacity=".42" stroke="var(--leaf)" stroke-opacity=".6"/>
-              <text x="252" y="22" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="var(--leaf)">AFTER · POSE-FIRST</text>
-              <rect x="340" y="56" width="16" height="50" fill="var(--linen)" stroke="var(--border-strong)"/>
-              <rect x="374" y="76" width="38" height="26" rx="3" fill="var(--cream)" stroke="var(--ochre)"/>
-              <path class="${applied?'mp-draw-path':''}" d="M264 88 L264 44 L393 44 L393 72" fill="none" stroke="var(--leaf)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="264" cy="44" r="3.5" fill="var(--ochre)"/>
-              <circle cx="393" cy="44" r="3.5" fill="var(--ochre)"/>
-              <circle cx="393" cy="72" r="4.5" fill="var(--leaf)"/>
-              <text x="272" y="58" font-family="var(--font-mono)" font-size="8" font-weight="650" fill="var(--gold-ink)">①对齐</text>
-              <text x="328" y="36" text-anchor="middle" font-family="var(--font-mono)" font-size="8" font-weight="650" fill="var(--leaf)">②平推</text>
-              <text x="403" y="62" font-family="var(--font-mono)" font-size="8" font-weight="650" fill="var(--leaf)">③−1.2cm</text>
-              <text x="252" y="102" font-family="var(--font-mono)" font-size="8.3" font-weight="700" fill="var(--leaf)">Δx −3.5 · Δz −1.2</text>
+            <!-- Pose-First 3-leg emerald trajectory gliding cleanly OVER the physical wall onto the cream book -->
+            <path class="${applied?'rtc-draw':''}" d="M456 558 Q472 218, 540 218 L1190 218 Q1236 218, 1236 270 L1236 574"
+              fill="none" stroke="${GREEN}" stroke-width="5.5" stroke-linecap="round" opacity="${phase===0?'.45':'1'}"/>
+            ${beads(shownPf, GREEN, GREEN_DARK, phase===0?.55:1, 0.04, 13)}
 
-              <!-- Transfer arrow between subplots -->
-              <path d="M220 59 L240 59" stroke="var(--pine)" stroke-width="2" class="mp-flow-dash"/>
-            </svg>
-          </div>
-          <div class="mp-pills">
-            <span class="mp-pill">key: <b>empty·tabletop·rot</b></span>
-            <span class="mp-pill ok"><i></i>scene:310 ⊗ 306</span>
-            <span class="mp-pill warn"><i></i>${tr('连错 2 次停用','Retire @ 2 fails')}</span>
-          </div>
-        </div>
-        <div class="mp-dual-gauge">
-          <div class="mp-gcard">
-            <svg class="mp-ring" viewBox="0 0 44 44" aria-hidden="true">
-              <circle cx="22" cy="22" r="17" fill="none" stroke="var(--linen)" stroke-width="5"/>
-              <circle cx="22" cy="22" r="17" fill="none" stroke="var(--leaf)" stroke-width="5" stroke-linecap="round"
-                stroke-dasharray="${circ}" stroke-dashoffset="${applied?dash:94}" transform="rotate(-90 22 22)" style="transition:stroke-dashoffset .65s var(--ease)"/>
-              <text x="22" y="25" text-anchor="middle" font-family="var(--font-mono)" font-size="8.8" font-weight="700" fill="var(--leaf)">${applied?'99.8':'11.2'}</text>
-            </svg>
-            <div class="mp-gtxt">
-              <small>${tr('腕部随动检查','Wrist tracking')}</small>
-              <b>${applied?'99.85%':'11.2%'}</b>
-              <span>${tr('RAG → 偏置实测','RAG → offset check')}</span>
-            </div>
-          </div>
-          <div class="mp-gcard">
-            <div class="mp-gtxt">
-              <small>${tr('R1 310 入箱得分','R1 310 task score')}</small>
-              <b>RAG 0/6 → 2/6</b>
-              <div class="mp-books" aria-hidden="true">
-                <i class="${applied?'done':'rag'}"></i><i class="${applied?'done':''}"></i><i></i><i></i><i></i><i></i>
-              </div>
-            </div>
-          </div>
-        </div>`;
-      return;
-    }
-
-    /* Ora 9B: GDN O(1) Constant State vs O(T) Attention Bloat Area Chart */
-    if(route===0){
-      const rec=phase>=1;
-      plate.innerHTML=`
-        <div class="mp-block">
-          <div class="mp-khead">
-            <span>01 · ${tr('GDN O(1) 常量记忆 vs 全历史 O(T)','GDN O(1) vs Full History O(T)')}</span>
-            <b>O(1) STATE</b>
-          </div>
-          <div class="mp-canvas">
-            <svg viewBox="0 0 460 128" role="img" aria-label="GDN O(1) constant memory vs O(T) linear growth">
-              <defs>
-                <linearGradient id="otFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#C86A50" stop-opacity=".35"/>
-                  <stop offset="100%" stop-color="#C86A50" stop-opacity=".02"/>
-                </linearGradient>
-                <linearGradient id="gdnFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#3E7A56" stop-opacity=".35"/>
-                  <stop offset="100%" stop-color="#3E7A56" stop-opacity=".04"/>
-                </linearGradient>
-              </defs>
-              <line x1="28" y1="104" x2="442" y2="104" stroke="var(--border-strong)" stroke-width="1"/>
-              <line x1="28" y1="14" x2="28" y2="104" stroke="var(--border-strong)" stroke-width="1"/>
-              <!-- O(T) linear blowup -->
-              <path d="M28 96 L432 18 L432 104 L28 104 Z" fill="url(#otFill)"/>
-              <path d="M28 96 L432 18" stroke="var(--rust)" stroke-width="2.2" stroke-dasharray="5 4"/>
-              <text x="396" y="16" text-anchor="end" font-family="var(--font-mono)" font-size="9" font-weight="700" fill="var(--rust)">O(T) ↑</text>
-
-              <!-- GDN O(1) flat wave -->
-              <path d="M28 84 Q110 80 180 83 T340 82 T432 82 L432 104 L28 104 Z" fill="url(#gdnFill)"/>
-              <path class="mp-draw-path" d="M28 84 Q110 80 180 83 T340 82 T432 82" fill="none" stroke="var(--leaf)" stroke-width="2.8"/>
-              <text x="430" y="74" text-anchor="end" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--leaf)">GDN O(1)</text>
-
-              <!-- Saved crop pin #048 -->
-              <line x1="158" y1="82" x2="158" y2="48" stroke="var(--ochre)" stroke-width="1.4" stroke-dasharray="3 2"/>
-              <rect x="116" y="28" width="84" height="22" rx="5" fill="var(--cream)" stroke="var(--ochre)"/>
-              <text x="158" y="42" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="var(--gold-ink)">#048 抽屉快照</text>
-
-              <!-- Recall marker with crisp pill shifted left of 'GDN O(1)' label (0 overlap!) -->
-              <circle class="mp-live-dot" cx="${rec?304:158}" cy="82" r="5" fill="var(--leaf)"/>
-              ${rec?`<rect x="246" y="48" width="116" height="20" rx="5" fill="var(--paper)" stroke="var(--leaf)" stroke-opacity=".7"/>
-              <text x="304" y="61" text-anchor="middle" font-family="var(--font-sans)" font-size="8.8" font-weight="650" fill="var(--leaf)">${tr('按当前画面重找把手','Re-ground live')}</text>`:''}
-              <text x="28" y="118" font-family="var(--font-mono)" font-size="8.5" fill="var(--muted)">t = 0</text>
-              <text x="432" y="118" text-anchor="end" font-family="var(--font-mono)" font-size="8.5" fill="var(--muted)">${tr('长时运行 T →','Long horizon T →')}</text>
-            </svg>
-          </div>
-        </div>
-        <div class="mp-pills">
-          <span class="mp-pill ok"><i></i>${tr('右柜中层 (#048)','Right-mid (#048)')}</span>
-          <span class="mp-pill">${tr('只记位置，不重放旧轨迹','Location only, no replay')}</span>
-        </div>`;
-      return;
-    }
-
-    /* route === 2: GPT / Codex Evidence-Gated review() -> SQLite Bus */
-    plate.innerHTML=`
-      <div class="mp-block">
-        <div class="mp-khead">
-          <span>01 · ${tr('证据门控写库链路（MCP）','Evidence-Gated SQLite Loop')}</span>
-          <b>6 Tools</b>
-        </div>
-        <div class="mp-canvas">
-          <svg viewBox="0 0 460 124" role="img" aria-label="GPT Codex review evidence-gated SQLite bus">
-            <path d="M56 62 L404 62" stroke="var(--leaf)" stroke-width="2" class="mp-flow-dash"/>
-            <rect x="12" y="42" width="76" height="40" rx="7" fill="${phase===0?'var(--cream)':'var(--leaf-bg)'}" stroke="${phase===0?'var(--ochre)':'var(--leaf)'}"/>
-            <text x="50" y="59" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="var(--ink)">start()</text>
-            <text x="50" y="72" text-anchor="middle" font-family="var(--font-sans)" font-size="8.5" fill="var(--muted)">${tr('锁库与局','Lock vault')}</text>
-
-            <rect x="108" y="42" width="78" height="40" rx="7" fill="${phase===1?'var(--cream)':'var(--paper)'}" stroke="${phase===1?'var(--ochre)':'var(--border-strong)'}"/>
-            <text x="147" y="59" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="var(--ink)">observe()</text>
-            <text x="147" y="72" text-anchor="middle" font-family="var(--font-sans)" font-size="8.5" fill="var(--muted)">${tr('深度地标','Landmarks')}</text>
-
-            <rect x="206" y="42" width="66" height="40" rx="7" fill="${phase===2?'var(--cream)':'var(--paper)'}" stroke="${phase===2?'var(--ochre)':'var(--border-strong)'}"/>
-            <text x="239" y="59" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="var(--ink)">act()</text>
-            <text x="239" y="72" text-anchor="middle" font-family="var(--font-sans)" font-size="8.5" fill="var(--muted)">${tr('受控执行','Safe act')}</text>
-
-            <!-- Diamond evidence gate -->
-            <polygon points="322,28 358,62 322,96 286,62" fill="${phase===3?'var(--cream)':'var(--node)'}" stroke="${phase===3?'var(--ochre)':'var(--leaf)'}" stroke-width="1.5"/>
-            <text x="322" y="60" text-anchor="middle" font-family="var(--font-mono)" font-size="7.8" font-weight="700" fill="var(--ink)">review</text>
-            <text x="322" y="70" text-anchor="middle" font-family="var(--font-sans)" font-size="8.2" font-weight="650" fill="var(--ink-body)">${tr('验真','check')}</text>
-
-            <rect x="372" y="40" width="76" height="44" rx="7" fill="var(--leaf-bg)" stroke="var(--leaf)"/>
-            <text x="410" y="59" text-anchor="middle" font-family="var(--font-mono)" font-size="8.8" font-weight="700" fill="var(--leaf)">SQLite</text>
-            <text x="410" y="73" text-anchor="middle" font-family="var(--font-sans)" font-size="8.2" fill="var(--ink-body)">${tr('命名隔离库','Named DB')}</text>
+            <!-- Whisper-clean editorial annotations (NO boxes!) -->
+            <text x="488" y="166" text-anchor="middle" font-family="var(--font-sans)" font-size="25" font-weight="600" fill="${GREEN_DARK}">${tr('① 高位对姿态','① Align high')}</text>
+            <text x="868" y="166" text-anchor="middle" font-family="var(--font-sans)" font-size="25" font-weight="600" fill="${GREEN_DARK}">${tr('② 越障平推','② Hover across')}</text>
+            ${applied?`<text x="1282" y="405" font-family="var(--font-sans)" font-size="25" font-weight="600" fill="${GREEN_DARK}">${tr('③ 垂直落位','③ Descend')}</text>
+            <text x="1282" y="440" font-family="var(--font-mono)" font-size="22" fill="${MUTED}">Δx −3.5 · Δz −1.2 cm</text>`:''}
+            ${retired?`<text x="1480" y="114" text-anchor="end" font-family="var(--font-mono)" font-size="23" font-weight="600" fill="${SLATE}">${tr('场景隔离 · 连错 2 次自动停用','Scene isolated · auto-retire @ 2 fails')}</text>`:''}
           </svg>
         </div>
+        <p class="rtc-note">
+          <span>${tr('按相对特征建键，自动沉淀 <b>Pose-First</b> 与 <code>motion.py</code> 偏置；腕部随动 <b>11.2% → 99.85%</b>。','Keyed on relative features: synthesizes <b>Pose-First</b> & <code>motion.py</code> offsets (wrist hold <b>11.2% → 99.85%</b>).')}</span>
+          <span class="rtc-mono">R1 310 · RAG Q 0/6 → 2/6</span>
+        </p>`;
+      return;
+    }
+
+    /* Ora 9B: Studio cubby cabinet + GDN O(1) hairline constant memory recall thread */
+    if(route===0){
+      const rec=phase>=1;
+      const pts=[[565,555],[720,518],[885,500],[1055,512],[1220,536],[1365,554]];
+      plate.innerHTML=`
+        <div class="rtc-stage">
+          <img src="./site/media/mech_probe_bg.webp?v=20261224rtc" alt="">
+          <svg viewBox="0 0 1600 900" role="img" aria-label="Ora 9B GDN O(1) drawer memory recall">
+            <!-- Quiet top-left O(T) vs GDN O(1) hairline curve comparison (no card box!) -->
+            <path d="M108 240 L520 112" fill="none" stroke="${CORAL}" stroke-width="3" stroke-dasharray="10 8" opacity=".6"/>
+            <text x="536" y="122" font-family="var(--font-mono)" font-size="23" fill="${CORAL}">O(T) ↑</text>
+            <path d="M108 214 Q260 206 380 212 T520 210" fill="none" stroke="${GREEN}" stroke-width="4.5"/>
+            <text x="536" y="218" font-family="var(--font-mono)" font-size="24" font-weight="600" fill="${GREEN_DARK}">GDN O(1)</text>
+
+            <!-- Memory recall dashed thread from GDN wave directly to the right cubby -->
+            <path class="${rec?'rtc-dash':''}" d="M680 210 C960 210, 1220 220, 1365 440" fill="none" stroke="#C58B1B" stroke-width="3.5" stroke-dasharray="12 10" opacity="${rec?'.9':'.4'}"/>
+            <text x="1030" y="192" text-anchor="middle" font-family="var(--font-sans)" font-size="26" font-weight="600" fill="#7A5408">${tr('召回 #048 右柜中层快照','Recalled #048 right-mid drawer')}</text>
+
+            <!-- Live re-grounded emerald trajectory from gripper -->
+            ${phase>=2?`
+              <path class="rtc-draw" d="M565 555 C820 482, 1085 492, 1365 554" fill="none" stroke="${GREEN}" stroke-width="5.5"/>
+              ${beads(pts, GREEN, GREEN_DARK, 1, 0.05, 13)}
+              ${tickLabel(960, 526, 'down', tr('按当前画面重新定位把手','Re-ground handle live'), GREEN_DARK)}
+            `:''}
+          </svg>
+        </div>
+        <p class="rtc-note">
+          <span>${tr('<b>Ora 9B</b> 用 <b>GDN O(1)</b> 常量状态记住物品在哪一格，不死板重放旧轨迹。','<b>Ora 9B</b> keeps location cues in constant-memory <b>GDN O(1)</b> and re-grounds live.')}</span>
+          <span class="rtc-mono">${tr('局部快照 #048','crop #048')}</span>
+        </p>`;
+      return;
+    }
+
+    /* GPT / Codex Memory: Evidence-gated review() over memory backplate */
+    const pts=[[456,558],[680,290],[960,290],[1236,574]];
+    plate.innerHTML=`
+      <div class="rtc-stage">
+        <img src="./site/media/mech_memory_bg.webp?v=20261224rtc" alt="">
+        <svg viewBox="0 0 1600 900" role="img" aria-label="GPT Codex review() evidence writeback">
+          <path class="rtc-draw" d="M456 558 C535 290, 620 290, 960 290 C1140 290, 1236 380, 1236 574" fill="none" stroke="${GREEN}" stroke-width="5"/>
+          ${beads(pts.slice(0,Math.max(2,phase+1)), GREEN, GREEN_DARK, 1, 0, 13)}
+          ${tickLabel(680, 266, 'up', 'observe() → act()', SLATE)}
+          ${tickLabel(960, 266, 'up', 'review() → SQLite', GREEN_DARK, tr('按真实恢复证据入库','verified evidence only'))}
+        </svg>
       </div>
-      <div class="mp-pills">
-        <span class="mp-pill ok"><i></i>codex exec --ephemeral</span>
-        <span class="mp-pill warn"><i></i>${tr('真实仿真待跑 · 右侧为示例画面','Sim queued · ref clip on right')}</span>
-      </div>`;
+      <p class="rtc-note">
+        <span>${tr('局末 <b>review()</b> 从真实恢复记录挑选策略写入命名 SQLite，每局独立 <code>ephemeral</code> 会话。','<b>review()</b> writes verified recovery cards into named SQLite after each <code>ephemeral</code> run.')}</span>
+        <span class="rtc-mono">${tr('单测通过 · 真实仿真待跑','unit-tested · sim queued')}</span>
+      </p>`;
   }
 
   function narration(){
@@ -634,7 +530,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     ]:mode===0?[
       ['原录像中，操作者先框选红果，机械臂朝紫碗方向推进。','Recorded box marks the red fruit as the arm starts toward purple.'],
       ['点选粉碗触发 8 ms 围栏，撤销动作块 #82–84，实测 864 ms 改向。','Click triggers 8 ms fence, pruning #82–84 for an 864 ms redirect.'],
-      ['新观测与点选送入冻结策略，5 个 FSQ 码解出改向轨迹。','View and point enter the static policy; 5 FSQ codes emit the new chunk.'],
+      ['新观测与点选送入策略，5 个 FSQ 码解出改向轨迹。','View and point enter the static policy; 5 FSQ codes emit the new chunk.'],
       ['红果稳妥落入粉碗，检查下一局是否沿用该偏好。','Fruit lands in the pink bowl; choose whether to retain for next run.']
     ]:pro&&route===1?[
       ['右侧为真实 R1 书架转向/抓取录像，已放大到机器人视角。','Right: real R1 shelf clip zoomed onto the robot camera.'],
