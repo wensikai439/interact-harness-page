@@ -20,7 +20,24 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   const set=(id,str)=>{const el=$('#'+id);if(el&&el.textContent!==str)el.textContent=str};
   const show=(id,yes)=>{const el=$('#'+id);if(el)el.hidden=!yes};
 
-  /* ---------- Token Strip ---------- */
+  /* ---------- Sync Top Codex Architecture Atlas Hotspots & Core Label ---------- */
+  function syncAtlas(){
+    const coreMeta=[
+      ['Ora 9B',tr('权重冻结 · 30 Hz','Frozen · 30 Hz')],
+      ['Qwen 27B',tr('NVFP4 · 折叠窗口','NVFP4 · Folded')],
+      ['GPT / Codex',tr('stdio MCP · 6 工具','stdio MCP · 6 tools')]
+    ][route];
+    set('ac-name',coreMeta[0]);
+    set('ac-sub',coreMeta[1]);
+    document.querySelectorAll('#arch-atlas .atlas-hotspot').forEach(b=>{
+      b.setAttribute('aria-pressed',Number(b.dataset.mode)===mode);
+    });
+    document.querySelectorAll('#atlas-routes button').forEach((b,i)=>{
+      b.setAttribute('aria-pressed',i===route);
+    });
+  }
+
+  /* ---------- Token Strip (User-approved bottom KV/Token track) ---------- */
   function slot(parent){
     const b=document.createElement('button');
     b.disabled=true;
@@ -83,7 +100,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     paintLane(cells,out);
   }
 
-  /* ---------- Real-Frame Mechanism Plates (PI RTC / π0.5 / FAST / Anthropic style) ---------- */
+  /* ---------- Zero-Duplication Advantage & Mechanism Readout (video lives ONLY on the right!) ---------- */
   function renderPlate(progress){
     if(!plate)return;
     const fill=$('#state-fill');
@@ -98,68 +115,21 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       route===2?tr('独立会话 · ephemeral','Ephemeral session'):
       route===1&&(mode===1||mode===2)?tr('折叠窗口 · Token 轨道','Folded window · tokens'):
       tr('注意力缓存 · KV 轨道','Attention KV · tokens'));
+    syncAtlas();
 
     const key=[mode,phase,habit,route,choice,document.documentElement.lang].join('|');
     if(plate.dataset.key===key)return;
     plate.dataset.key=key;
 
-    /* 01 引导 — PI RTC Style: Exact pixel-measured real-frame bead trajectories + 3-frame physical filmstrip */
+    /* 01 引导 — Action-Chunk Fence & Latency Advantage (NO duplicate video!) */
     if(mode===0){
       const cut=phase>0, done=phase>=2;
-      const imgSrc=done?'./site/media/mech/ora_steer_arc.jpg':'./site/media/mech/ora_steer_pre.jpg';
       plate.innerHTML=`
-        <div class="mp-steer-grid">
-          <figure class="mp-hero-frame">
-            <img src="${imgSrc}" alt="${tr('Ora 头部相机真实帧','Ora real head camera frame')}">
-            <span class="mp-tag">Point.mp4 · ${done?'16.80 s':'14.60 s'}</span>
-            <span class="mp-tag ${cut?'right':'warn'}">${cut?tr('8 ms 撤销 · 864 ms 改向','8 ms · 864 ms'):tr('原计划 → 紫碗','Queued → Purple')}</span>
-            <svg class="mp-ov" viewBox="0 0 952 640" aria-hidden="true">
-              <!-- Exact measured centers on 952x640: gripper@14.6=(452,336), mid@16.8=(375,286), pink=(314,240), purple=(650,212) -->
-              <path d="M 452 336 Q 542 268 650 212"
-                    fill="none" stroke="${cut?'#e56b53':'#c3adf0'}" stroke-width="4.5"
-                    stroke-dasharray="${cut?'11 10':'0'}" stroke-opacity="${cut?'0.94':'0.92'}"/>
-              ${cut?`
-                <!-- Cancelled queued beads (#82, #83, #84) on old purple branch -->
-                <circle cx="518" cy="288" r="7.5" fill="#fff0ec" stroke="#e56b53" stroke-width="2.5"/>
-                <circle cx="584" cy="249" r="7.5" fill="#fff0ec" stroke="#e56b53" stroke-width="2.5"/>
-                <g stroke="#e56b53" stroke-width="3.2" stroke-linecap="round">
-                  <path d="M638 200 l24 24 M662 200 l-24 24"/>
-                </g>
-                <!-- Redirected real trajectory beads into Pink bowl -->
-                <path d="M 452 336 Q 388 296 314 240"
-                      fill="none" stroke="#3aa87c" stroke-width="5.5" stroke-linecap="round"/>
-                <circle cx="412" cy="311" r="7.5" fill="#4fd1a5" stroke="#fff" stroke-width="2.5"/>
-                <circle cx="375" cy="286" r="7.5" fill="#4fd1a5" stroke="#fff" stroke-width="2.5"/>
-                <circle cx="342" cy="262" r="7.5" fill="#4fd1a5" stroke="#fff" stroke-width="2.5"/>
-                <circle cx="314" cy="240" r="19" fill="none" stroke="#f4cd5c" stroke-width="3.5"/>
-                <circle cx="314" cy="240" r="6" fill="#f4cd5c"/>
-                <circle cx="452" cy="336" r="10" fill="#e56b53" stroke="#fff" stroke-width="3"/>
-              `:`
-                <circle cx="518" cy="288" r="7" fill="#ece3fb" stroke="#6f4fa0" stroke-width="2"/>
-                <circle cx="584" cy="249" r="7" fill="#ece3fb" stroke="#6f4fa0" stroke-width="2"/>
-                <circle cx="650" cy="212" r="16" fill="none" stroke="#e7dcff" stroke-width="3"/>
-                <circle cx="650" cy="212" r="4.5" fill="#fff"/>
-                <circle cx="452" cy="336" r="9" fill="#fff" stroke="#6f4fa0" stroke-width="3"/>
-              `}
-            </svg>
-          </figure>
-          <div class="mp-filmstrip">
-            <figure class="mp-frame-cell ${phase===0?'warn':''}">
-              <img src="./site/media/mech/ora_steer_pre.jpg" alt="14.6s queued toward purple" loading="lazy">
-              <figcaption><span>14.6s</span><span>${tr('原','Q')}</span></figcaption>
-            </figure>
-            <figure class="mp-frame-cell ${phase===1||phase===2?'active':''}">
-              <img src="./site/media/mech/ora_steer_arc.jpg" alt="16.8s redirecting to pink" loading="lazy">
-              <figcaption><span>16.8s</span><span>${tr('转','R')}</span></figcaption>
-            </figure>
-            <figure class="mp-frame-cell ${phase===3?'active':''}">
-              <img src="./site/media/mech/ora_steer_post.jpg" alt="18.2s placed in pink bowl" loading="lazy">
-              <figcaption><span>18.2s</span><span>${tr('落','✓')}</span></figcaption>
-            </figure>
+        <div class="mp-block">
+          <div class="mp-khead">
+            <span>01 · ${tr('动作队列与 8 ms 围栏','Action Queue & 8 ms Fence')}</span>
+            <b>${cut?tr('已撤销 #82–84','PRUNED #82–84'):'30 Hz STREAM'}</b>
           </div>
-        </div>
-        <div class="mp-chunk-rail">
-          <span class="mp-rail-lbl">${tr('动作队列','Chunks')}</span>
           <div class="mp-chunks">
             <span class="mp-chip keep">#80</span>
             <span class="mp-chip keep">#81</span>
@@ -167,156 +137,161 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
             <span class="mp-chip ${cut?'drop':''}">#82</span>
             <span class="mp-chip ${cut?'drop':''}">#83</span>
             <span class="mp-chip ${cut?'drop':''}">#84</span>
-            ${done?'<span class="mp-chip new">FSQ×5 → 粉</span>':''}
+            ${done?`<span class="mp-chip new">${tr('FSQ×5 → 新目标','FSQ×5 → New target')}</span>`:''}
           </div>
-          <span class="mp-metric">${cut?'864 ms':'30 Hz'}</span>
         </div>
-        <div class="mp-pipe">
-          <span class="mp-pin"><code>click (u,v)</code>${cut?'0.24, 0.45':'—'}</span>
-          <span class="mp-pin lock"><code>Ora 9B · Frozen</code>${tr('权重未改','No finetune')}</span>
-          <span class="mp-pin ${habit?'hi':''}"><code>scope</code>${habit?tr('以后都这样','Persistent'):tr('仅本局','Once')}</span>
+        <div class="mp-block">
+          <div class="mp-khead">
+            <span>02 · ${tr('为什么比“等走完再改”更好','Advantage vs Waiting for Chunk End')}</span>
+            <b>${tr('原速实测','1× measured')}</b>
+          </div>
+          <div class="mp-compare">
+            <div class="mp-cbar warn">
+              <span>${tr('常规策略（跑完整段）','Wait full chunk')}</span>
+              <div class="mp-track"><i style="width:100%"></i></div>
+              <b>~3–6 s</b>
+            </div>
+            <div class="mp-cbar ours">
+              <span>Interact-Harness</span>
+              <div class="mp-track"><i style="width:${cut?'19%':'14%'}"></i></div>
+              <b>864 ms</b>
+            </div>
+          </div>
+        </div>
+        <div class="mp-block">
+          <table class="mp-matrix">
+            <tr><td>${tr('绑定帧 / 点选坐标','Frame / click')}</td><td>cam_head #146 · ${cut?'(0.24, 0.45)':'—'}</td></tr>
+            <tr><td>${tr('底座权重','Policy weights')}</td><td>${tr('Ora 9B · 全程冻结','Ora 9B · Frozen')}</td></tr>
+            <tr class="${habit?'hi':''}"><td>${tr('生效范围','Scope')}</td><td>${habit?tr('写入长期偏好（次轮免教）','Persist habit (Day 2 auto)'):tr('仅本局有效（不污染记忆）','Episode only (no write)')}</td></tr>
+          </table>
         </div>`;
       return;
     }
 
-    /* 02 提问 — Anthropic Causal Intervention Style: 3 crisp horizontal real-frame rows */
+    /* 02 提问 — 3-Tier Ask Gate + Ephemeral Tape() vs Persistent Chat */
     if(mode===1){
       const asked=phase===1, resolved=phase>=2;
       const isQ=route===1, isG=route===2;
-      const img=isQ||isG?'./site/media/mech/qwen_stack_cam.jpg':'./site/media/mech/ora_probe_bowls.jpg';
-      const qTxt=isG?tr('Codex 调用 ask()：任务缺少关键偏好，确认后继续（≤2 次）','Codex calls ask(): missing preference, pause for confirmation (≤2×)'):
-        isQ?tr('前方受阻且深度无效，选哪侧绕行？','Aisle blocked with invalid depth—which detour side?'):
-        tr('检测到粉碗和紫碗都合法，放哪一个？','Both pink and purple bowls are valid—which one?');
       const optA=isQ||isG?tr('1 左绕行','1 Left detour'):tr('1 左碗（粉）','1 Left (pink)');
       const optB=isQ||isG?tr('2 右绕行','2 Right detour'):tr('2 右碗（紫）','2 Right (purple)');
       plate.innerHTML=`
-        <div class="mp-causal">
-          <div class="mp-crow">
-            <div class="mp-cthumb"><img src="${img}" alt="${tr('当前真实观测','Live camera observation')}"></div>
-            <div class="mp-cbody">
-              <span class="mp-ckick">01 · ${tr('观测与触发门控','Live Observation & Ask Gate')}</span>
-              <span class="mp-ctext">${isG?tr('guided 模式核对首帧与地标百分数坐标','guided mode checks frame & % landmark coordinates'):isQ?tr('先过滤自遮挡与无效深度，本地重试失败才提问','Filter occlusion & invalid depth; retry locally before asking'):tr('仅靠视觉无法决定个人偏好（双碗均合法）','Visual observation alone cannot resolve user preference')}</span>
-              <div class="mp-cchips">
-                <span class="mp-pill ${phase===0?'ok':''}">${tr('清晰直通','Direct')}</span>
-                <span class="mp-pill ${asked?'hi':resolved?'ok':''}">${isG?'ask() · ≤2':isQ?'19/20 · 9/9':tr('仅真歧义才问','Ambiguity only')}</span>
-              </div>
+        <div class="mp-block">
+          <div class="mp-khead">
+            <span>01 · ${tr('三级克制提问门控','Three-Tier Restrained Ask Gate')}</span>
+            <b>${isG?'ask() ≤ 2':isQ?'19/20 · 9/9':tr('79/100 局零输入','79/100 zero-input')}</b>
+          </div>
+          <div class="mp-gate-row">
+            <div class="mp-gstep ${phase===0?'done':''}">
+              <small>STEP 01</small>
+              <b>${tr('清晰直通','Direct')}</b>
+              <span>${tr('无歧义直接干活','Act without asking')}</span>
+            </div>
+            <div class="mp-gstep ${phase>=1?'done':''}">
+              <small>STEP 02</small>
+              <b>${tr('本地先重试','Local retry')}</b>
+              <span>${tr('过滤遮挡与无效深度','Filter occlusion first')}</span>
+            </div>
+            <div class="mp-gstep ${asked?'open':resolved?'done':''}">
+              <small>STEP 03</small>
+              <b>${tr('临时问一句','Ask once')}</b>
+              <span>${tr('每局最多 2 次','Max 2 per episode')}</span>
             </div>
           </div>
-          <div class="mp-crow ${phase===0?'dim':''}">
-            <div class="mp-cbadge ${asked?'open':resolved?'freed':''}">${asked?tr('旁路打开<br>1/2 预算','OPEN<br>1/2'):resolved?tr('已清空<br>+0 tok','FREED<br>+0 tok'):tr('旁路休眠','IDLE')}</div>
-            <div class="mp-cbody">
-              <span class="mp-ckick">02 · ${isG?'stdio MCP ask()':isQ?tr('独立中文对话旁路','Isolated CN Dialogue'):'Isolated Tape()'}</span>
-              <span class="mp-ctext">${qTxt}</span>
-              <div class="mp-cchips">
-                <span class="mp-pill ${resolved&&!choice?'ok':asked?'hi':''}">${optA}</span>
-                <span class="mp-pill ${resolved&&!!choice?'ok':asked?'hi':''}">${optB}</span>
-                ${resolved?`<span class="mp-pill ok">${tr('主上下文无残留','Main ctx +0 tok')}</span>`:''}
-              </div>
-            </div>
+        </div>
+        <div class="mp-block">
+          <div class="mp-side-call ${asked?'open':resolved?'freed':''}">
+            <span>${asked?(isG?'Codex ask(): ':'Tape(): ')+(isQ||isG?tr('通道受阻，选哪侧绕行？','Aisle blocked—which detour?'):tr('双碗均合法，放哪一个？','Two valid bowls—which one?')):
+              resolved?tr('已回传回答并清空临时旁路','Answer sent · side context freed'):
+              tr('独立旁路休眠中，不占主窗口','Side fork idle · 0 main tokens')}</span>
+            <code>${asked?'1/2 OPEN':resolved?'+0 TOK':'IDLE'}</code>
           </div>
-          <div class="mp-crow ${resolved?'':'dim'}">
-            <div class="mp-cbadge ${resolved?'freed':''}">${isG?'act()':isQ?'Qwen 27B':'Ora 9B'}</div>
-            <div class="mp-cbody">
-              <span class="mp-ckick">03 · ${tr('仅回传回答至执行层','Answer-Only Handoff')}</span>
-              <span class="mp-ctext">${resolved?(choice?optB:optA)+' → '+tr('继续执行冻结策略（权重不变）','Resume frozen policy execution'):tr('等待操作者确认…','Awaiting operator confirmation…')}</span>
-            </div>
-          </div>
+          <table class="mp-matrix">
+            <tr class="block"><td>${tr('常规常驻对话','Persistent chat')}</td><td>${tr('拉长窗口 · 干扰后续动作','Bloats context · distracts')}</td></tr>
+            <tr class="hi"><td>${tr('独立旁路 Tape()','Isolated Tape()')}</td><td>${tr('答完即毁 · 主上下文 +0 tok','Freed on reply · +0 tok')}</td></tr>
+            <tr class="${resolved?'hi':''}"><td>${tr('当前回传','Handoff')}</td><td>${resolved?(choice?optB:optA):tr('等待触发 / 确认','Standby')}</td></tr>
+          </table>
         </div>`;
       return;
     }
 
-    /* 03 记忆 — Real-Frame Visual Recall (Ora) / Control-Offset Matrix (Qwen) / MCP Review (GPT) */
+    /* 03 记忆 — Structured Control-Offset Advantage Matrix (Ora / Qwen / GPT) */
     if(route===0){
       const rec=phase>=1;
       plate.innerHTML=`
-        <div class="mp-mem-pair">
-          <figure class="mp-mem-card">
-            <div class="mp-hero-frame">
-              <img src="./site/media/mech/ora_drawer_crop.jpg" alt="${tr('保存的抽屉局部快照','Saved drawer crop')}">
-              <span class="mp-tag">${tr('快照','Saved')}</span>
+        <div class="mp-block">
+          <div class="mp-khead">
+            <span>01 · ${tr('Ora 9B 递归记忆优势','Ora 9B Recurrent Memory Edge')}</span>
+            <b>GDN O(1)</b>
+          </div>
+          <div class="mp-compare">
+            <div class="mp-cbar warn">
+              <span>${tr('全历史塞进上下文','Full frame history')}</span>
+              <div class="mp-track"><i style="width:94%"></i></div>
+              <b>O(T) ↑</b>
             </div>
-            <figcaption><b>${tr('右柜中层','Mid drawer')}</b><span>#048</span></figcaption>
-          </figure>
-          <span class="mp-mem-arrow">→</span>
-          <figure class="mp-mem-card">
-            <div class="mp-hero-frame ratio-drawer">
-              <img src="./site/media/mech/ora_drawer_live.jpg" alt="${tr('当前真实抽屉画面','Live drawer view')}">
-              <span class="mp-tag ${rec?'right':''}">${rec?tr('重定位把手','Re-grounded'):tr('当前画面','Live view')}</span>
-              ${rec?`<svg class="mp-ov" viewBox="0 0 1104 718" aria-hidden="true">
-                <!-- Exact measured open middle drawer on 1104x718: (802, 278, 162, 160) -->
-                <g fill="none" stroke="#4fd1a5" stroke-width="6" stroke-linecap="round">
-                  <path d="M802 316 V278 H840"/>
-                  <path d="M926 278 H964 V316"/>
-                  <path d="M802 400 V438 H840"/>
-                  <path d="M926 438 H964 V400"/>
-                </g>
-                <circle cx="883" cy="358" r="14" fill="none" stroke="#f4cd5c" stroke-width="4"/>
-                <circle cx="883" cy="358" r="4.5" fill="#f4cd5c"/>
-              </svg>`:''}
+            <div class="mp-cbar ours">
+              <span>GDN + ${tr('局部快照','Crop')}</span>
+              <div class="mp-track"><i style="width:24%"></i></div>
+              <b>O(1)</b>
             </div>
-            <figcaption><b>${tr('当前观测','Live view')}</b><span>${tr('抓取现算','Fresh grasp')}</span></figcaption>
-          </figure>
+          </div>
         </div>
-        <table class="mp-matrix">
-          <tr class="${rec?'hi':''}"><td>${tr('状态表示','State space')}</td><td>GDN O(1) · ${tr('不膨胀 KV','Constant memory')}</td></tr>
-          <tr><td>${tr('复用内容','Recalled')}</td><td>${tr('物体所在抽屉位置（非死板轨迹）','Drawer location (not brittle replay)')}</td></tr>
-          <tr class="${phase>=2?'hi':''}"><td>${tr('动作生成','Execution')}</td><td>${tr('按当前画面重新规划抓取','Plan fresh grasp from live view')}</td></tr>
-        </table>`;
+        <div class="mp-block">
+          <table class="mp-matrix">
+            <tr class="${rec?'hi':''}"><td>${tr('召回线索','Recalled cue')}</td><td>${tr('右柜中层局部快照 (#048)','Right-mid drawer crop (#048)')}</td></tr>
+            <tr><td>${tr('复用方式','Reuse strategy')}</td><td>${tr('只记位置，不死板重放旧轨迹','Location only, not brittle replay')}</td></tr>
+            <tr class="${phase>=2?'hi':''}"><td>${tr('动作生成','Execution')}</td><td>${tr('按当前画面重新定位把手并抓取','Re-ground handle & grasp live')}</td></tr>
+          </table>
+        </div>`;
       return;
     }
 
     if(route===1){
       const applied=phase>=2;
       plate.innerHTML=`
-        <div class="mp-mem-pair">
-          <figure class="mp-mem-card">
-            <div class="mp-hero-frame">
-              <img src="./site/media/mech/qwen_r1_cam.jpg" alt="${tr('R1 Pro 书柜真实帧','R1 Pro bookshelf frame')}">
-              <span class="mp-tag warn">Trial 1 · #137</span>
+        <div class="mp-block">
+          <div class="mp-khead">
+            <span>01 · ${tr('为什么比纯文本 RAG 管用','Control Offsets vs Plain-Text RAG')}</span>
+            <b>${tr('随动 99.85%','99.85% hold')}</b>
+          </div>
+          <div class="mp-compare">
+            <div class="mp-cbar warn">
+              <span>${tr('纯文本提示（RAG）','Plain-text RAG')}</span>
+              <div class="mp-track"><i style="width:11.2%"></i></div>
+              <b>11.2% · Q 0</b>
             </div>
-            <figcaption><b>${tr('抓空检测','Miss detected')}</b><span>edge slip</span></figcaption>
-          </figure>
-          <span class="mp-mem-arrow">→</span>
-          <figure class="mp-mem-card">
-            <div class="mp-hero-frame">
-              <img src="./site/media/mech/qwen_r1_box.jpg" alt="${tr('零输入装箱成功真实帧','Zero-input placement frame')}">
-              <span class="mp-tag right">Trial 2 · Q = 2/6</span>
+            <div class="mp-cbar ours">
+              <span>${tr('控制偏置记忆','Control offsets')}</span>
+              <div class="mp-track"><i style="width:99.85%"></i></div>
+              <b>99.85% · Q 2/6</b>
             </div>
-            <figcaption><b>${tr('零输入入箱','0-input placed')}</b><span>99.85% hold</span></figcaption>
-          </figure>
+          </div>
         </div>
-        <table class="mp-matrix">
-          <tr class="${applied?'hi':''}"><td>contact_offset_x / z</td><td>0.00 → −3.50 / −1.20 cm</td></tr>
-          <tr class="block"><td>scene:310 → task:306</td><td>${tr('隔离拦截（0 串台）','Isolated (0 leakage)')}</td></tr>
-          <tr class="${phase>=3?'hi':''}"><td>auto_retire_rule</td><td>${tr('连错 2 次自动停用回退','Retire after 2 fails')}</td></tr>
-        </table>`;
+        <div class="mp-block">
+          <table class="mp-matrix">
+            <tr class="${applied?'hi':''}"><td>contact_offset_x / z</td><td>0.00 → −3.50 / −1.20 cm</td></tr>
+            <tr class="block"><td>scene:310 → task:306</td><td>${tr('严格隔离（0 串台）','Isolated (0 leakage)')}</td></tr>
+            <tr class="${phase>=3?'hi':''}"><td>auto_retire_rule</td><td>${tr('连错 2 次自动停用回退','Retire after 2 fails')}</td></tr>
+          </table>
+        </div>`;
       return;
     }
 
-    /* route === 2: GPT / Codex stdio MCP Memory & Review */
+    /* route === 2: GPT / Codex stdio MCP */
     plate.innerHTML=`
-      <div class="mp-mem-pair">
-        <figure class="mp-mem-card">
-          <div class="mp-hero-frame">
-            <img src="./site/media/mech/qwen_r1_cam.jpg" alt="${tr('Codex 头部百分数地标','Codex head-% landmarks')}">
-            <span class="mp-tag">observe() · RGB-D</span>
-          </div>
-          <figcaption><b>${tr('深度核验地标','Depth-checked')}</b><span>head %</span></figcaption>
-        </figure>
-        <span class="mp-mem-arrow">→</span>
-        <figure class="mp-mem-card">
-          <div class="mp-hero-frame">
-            <img src="./site/media/mech/qwen_stack_cam.jpg" alt="${tr('独立会话复盘','Ephemeral session review')}">
-            <span class="mp-tag right">review() · SQLite</span>
-          </div>
-          <figcaption><b>${tr('证据复盘','Evidence card')}</b><span>--memory</span></figcaption>
-        </figure>
-      </div>
-      <table class="mp-matrix">
-        <tr><td>${tr('通信协议','Transport')}</td><td>codex exec --ephemeral · stdio MCP</td></tr>
-        <tr class="hi"><td>${tr('授权工具','Tools')}</td><td>start / observe / act / ask / review / cancel</td></tr>
-        <tr><td>${tr('评测状态','Eval status')}</td><td>${tr('单测通过 · 真实仿真待跑','Unit-tested · sim eval pending')}</td></tr>
-      </table>`;
+      <div class="mp-block">
+        <div class="mp-khead">
+          <span>01 · ${tr('为什么不直接裸套 Codex？','Why Wrap Codex with Strict MCP?')}</span>
+          <b>6 Tools</b>
+        </div>
+        <table class="mp-matrix">
+          <tr class="block"><td>${tr('裸套通用 Agent','Raw agent wrapper')}</td><td>${tr('上下文失控 · 越权读状态','Unbounded ctx · leaks')}</td></tr>
+          <tr class="hi"><td>${tr('Interact-Harness MCP','Our stdio MCP')}</td><td>codex exec --ephemeral</td></tr>
+          <tr><td>${tr('控制权归属','Ownership')}</td><td>${tr('Python 独占仿真、深度核验与记忆','Python owns sim, depth & SQLite')}</td></tr>
+          <tr><td>${tr('授权工具','Tools')}</td><td>start / observe / act / ask / review / cancel</td></tr>
+          <tr><td>${tr('当前状态','Eval status')}</td><td>${tr('单测通过 · 真实仿真待跑','Unit-tested · sim eval pending')}</td></tr>
+        </table>
+      </div>`;
   }
 
   function narration(){
@@ -472,6 +447,8 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     mode=i;const base=activeClip(i);clip={...base,marks:[...base.marks]};choice=0;ready=failed=false;crop.hidden=true;
     video.pause();time=clip.marks[0];seek.min=time;seek.max=clip.end;
     show('scope',mode===0);show('runtime-peek',mode===1||mode===2);
+    document.querySelectorAll('#modes button').forEach((b,idx)=>b.setAttribute('aria-pressed',idx===i));
+    document.querySelectorAll('#runtime-peek button').forEach((b,idx)=>b.setAttribute('aria-pressed',idx===route));
     document.querySelectorAll('#answers button').forEach(b=>b.setAttribute('aria-pressed','false'));
     frameScene();colorRail();
     video.poster='./'+(clip.posterDir||clip.dir)+clip.poster+'.jpg';
@@ -479,6 +456,24 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     video.preload=visible?'auto':'none';
     video.load();refresh();
   }
+  function setRoute(r){
+    route=r;
+    document.querySelectorAll('#runtime-peek button').forEach((b,idx)=>b.setAttribute('aria-pressed',idx===route));
+    if(mode===2)load(2);
+    else refresh();
+  }
+  /* Wire up Top Codex Architecture Atlas clicks */
+  document.querySelectorAll('#arch-atlas .atlas-hotspot').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      wantsPlay=!motion.matches;
+      load(Number(btn.dataset.mode));
+      root.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+  document.querySelectorAll('#atlas-routes button').forEach(btn=>{
+    btn.addEventListener('click',()=>setRoute(Number(btn.dataset.route)));
+  });
+
   video.onloadedmetadata=()=>{ready=true;frameScene();jump(time);sync()};
   video.onplaying=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(tick)};
   video.onerror=()=>{
@@ -496,7 +491,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   video.ontimeupdate=video.onseeked=capture;
   choices('#modes',i=>{wantsPlay=!motion.matches;load(i)});
   choices('#scope',i=>{habit=!!i;refresh()});
-  choices('#runtime-peek',i=>{route=i;if(mode===2)load(2);else refresh()});
+  choices('#runtime-peek',i=>setRoute(i));
   function intervene(answer){
     choice=answer;phase=-1;
     if(mode===0){

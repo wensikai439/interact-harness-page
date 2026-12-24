@@ -10,20 +10,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap">
-  <link rel="stylesheet" href="./site/layout.css?v=20261224e">
-  <link rel="stylesheet" href="./site/research.css?v=20261224e">
-  <link rel="stylesheet" href="./site/pi-theme.css?v=20261224e">
-  <link rel="stylesheet" href="./site/motion.css?v=20261224e">
-  <link rel="stylesheet" href="./site/figures.css?v=20261224g">
+  <link rel="stylesheet" href="./site/layout.css?v=20261224h">
+  <link rel="stylesheet" href="./site/research.css?v=20261224h">
+  <link rel="stylesheet" href="./site/pi-theme.css?v=20261224h">
+  <link rel="stylesheet" href="./site/motion.css?v=20261224h">
+  <link rel="stylesheet" href="./site/figures.css?v=20261224j">
   <script src="./site/appearance.js?v=20261223h"></script>
   <script src="./site/pairs.js?v=20261223h" defer></script>
   <script src="./site/results.js?v=20261223h" defer></script>
   <script src="./site/hero-cinema.js?v=20261223hd" defer></script>
   <script src="./site/easter-eggs.js?v=20261223q" defer></script>
-  <script src="./site/loop.js?v=20261224f" defer></script>
+  <script src="./site/loop.js?v=20261224h" defer></script>
   <script src="./site/innovations.js?v=20261223n" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
-  <script src="./site/bench.js?v=20261224e" defer></script>
+  <script src="./site/bench.js?v=20261224h" defer></script>
   <script src="./site/pi-modules.js?v=20261223z" defer></script>
   <script src="./site/main.js?v=20261223p" defer></script>
 </head>
@@ -126,48 +126,62 @@
     <section id="interaction" class="chapter">
     <div class="intro"><span class="number">02</span><div>
       <h2 data-en="One harness across Ora, Qwen, and GPT">一套框架接入 Ora、Qwen 与 GPT</h2>
-      <p data-en="Human feedback arrives in three natural moments: nudging an arm mid-flight before it errs, answering a brief question when the scene itself is ambiguous, and letting yesterday's lesson carry into today. Below, real camera frames from our rollouts sit directly inside the control loop—showing how the same protocol wraps 30 Hz continuous policies (Ora 9B), multimodal planners (Qwen 27B), and Codex over stdio MCP (GPT).">人和机器人的协作，其实只发生在三个自然瞬间：动作快走偏时轻点一下拉回正轨；画面本身存在歧义时简短回答一句；以及让昨天教过的经验留到今天直接生效。下图直接把真实仿真相机帧嵌入控制链路——左侧展示三类路线各自的真实机制，右侧同步播放对应录像。</p>
+      <p data-en="We wrap the frozen policy inside one lightweight external shell: an 8 ms interrupt gate for mid-flight steering, an ephemeral side-context for restrained probing, and a two-bay SQLite memory cartridge for isolated scene poses and executable control offsets. Click any highlighted module below to jump straight into its synchronized walkthrough and real rollout video.">我们把冻结底座策略包进同一层极简外部运行壳：左侧拦截走偏动作（8 ms 撤销改向），上方在真歧义时弹出用完即毁的临时旁路（主上下文 +0 tok），下方以双舱记忆隔离场景站位并沉淀可执行的控制偏置。点击架构图上的任意模块，下方即刻切换对应原理与真实录像。</p>
     </div></div>
 
-    <div class="tri-routes" id="tri-routes" aria-label="三条模型路线架构对照">
-      <div class="tri-route">
-        <div class="tri-head"><span class="tri-idx">01</span><b>Ora 9B</b><span class="tri-rate">30 Hz · YAM</span></div>
-        <div class="tri-flow">
-          <img src="./site/media/mech/ora_steer_pre.jpg" alt="Ora head camera" loading="lazy">
-          <span class="tri-op">→</span>
-          <div class="tri-core frozen"><b>Ora 9B</b><small data-en="Frozen · GDN + KV">权重冻结 · GDN</small></div>
-          <span class="tri-op">→</span>
-          <div class="tri-out"><code>8 ms fence</code><code>864 ms</code></div>
+    <div class="arch-atlas" id="arch-atlas">
+      <div class="atlas-canvas">
+        <img src="./site/media/arch_overview.png?v=20261224h" alt="Interact-Harness 整体架构示意：左侧人工指认与 RGB-D 观测，中间外部运行壳包裹冻结底座核心（中断围栏、独立旁路与双舱记忆），右侧物理执行" width="1672" height="941">
+        <div class="atlas-label lbl-human">
+          <b data-en="Human Input">人工输入</b>
+          <span data-en="Point · Box · 1 line">点选 · 框选 · 一句话</span>
         </div>
-        <p data-en="Continuous action-chunk policy. Cancels queued chunks #82–84 mid-flight and decodes 5 FSQ codes toward the clicked target.">连续动作块策略。中途撤销未执行动作块 #82–84，864 ms 改向新目标；用 GDN 常量递归维持跨步记忆。</p>
+        <div class="atlas-label lbl-cam">
+          <b data-en="Live Vision">实时观测</b>
+          <span>RGB-D · Wrist</span>
+        </div>
+        <button type="button" class="atlas-hotspot hs-steer" data-mode="0" aria-pressed="true">
+          <span class="hs-dot"></span>
+          <b data-en="01 Steer · 8 ms">01 引导 · 8 ms</b>
+        </button>
+        <button type="button" class="atlas-hotspot hs-probe" data-mode="1" aria-pressed="false">
+          <b data-en="Tape() · +0 tok">Tape() · +0 tok</b>
+        </button>
+        <div class="atlas-core-slot" id="atlas-core-slot">
+          <span class="ac-name" id="ac-name">Ora 9B</span>
+          <span class="ac-sub" id="ac-sub" data-en="Frozen · 30 Hz">权重冻结 · 30 Hz</span>
+        </div>
+        <button type="button" class="atlas-hotspot hs-mem-scene" data-mode="2" aria-pressed="false">
+          <b data-en="scene · 0 leak">scene · 0 串台</b>
+        </button>
+        <button type="button" class="atlas-hotspot hs-mem-bias" data-mode="2" aria-pressed="false">
+          <b data-en="Δx −3.5 cm">Δx −3.5 cm</b>
+        </button>
+        <div class="atlas-label lbl-out">
+          <b data-en="Closed-Loop Act">闭环执行</b>
+          <span data-en="Day 1 fix · Day 2 auto">首轮纠偏 · 次轮自主</span>
+        </div>
+        <span class="atlas-shell-tag" data-en="INTERACT-HARNESS RUNTIME · WEIGHTS FROZEN">INTERACT-HARNESS 运行层 · 不改底座权重</span>
       </div>
-      <div class="tri-route">
-        <div class="tri-head"><span class="tri-idx">02</span><b>Qwen 27B</b><span class="tri-rate">FlashRobo · R1</span></div>
-        <div class="tri-flow">
-          <img src="./site/media/mech/qwen_r1_cam.jpg" alt="Qwen R1 camera" loading="lazy">
-          <span class="tri-op">→</span>
-          <div class="tri-core frozen"><b>Qwen 27B</b><small data-en="NVFP4 · Folded">折叠窗口 · 冻结</small></div>
-          <span class="tri-op">→</span>
-          <div class="tri-out"><code>Δx −3.5 cm</code><code>Q = 2/6</code></div>
-        </div>
-        <p data-en="Low-frequency VLM planner. Writes verified misses into 6-DoF wrist offsets, isolates scene poses in SQLite, and retires after 2 fails.">低频规划模型。将验过的抓空记录写成腕部 6-DoF 偏置，SQLite 场景站位隔离，连错 2 次自动停用。</p>
-      </div>
-      <div class="tri-route">
-        <div class="tri-head"><span class="tri-idx">03</span><b>GPT / Codex</b><span class="tri-rate">stdio MCP</span></div>
-        <div class="tri-flow">
-          <img src="./site/media/mech/qwen_stack_cam.jpg" alt="Codex MCP camera" loading="lazy">
-          <span class="tri-op">→</span>
-          <div class="tri-core mcp"><b>Codex CLI</b><small data-en="Ephemeral · 6 tools">独立会话 · 6 工具</small></div>
-          <span class="tri-op">→</span>
-          <div class="tri-out"><code>observe/act</code><code>ask/review</code></div>
-        </div>
-        <p data-en="Frontier model via stdio MCP (no API key in repo). Python owns simulation, depth verification, human takeover, and SQLite memory.">通过本机 stdio MCP 接入前沿模型（仓库免配 API Key）。Python 独占仿真、深度核验、接管与记忆。</p>
+      <div class="atlas-routes" id="atlas-routes" role="group" aria-label="切换底座路线">
+        <button type="button" data-route="0" aria-pressed="true">
+          <span class="ar-top"><b>Ora 9B</b><small>30 Hz · YAM</small></span>
+          <span data-en="Mid-flight 8 ms cancel, 864 ms redirect, GDN constant-state memory.">8 ms 撤销队列 · 864 ms 改向 · GDN 常量递归记忆</span>
+        </button>
+        <button type="button" data-route="1" aria-pressed="false">
+          <span class="ar-top"><b>Qwen 27B</b><small>FlashRobo · R1</small></span>
+          <span data-en="Wrist 6-DoF offsets, SQLite scene isolation, 2-fail auto-retire.">腕部 6-DoF 偏置 · SQLite 场景隔离 · 连错 2 次停用</span>
+        </button>
+        <button type="button" data-route="2" aria-pressed="false">
+          <span class="ar-top"><b>GPT / Codex</b><small>stdio MCP</small></span>
+          <span data-en="6 pre-approved MCP tools, ephemeral sessions, depth-verified landmarks.">独立 ephemeral 会话 · 6 工具受控 · 深度核验地标</span>
+        </button>
       </div>
     </div>
 
     <article class="figure" id="loop">
       <header class="fig-head">
-        <div><h4 data-en="Interactive mechanism walkthrough">机制与实帧对照</h4><p id="step-note"></p></div>
+        <div><h4 data-en="Mechanism &amp; rollout sync">核心机制与单路实录</h4><p id="step-note"></p></div>
         <div class="switches">
           <div id="modes"><button aria-pressed="true" data-en="01 Steering">01 引导</button><button aria-pressed="false" data-en="02 Probing">02 提问</button><button aria-pressed="false" data-en="03 Memory">03 记忆</button></div>
           <div id="scope"><button aria-pressed="true" data-en="Just once">仅本次</button><button aria-pressed="false" data-en="From now on">以后都这样</button></div>
@@ -177,7 +191,7 @@
       <div class="mechanism">
         <div class="circuit">
           <div class="flow-stage">
-            <div id="mech-plate" class="mech-plate" role="region" aria-label="交互机制实帧原理图"></div>
+            <div id="mech-plate" class="mech-plate" role="region" aria-label="交互机制对比与优势解析"></div>
             <div id="probe-lane" hidden><div id="probe-tokens"></div></div>
           </div>
           <div class="kv-strip-head">
@@ -249,7 +263,7 @@
     <div class="runtime">
       <aside>
         <h4 data-en="Three design constraints">三条设计约束</h4>
-        <div><b data-en="Frozen weights across paradigms">不改权重，兼容两类策略</b><p data-en="The same external interface wraps a 30 Hz continuous policy (Ora 9B) and a low-frequency planner (Qwen 27B) with no finetuning.">同一套外部接口同时适配 30 Hz 连续策略（Ora 9B）和低频规划模型（Qwen 27B），全程不微调。</p></div>
+        <div><b data-en="Frozen weights across three families">不改权重，兼容三类路线</b><p data-en="The same external interface wraps a 30 Hz continuous policy (Ora 9B), a low-frequency planner (Qwen 27B), and Codex over stdio MCP (GPT) with no finetuning.">同一套外部接口同时适配 30 Hz 连续策略（Ora 9B）、低频规划模型（Qwen 27B）与 stdio MCP 前沿智能体（GPT / Codex），全程不微调。</p></div>
         <div><b data-en="Quiet by default, clean context">少打扰，对话不留痕</b><p data-en="Only open a temporary dialogue on genuine ambiguity or deadlock, then discard it right away. 79 of 100 ABC runs needed zero input.">仅在无法自行消解的歧义或僵局时开临时旁路问一句，答完即丢；ABC 100 局中 79 局全程零输入。</p></div>
         <div><b data-en="Verified writes, automatic retire">验过才记，连错两次停用</b><p data-en="Only write control offsets after wrist-view and force checks pass; keep scene poses isolated and retire any card that fails twice.">抓空与持稳经腕部画面和夹力验收后才写入控制偏置；场景站位不跨任务混用，旧条目连错 2 次自动停用。</p></div>
       </aside>
