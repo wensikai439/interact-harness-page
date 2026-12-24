@@ -32,9 +32,9 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
 
   function syncAtlas(){
     const coreMeta=[
-      ['Ora 9B','30 Hz · YAM'],
-      ['Qwen 27B','FlashRobo · R1'],
-      ['GPT / Codex','stdio MCP']
+      ['Ora 9B',tr('不改权重 · 30 Hz 连续策略','Frozen · 30 Hz policy')],
+      ['Qwen 27B',tr('不改权重 · 通用视觉规划','Frozen · VLM planner')],
+      ['GPT / Codex',tr('不改权重 · 6 个受控工具','Frozen · 6 MCP tools')]
     ][route];
     set('ac-name',coreMeta[0]);
     set('ac-sub',coreMeta[1]);
@@ -117,25 +117,53 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   }
 
   /* ---------- Physical-Intelligence RTC Beaded Spline Helpers (1600×900 space) ---------- */
-  const GREEN='#3B7A54', GREEN_DARK='#265439', CORAL='#C9684F', CORAL_SOFT='#E7A694', SLATE='#557E9B', INK='#2E332F', MUTED='#6A665C';
+  const GREEN='#3B7A54', GREEN_DARK='#234E34', CORAL='#C9684F', CORAL_SOFT='#E7A694', SLATE='#4E7794', AMBER='#B87D14', INK='#272B27', MUTED='#5E5A50';
 
-  // Render crisp PI-RTC circular trajectory beads with delicate rim & staggered pop-in
-  function beads(pts, fill, stroke, op=1, delayBase=0, r=14){
-    return pts.map(([x,y],i)=>`
-      <circle class="rtc-bead" cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="3.2"
-        opacity="${op}" style="animation-delay:${(delayBase+i*0.055).toFixed(2)}s"/>`).join('');
+  // Persistent DOM: never tear down <img> on phase change; read 0 ms inlined RGBA WebP from window.RTC_PLATES
+  let rtcBg=null, rtcSvg=null, rtcNote=null, rtcPlateKey='';
+  function ensureStage(){
+    if(rtcBg&&rtcSvg&&rtcNote)return;
+    plate.innerHTML=`<div class="rtc-stage"><img id="rtc-bg" alt="" decoding="sync"><svg id="rtc-svg" viewBox="0 0 1600 900" role="img"></svg></div><p class="rtc-note" id="rtc-note"></p>`;
+    rtcBg=plate.querySelector('#rtc-bg');
+    rtcSvg=plate.querySelector('#rtc-svg');
+    rtcNote=plate.querySelector('#rtc-note');
+  }
+  function setStage(plateName, aria, svgHtml, noteHtml){
+    ensureStage();
+    if(rtcPlateKey!==plateName){
+      rtcPlateKey=plateName;
+      const inlined=window.RTC_PLATES&&window.RTC_PLATES[plateName];
+      rtcBg.src=inlined||(`./site/media/mech_${plateName}_bg.webp?v=20261224rtc3`);
+    }
+    rtcSvg.setAttribute('aria-label', aria);
+    rtcSvg.innerHTML=svgHtml;
+    rtcNote.innerHTML=noteHtml;
   }
 
-  // Minimal hairline vertical callout tick + plain editorial label (ZERO boxes!)
+  // Bold PI-RTC circular trajectory beads with crisp rim (sized generously for 580px render width)
+  function beads(pts, fill, stroke, op=1, delayBase=0, r=17){
+    return pts.map(([x,y],i)=>`
+      <circle class="rtc-bead" cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="4"
+        opacity="${op}" style="animation-delay:${(delayBase+i*0.05).toFixed(2)}s"/>`).join('');
+  }
+
+  // Minimal hairline callout tick + legible 36px editorial label + optional 28px sublabel (ZERO card boxes!)
   function tickLabel(x, y, dir, text, color=INK, sub='', anchor='middle'){
-    const y2=dir==='up'?y-42:y+42;
-    const ty=dir==='up'?y2-14:y2+28;
-    const sy=dir==='up'?ty-30:ty+30;
+    const y2=dir==='up'?y-48:y+48;
+    const ty=dir==='up'?y2-16:y2+36;
+    const sy=dir==='up'?ty-38:ty+38;
     return `
-      <line x1="${x}" y1="${y}" x2="${x}" y2="${y2}" stroke="${color}" stroke-width="2.2" opacity=".72"/>
-      <polygon points="${x},${y} ${x-6},${y+(dir==='up'?-10:10)} ${x+6},${y+(dir==='up'?-10:10)}" fill="${color}" opacity=".75"/>
-      <text x="${x}" y="${ty}" text-anchor="${anchor}" font-family="var(--font-sans)" font-size="27" font-weight="600" fill="${color}">${text}</text>
-      ${sub?`<text x="${x}" y="${sy}" text-anchor="${anchor}" font-family="var(--font-mono)" font-size="22" font-weight="500" fill="${MUTED}">${sub}</text>`:''}`;
+      <line x1="${x}" y1="${y}" x2="${x}" y2="${y2}" stroke="${color}" stroke-width="3" opacity=".78"/>
+      <polygon points="${x},${y} ${x-8},${y+(dir==='up'?-13:13)} ${x+8},${y+(dir==='up'?-13:13)}" fill="${color}" opacity=".82"/>
+      <text x="${x}" y="${ty}" text-anchor="${anchor}" font-family="var(--font-sans)" font-size="36" font-weight="650" fill="${color}">${text}</text>
+      ${sub?`<text x="${x}" y="${sy}" text-anchor="${anchor}" font-family="var(--font-mono)" font-size="28" font-weight="500" fill="${MUTED}">${sub}</text>`:''}`;
+  }
+
+  // Soft pulsing target reticle on physical object
+  function targetRing(x, y, color=GREEN){
+    return `
+      <circle class="rtc-pulse" cx="${x}" cy="${y}" r="34" fill="none" stroke="${color}" stroke-width="4" opacity=".68"/>
+      <circle cx="${x}" cy="${y}" r="12" fill="${color}" stroke="#FFFFFF" stroke-width="3.5"/>`;
   }
 
   /* ---------- Physical-Intelligence RTC-Style Visual Mechanism Plates ---------- */
@@ -146,10 +174,10 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
 
     set('state-name',
       route===2?tr('Codex · 6 个受控工具','Codex · 6 MCP tools'):
-      mode===2&&route===1?tr('相对特征键 · 连错停用','Rel. key · auto-retire'):
+      mode===2&&route===1?tr('分场景存放 · 连错 2 次淘汰','Scene-isolated · auto-retire'):
       mode===1&&route===1?tr('每局最多问 2 次','Max 2 asks / ep'):
-      mode===0&&route===1?tr('semantic.py · 零正则','semantic.py · 0 regex'):
-      tr('递归状态 · GDN','GDN state'));
+      mode===0&&route===1?tr('长句自动拆小步','Auto step compiler'):
+      tr('定长记忆 · GDN','GDN O(1) state'));
     set('cache-name',
       route===2?tr('独立会话 · ephemeral','Ephemeral session'):
       route===1?tr('折叠窗口 · Token 轨道','Folded window · tokens'):
@@ -164,103 +192,117 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
        MODE 01 · 引导 (Steering)
        ============================================================ */
     if(mode===0){
-      /* Qwen 27B DEFAULT: Studio gripper + bookcase (mech_probe_bg) + RGB-D depth cone + compiled subgoal arc */
+      /* Qwen 27B DEFAULT: Studio gripper + wrist lens + bookcase (probe plate) */
       if(route===1){
         const st=phase;
-        const pts=[[575,555],[675,522],[785,498],[900,492],[1015,500],[1130,520],[1245,542],[1355,558]];
-        const shown=st===0?pts.slice(0,2):st===1?pts.slice(0,4):pts;
-        plate.innerHTML=`
-          <div class="rtc-stage">
-            <img src="./site/media/mech_probe_bg.webp?v=20261224rtc" alt="">
-            <svg viewBox="0 0 1600 900" role="img" aria-label="Qwen 27B semantic compiler and depth check">
-              <defs>
-                <linearGradient id="qDepth" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#557E9B" stop-opacity=".34"/>
-                  <stop offset="100%" stop-color="#557E9B" stop-opacity=".02"/>
-                </linearGradient>
-              </defs>
-              <!-- Subtle RGB-D cone directly from the real wrist lens (406, 444) -->
-              <polygon class="${st>=1?'rtc-cone':''}" points="414,444 1030,300 1030,660" fill="url(#qDepth)" opacity="${st>=1?'.85':'.22'}"/>
+        const halfPts=[[565,555],[675,520],[790,498],[910,492]];
+        const fullPts=[[565,555],[675,520],[790,498],[910,492],[1028,498],[1142,516],[1254,536],[1362,554]];
+        const svg=`
+          <defs>
+            <linearGradient id="qDepth" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#4E7794" stop-opacity=".38"/>
+              <stop offset="100%" stop-color="#4E7794" stop-opacity=".02"/>
+            </linearGradient>
+          </defs>
+          <!-- Wrist RGB-D depth scan cone from actual lens (406, 444) -->
+          <polygon class="rtc-cone" points="414,444 1060,295 1060,680" fill="url(#qDepth)" opacity="${st>=1?'.92':'.55'}"/>
 
-              <!-- Minimal editorial compile line floating cleanly in upper whitespace -->
-              <text x="108" y="138" font-family="var(--font-sans)" font-size="27" fill="${MUTED}">${tr('自然语言：“向右转 90°，抓书架上的书”','Note: "turn right 90°, pick the shelf book"')}</text>
-              <line x1="108" y1="168" x2="1480" y2="168" stroke="#D8D4C9" stroke-width="2"/>
-              <text x="108" y="216" font-family="var(--font-mono)" font-size="25" font-weight="600" fill="${st>=2?GREEN_DARK:INK}">current_subgoal_en: "turn right 90 deg"</text>
-              <text x="880" y="216" font-family="var(--font-mono)" font-size="23" fill="${st>=3?GREEN:MUTED}">→ pending: ["pick book"]</text>
+          <!-- Upper editorial compiler strip -->
+          <text x="86" y="106" font-family="var(--font-sans)" font-size="34" font-weight="500" fill="${MUTED}">${tr('自然语言：“向右转 90°，抓书架上的书”','Note: "turn right 90°, pick the shelf book"')}</text>
+          <line x1="86" y1="136" x2="1510" y2="136" stroke="#D5D0C4" stroke-width="2.5"/>
+          <text x="86" y="192" font-family="var(--font-sans)" font-size="34" font-weight="650" fill="${st>=2?GREEN_DARK:INK}">${tr('自动拆解 → 第 1 步：右转 90°','Step 1: turn right 90 deg')}</text>
+          <text x="1510" y="192" text-anchor="end" font-family="var(--font-mono)" font-size="28" fill="${st>=3?GREEN_DARK:MUTED}">${tr('待办队列：[抓书架上的书]','pending: ["pick book"]')}</text>
 
-              <!-- Beaded emerald trajectory from gripper tip straight to the cream book -->
-              <path class="${st>=2?'rtc-draw':''}" d="M575 555 C760 475, 1020 480, 1355 558" fill="none" stroke="${GREEN}" stroke-width="5" opacity="${st>=1?'.92':'.32'}"/>
-              ${beads(shown, GREEN, GREEN_DARK, st>=1?1:.45, 0, 13)}
-              ${st>=1?tickLabel(765, 524, 'down', tr('深度核验通过','Depth check OK'), SLATE, 'mask filtered'):''}
-              ${st>=2?tickLabel(955, 474, 'up', tr('原子子目标执行','Atomic step'), GREEN_DARK, 'relative_ee / skills'):''}
-            </svg>
-          </div>
-          <p class="rtc-note">
-            <span><b>semantic.py</b> ${tr('将任意中英长句拆为单步短指令与待办队列，不再写死任务正则。','Compiles free-form notes into atomic subgoals with zero hardcoded regexes.')}</span>
-            <span class="rtc-mono">❄ Qwen 27B · ${tr('静态未微调','static')}</span>
-          </p>`;
+          ${st===0?`
+            <!-- Phase 0: Clean RGB-D depth scan locking onto book (ZERO partial green wire!) -->
+            <path d="M680 398 A 280 280 0 0 1 680 578" fill="none" stroke="${SLATE}" stroke-width="3.5" stroke-dasharray="10 10" opacity=".65"/>
+            <path d="M840 365 A 440 440 0 0 1 840 612" fill="none" stroke="${SLATE}" stroke-width="3.5" stroke-dasharray="10 10" opacity=".48"/>
+            ${targetRing(1365, 554, SLATE)}
+            ${tickLabel(765, 622, 'down', tr('深度扫描 · 先看清目标位置','RGB-D scan · locate target'), SLATE, tr('防手臂遮挡','filter occlusion'))}
+          `:st===1?`
+            <!-- Phase 1: Depth check passed + exact half trajectory matching 4 beads -->
+            <path class="rtc-draw" d="M565 555 Q730 490, 910 492" fill="none" stroke="${GREEN}" stroke-width="7" stroke-linecap="round"/>
+            ${beads(halfPts, GREEN, GREEN_DARK, 1, 0, 16)}
+            ${targetRing(1365, 554, SLATE)}
+            ${tickLabel(765, 536, 'down', tr('深度核验通过','Depth check OK'), SLATE, tr('无效点已剔除','mask filtered'))}
+          `:`
+            <!-- Phase 2–3: Full emerald trajectory landing directly on the cream book -->
+            <path class="rtc-draw" d="M565 555 C760 472, 1040 480, 1362 554" fill="none" stroke="${GREEN}" stroke-width="7" stroke-linecap="round"/>
+            ${beads(fullPts, GREEN, GREEN_DARK, 1, 0, 16)}
+            ${targetRing(1362, 554, GREEN)}
+            ${tickLabel(860, 466, 'up', tr('逐步执行短指令','Execute atomic step'), GREEN_DARK, tr('桌臂 / 双臂共用','tabletop & mobile'))}
+          `}`;
+        const note=`
+          <span>${tr('把任意中英文长句自动拆成一步步短指令，不再靠写死的规则硬匹配。','Compiles free-form CN/EN notes into clean atomic steps with zero hardcoded regexes.')}</span>
+          <span class="rtc-mono">❄ Qwen 27B · ${tr('不改权重','frozen')}</span>`;
+        setStage('probe','Qwen 27B step compiler and depth check',svg,note);
         return;
       }
 
-      /* Ora 9B: Pure Physical-Intelligence RTC Trajectory Fork over studio gripper + lavender/rose bowls! */
+      /* Ora 9B: Pure Physical-Intelligence RTC Trajectory Fork over studio gripper + lavender/rose bowls */
       if(route===0){
         const cut=phase>0,done=phase>=2;
         const trunk=[[536,450],[618,450],[700,450],[782,446]];
-        const oldPts=[[860,418],[942,374],[1026,330],[1112,294],[1198,272],[1272,262]];
-        const newPts=[[864,484],[946,536],[1028,588],[1114,628],[1200,650],[1272,658]];
-        plate.innerHTML=`
-          <div class="rtc-stage">
-            <img src="./site/media/mech_steer_bg.webp?v=20261224rtc" alt="">
-            <svg viewBox="0 0 1600 900" role="img" aria-label="Ora 9B 8ms real-time redirect fork">
-              <!-- Executed trunk #80 -> #81 -->
-              <path d="M536 450 L782 446" fill="none" stroke="${GREEN}" stroke-width="5.5"/>
-              ${beads(trunk, GREEN, GREEN_DARK, 1, 0, 13)}
+        const oldPts=[[864,418],[946,374],[1028,330],[1112,294],[1196,272],[1272,262]];
+        const newPts=[[864,484],[946,536],[1028,588],[1112,628],[1196,650],[1272,658]];
+        const svg=`
+          <!-- Executed trunk -->
+          <path d="M536 450 L782 446" fill="none" stroke="${GREEN}" stroke-width="7.5" stroke-linecap="round"/>
+          ${beads(trunk, GREEN, GREEN_DARK, 1, 0, 16)}
 
-              <!-- Upper branch (old plan -> lavender bowl): solid before cut, faded coral once cancelled! -->
-              <path d="M782 446 C930 375, 1085 282, 1272 262" fill="none" stroke="${cut?CORAL:INK}" stroke-width="4.5" stroke-dasharray="${cut?'14 10':'none'}" opacity="${cut?'.42':'.72'}"/>
-              ${beads(oldPts, cut?CORAL_SOFT:'#D8D4C9', cut?CORAL:INK, cut?.42:.85, 0, 12)}
-              <text x="1030" y="218" text-anchor="middle" font-family="var(--font-sans)" font-size="26" font-weight="600" fill="${cut?CORAL:MUTED}">${cut?tr('原计划 #82–84（已撤销）','Pruned #82–84'):tr('原计划（紫碗）','Initial path')}</text>
+          <!-- Upper branch (old plan -> lavender bowl) -->
+          <path d="M782 446 C930 375, 1085 282, 1272 262" fill="none" stroke="${cut?CORAL:INK}" stroke-width="${cut?'5.5':'6.5'}" stroke-dasharray="${cut?'16 12':'none'}" opacity="${cut?'.44':'.78'}"/>
+          ${beads(oldPts, cut?CORAL_SOFT:'#D8D4C9', cut?CORAL:INK, cut?.44:.88, 0, 15)}
+          <text x="1150" y="108" text-anchor="middle" font-family="var(--font-sans)" font-size="33" font-weight="650" fill="${cut?CORAL:INK}">${cut?tr('原动作 #82–84（已撤销）','Pruned #82–84'):tr('原计划：伸向紫碗','Initial path (lavender)')}</text>
 
-              <!-- 8 ms hairline fence -->
-              ${cut?`
-                <line x1="782" y1="310" x2="782" y2="590" stroke="${CORAL}" stroke-width="3" stroke-dasharray="10 8" opacity=".85"/>
-                ${tickLabel(782, 304, 'up', tr('点选介入 · 8 ms 撤销','Click · 8 ms cancel'), CORAL)}
-              `:''}
+          <!-- 8 ms hairline fence + click reticle on dusty-rose bowl -->
+          ${cut?`
+            <line x1="782" y1="290" x2="782" y2="610" stroke="${CORAL}" stroke-width="4" stroke-dasharray="12 10" opacity=".88"/>
+            ${tickLabel(782, 282, 'up', tr('点选粉碗 · 8 ms 撤回','Click · 8 ms cancel'), CORAL, '', 'end')}
+            ${!done?targetRing(1272, 658, AMBER):''}
+          `:''}
 
-              <!-- Lower branch (FSQ×5 redirected curve -> dusty-rose bowl) -->
-              ${done?`
-                <path class="rtc-draw" d="M782 446 C935 538, 1085 642, 1272 658" fill="none" stroke="${GREEN}" stroke-width="5.5"/>
-                ${beads(newPts, GREEN, GREEN_DARK, 1, 0.08, 13)}
-                ${tickLabel(1030, 624, 'down', tr('FSQ×5 改向 · 864 ms 接管','FSQ×5 redirect · 864 ms'), GREEN_DARK)}
-              `:''}
-            </svg>
-          </div>
-          <p class="rtc-note">
-            <span>${tr('中途点选后 <b>8 ms</b> 撤回待发块，实测 <b>864 ms</b> 转向粉碗（等整段需 3–6 s）。','Cancels pending chunks in <b>8 ms</b> and redirects in <b>864 ms</b> (vs 3–6 s full chunk).')}</span>
-            <span class="rtc-mono">${habit?tr('写入长期偏好','persist habit'):tr('仅本局有效','episode only')}</span>
-          </p>`;
+          <!-- Lower branch (FSQ×5 redirected curve -> dusty-rose bowl) -->
+          ${done?`
+            <path class="rtc-draw" d="M782 446 C935 538, 1085 642, 1272 658" fill="none" stroke="${GREEN}" stroke-width="7.5" stroke-linecap="round"/>
+            ${beads(newPts, GREEN, GREEN_DARK, 1, 0.06, 16)}
+            ${targetRing(1272, 658, GREEN)}
+            ${tickLabel(960, 628, 'down', tr('864 ms 平滑改向粉碗','Redirected in 864 ms'), GREEN_DARK)}
+          `:''}`;
+        const note=`
+          <span>${tr('中途点选后 <b>8 ms</b> 撤回待发动作，实测 <b>864 ms</b> 转向粉碗（等整段需 3–6 s）。','Cancels pending chunks in <b>8 ms</b> and redirects in <b>864 ms</b> (vs 3–6 s full chunk).')}</span>
+          <span class="rtc-mono">${habit?tr('以后都这样','save habit'):tr('仅本局有效','episode only')}</span>`;
+        setStage('steer','Ora 9B 8ms real-time redirect fork',svg,note);
         return;
       }
 
-      /* GPT / Codex: Minimal hairline MCP waypoints over studio plate */
+      /* GPT / Codex Steering: Exact matched path per phase (ZERO empty trailing wire!) */
       const st=phase;
-      const pts=[[536,450],[710,450],[895,525],[1090,618],[1272,658]];
-      plate.innerHTML=`
-        <div class="rtc-stage">
-          <img src="./site/media/mech_steer_bg.webp?v=20261224rtc" alt="">
-          <svg viewBox="0 0 1600 900" role="img" aria-label="GPT Codex stdio MCP gated execution">
-            <path class="rtc-draw" d="M536 450 C740 450, 960 610, 1272 658" fill="none" stroke="${GREEN}" stroke-width="5"/>
-            ${beads(pts.slice(0,Math.max(2,st+2)), GREEN, GREEN_DARK, 1, 0, 13)}
-            ${tickLabel(710, 428, 'up', 'observe()', SLATE, tr('深度图核验','depth check'))}
-            ${st>=1?tickLabel(895, 548, 'down', 'cancel()', CORAL, tr('随时中止','abort')):''}
-            ${st>=2?tickLabel(1090, 594, 'up', 'act()', GREEN_DARK, tr('受控执行','verified')):''}
-            <text x="116" y="138" font-family="var(--font-mono)" font-size="24" fill="${MUTED}">codex exec --ephemeral · Shell / Web disabled</text>
-          </svg>
-        </div>
-        <p class="rtc-note">
-          <span>${tr('<b>GPT / Codex</b> 仅通过 6 个本机 <b>stdio MCP</b> 工具交互，仿真与深度核验均留在 Python。','<b>GPT / Codex</b> only calls 6 local <b>stdio MCP</b> tools; Python owns sim & depth checks.')}</span>
-          <span class="rtc-mono">${tr('单测通过 · 真实仿真待跑','unit-tested · sim queued')}</span>
-        </p>`;
+      const p0=[[536,450],[720,450]];
+      const p1=[[536,450],[720,450],[915,528]];
+      const p2=[[536,450],[720,450],[915,528],[1100,618],[1272,658]];
+      const svg=`
+        <text x="86" y="112" font-family="var(--font-mono)" font-size="29" font-weight="500" fill="${MUTED}">${tr('Codex 独立会话 · 仅开放 6 个受控工具（关闭 Shell / 联网）','codex exec --ephemeral · 6 MCP tools only (no Shell / Web)')}</text>
+        ${st===0?`
+          <path d="M536 450 L720 450" fill="none" stroke="${SLATE}" stroke-width="7" stroke-linecap="round"/>
+          ${beads(p0, '#DCE8F0', SLATE, 1, 0, 16)}
+          ${tickLabel(720, 422, 'up', 'observe()', SLATE, tr('先核对深度图','depth check'))}
+        `:st===1?`
+          <path class="rtc-draw" d="M536 450 Q760 450, 915 528" fill="none" stroke="${GREEN}" stroke-width="7" stroke-linecap="round"/>
+          ${beads(p1, GREEN, GREEN_DARK, 1, 0, 16)}
+          ${tickLabel(720, 422, 'up', 'observe()', SLATE)}
+          ${tickLabel(915, 560, 'down', 'cancel()', CORAL, tr('随时安全中止','safe abort'))}
+        `:`
+          <path class="rtc-draw" d="M536 450 C745 450, 960 610, 1272 658" fill="none" stroke="${GREEN}" stroke-width="7" stroke-linecap="round"/>
+          ${beads(p2, GREEN, GREEN_DARK, 1, 0, 16)}
+          ${targetRing(1272, 658, GREEN)}
+          ${tickLabel(720, 422, 'up', 'observe()', SLATE)}
+          ${tickLabel(1040, 565, 'up', 'act()', GREEN_DARK, tr('核验通过后执行','verified execute'))}
+        `}`;
+      const note=`
+        <span>${tr('<b>GPT / Codex</b> 仅调用 6 个本地受控工具；仿真、深度核验与人工接管均留在 Python。','<b>GPT / Codex</b> only calls 6 local MCP tools; Python owns sim & depth checks.')}</span>
+        <span class="rtc-mono">${tr('单测通过 · 真实仿真待跑','unit-tested · sim queued')}</span>`;
+      setStage('steer','GPT Codex stdio MCP gated execution',svg,note);
       return;
     }
 
@@ -269,101 +311,110 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
        ============================================================ */
     if(mode===1){
       const asked=phase===1,resolved=phase>=2;
-      /* Qwen 27B DEFAULT: Studio gripper + wrist camera + bookcase + lift-back arc + high dashed Tape() arc */
+      /* Qwen 27B DEFAULT: Lift-back recovery first -> temporary question fork only if still stuck */
       if(route===1){
         const endOpt=choice?tr('右转重看','Look right'):tr('左转重看','Look left');
-        const liftPts=[[565,555],[520,468],[535,382],[615,358]];
-        const goPts=[[615,358],[810,382],[1015,442],[1210,506],[1365,552]];
-        plate.innerHTML=`
-          <div class="rtc-stage">
-            <img src="./site/media/mech_probe_bg.webp?v=20261224rtc" alt="">
-            <svg viewBox="0 0 1600 900" role="img" aria-label="Qwen 27B lift-back recovery and temporary fork">
-              <defs>
-                <linearGradient id="pCone" x1="0" y1="0" x2="1" y2=".3">
-                  <stop offset="0%" stop-color="#557E9B" stop-opacity=".35"/>
-                  <stop offset="100%" stop-color="#557E9B" stop-opacity=".02"/>
-                </linearGradient>
-              </defs>
-              <!-- Soft wrist camera scan cone from lifted posture -->
-              <polygon class="rtc-cone" points="615,358 1120,275 1120,665" fill="url(#pCone)" opacity="${phase>=1?'.8':'.25'}"/>
+        const liftPts=[[565,555],[520,468],[536,382],[615,356]];
+        const goPts=[[615,356],[805,382],[1005,442],[1195,504],[1362,554]];
+        const svg=`
+          <defs>
+            <linearGradient id="pCone" x1="0" y1="0" x2="1" y2=".3">
+              <stop offset="0%" stop-color="#4E7794" stop-opacity=".38"/>
+              <stop offset="100%" stop-color="#4E7794" stop-opacity=".02"/>
+            </linearGradient>
+          </defs>
+          ${phase===0?`
+            <!-- Phase 0: Stall detected, stay quiet first before bothering human -->
+            <polygon class="rtc-cone" points="414,444 1030,300 1030,660" fill="url(#pCone)" opacity=".55"/>
+            <g stroke="${CORAL}" stroke-width="6.5" stroke-linecap="round">
+              <line x1="550" y1="540" x2="580" y2="570"/><line x1="580" y1="540" x2="550" y2="570"/>
+            </g>
+            ${tickLabel(625, 612, 'down', tr('遇到遮挡或停滞 · 先不打扰人','Blocked / stalled · stay quiet first'), CORAL, tr('准备先自己微抬重看','try self-recovery first'))}
+            <text x="920" y="150" text-anchor="middle" font-family="var(--font-sans)" font-size="33" fill="${MUTED}">${tr('平时保持安静：只有自救无果时，才临时问一句','Silent by default — only ask if self-recovery fails')}</text>
+          `:`
+            <!-- Phase 1–3: Wrist scan from lifted pose + slate Lift-back arc -->
+            <polygon class="rtc-cone" points="615,356 1120,275 1120,665" fill="url(#pCone)" opacity="${asked?'.85':'.35'}"/>
+            <path class="${asked?'rtc-draw':''}" d="M565 555 C490 465, 510 355, 615 356" fill="none" stroke="${SLATE}" stroke-width="6.5" stroke-linecap="round"/>
+            ${beads(liftPts, '#DCE8F0', SLATE, 1, 0, 15)}
+            ${tickLabel(590, 618, 'down', tr('① 先微抬退避 + 腕部重看','① Lift-back + wrist re-look'), SLATE, tr('连卡 2 步先自救','2× stopped'))}
 
-              <!-- Tier 2: Slate-blue Lift-back recovery curve (label cleanly BELOW arc in open space!) -->
-              <path d="M565 555 C492 465, 510 355, 615 358" fill="none" stroke="${SLATE}" stroke-width="5"/>
-              ${beads(liftPts, '#DCE8F0', SLATE, 1, 0, 12)}
-              ${tickLabel(565, 608, 'down', tr('先微抬退避 + 腕视重看','Lift-back + wrist re-look'), SLATE, '2× stopped')}
+            <!-- High dashed temporary question arch (dissolves once answered!) -->
+            <path class="${asked?'rtc-dash':''}" d="M615 356 C735 120, 1085 120, 1225 316" fill="none"
+              stroke="${asked?AMBER:GREEN}" stroke-width="${asked?'5.5':'4'}" stroke-dasharray="16 12" opacity="${resolved?'.35':'1'}"/>
+            ${asked?`
+              <circle class="rtc-pulse" cx="920" cy="182" r="18" fill="#F2CB46" stroke="#8C620A" stroke-width="4"/>
+              <text x="920" y="124" text-anchor="middle" font-family="var(--font-sans)" font-size="35" font-weight="650" fill="#7A5408">${tr('② 仍受阻，临时问一句：“先往哪边看？”','② Still blocked: "Look left or right?"')}</text>
+            `:`
+              <text x="920" y="132" text-anchor="middle" font-family="var(--font-sans)" font-size="33" font-weight="650" fill="${GREEN_DARK}">${tr('临时提问已清空 · 主记忆零残留 · 已选：','Temp fork freed · +0 tok · ')+endOpt}</text>
+            `}
 
-              <!-- Tier 3: Delicate high dashed temporary bypass arc (dissolves cleanly once answered!) -->
-              <path class="${asked?'rtc-dash':''}" d="M615 358 C735 120, 1085 120, 1225 320" fill="none"
-                stroke="${asked?'#C58B1B':resolved?GREEN:'#C8C4B8'}" stroke-width="${asked?'4.5':'3'}" stroke-dasharray="14 10" opacity="${resolved?'.35':'1'}"/>
-              ${asked?`
-                <circle class="rtc-pulse" cx="920" cy="180" r="14" fill="#F2CB46" stroke="#8C620A" stroke-width="3"/>
-                <text x="920" y="132" text-anchor="middle" font-family="var(--font-sans)" font-size="28" font-weight="650" fill="#7A5408">${tr('临时旁路 · 1/2 OPEN：“微抬后仍受阻，先往哪边看？”','Temp fork · 1/2 OPEN: "Still blocked—which side?"')}</text>
-              `:resolved?`
-                <text x="920" y="148" text-anchor="middle" font-family="var(--font-mono)" font-size="24" font-weight="600" fill="${GREEN_DARK}">${tr('临时旁路已清空 · 主窗 +0 tok · 已选：','Temp fork freed · +0 tok · ')+endOpt}</text>
-              `:`
-                <text x="920" y="148" text-anchor="middle" font-family="var(--font-sans)" font-size="25" fill="${MUTED}">${tr('只有自救无果时，才在临时旁路问一句','Only ask on a disposable fork if recovery stalls')}</text>
-              `}
-
-              <!-- Resolved emerald trajectory straight to shelf book -->
-              ${resolved?`
-                <path class="rtc-draw" d="M615 358 C860 390, 1110 475, 1365 552" fill="none" stroke="${GREEN}" stroke-width="5.5"/>
-                ${beads(goPts, GREEN, GREEN_DARK, 1, 0.05, 13)}
-              `:''}
-            </svg>
-          </div>
-          <p class="rtc-note">
-            <span>${tr('先自救再发问，答完当场清空临时旁路。','Recovers locally first; clears temporary prompt right after reply.')}</span>
-            <span class="rtc-mono">${tr('中文探测 19/20 准确 · 9/9 精确','CN probe 19/20 acc · 9/9 prec')}</span>
-          </p>`;
+            <!-- Resolved emerald trajectory straight onto cream book -->
+            ${resolved?`
+              <path class="rtc-draw" d="M615 356 C860 390, 1110 475, 1362 554" fill="none" stroke="${GREEN}" stroke-width="7.5" stroke-linecap="round"/>
+              ${beads(goPts, GREEN, GREEN_DARK, 1, 0.05, 16)}
+              ${targetRing(1362, 554, GREEN)}
+            `:''}
+          `}`;
+        const note=`
+          <span>${tr('先微抬退避自救，确实卡住才开临时小窗问一句，答完立刻清空、不占主记忆。','Recovers locally first; clears temporary prompt right after reply.')}</span>
+          <span class="rtc-mono">${tr('中文提问 19/20 准确 · 9/9 精确','CN probe 19/20 acc · 9/9 prec')}</span>`;
+        setStage('probe','Qwen 27B lift-back recovery and temporary question fork',svg,note);
         return;
       }
 
-      /* Ora 9B: Two equally valid bowls (50% / 50%) -> Tape() dashed arch -> snaps to chosen bowl! */
+      /* Ora 9B: Two equally valid bowls (50% / 50%) -> golden temporary arch -> snaps to chosen bowl */
       if(route===0){
         const topPick=resolved&&choice===1, botPick=resolved&&choice===0;
         const upPts=[[670,418],[820,362],[970,316],[1120,282],[1270,262]];
         const dnPts=[[670,482],[820,538],[970,588],[1120,630],[1270,658]];
-        plate.innerHTML=`
-          <div class="rtc-stage">
-            <img src="./site/media/mech_steer_bg.webp?v=20261224rtc" alt="">
-            <svg viewBox="0 0 1600 900" role="img" aria-label="Ora 9B dual-bowl ambiguity and Tape() fork">
-              <path d="M536 450 C760 375, 1020 288, 1270 262" fill="none" stroke="${topPick?GREEN:MUTED}" stroke-width="${topPick?'5.5':'3.5'}" stroke-dasharray="${topPick?'none':'12 10'}" opacity="${botPick?'.18':topPick?'1':'.58'}"/>
-              ${beads(upPts, topPick?GREEN:'#E4E0D6', topPick?GREEN_DARK:MUTED, botPick?.18:topPick?1:.75, 0, 12)}
-              <text x="1030" y="218" text-anchor="middle" font-family="var(--font-mono)" font-size="24" font-weight="600" fill="${topPick?GREEN_DARK:MUTED}">${resolved?(topPick?'100%':'0%'):'50%'}</text>
+        const svg=`
+          <path d="M536 450 C760 375, 1020 288, 1270 262" fill="none" stroke="${topPick?GREEN:MUTED}" stroke-width="${topPick?'7.5':'4.5'}" stroke-dasharray="${topPick?'none':'14 12'}" opacity="${botPick?'.18':topPick?'1':'.62'}"/>
+          ${beads(upPts, topPick?GREEN:'#E4E0D6', topPick?GREEN_DARK:MUTED, botPick?.18:topPick?1:.78, 0, 15)}
+          <text x="1030" y="210" text-anchor="middle" font-family="var(--font-mono)" font-size="32" font-weight="700" fill="${topPick?GREEN_DARK:MUTED}">${resolved?(topPick?'100%':'0%'):'50%'}</text>
 
-              <path d="M536 450 C760 525, 1020 622, 1270 658" fill="none" stroke="${botPick?GREEN:MUTED}" stroke-width="${botPick?'5.5':'3.5'}" stroke-dasharray="${botPick?'none':'12 10'}" opacity="${topPick?'.18':botPick?'1':'.58'}"/>
-              ${beads(dnPts, botPick?GREEN:'#E4E0D6', botPick?GREEN_DARK:MUTED, topPick?.18:botPick?1:.75, 0, 12)}
-              <text x="1030" y="726" text-anchor="middle" font-family="var(--font-mono)" font-size="24" font-weight="600" fill="${botPick?GREEN_DARK:MUTED}">${resolved?(botPick?'100%':'0%'):'50%'}</text>
+          <path d="M536 450 C760 525, 1020 622, 1270 658" fill="none" stroke="${botPick?GREEN:MUTED}" stroke-width="${botPick?'7.5':'4.5'}" stroke-dasharray="${botPick?'none':'14 12'}" opacity="${topPick?'.18':botPick?'1':'.62'}"/>
+          ${beads(dnPts, botPick?GREEN:'#E4E0D6', botPick?GREEN_DARK:MUTED, topPick?.18:botPick?1:.78, 0, 15)}
+          <text x="1030" y="756" text-anchor="middle" font-family="var(--font-mono)" font-size="32" font-weight="700" fill="${botPick?GREEN_DARK:MUTED}">${resolved?(botPick?'100%':'0%'):'50%'}</text>
 
-              <!-- High dashed Tape() arch -->
-              <path class="${asked?'rtc-dash':''}" d="M536 450 C610 150, 880 140, 995 225" fill="none" stroke="${asked?'#C58B1B':GREEN}" stroke-width="3.8" stroke-dasharray="14 10" opacity="${resolved?'.3':'1'}"/>
-              <text x="720" y="138" text-anchor="middle" font-family="var(--font-sans)" font-size="27" font-weight="600" fill="${asked?'#7A5408':resolved?GREEN_DARK:MUTED}">
-                ${asked?tr('Tape() 旁路：“两只碗都合规，放哪一只？”','Tape(): "Two valid bowls—which one?"'):resolved?tr('Tape() 已释放 · 主缓存 +0 tok','Tape() freed · +0 main KV tokens'):tr('两只碗先验均等（50% / 50%）','Visual tie (50% / 50%)')}
-              </text>
-            </svg>
-          </div>
-          <p class="rtc-note">
-            <span>${tr('仅在视觉无法分辨偏好时开临时 <b>Tape()</b>，答完即清空。','Opens disposable <b>Tape()</b> only on genuine preference ties.')}</span>
-            <span class="rtc-mono">${tr('ABC 79/100 局全程零输入','ABC 79/100 zero-input')}</span>
-          </p>`;
+          ${topPick?targetRing(1270, 262, GREEN):botPick?targetRing(1270, 658, GREEN):''}
+
+          <!-- High dashed temporary question arch -->
+          <path class="${asked?'rtc-dash':''}" d="M536 450 C605 145, 880 140, 995 225" fill="none" stroke="${asked?AMBER:GREEN}" stroke-width="${asked?'5.5':'4'}" stroke-dasharray="16 12" opacity="${resolved?'.35':'1'}"/>
+          ${asked?`<circle class="rtc-pulse" cx="760" cy="186" r="16" fill="#F2CB46" stroke="#8C620A" stroke-width="3.5"/>`:''}
+          <text x="760" y="118" text-anchor="middle" font-family="var(--font-sans)" font-size="35" font-weight="650" fill="${asked?'#7A5408':resolved?GREEN_DARK:MUTED}">
+            ${asked?tr('临时小窗发问：“两只碗都合适，放哪一只？”','Temp ask: "Two valid bowls—which one?"'):resolved?tr('临时提问已清空 · 主缓存零增长','Temp fork freed · +0 main KV'):tr('两只碗先验均等（50% / 50%）','Visual tie (50% / 50%)')}
+          </text>`;
+        const note=`
+          <span>${tr('只在画面实在分不出偏好时临时问一句，答完立刻清空，主缓存不留废话。','Opens a disposable prompt only on genuine preference ties.')}</span>
+          <span class="rtc-mono">${tr('ABC 79/100 局全程零输入','ABC 79/100 zero-input')}</span>`;
+        setStage('steer','Ora 9B dual-bowl ambiguity and temporary prompt',svg,note);
         return;
       }
 
       /* GPT / Codex Probing */
-      plate.innerHTML=`
-        <div class="rtc-stage">
-          <img src="./site/media/mech_probe_bg.webp?v=20261224rtc" alt="">
-          <svg viewBox="0 0 1600 900" role="img" aria-label="GPT Codex ask() budget">
-            <path class="${asked?'rtc-dash':''}" d="M565 555 C690 180, 1080 180, 1265 420" fill="none" stroke="${asked?'#C58B1B':GREEN}" stroke-width="4.5" stroke-dasharray="14 10"/>
-            <text x="900" y="168" text-anchor="middle" font-family="var(--font-mono)" font-size="27" font-weight="600" fill="${asked?'#7A5408':GREEN_DARK}">
-              ${asked?'Codex ask() · 1 / 2 OPEN':resolved?'ask() resolved · ephemeral session clean':'ask() ≤ 2 · standby'}
-            </text>
-          </svg>
-        </div>
-        <p class="rtc-note">
-          <span>${tr('<b>GPT / Codex</b> 仅缺关键偏好时触发 <code>ask()</code>（每局上限 2 次）。','<b>GPT / Codex</b> calls <code>ask()</code> only when key preferences are missing (max 2).')}</span>
-          <span class="rtc-mono">${tr('独立会话 · 真实仿真待跑','ephemeral · sim queued')}</span>
-        </p>`;
+      const goPts=[[565,555],[760,488],[965,480],[1165,512],[1362,554]];
+      const svg=`
+        <defs>
+          <linearGradient id="gCone" x1="0" y1="0" x2="1" y2=".2">
+            <stop offset="0%" stop-color="#4E7794" stop-opacity=".35"/>
+            <stop offset="100%" stop-color="#4E7794" stop-opacity=".02"/>
+          </linearGradient>
+        </defs>
+        <polygon class="rtc-cone" points="414,444 1030,300 1030,660" fill="url(#gCone)" opacity="${resolved?'.25':'.6'}"/>
+        <path class="${asked?'rtc-dash':''}" d="M565 555 C690 175, 1080 175, 1260 415" fill="none" stroke="${asked?AMBER:resolved?GREEN:MUTED}" stroke-width="${asked?'5.5':'4'}" stroke-dasharray="16 12" opacity="${resolved?'.35':'1'}"/>
+        ${asked?`<circle class="rtc-pulse" cx="920" cy="240" r="17" fill="#F2CB46" stroke="#8C620A" stroke-width="3.5"/>`:''}
+        <text x="900" y="138" text-anchor="middle" font-family="var(--font-sans)" font-size="35" font-weight="650" fill="${asked?'#7A5408':resolved?GREEN_DARK:MUTED}">
+          ${asked?tr('ask() · 1/2 打开：向操作者确认偏好','ask() · 1/2 OPEN: confirm preference'):resolved?tr('答完交给控制器 · 独立会话零污染','Resolved · ephemeral session clean'):tr('缺关键偏好时才触发 ask()（每局 ≤ 2 次）','Trigger ask() only when key prefs missing (≤ 2)')}
+        </text>
+        ${resolved?`
+          <path class="rtc-draw" d="M565 555 C815 462, 1090 478, 1362 554" fill="none" stroke="${GREEN}" stroke-width="7.5" stroke-linecap="round"/>
+          ${beads(goPts, GREEN, GREEN_DARK, 1, 0.05, 16)}
+          ${targetRing(1362, 554, GREEN)}
+        `:beads([[565,555]], '#DCE8F0', SLATE, 1, 0, 16)}`;
+      const note=`
+        <span>${tr('<b>GPT / Codex</b> 仅缺关键偏好时触发 <code>ask()</code>（每局最多 2 次），每局独立会话不串台。','<b>GPT / Codex</b> calls <code>ask()</code> only when key preferences are missing (max 2).')}</span>
+        <span class="rtc-mono">${tr('独立会话 · 真实仿真待跑','ephemeral · sim queued')}</span>`;
+      setStage('probe','GPT Codex ask() budget',svg,note);
       return;
     }
 
@@ -373,97 +424,111 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     /* Qwen 27B DEFAULT: SHOWSTOPPER Pose-First hover-then-descend over real white divider wall onto cream book! */
     if(route===1){
       const applied=phase>=2, retired=phase===3;
-      // Direct collision path emerging cleanly between gripper jaws (456, 558) -> wall face (738, 526)!
-      const badPts=[[456,558],[528,550],[600,542],[672,534],[738,526]];
-      // Pose-First 3-leg spline rising cleanly from jaws over divider (top y=397 -> fly at y=218) onto cream book (1236, 574)!
-      const pfPts=[
-        [456,558],[468,446],[482,334],[498,224],
-        [620,218],[744,218],[868,218],[992,218],[1116,218],[1236,224],
-        [1236,342],[1236,460],[1236,574]
+      // Direct collision path emerging cleanly between gripper jaws (456, 558) -> wall face (738, 526)
+      const badPts=[[456,558],[526,550],[596,542],[666,534],[738,526]];
+      // Pose-First legs: Leg 1+2 (over wall) and Leg 3 (vertical descend onto book)
+      const leg12Pts=[
+        [456,558],[468,444],[482,330],[500,222],
+        [626,214],[752,214],[878,214],[1004,214],[1130,214]
       ];
-      const shownPf=phase===0?pfPts.slice(0,4):phase===1?pfPts.slice(0,8):pfPts;
-      plate.innerHTML=`
-        <div class="rtc-stage">
-          <img src="./site/media/mech_memory_bg.webp?v=20261224rtc" alt="">
-          <svg viewBox="0 0 1600 900" role="img" aria-label="Direct wall stop vs Pose-First hover-then-descend over divider">
-            <!-- Direct path colliding with the physical white divider wall -->
-            <path d="M456 558 L738 526" fill="none" stroke="${CORAL}" stroke-width="4.5" stroke-dasharray="14 10" opacity="${applied?'.45':'.9'}"/>
-            ${beads(badPts, CORAL_SOFT, CORAL, applied?.45:.9, 0, 11)}
-            <!-- Impact cross right on the wall face -->
-            <g stroke="${CORAL}" stroke-width="5" stroke-linecap="round" opacity="${applied?'.6':'1'}">
-              <line x1="726" y1="514" x2="750" y2="538"/><line x1="750" y1="514" x2="726" y2="538"/>
-            </g>
-            ${tickLabel(605, 610, 'down', tr('直达碰壁 · stopped ×2','Direct stall · stopped ×2'), CORAL, 'RAG Q 0/6')}
+      const leg3Pts=[[1236,238],[1236,348],[1236,460],[1236,570]];
+      const fullPfPts=[...leg12Pts, ...leg3Pts];
+      const svg=`
+        <!-- Direct path colliding with the physical white divider wall -->
+        <path d="M456 558 L738 526" fill="none" stroke="${CORAL}" stroke-width="${phase===0?'7':'5'}" stroke-dasharray="16 12" opacity="${phase===0?'.95':'.38'}"/>
+        ${beads(badPts, CORAL_SOFT, CORAL, phase===0?.96:.38, 0, 14)}
+        <!-- Impact cross & ripple right on the white divider wall face -->
+        <g stroke="${CORAL}" stroke-width="6.5" stroke-linecap="round" opacity="${phase===0?'1':'.48'}">
+          <line x1="724" y1="512" x2="752" y2="540"/><line x1="752" y1="512" x2="724" y2="540"/>
+          ${phase===0?`<circle class="rtc-pulse" cx="738" cy="526" r="28" fill="none" stroke-width="3.5" opacity=".7"/>`:''}
+        </g>
+        ${tickLabel(598, 622, 'down', tr('首轮直达碰壁 · 停滞 2 次','Trial 1 stall · stopped ×2'), CORAL, tr('仅文字提示 0/6','Text RAG 0/6'))}
 
-            <!-- Pose-First 3-leg emerald trajectory gliding cleanly OVER the physical wall onto the cream book -->
-            <path class="${applied?'rtc-draw':''}" d="M456 558 Q472 218, 540 218 L1190 218 Q1236 218, 1236 270 L1236 574"
-              fill="none" stroke="${GREEN}" stroke-width="5.5" stroke-linecap="round" opacity="${phase===0?'.45':'1'}"/>
-            ${beads(shownPf, GREEN, GREEN_DARK, phase===0?.55:1, 0.04, 13)}
-
-            <!-- Whisper-clean editorial annotations (NO boxes!) -->
-            <text x="488" y="166" text-anchor="middle" font-family="var(--font-sans)" font-size="25" font-weight="600" fill="${GREEN_DARK}">${tr('① 高位对姿态','① Align high')}</text>
-            <text x="868" y="166" text-anchor="middle" font-family="var(--font-sans)" font-size="25" font-weight="600" fill="${GREEN_DARK}">${tr('② 越障平推','② Hover across')}</text>
-            ${applied?`<text x="1282" y="405" font-family="var(--font-sans)" font-size="25" font-weight="600" fill="${GREEN_DARK}">${tr('③ 垂直落位','③ Descend')}</text>
-            <text x="1282" y="440" font-family="var(--font-mono)" font-size="22" fill="${MUTED}">Δx −3.5 · Δz −1.2 cm</text>`:''}
-            ${retired?`<text x="1480" y="114" text-anchor="end" font-family="var(--font-mono)" font-size="23" font-weight="600" fill="${SLATE}">${tr('场景隔离 · 连错 2 次自动停用','Scene isolated · auto-retire @ 2 fails')}</text>`:''}
-          </svg>
-        </div>
-        <p class="rtc-note">
-          <span>${tr('按相对特征建键，自动沉淀 <b>Pose-First</b> 与 <code>motion.py</code> 偏置；腕部随动 <b>11.2% → 99.85%</b>。','Keyed on relative features: synthesizes <b>Pose-First</b> & <code>motion.py</code> offsets (wrist hold <b>11.2% → 99.85%</b>).')}</span>
-          <span class="rtc-mono">R1 310 · RAG Q 0/6 → 2/6</span>
-        </p>`;
+        ${phase===0?`
+          <!-- Phase 0: Complete whisper-subtle blueprint arch preview (ZERO ugly partial dots on empty wire!) -->
+          <path d="M456 558 Q472 214, 545 214 L1185 214 Q1236 214, 1236 268 L1236 570"
+            fill="none" stroke="${GREEN}" stroke-width="4.5" stroke-dasharray="12 14" stroke-linecap="round" opacity=".28"/>
+          <text x="860" y="160" text-anchor="middle" font-family="var(--font-sans)" font-size="33" font-weight="500" fill="${MUTED}">${tr('撞壁后自动沉淀：先抬高越障 → 再垂直落爪','Next trial distills: lift over divider → descend vertically')}</text>
+        `:phase===1?`
+          <!-- Phase 1: Leg 1 + Leg 2 ONLY (path ends cleanly at last bead!) + faint descent guide -->
+          <path class="rtc-draw" d="M456 558 Q472 214, 545 214 L1130 214"
+            fill="none" stroke="${GREEN}" stroke-width="7.5" stroke-linecap="round"/>
+          ${beads(leg12Pts, GREEN, GREEN_DARK, 1, 0.02, 16)}
+          <path d="M1155 214 Q1236 214, 1236 270 L1236 560" fill="none" stroke="${GREEN}" stroke-width="4" stroke-dasharray="10 12" opacity=".32"/>
+          <text x="505" y="148" text-anchor="middle" font-family="var(--font-sans)" font-size="35" font-weight="650" fill="${GREEN_DARK}">${tr('① 先抬高对姿态','① Lift & align')}</text>
+          <text x="920" y="148" text-anchor="middle" font-family="var(--font-sans)" font-size="35" font-weight="650" fill="${GREEN_DARK}">${tr('② 越过挡板平推','② Hover across')}</text>
+        `:`
+          <!-- Phase 2–3: Full 3-leg Pose-First trajectory landing cleanly on the cream book -->
+          <path class="rtc-draw" d="M456 558 Q472 214, 545 214 L1185 214 Q1236 214, 1236 268 L1236 570"
+            fill="none" stroke="${GREEN}" stroke-width="7.5" stroke-linecap="round"/>
+          ${beads(fullPfPts, GREEN, GREEN_DARK, 1, 0.02, 16)}
+          ${targetRing(1236, 570, GREEN)}
+          <text x="505" y="148" text-anchor="middle" font-family="var(--font-sans)" font-size="35" font-weight="650" fill="${GREEN_DARK}">${tr('① 先抬高对姿态','① Lift & align')}</text>
+          <text x="920" y="148" text-anchor="middle" font-family="var(--font-sans)" font-size="35" font-weight="650" fill="${GREEN_DARK}">${tr('② 越过挡板平推','② Hover across')}</text>
+          <text x="1192" y="388" text-anchor="end" font-family="var(--font-sans)" font-size="35" font-weight="650" fill="${GREEN_DARK}">${tr('③ 垂直落爪微调','③ Vertical place')}</text>
+          <text x="1192" y="432" text-anchor="end" font-family="var(--font-mono)" font-size="28" fill="${MUTED}">${tr('左移 3.5 · 下探 1.2 cm','Δx −3.5 · Δz −1.2 cm')}</text>
+          ${retired?`<text x="860" y="82" text-anchor="middle" font-family="var(--font-sans)" font-size="31" font-weight="650" fill="${SLATE}">${tr('✓ 腕部随动 99.85% · 分场景存放 · 连错 2 次淘汰','✓ 99.85% wrist hold · scene-isolated · retires @ 2 fails')}</text>`:''}
+        `}`;
+      const note=`
+        <span>${tr('撞壁或抓空后自动记住<b>先抬后放</b>与<b>落爪微调</b>，第二轮全程零输入；腕部随动 <b>11.2% → 99.85%</b>。','Distills <b>Pose-First</b> detour and <b>grasp offsets</b> for zero-input trial 2 (wrist hold <b>11.2% → 99.85%</b>).')}</span>
+        <span class="rtc-mono">R1 310 · 0/6 → 2/6</span>`;
+      setStage('memory','Direct wall stall vs Pose-First hover-then-descend over divider',svg,note);
       return;
     }
 
-    /* Ora 9B: Studio cubby cabinet + GDN O(1) hairline constant memory recall thread */
+    /* Ora 9B: Studio cubby cabinet + constant-size memory recall thread */
     if(route===0){
       const rec=phase>=1;
-      const pts=[[565,555],[720,518],[885,500],[1055,512],[1220,536],[1365,554]];
-      plate.innerHTML=`
-        <div class="rtc-stage">
-          <img src="./site/media/mech_probe_bg.webp?v=20261224rtc" alt="">
-          <svg viewBox="0 0 1600 900" role="img" aria-label="Ora 9B GDN O(1) drawer memory recall">
-            <!-- Quiet top-left O(T) vs GDN O(1) hairline curve comparison (no card box!) -->
-            <path d="M108 240 L520 112" fill="none" stroke="${CORAL}" stroke-width="3" stroke-dasharray="10 8" opacity=".6"/>
-            <text x="536" y="122" font-family="var(--font-mono)" font-size="23" fill="${CORAL}">O(T) ↑</text>
-            <path d="M108 214 Q260 206 380 212 T520 210" fill="none" stroke="${GREEN}" stroke-width="4.5"/>
-            <text x="536" y="218" font-family="var(--font-mono)" font-size="24" font-weight="600" fill="${GREEN_DARK}">GDN O(1)</text>
+      const pts=[[565,555],[720,518],[885,500],[1055,512],[1220,536],[1362,554]];
+      const svg=`
+        <!-- Top-left O(T) vs O(1) curve comparison -->
+        <path d="M88 238 L475 104" fill="none" stroke="${CORAL}" stroke-width="4" stroke-dasharray="12 10" opacity=".68"/>
+        <text x="495" y="114" font-family="var(--font-mono)" font-size="29" fill="${CORAL}">${tr('全历史塞满 O(T) ↑','Full context O(T) ↑')}</text>
+        <path d="M88 206 Q230 198 345 204 T475 202" fill="none" stroke="${GREEN}" stroke-width="6.5"/>
+        <text x="495" y="212" font-family="var(--font-mono)" font-size="30" font-weight="700" fill="${GREEN_DARK}">${tr('定长记忆 O(1)','Constant GDN O(1)')}</text>
 
-            <!-- Memory recall dashed thread from GDN wave directly to the right cubby -->
-            <path class="${rec?'rtc-dash':''}" d="M680 210 C960 210, 1220 220, 1365 440" fill="none" stroke="#C58B1B" stroke-width="3.5" stroke-dasharray="12 10" opacity="${rec?'.9':'.4'}"/>
-            <text x="1030" y="192" text-anchor="middle" font-family="var(--font-sans)" font-size="26" font-weight="600" fill="#7A5408">${tr('召回 #048 右柜中层快照','Recalled #048 right-mid drawer')}</text>
+        <!-- Memory recall dashed thread directly to the right cubby -->
+        <path class="${rec?'rtc-dash':''}" d="M770 202 C1020 202, 1235 225, 1362 435" fill="none" stroke="${AMBER}" stroke-width="${rec?'5':'3.5'}" stroke-dasharray="14 12" opacity="${rec?'.95':'.45'}"/>
+        <text x="1150" y="176" text-anchor="middle" font-family="var(--font-sans)" font-size="34" font-weight="650" fill="#7A5408">${rec?tr('召回局部快照 #048（右柜中层）','Recalled crop #048 (right mid)'):tr('顺手记下：物品在右柜中层','Saved cue: right middle cubby')}</text>
+        ${rec?`<rect x="1290" y="425" width="142" height="236" rx="12" fill="none" stroke="${AMBER}" stroke-width="4.5" stroke-dasharray="12 10" opacity=".85"/>`:''}
 
-            <!-- Live re-grounded emerald trajectory from gripper -->
-            ${phase>=2?`
-              <path class="rtc-draw" d="M565 555 C820 482, 1085 492, 1365 554" fill="none" stroke="${GREEN}" stroke-width="5.5"/>
-              ${beads(pts, GREEN, GREEN_DARK, 1, 0.05, 13)}
-              ${tickLabel(960, 526, 'down', tr('按当前画面重新定位把手','Re-ground handle live'), GREEN_DARK)}
-            `:''}
-          </svg>
-        </div>
-        <p class="rtc-note">
-          <span>${tr('<b>Ora 9B</b> 用 <b>GDN O(1)</b> 常量状态记住物品在哪一格，不死板重放旧轨迹。','<b>Ora 9B</b> keeps location cues in constant-memory <b>GDN O(1)</b> and re-grounds live.')}</span>
-          <span class="rtc-mono">${tr('局部快照 #048','crop #048')}</span>
-        </p>`;
+        <!-- Live re-grounded emerald trajectory from gripper -->
+        ${phase>=2?`
+          <path class="rtc-draw" d="M565 555 C820 482, 1085 492, 1362 554" fill="none" stroke="${GREEN}" stroke-width="7.5" stroke-linecap="round"/>
+          ${beads(pts, GREEN, GREEN_DARK, 1, 0.05, 16)}
+          ${targetRing(1362, 554, GREEN)}
+          ${tickLabel(885, 534, 'down', tr('只记位置 · 落爪仍看当前画面','Re-ground handle from live view'), GREEN_DARK)}
+        `:''}`;
+      const note=`
+        <span>${tr('<b>Ora 9B</b> 用定长状态记住东西在哪一格，不死板重放旧轨迹，伸手时仍看眼前实景。','<b>Ora 9B</b> keeps location cues in constant-memory <b>GDN O(1)</b> and re-grounds live.')}</span>
+        <span class="rtc-mono">${tr('局部快照 #048','crop #048')}</span>`;
+      setStage('probe','Ora 9B GDN O(1) drawer memory recall',svg,note);
       return;
     }
 
-    /* GPT / Codex Memory: Evidence-gated review() over memory backplate */
-    const pts=[[456,558],[680,290],[960,290],[1236,574]];
-    plate.innerHTML=`
-      <div class="rtc-stage">
-        <img src="./site/media/mech_memory_bg.webp?v=20261224rtc" alt="">
-        <svg viewBox="0 0 1600 900" role="img" aria-label="GPT Codex review() evidence writeback">
-          <path class="rtc-draw" d="M456 558 C535 290, 620 290, 960 290 C1140 290, 1236 380, 1236 574" fill="none" stroke="${GREEN}" stroke-width="5"/>
-          ${beads(pts.slice(0,Math.max(2,phase+1)), GREEN, GREEN_DARK, 1, 0, 13)}
-          ${tickLabel(680, 266, 'up', 'observe() → act()', SLATE)}
-          ${tickLabel(960, 266, 'up', 'review() → SQLite', GREEN_DARK, tr('按真实恢复证据入库','verified evidence only'))}
-        </svg>
-      </div>
-      <p class="rtc-note">
-        <span>${tr('局末 <b>review()</b> 从真实恢复记录挑选策略写入命名 SQLite，每局独立 <code>ephemeral</code> 会话。','<b>review()</b> writes verified recovery cards into named SQLite after each <code>ephemeral</code> run.')}</span>
-        <span class="rtc-mono">${tr('单测通过 · 真实仿真待跑','unit-tested · sim queued')}</span>
-      </p>`;
+    /* GPT / Codex Memory: Evidence-gated review() over memory backplate (matched length per phase!) */
+    const p0=[[456,558],[610,335]];
+    const p1=[[456,558],[610,335],[860,238]];
+    const p2=[[456,558],[610,335],[860,238],[1110,280],[1236,570]];
+    const svg=`
+      ${phase===0?`
+        <path d="M456 558 Q510 385, 610 335" fill="none" stroke="${SLATE}" stroke-width="7" stroke-linecap="round"/>
+        ${beads(p0, '#DCE8F0', SLATE, 1, 0, 16)}
+        ${tickLabel(610, 305, 'up', 'observe()', SLATE, tr('读取当前深度画面','read live RGB-D'))}
+      `:phase===1?`
+        <path class="rtc-draw" d="M456 558 Q535 245, 860 238" fill="none" stroke="${GREEN}" stroke-width="7" stroke-linecap="round"/>
+        ${beads(p1, GREEN, GREEN_DARK, 1, 0, 16)}
+        ${tickLabel(860, 210, 'up', 'act()', GREEN_DARK, tr('绕开障碍执行','execute detour'))}
+      `:`
+        <path class="rtc-draw" d="M456 558 C535 235, 680 235, 920 238 C1130 240, 1236 335, 1236 570" fill="none" stroke="${GREEN}" stroke-width="7.5" stroke-linecap="round"/>
+        ${beads(p2, GREEN, GREEN_DARK, 1, 0, 16)}
+        ${targetRing(1236, 570, GREEN)}
+        ${tickLabel(885, 210, 'up', tr('review() → 写入经验库','review() → SQLite'), GREEN_DARK, tr('仅记录验过的真实恢复','verified recovery only'))}
+      `}`;
+    const note=`
+      <span>${tr('局末 <b>review()</b> 只把真实恢复成功的做法写进经验库，每局独立会话不串台。','<b>review()</b> writes verified recovery cards into SQLite after each ephemeral run.')}</span>
+      <span class="rtc-mono">${tr('单测通过 · 真实仿真待跑','unit-tested · sim queued')}</span>`;
+    setStage('memory','GPT Codex review() evidence writeback',svg,note);
   }
 
   function narration(){
@@ -488,19 +553,19 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       ['协议与 CPU 单测已通，右侧为参考画面，真实仿真待跑。','Protocol tests pass; right video is a reference clip while sim runs are queued.']
     ]:mode===0&&route===1?[
       ['操作者发来中英文多步指令或点选书架目标。','Operator sends a free-form note or clicks a shelf target.'],
-      ['先做 RGB-D 深度核验，剔除无效深度和机械臂遮挡。','RGB-D check filters invalid depth and arm occlusion first.'],
-      ['semantic.py 拆出简短英文原子子目标与待办队列。','semantic.py emits an atomic English subgoal and pending queue.'],
-      ['执行完成后自动推进下一步，桌臂和轮式双臂共用协议。','Advances automatically after completion across relative_ee and skills.']
+      ['先做深度核验，剔除无效深度和机械臂遮挡。','Depth check filters invalid pixels and arm occlusion first.'],
+      ['把长句拆成一步步简短指令，依次送入策略执行。','Splits long notes into short atomic steps and a pending queue.'],
+      ['完成后自动推进下一步，桌臂和轮式双臂通用。','Advances automatically across both tabletop and mobile arms.']
     ]:fold?[
-      ['首轮抓空或停滞后，将验过的特征键与偏置写入 SQLite。','Trial 1 logs verified relative keys and offsets to SQLite.'],
-      ['第 2 轮零输入读取相对特征键，跨场景不串台。','Trial 2 reads relative keys with zero input and zero leakage.'],
-      ['直接改写 motion.py 控制偏置（Δx / Δz）与 Pose-First 分步。','Directly updates motion.py offsets (Δx / Δz) and Pose-First steps.'],
-      ['腕图随动检查通过（99.85%）；旧条目连错 2 次自动停用。','Wrist tracking passed (99.85%); stale cards retire after 2 fails.']
+      ['首轮撞壁或抓空后，把确认有效的窍门写入经验库。','Trial 1 logs verified recovery rules and grasp offsets.'],
+      ['第 2 轮全程零输入读取经验，不同房间不串台。','Trial 2 reads experience with zero input and zero room leakage.'],
+      ['直接微调落爪位置（左移 / 下探）并先抬高绕过挡板。','Directly adjusts landing offsets and lifts over obstacles.'],
+      ['腕部随动检查通过（99.85%）；旧经验连错 2 次自动淘汰。','Wrist tracking passed (99.85%); stale rules retire after 2 fails.']
     ]:pro&&route===1?[
       ['底盘接近书架时遇阻或深度无效，先不打扰人。','Blocked view or bad depth near the shelf—stay quiet first.'],
-      ['连续 2 步 stopped 先微抬退避+腕视重看，仍卡住再开临时旁路。','Lift-back & re-look after 2 stops; open temp fork only if stuck.'],
-      ['答完立刻清空临时旁路，方向约束交给控制器。','Temp fork clears immediately; direction passes to the controller.'],
-      ['独立中文探测评测 19/20 准确、9/9 精确，主窗零增量。','CN probing: 19/20 acc, 9/9 prec, +0 main-window tokens.']
+      ['连续卡住 2 步先微抬退避+腕部重看，仍受阻再临时问一句。','Lift-back & re-look after 2 stops; ask briefly only if still stuck.'],
+      ['答完立刻清空临时提问，把方向约束交给控制器。','Temporary prompt clears immediately; direction goes to the arm.'],
+      ['中文提问评测 19/20 准确、9/9 精确，主记忆零残留。','CN probing: 19/20 acc, 9/9 prec, +0 main-context tokens.']
     ]:mode===0?[
       ['操作者框选红果，右臂开始抓取。','Operator marks the red fruit; right arm approaches.'],
       ['中途点选粉碗，8 ms 围栏撤销未发动作块。','Mid-motion click triggers the 8 ms fence and cancels pending chunks.'],
@@ -544,8 +609,8 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       ['核对腕部画面与夹爪，下一局可零输入沿用。','Verify wrist view and gripper; usable with zero input next run.']
     ]:fold?[
       ['右侧为 route-310 第 2 轮实录（已放大机器人视角），全程 0 输入。','Right: route-310 trial 2 cropped onto the robot view (0 input).'],
-      ['scene 站位按场景隔离，relative_ee 与 skills 共用相对特征键。','Scene poses stay isolated; relative keys span both embodiments.'],
-      ['抓空与成功记录写成腕部偏置（±3.5 cm）和 Pose-First 步骤。','Verified records write ±3.5 cm offsets and Pose-First steps.'],
+      ['不同房间站位彼此隔离，桌臂与轮式双臂共用动作经验。','Room poses stay isolated; motion rules span tabletop and mobile arms.'],
+      ['把验过的抓空教训写成落爪微调（±3.5 cm）和先抬后放步骤。','Verified misses write ±3.5 cm grasp offsets and lift-over steps.'],
       ['腕部随动检查 99.85% 通过；任务入箱得分另计（Q 2/6）。','Wrist check 99.85%; task placement score tracked separately (Q 2/6).']
     ]:[
       ['Ora 搜索卷笔刀时看到马克笔，顺手存下局部快照。','Ora spots the marker during search and saves a local crop.'],
@@ -557,10 +622,10 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     set('stage-id',String(phase+1).padStart(2,'0')+' / 04');
     set('explanation',tr(...trace[phase]));
     set('state-change',isG?tr('示例参考画面 · Codex 真实仿真待跑','Reference clip · Codex sim queued'):
-      mode===0&&route===1?tr('semantic.py · 零任务正则','semantic.py · 0 task regex'):
+      mode===0&&route===1?tr('长句自动拆小步 · 不靠写死规则','Auto step split · 0 hardcoded rules'):
       mode===0?(habit?tr('写入偏好 · 红果 → 粉碗','Commit rule · red fruit → pink bowl'):tr('仅本局有效 · 不写入偏好','Episode only · no preference write')):
-      pro&&route===1?(phase===1?tr('临时旁路 · 1/2 OPEN','Temp fork · 1/2 OPEN'):tr('主窗口新增词元 0','Main window · +0 tok')):
-      pro?(phase===1?'Tape() · 1/2 OPEN':tr('主缓存新增探测词元 0','Main KV · +0 tok')):
+      pro&&route===1?(phase===1?tr('临时小窗 · 1/2 打开','Temp ask · 1/2 OPEN'):tr('主对话零残留 · +0 tok','Main context · +0 tok')):
+      pro?(phase===1?tr('临时提问 · 1/2 打开','Temp ask · 1/2 OPEN'):tr('主缓存零残留 · +0 tok','Main KV · +0 tok')):
       fold?tr('零输入 Q = 2/6 · 随动 99.85%','Zero-input Q = 2/6 · 99.85% hold'):tr('抽屉快照 · 右柜中层','Saved view · middle right drawer'));
     set('framing',isG?tr('示例录像 ↗','Ref clip ↗'):route===1?tr('R1 录像 ↗','R1 scene ↗'):tr('Ora 录像 ↗','Ora scene ↗'));
     [...marks.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===phase));

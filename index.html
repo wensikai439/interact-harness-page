@@ -14,14 +14,15 @@
   <link rel="stylesheet" href="./site/research.css?v=20261224rtc">
   <link rel="stylesheet" href="./site/pi-theme.css?v=20261224rtc">
   <link rel="stylesheet" href="./site/motion.css?v=20261224rtc">
-  <link rel="stylesheet" href="./site/figures.css?v=20261224rtc2">
+  <link rel="stylesheet" href="./site/figures.css?v=20261224rtc4">
   <script src="./site/appearance.js?v=20261223h"></script>
   <script src="./site/pairs.js?v=20261223h" defer></script>
   <script src="./site/results.js?v=20261223h" defer></script>
   <script src="./site/hero-cinema.js?v=20261223hd" defer></script>
   <script src="./site/easter-eggs.js?v=20261223q" defer></script>
-  <script src="./site/loop.js?v=20261224rtc2" defer></script>
-  <script src="./site/innovations.js?v=20261224rtc" defer></script>
+  <script src="./site/rtc-plates.js?v=20261224rtc4" defer></script>
+  <script src="./site/loop.js?v=20261224rtc5" defer></script>
+  <script src="./site/innovations.js?v=20261224rtc4" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
   <script src="./site/bench.js?v=20261224n" defer></script>
   <script src="./site/pi-modules.js?v=20261223z" defer></script>
@@ -130,61 +131,68 @@
 
     <div class="arch-atlas" id="arch-atlas">
       <div class="atlas-canvas">
-        <img src="./site/media/arch_overview.webp?v=20261224v3" alt="Interact-Harness 架构示意图：左侧人工点选、文字描述与实时观测三条独立输入；中间浅绿虚线框内为打断围栏、深度核验、临时提问旁路、雪花标识策略核心与底部闭环反馈记忆模块；右侧暖白双臂机器人闭环执行" width="1774" height="887">
+        <img src="./site/media/arch_overview.webp?v=20261224v4" alt="Interact-Harness 统一架构图：左侧人工点选、文字描述、实时画面进入外层框架；随时改向与看清位置后送入冻结权重策略核心；顶部虚线环在卡住或拿不准时临时问人一句、答完清空；底部实线闭环顺着箭头依次完成①看成没成、②记下窍门、③下次照做并回传模型；右侧机器人闭环执行" width="1792" height="896">
         <span class="atlas-shell-tag">INTERACT-HARNESS</span>
 
-        <!-- Three clearly SEPARATED left input labels -->
+        <!-- Left 3 clearly separated inputs -->
         <div class="atlas-label lbl-point">
           <b data-en="Point / Box">人工点选</b>
-          <span data-en="Click · Region">坐标 · 框选</span>
+          <span data-en="Click · Region">点目标 · 框区域</span>
         </div>
         <div class="atlas-label lbl-text">
           <b data-en="Text Note">文字描述</b>
-          <span data-en="Task · Habit">指令 · 偏好</span>
+          <span data-en="Quick note">随口补一句</span>
         </div>
         <div class="atlas-label lbl-cam">
-          <b data-en="Live Vision">实时观测</b>
-          <span>RGB-D · Wrist</span>
+          <b data-en="Live Vision">实时画面</b>
+          <span data-en="RGB-D · Wrist">相机与深度</span>
         </div>
 
-        <!-- Six clearly separated interactive tool hotspots inside Harness shell -->
+        <!-- Top loop: Ask only when unsure (arrows clearly flow Core -> Top Pill -> Core) -->
+        <span class="atlas-subnote sn-probe" data-en="Quiet by default — ask only when stuck or ambiguous, then discard">卡住或拿不准才问一句，答完就清空、不留进主记忆</span>
         <button type="button" class="atlas-hotspot hs-probe" data-mode="1" aria-pressed="false">
-          <b data-en="03 Ephemeral Probe · Tape() · +0 tok">03 临时提问旁路 · Tape() · +0 tok</b>
+          <b data-en="Ask Only If Unsure · Clear After Reply">拿不准才问 · 答完即清空</b>
         </button>
+
+        <!-- Mid-left 2 entry gates -->
         <button type="button" class="atlas-hotspot hs-steer" data-mode="0" aria-pressed="true">
-          <span class="hs-dot"></span>
-          <b data-en="01 Cancel · 8 ms">01 打断 · 8 ms</b>
+          <span class="hs-head"><i class="hs-dot"></i><b data-en="Instant Redirect">随时改向</b></span>
+          <small data-en="Cancel mid-run · split steps">打断旧动作 · 拆小步</small>
         </button>
         <button type="button" class="atlas-hotspot hs-ground" data-mode="0" aria-pressed="false">
-          <span class="hs-dot blue"></span>
-          <b data-en="02 Depth Ground">02 深度核验</b>
+          <span class="hs-head"><i class="hs-dot blue"></i><b data-en="3D Depth Check">看清位置</b></span>
+          <small data-en="Check depth · avoid occlusion">核对深度 · 防遮挡</small>
         </button>
 
-        <!-- Clean central policy core title sitting strictly in the gold upper band (snowflake stays visible below!) -->
+        <!-- Central frozen policy core (title sits strictly inside warm ochre top bar; snowflake stays unobstructed below) -->
         <div class="atlas-core-slot" id="atlas-core-slot">
           <span class="ac-name" id="ac-name">Qwen 27B</span>
-          <span class="ac-sub" id="ac-sub">FlashRobo · R1</span>
+          <span class="ac-sub" id="ac-sub" data-en="Frozen weights · R1">不改权重 · 通用底座</span>
         </div>
 
-        <!-- Bottom 3-bay dock tags positioned neatly below the 3 bays inside the green shell -->
-        <button type="button" class="atlas-hotspot hs-bay-scene" data-mode="2" aria-pressed="false">
-          <b data-en="04 Scene Isolation">04 场景隔离</b>
+        <!-- Bottom 3-step closed feedback loop: strictly numbered ① -> ② -> ③ following arrow Right -> Left! -->
+        <button type="button" class="atlas-hotspot hs-bay hs-bay-verify" data-mode="2" aria-pressed="false">
+          <b data-en="① Check Result">① 看成没成</b>
+          <small data-en="Verify first · retire on 2 fails">抓稳才记 · 连错两次淘汰</small>
         </button>
-        <button type="button" class="atlas-hotspot hs-bay-bias" data-mode="2" aria-pressed="false">
-          <b data-en="05 Control Offsets">05 控制偏置</b>
+        <button type="button" class="atlas-hotspot hs-bay hs-bay-bias" data-mode="2" aria-pressed="false">
+          <b data-en="② Save Motion Fix">② 记下窍门</b>
+          <small data-en="Tweak grasp · lift over obstacle">微调落爪 · 先抬高绕障</small>
         </button>
-        <button type="button" class="atlas-hotspot hs-bay-verify" data-mode="2" aria-pressed="false">
-          <b data-en="06 Verify &amp; Retire">06 验收停用</b>
+        <button type="button" class="atlas-hotspot hs-bay hs-bay-scene" data-mode="2" aria-pressed="false">
+          <b data-en="③ Reuse Next Run">③ 下次照做</b>
+          <small data-en="Per-room store · zero-input">分场景存 · 次轮自己用</small>
         </button>
 
+        <!-- Right output -->
         <div class="atlas-label lbl-out">
           <b data-en="Closed-Loop Act">闭环执行</b>
-          <span data-en="Day 1 fix · Day 2 auto">首轮纠偏 · 次轮自主</span>
+          <span data-en="Show Day 1 · Auto Day 2">第一轮教一次 · 第二轮自己做</span>
         </div>
       </div>
       <div class="atlas-essay" id="atlas-essay">
-        <p data-en="When the goal and view are clear, the runtime stays out of the way and lets the model run. If someone clicks a target or adds an instruction mid-motion, Ora 9B drops unissued action chunks within 8 ms (864 ms measured redirect), while Qwen 27B passes free-form Chinese or English text through semantic.py to produce a short current_subgoal_en and pending_steps queue—no hardcoded task regexes. After two stopped steps or near-zero motion, the arm lifts slightly and re-looks with the wrist camera before asking anyone. Only unresolved stalls or two equally valid goals open a temporary Tape() prompt, cleared immediately once answered so it stays out of the main context (79/100 ABC episodes zero-input; 19/20 acc, 9/9 prec on CN probing).">目标和画面都清楚的时候，外层不做多余干预，让模型自己执行。中途如果有人点了目标或补了指令，<strong>Ora 9B</strong> 会在 <code>8 ms</code> 内撤掉队列里还没发出的动作块（实测 <strong>864 ms</strong> 转向）；<strong>Qwen 27B</strong> 则通过 <code>semantic.py</code> 把中英文长句拆成简短的英文子目标 <code>current_subgoal_en</code> 和待办队列 <code>pending_steps</code>，不再靠写死的任务正则来匹配。遇到连续两步 <code>stopped</code> 或末端几乎不动，会先自己稍微抬起退开、用腕部相机重看一遍；自救不了，或者确实有两个都合理的目标，才开一段临时旁路 <code>Tape()</code> 问一句，答完就清掉，不留在主上下文里。ABC 100 局里有 <strong>79 局</strong>全程零输入，独立中文探测评测 <strong>19/20 准确、9/9 精确</strong>。</p>
-        <p data-en="Writing memory straight into the control layer holds up better than stuffing hints into prompts. Ora 9B keeps small local crops inside a constant-size GDN O(1) state—remembering which drawer holds what while still looking live when grasping. Qwen 27B uses one Learning module across both relative_ee and skills, keyed only by relative physical features: repeated stalls split into Pose-First steps (align, move, descend), and verified misses write Δx/Δy/Δz offsets directly into motion.py. Different scenes stay isolated, and cards that fail twice in a row retire automatically. GPT / Codex only gets 6 local stdio MCP tools inside a fresh session per episode; Python keeps full control of the simulator, depth checks, and database writes.">记忆直接落在控制层，效果比往提示词里塞文字更稳。<strong>Ora 9B</strong> 用 <code>GDN O(1)</code> 状态存下看过的局部画面，只记东西在哪格抽屉，再抓时仍看当前画面；<strong>Qwen 27B</strong> 用一套 <code>Learning</code> 模块同时管桌臂（<code>relative_ee</code>）和轮式双臂（<code>skills</code>），按相对物理特征建键——反复卡住就拆成先对姿态、再平推、再下降的 <strong>Pose-First</strong> 步骤，抓空或滑落就直接写进 <code>motion.py</code> 的 <code>Δx / Δy / Δz</code> 偏置，不同场景彼此隔离，旧条目连错两次自动停用。<strong>GPT / Codex</strong> 只允许调用 6 个本机 <code>stdio MCP</code> 工具，每局重开独立会话，仿真、深度校验和写库都留在 Python 这边。</p>
+        <p data-en="When the goal and view are clear, the harness stays quiet and lets the policy run on its own. If someone clicks a target or adds a note mid-motion, Ora 9B drops queued commands within 8 ms (redirecting in 864 ms), while Qwen 27B turns free-form Chinese or English sentences into short step-by-step commands without hardcoded rules. If the arm stalls twice or barely moves, it lifts slightly and re-looks with the wrist camera first; only when it truly cannot resolve a tie or blockage does it open a temporary question box, cleared right after the reply so nothing clutters the main context (79/100 ABC runs needed zero input; 19/20 accuracy and 9/9 precision on Chinese probing).">目标和画面都清楚的时候，外层不做多余干预，让模型自己把活干完。中途如果有人点了目标或补了一句话，<strong>Ora 9B</strong> 会在 <code>8 ms</code> 内撤掉队列里还没发出的动作（实测 <strong>864 ms</strong> 平滑转向）；<strong>Qwen 27B</strong> 则会把中英文长句自动拆成一步步简短指令，不用再靠写死的规则硬匹配。遇到连续卡住或手臂几乎不动，机器人会先自己微抬退开、用腕部相机重看一遍；确实自救不了，或者眼前有两个都合理的目标，才开一个临时小窗问人一句，答完就清空，不留在主对话里。ABC 100 局里有 <strong>79 局</strong>全程零输入，中文提问评测 <strong>19/20 准确、9/9 精确</strong>。</p>
+        <p data-en="To make a robot more reliable over time, verified lessons need to change the actual motion rather than pile up in text prompts. Ora 9B keeps small drawer snapshots in constant memory so it remembers where items live while still re-grounding live before grasping. Qwen 27B shares one experience store across tabletop and mobile dual-arm robots: repeated collisions turn into a lift-over-then-descend detour (Pose-First), and verified grasp misses directly adjust the gripper landing offset (e.g., 3.5 cm left, 1.2 cm deeper). Memories from different rooms stay isolated, and any old rule that fails twice in a row retires automatically. GPT / Codex runs inside a fresh session per episode with only 6 approved tools, while Python handles simulation, depth checks, and memory writes.">想让机器人越用越省心，关键是把确认管用的窍门直接变成下次的动作，而不是反复往提示词里塞长篇大论。<strong>Ora 9B</strong> 用定长记忆存下看过的局部画面，只记东西在哪格抽屉，下次伸手仍看眼前实景；<strong>Qwen 27B</strong> 在桌臂和轮式双臂之间共用一套经验库——反复撞住就沉淀出“先抬高对姿态、再越过挡板、再垂直落爪”（<strong>Pose-First</strong>），抓空或滑落就直接微调落爪位置（例如左移 3.5 cm、下探 1.2 cm）；不同房间的经验彼此隔离、不互相串台，旧窍门如果连错两次就自动淘汰。<strong>GPT / Codex</strong> 则在每局全新会话里只开放 6 个受控工具，仿真、位置核验和经验读写都由本地程序把关。</p>
       </div>
     </div>
 
@@ -253,9 +261,9 @@
         <output class="inno-badge" id="inno-badge"></output>
       </header>
       <div class="inno-tabs" id="inno-tabs" role="tablist">
-        <button type="button" aria-pressed="true"><small>01</small><b data-en="Pose-First &amp; offset memory">Pose-First 与控制偏置记忆</b></button>
-        <button type="button" aria-pressed="false"><small>02</small><b data-en="Relative keys &amp; auto-retire">相对特征隔离与连错停用</b></button>
-        <button type="button" aria-pressed="false"><small>03</small><b data-en="Intent compiler &amp; stall recovery">意图编译与停滞自救提问</b></button>
+        <button type="button" aria-pressed="true"><small>01</small><b data-en="Lift-over &amp; grasp offset memory">先抬后放与落爪微调记忆</b></button>
+        <button type="button" aria-pressed="false"><small>02</small><b data-en="Scene isolation &amp; auto-retire">分场景存放与连错淘汰</b></button>
+        <button type="button" aria-pressed="false"><small>03</small><b data-en="Step breakdown &amp; stall recovery">长句拆解与卡住自救提问</b></button>
       </div>
       <div class="inno-grid">
         <div class="inno-stage" id="inno-stage"></div>
@@ -274,7 +282,7 @@
         <h4 data-en="Three design constraints">三条设计约束</h4>
         <div><b data-en="Frozen weights across three families">不改权重，兼容三类路线</b><p data-en="The same external interface wraps a 30 Hz continuous policy (Ora 9B), a low-frequency planner (Qwen 27B), and Codex over stdio MCP (GPT) with no finetuning.">同一套外部接口同时适配 30 Hz 连续策略（Ora 9B）、低频规划模型（Qwen 27B）与 stdio MCP 前沿智能体（GPT / Codex），全程不微调。</p></div>
         <div><b data-en="Quiet by default, clean context">少打扰，对话不留痕</b><p data-en="Only open a temporary dialogue on genuine ambiguity or deadlock, then discard it right away. 79 of 100 ABC runs needed zero input.">仅在无法自行消解的歧义或僵局时开临时旁路问一句，答完即丢；ABC 100 局中 79 局全程零输入。</p></div>
-        <div><b data-en="Verified writes, automatic retire">验过才记，连错两次停用</b><p data-en="Only write control offsets after wrist-view and force checks pass; keep scene poses isolated and retire any card that fails twice.">抓空与持稳经腕部画面和夹力验收后才写入控制偏置；场景站位不跨任务混用，旧条目连错 2 次自动停用。</p></div>
+        <div><b data-en="Verified writes, automatic retire">验过才记，连错两次淘汰</b><p data-en="Only write grasp offsets after wrist-view and force checks pass; keep room poses isolated and retire any rule that fails twice.">经腕部画面和夹力确认有效后，才记为落爪微调；不同房间站位不混用，旧经验连错 2 次自动淘汰。</p></div>
       </aside>
     </div>
     </section>

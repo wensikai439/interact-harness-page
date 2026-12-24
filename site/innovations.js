@@ -36,8 +36,8 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
       : tr('第 137 帧抓空 → 自动换抓 Q = 3/6', 'Frame 137 miss → auto-retry Q = 3/6');
 
     caption.textContent = tr(
-      '纯文本提示只把教训写进对话里，底层控制器还是按原位置伸手。我们把相对物理特征键（空手/持物/桌面近场/大旋转）绑定到控制层：连续 stopped 自动沉淀 Pose-First（高位先对齐姿态 → 平移 → 下降），抓空与成功记录直接写成腕部 6-DoF 偏置（relative_ee 与 skills 通用）。',
-      'Plain-text advice rarely shifts the gripper. We key memory purely on relative physical features (empty/carrying/tabletop/large-rotation): repeated stops synthesize Pose-First decomposition, and verified misses write 6-DoF wrist offsets across both relative_ee and skills.');
+      '纯文本提示只把教训塞进对话里，底层机械臂还是按老位置伸手。我们直接把验过的做法落到动作层：反复撞住自动拆成“先抬高对姿态 → 越障平推 → 垂直落爪”，抓空与持稳直接改成落爪微调（桌臂与轮式双臂通用）。',
+      'Plain-text advice rarely shifts the gripper. We write verified lessons straight into motion: repeated stalls synthesize a lift-over-then-descend detour (Pose-First), and verified misses adjust the gripper landing offset across both tabletop and mobile arms.');
 
     if (!isT2) {
       setVideo(
@@ -88,7 +88,7 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
 
         <div class="diff-card active-card">
           <div class="dc-head">
-            <span>${tr('控制参数记忆', 'Control-offset memory')}</span>
+            <span>${tr('落爪微调与绕障记忆', 'Grasp-offset & detour memory')}</span>
             <span class="v-pill active">${isT2 ? tr('直接生效', 'APPLIED') : tr('换抓重试', 'AUTO-RETRY')}</span>
           </div>
           <div class="dc-prompt ok">
