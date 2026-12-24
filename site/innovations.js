@@ -36,8 +36,8 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
       : tr('第 137 帧抓空 → 自动换抓 Q = 3/6', 'Frame 137 miss → auto-retry Q = 3/6');
 
     caption.textContent = tr(
-      '纯文本提示（RAG）只把教训写进文本里，底层控制器的抓取位置还是 0.0 cm，容易反复抓空；我们把验过的抓空与成功记录直接写成 6-DoF 腕部控制偏置，再经腕图随动和夹力检查。',
-      'Plain-text RAG puts advice into the prompt while the controller contact point stays at 0.0 cm, repeating the same miss. We write verified records directly into 6-DoF wrist-servo offsets.');
+      '纯文本提示只把教训写进对话里，底层控制器还是按原位置伸手。我们把相对物理特征键（空手/持物/桌面近场/大旋转）绑定到控制层：连续 stopped 自动沉淀 Pose-First（高位先对齐姿态 → 平移 → 下降），抓空与成功记录直接写成腕部 6-DoF 偏置（relative_ee 与 skills 通用）。',
+      'Plain-text advice rarely shifts the gripper. We key memory purely on relative physical features (empty/carrying/tabletop/large-rotation): repeated stops synthesize Pose-First decomposition, and verified misses write 6-DoF wrist offsets across both relative_ee and skills.');
 
     if (!isT2) {
       setVideo(
@@ -92,8 +92,8 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
             <span class="v-pill active">${isT2 ? tr('直接生效', 'APPLIED') : tr('换抓重试', 'AUTO-RETRY')}</span>
           </div>
           <div class="dc-prompt ok">
-            <small>SQLITE CARD · avoid_edge_137</small>
-            <code>{ scope: "global", dx: -0.035, dz: -0.012, verify: "wrist+force" }</code>
+            <small>LEARNING · relative_ee &amp; skills</small>
+            <code>{ key: "near_table+rot", mode: "pose_first", dx: -0.035, dz: -0.012 }</code>
           </div>
           <dl class="dc-kv">
             <div class="changed"><dt>contact_offset_x</dt><dd>0.00 → <b>−3.50 cm</b></dd></div>
@@ -300,9 +300,9 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
     setVideo(r.vid, r.poster, tr(r.vTagZh, r.vTagEn), tr(r.vCapZh, r.vCapEn));
 
     const tiers = [
-      { n: '01', t: tr('直接自主完成', 'Direct autonomy'), sub: tr('ABC 79/100 局全程零输入', '79/100 ABC episodes zero-input'), st: r.tier === 0 ? 'active' : 'passed' },
-      { n: '02', t: tr('先自己重试（换视角 / 换抓点）', 'Local retry first'), sub: tr('不消耗提问次数，能自救就不打扰', 'Zero question budget · recover first'), st: r.tier === 1 ? 'active' : (r.tier > 1 ? 'passed' : 'standby') },
-      { n: '03', t: tr('开临时对话问一句', 'Ask in a temporary dialogue'), sub: tr('每局最多 2 问，答完当场清理', 'Budget ≤ 2/ep · freed immediately'), st: disposed ? 'disposed' : (r.tier === 2 ? 'warn' : 'standby') }
+      { n: '01', t: tr('通用意图编译 → 直接执行', 'Intent compiler → act directly'), sub: tr('semantic.py 编译短英文原子指令 · ABC 79/100 局零输入', 'current_subgoal_en + pending_steps · 79/100 zero-input'), st: r.tier === 0 ? 'active' : 'passed' },
+      { n: '02', t: tr('物理停滞自救（微抬退避 + 腕视重看）', 'Stall recovery (lift-back + re-look)'), sub: tr('连续 2 步 stopped 先自救，不消耗提问次数', 'After 2 stopped steps, recover safely before asking'), st: r.tier === 1 ? 'active' : (r.tier > 1 ? 'passed' : 'standby') },
+      { n: '03', t: tr('开临时对话轻问一句', 'Ask in a temporary dialogue'), sub: tr('每局最多 2 问，答完当场清理（+0 tok）', 'Budget ≤ 2/ep · freed immediately (+0 tok)'), st: disposed ? 'disposed' : (r.tier === 2 ? 'warn' : 'standby') }
     ];
 
     stage.innerHTML = `

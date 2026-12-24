@@ -20,7 +20,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   const set=(id,str)=>{const el=$('#'+id);if(el&&el.textContent!==str)el.textContent=str};
   const show=(id,yes)=>{const el=$('#'+id);if(el)el.hidden=!yes};
 
-  /* ---------- Sync Top Codex Architecture Atlas Hotspots, Core Label & 6-Module Tool Strip ---------- */
+  /* ---------- Sync Top Codex Architecture Atlas Hotspots, Core Label & Borderless Editorial Essay ---------- */
   function syncAtlas(){
     const coreMeta=[
       ['Ora 9B','30 Hz · YAM'],
@@ -35,41 +35,28 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     document.querySelectorAll('#atlas-routes button').forEach((b,i)=>{
       b.setAttribute('aria-pressed',i===route);
     });
-    const toolsEl=$('#harness-tools');
-    if(toolsEl){
-      const key=route+'|'+mode+'|'+document.documentElement.lang;
-      if(toolsEl.dataset.key!==key){
-        toolsEl.dataset.key=key;
-        const specs=route===2?[
-          {m:0,t:tr('01 打断与中止','01 Cancel'),c:'cancel()',d:tr('随时中止执行并回滚未发指令，不产生虚假成功标记。','Stop mid-episode cleanly without false success.')},
-          {m:0,t:tr('02 视觉与深度核验','02 Observe & Ground'),c:'observe()',d:tr('返回 RGB-D 与接管状态，按头部百分数核验地标深度。','Return RGB-D & verify head-% landmarks via depth.')},
-          {m:1,t:tr('03 克制提问旁路','03 Guided Ask'),c:'ask() · ≤2',d:tr('仅缺关键偏好时暂停询问最多 2 次，隔离会话防泄漏。','Prompt up to 2× in guided mode inside ephemeral ctx.')},
-          {m:2,t:tr('04 锁定开局与隔离','04 Session Lock'),c:'start_episode()',d:tr('锁定任务计划、布局与模式，每局新开独立 Codex 会话。','Lock plan, layout & mode with a fresh ephemeral run.')},
-          {m:2,t:tr('05 受控动作执行','05 Checked Act'),c:'act()',d:tr('仅执行经深度核验的动作与地标，拒绝未看清的猜点。','Execute depth-checked actions; reject blind guesses.')},
-          {m:2,t:tr('06 证据复盘入库','06 Evidence Review'),c:'review()',d:tr('局末基于真实恢复证据挑选策略写入命名 SQLite 库。','Distill verified recovery cards into named SQLite.')}
-        ]:route===1?[
-          {m:0,t:tr('01 打断与改向','01 Redirect'),c:'esc / point',d:tr('执行途中随时暂停改口、重选点或重画红框，立即丢弃旧计划。','Pause mid-step via text, click, or box; drop old plan.')},
-          {m:0,t:tr('02 标注与深度校验','02 Visual Ground'),c:'RGB-D check',d:tr('在原帧副本上标出准星或红框，结合深度过滤自遮挡误指。','Annotate raw frame copy and filter occluded depth.')},
-          {m:1,t:tr('03 独立中文旁路','03 CN Probing'),c:'19/20 · 9/9',d:tr('先本地自救，仍卡住才开临时中文二选一，答完即清空。','Retry locally first; clear temporary CN prompt on reply.')},
-          {m:2,t:tr('04 场景站位隔离','04 Scene Vault'),c:'0 leak',d:tr('scene 站位卡按任务隔离保存，310 → 306 实测零串台。','Isolate scene poses per task; 0 leakage 310 → 306.')},
-          {m:2,t:tr('05 腕部控制偏置','05 Control Bias'),c:'Δx −3.5 cm',d:tr('把验过的抓空与成功记录写成 6-DoF 偏置，而非纯文本。','Write verified misses into 6-DoF wrist-servo offsets.')},
-          {m:2,t:tr('06 验收与停用回退','06 Verify & Retire'),c:'2-fail off',d:tr('腕图随动与夹力双检通过才写库；连错 2 次自动停用。','Require wrist+force check; retire card after 2 fails.')}
-        ]:[
-          {m:0,t:tr('01 动作队列围栏','01 Interrupt Fence'),c:'8 ms · 864 ms',d:tr('执行中途撤销待发动作块 #82–84，原速 864 ms 改向新目标。','Cancel queued chunks #82–84 in 8 ms; 864 ms redirect.')},
-          {m:0,t:tr('02 帧绑定指认','02 Frame Ground'),c:'cam_head (u,v)',d:tr('点选与框选严格绑定按下时刻的高清原帧与局部裁片。','Bind clicks and boxes to exact frame timestamp & crop.')},
-          {m:1,t:tr('03 独立旁路探测','03 Tape() Fork'),c:'+0 tok',d:tr('在独立 Tape() 检查歧义，答完即释放，ABC 79/100 局零输入。','Check ambiguity on disposable Tape(); 79/100 zero-input.')},
-          {m:2,t:tr('04 常量递归状态','04 GDN Memory'),c:'O(1) state',d:tr('用 GDN 递归与局部抽屉快照维持跨步线索，不膨胀 KV。','Track cues via GDN recurrence & crops without KV bloat.')},
-          {m:2,t:tr('05 偏好作用域','05 Scope Split'),c:'Once / Always',d:tr('严格区分“仅本次”纠偏与“以后都这样”长期偏好写入。','Separate one-off corrections from persistent habits.')},
-          {m:2,t:tr('06 位置复用现算','06 Live Re-grasp'),c:'Fresh grasp',d:tr('召回物体所在抽屉位置，抓取动作按当前画面重新生成。','Recall drawer location and plan fresh grasp from live view.')}
-        ];
-        toolsEl.innerHTML=specs.map(s=>`<button type="button" class="ht-item" data-mode="${s.m}" aria-current="${s.m===mode}"><div class="ht-top"><b>${s.t}</b><code>${s.c}</code></div><span>${s.d}</span></button>`).join('');
-        toolsEl.querySelectorAll('button').forEach(btn=>{
-          btn.onclick=()=>{
-            wantsPlay=!motion.matches;
-            load(Number(btn.dataset.mode));
-            root.scrollIntoView({behavior:'smooth',block:'nearest'});
-          };
-        });
+    const essayEl=$('#atlas-essay');
+    if(essayEl){
+      const key=route+'|'+document.documentElement.lang;
+      if(essayEl.dataset.key!==key){
+        essayEl.dataset.key=key;
+        if(route===0){
+          essayEl.innerHTML=`
+            <p><b>${tr('为何能随时引导','Why we can steer')}</b>${tr('不是把整段动作推倒重来，而是在 30 Hz 输出队列前立起一道 <code>8 ms</code> 的拦截栅栏。当你的点选落到此刻的高清原帧，尚未发出的动作块（<code>#82–#84</code>）立刻撤回，新意图在 <strong>864 ms</strong> 内接管下一段轨迹——手还悬在半空，方向就已经转了过来。','Rather than waiting for an entire chunk to finish, an <code>8 ms</code> fence sits in front of the 30 Hz queue. When you click a live frame, pending chunks (<code>#82–#84</code>) drop immediately and the redirected trajectory takes over in <strong>864 ms</strong>.')}</p>
+            <p><b>${tr('为何能克制提问','Why we can ask quietly')}</b>${tr('只有当画面里两只碗都合法、光靠眼睛分不出你的心意时，系统才会在主对话之外开辟一条用完即毁的临时旁路 <code>Tape()</code>。答案一回到执行层，旁路立刻消散，主缓存 <strong>+0 tok</strong>——ABC 100 局里，有 <strong>79 局</strong> 它安静地独自做完，一句话也没打扰你。','Only when visual evidence is genuinely ambiguous does the runtime fork a disposable <code>Tape()</code> side-context. Once answered, the fork vanishes with <strong>+0 tok</strong> added to the main cache—79 of 100 ABC episodes finished in complete silence.')}</p>
+            <p><b>${tr('为何能留下记性','Why it remembers')}</b>${tr('<strong>Ora 9B</strong> 用 <code>GDN O(1)</code> 常量递归随身带着看过的局部快照，只记下“哪格抽屉藏着什么”，而不死板复刻旧动作；再严格区分“仅本次”的临时纠偏与“以后都这样”的长期偏好。等到真正要取物时，它依旧会按眼前的把手重新落爪。','<strong>Ora 9B</strong> carries incidental drawer crops inside a constant-memory <code>GDN O(1)</code> state, recalling <em>where</em> an object lives rather than replaying brittle motions—keeping one-off corrections cleanly separate from lasting habits.')}</p>`;
+        }else if(route===1){
+          essayEl.innerHTML=`
+            <p><b>${tr('为何能随时引导','Why we can steer')}</b>${tr('我们彻底移除了写死任务名、颜色名与尺子的正则模板，改由 <strong>通用意图编译层</strong>（<code>semantic.py</code>）把任意中英文多步长句，编译成当前一步简短的原子英文指令 <code>current_subgoal_en</code>、自动推进的 <code>pending_steps</code> 队列以及 <code>contact</code> / <code>arm</code> 槽位。无论桌臂（<code>relative_ee</code>）还是轮式双臂（<code>skills</code>），都在同一套语义协议里听懂你的指引，再经 RGB-D 深度滤除遮挡误指。','Hardcoded task, color, and ruler regexes are gone. A <strong>universal intent compiler</strong> (<code>semantic.py</code>) distills any free-form Chinese or English multi-step sentence into an atomic <code>current_subgoal_en</code>, an auto-advancing <code>pending_steps</code> queue, and structured <code>contact</code>/<code>arm</code> slots—unified across both <code>relative_ee</code> and <code>skills</code>.')}</p>
+            <p><b>${tr('为何能克制提问','Why we can ask quietly')}</b>${tr('遇到连续 2 步 <code>stopped</code> 或末端几乎未动时，底层会先执行一次安全的<strong>微抬退避 + 腕视重看</strong>自救，避免盲目撞满步数上限；只有自救仍无进展、或开局存在真实歧义时，才在独立中文旁路轻声抛出二选一（每局最多 2 次，答完清空主窗口，独立评测 <strong>19/20 准确、9/9 精确</strong>）。','After two consecutive <code>stopped</code> steps or near-zero displacement, a safe <strong>lift-back &amp; wrist re-look</strong> recovery runs first. Only unresolved deadlocks or true ambiguity open the temporary two-choice prompt (max 2×, <strong>19/20 acc · 9/9 prec</strong>).')}</p>
+            <p><b>${tr('为何能跨任务越做越熟','Why it transfers across tasks')}</b>${tr('统一后的双向可执行记忆（<code>Learning</code>）只用<strong>相对物理特征</strong>建键（空手接近 / 持物搬运 / 桌面近场 / 大幅度旋转 / 高度区间），零任务名与绝对坐标。连续 <code>stopped</code> 自动沉淀 <strong>Pose-First / Hover-Then-Descend</strong>（高位先对齐姿态、再平推、最后下降）；抓空或滑落直接改写 <code>motion.py</code> 中的 <code>Δz / Δx / Δy</code> 接触偏置与停稳条件，并记录每次实际改动。双舱隔离防串台，旧卡连错 2 次自动停用回退。','The unified executable memory (<code>Learning</code>) keys purely on <strong>relative physical features</strong>—no task names, colors, or absolute coordinates. Repeated stops synthesize <strong>Pose-First / Hover-Then-Descend</strong> constraints, while misses write <code>Δz/Δx/Δy</code> offsets straight into <code>motion.py</code>. Scene vaults stay isolated and stale cards retire after two fails.')}</p>`;
+        }else{
+          essayEl.innerHTML=`
+            <p><b>${tr('为何能随时引导','Why we can steer')}</b>${tr('如果直接把闭源智能体裸套在机器人上，上下文会迅速膨胀、失控甚至误读环境状态。我们将 <strong>GPT / Codex</strong> 约束在本机 <code>stdio MCP</code> 的 6 个受控工具之内，关掉 Shell 与网页搜索，由 Python 独占仿真与人工接管：随时 <code>cancel()</code> 中止回滚，所有 <code>act()</code> 都须先经当前深度图核验。','Raw agent wrappers quickly lose control of context and state. We confine <strong>GPT / Codex</strong> to 6 pre-approved local <code>stdio MCP</code> tools with shell and web disabled: Python owns the simulator, takeover, and depth check—canceling cleanly via <code>cancel()</code> and verifying every <code>act()</code> target.')}</p>
+            <p><b>${tr('为何能克制提问','Why we can ask quietly')}</b>${tr('在 <code>guided</code> 模式下，Codex 仅在首帧或新视角发现关键偏好缺失时，通过 <code>ask()</code> 暂停询问最多 2 次；每局启动全新的 <code>ephemeral</code> 会话，避免上一轮对话悄悄污染这一轮判断。','In <code>guided</code> mode, Codex invokes <code>ask()</code> at most twice when key preferences are missing. Each episode runs inside a fresh <code>ephemeral</code> session so prior dialogue never leaks forward.')}</p>
+            <p><b>${tr('为何能留下记性','Why it remembers')}</b>${tr('每局由 <code>start_episode()</code> 锁定任务与记忆库，过程中用 <code>observe()</code> 标记头部百分数地标；直到局末，才由 <code>review()</code> 依据真实恢复证据挑选可复用经验写入命名 SQLite——目前已完成协议与 CPU 替身单测，真实 RoboDojo / BEHAVIOR-1K 仿真结果待回填。','<code>start_episode()</code> locks plan and memory vault; <code>observe()</code> logs head-% landmarks; <code>review()</code> distills verified recovery cards into named SQLite at episode end. Protocol and CPU unit tests pass; live sim benchmarks are queued next.')}</p>
+            <div class="atlas-essay-foot">MCP: <code>start_episode</code> · <code>observe</code> · <code>act</code> · <code>ask</code> · <code>review</code> · <code>cancel</code></div>`;
+        }
       }
     }
   }
@@ -288,8 +275,8 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       plate.innerHTML=`
         <div class="mp-block">
           <div class="mp-khead">
-            <span>01 · ${tr('为什么比纯文本 RAG 管用','Control Offsets vs Plain-Text RAG')}</span>
-            <b>${tr('随动 99.85%','99.85% hold')}</b>
+            <span>01 · ${tr('跨本体统一可执行记忆（relative_ee + skills）','Unified Executable Memory (relative_ee + skills)')}</span>
+            <b>${tr('零任务特化','0 task hardcode')}</b>
           </div>
           <div class="mp-compare">
             <div class="mp-cbar warn">
@@ -298,7 +285,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
               <b>11.2% · Q 0</b>
             </div>
             <div class="mp-cbar ours">
-              <span>${tr('控制偏置记忆','Control offsets')}</span>
+              <span>${tr('Pose-First + 偏置','Pose-First + bias')}</span>
               <div class="mp-track"><i style="width:99.85%"></i></div>
               <b>99.85% · Q 2/6</b>
             </div>
@@ -306,9 +293,11 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
         </div>
         <div class="mp-block">
           <table class="mp-matrix">
-            <tr class="${applied?'hi':''}"><td>contact_offset_x / z</td><td>0.00 → −3.50 / −1.20 cm</td></tr>
+            <tr class="${applied?'hi':''}"><td>${tr('记忆键（相对特征）','Memory key')}</td><td>empty · tabletop · high_rot · z_band</td></tr>
+            <tr class="${applied?'hi':''}"><td>${tr('控制层改写','motion.py patch')}</td><td>Pose-First · Δx −3.5 / Δz −1.2 cm</td></tr>
+            <tr><td>${tr('通用意图编译','semantic.py')}</td><td>current_subgoal_en + pending_steps</td></tr>
             <tr class="block"><td>scene:310 → task:306</td><td>${tr('严格隔离（0 串台）','Isolated (0 leakage)')}</td></tr>
-            <tr class="${phase>=3?'hi':''}"><td>auto_retire_rule</td><td>${tr('连错 2 次自动停用回退','Retire after 2 fails')}</td></tr>
+            <tr class="${phase>=3?'hi':''}"><td>auto_retire_rule</td><td>${tr('连错 2 次自动停用 · 日志审计','Retire at 2 fails · audited')}</td></tr>
           </table>
         </div>`;
       return;
