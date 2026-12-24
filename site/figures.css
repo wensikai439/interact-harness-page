@@ -218,45 +218,23 @@ html[data-theme="dark"] .atlas-canvas img { mix-blend-mode:normal; filter:none }
   white-space:nowrap;
 }
 
-/* Minimal Hairline Route Tabs + Borderless Editorial Prose Bridge (ZERO 9-box clutter!) */
-.atlas-route-tabs {
-  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px 28px;
-  margin:14px auto 0; padding-bottom:10px;
-  border-bottom:1px solid var(--border);
-  max-width:74ch;
-}
-.atlas-route-tabs button {
-  position:relative; padding:6px 2px 10px; border:none; border-radius:0; background:none!important;
-  font:600 15px/1.2 var(--font-serif); color:var(--muted);
-  display:inline-flex; align-items:baseline; gap:7px;
-  transition:color .2s;
-}
-.atlas-route-tabs button span { font:500 11px var(--font-mono); color:inherit; opacity:.76 }
-.atlas-route-tabs button:hover { color:var(--ink) }
-.atlas-route-tabs button[aria-pressed="true"] { color:var(--ink) }
-.atlas-route-tabs button[aria-pressed="true"]::after {
-  content:""; position:absolute; left:0; right:0; bottom:-11px; height:2px;
-  background:var(--pine); border-radius:2px;
-}
-
+/* Static Borderless Editorial Prose Bridge (NO route-switching tabs, NO 9-box clutter!) */
 .atlas-essay {
-  max-width:74ch; margin:22px auto 34px;
-  display:grid; gap:15px;
+  max-width:74ch; margin:18px auto 34px; padding-top:20px;
+  border-top:1px solid var(--border);
+  display:grid; gap:16px;
 }
 .atlas-essay p {
-  margin:0; font:400 clamp(15px,1.12vw,16.5px)/1.9 var(--font-sans);
+  margin:0; font:400 clamp(15px,1.12vw,16.5px)/1.92 var(--font-sans);
   letter-spacing:.01em; color:var(--ink-body);
 }
-.atlas-essay p b {
-  font:600 16px/1.4 var(--font-serif); color:var(--ink); margin-right:6px;
+.atlas-essay p strong {
+  font-weight:600; color:var(--ink);
 }
 .atlas-essay code {
   font:600 12.5px var(--font-mono); color:var(--pine-text);
   background:var(--pine-soft); padding:1px 5px; border-radius:4px;
-}
-.atlas-essay-foot {
-  margin-top:4px; padding-top:12px; border-top:1px dashed var(--border-strong);
-  font:500 12.5px/1.65 var(--font-mono); color:var(--muted);
+  white-space:nowrap;
 }
 @media(max-width:600px) {
   .atlas-label,.atlas-core-slot,.atlas-hotspot { display:none }

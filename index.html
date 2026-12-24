@@ -10,18 +10,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap">
-  <link rel="stylesheet" href="./site/layout.css?v=20261224n">
-  <link rel="stylesheet" href="./site/research.css?v=20261224n">
-  <link rel="stylesheet" href="./site/pi-theme.css?v=20261224n">
-  <link rel="stylesheet" href="./site/motion.css?v=20261224n">
-  <link rel="stylesheet" href="./site/figures.css?v=20261224n">
+  <link rel="stylesheet" href="./site/layout.css?v=20261224p">
+  <link rel="stylesheet" href="./site/research.css?v=20261224p">
+  <link rel="stylesheet" href="./site/pi-theme.css?v=20261224p">
+  <link rel="stylesheet" href="./site/motion.css?v=20261224p">
+  <link rel="stylesheet" href="./site/figures.css?v=20261224q">
   <script src="./site/appearance.js?v=20261223h"></script>
   <script src="./site/pairs.js?v=20261223h" defer></script>
   <script src="./site/results.js?v=20261223h" defer></script>
   <script src="./site/hero-cinema.js?v=20261223hd" defer></script>
   <script src="./site/easter-eggs.js?v=20261223q" defer></script>
-  <script src="./site/loop.js?v=20261224n" defer></script>
-  <script src="./site/innovations.js?v=20261224n" defer></script>
+  <script src="./site/loop.js?v=20261224p" defer></script>
+  <script src="./site/innovations.js?v=20261224p" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
   <script src="./site/bench.js?v=20261224n" defer></script>
   <script src="./site/pi-modules.js?v=20261223z" defer></script>
@@ -103,7 +103,7 @@
     <div class="editorial-lead">
       <div class="lead-rule" aria-hidden="true"></div>
       <h2 class="lead-title" data-en="Teaching frozen robots in the loop">不改模型权重，让机器人边做边学</h2>
-      <p class="lead-body" data-en="When a chatbot misses the mark, you just ask again; a home robot gets less leeway—grab the wrong bowl or freeze at an unfamiliar latch, and the episode is over. Today's generalist policies can already stack blocks and open drawers, yet in an ordinary room they still trip over small everyday quirks: a cabinet carved like a drawer that flips downward, a coffee tin with a hidden side clasp, or a cup half hidden from view. Collecting fresh demonstrations and retraining the model for every little difference simply isn't practical.">对话模型答偏了，换句话重问就好；机器人却没这么省心，拿错一只碗，或者在陌生卡扣前停住，这一局多半就做不成了。现在的通用策略已经能叠积木、开抽屉，可真搬进一间寻常屋子，绊住它的往往只是一点生活里的小脾气：带着凹槽却得往下翻的柜门、侧边藏着卡扣的咖啡罐，还有被挡住一半、拿不准怎么下手的杯子。为了这些细碎差别次次重采数据、重训模型，既费工夫，也不划算。</p>
+      <p class="lead-body" data-en="A slip of the tongue leaves room to speak again. A misplaced hand, or a pause before an unfamiliar latch, usually ends the errand right where it stands. Today's robots already know how to stack blocks and open drawers; it is only that every house has its own way of being lived in—a cabinet door carved like a drawer that must be flipped down, a tin whose clasp hides on the side, a cup left half behind something else. To gather fresh data and train from scratch for every small difference would be far too clumsy.">话说偏了，还有改口的余地；手伸偏了，或是对着一个陌生的卡扣停住，这一趟便常常走不下去了。如今的机器人原已学会了叠积木、开抽屉，只是每间屋子都有每间屋子的过法：有的门看似抽屉，得往下翻；有的罐子，卡扣藏在侧边；还有些杯碗，总是半遮半露地摆在手边。若是每遇着一处不同，都要重采一遍数据、再从头训练一回，那便太笨拙了。</p>
       <p class="lead-body" data-en="We introduce Interact-Harness: a lightweight, model-agnostic runtime that wraps three distinct policy families—30 Hz continuous action-chunk models (Ora 9B), multimodal VLM planners (Qwen 27B), and frontier agentic models via stdio MCP (GPT / Codex). It intervenes only when needed: canceling pending commands within 8 ms to redirect mid-motion (864 ms measured), opening a disposable side-context to ask a single question on genuine ambiguity (79/100 ABC runs needed zero input), and writing verified misses directly into executable control offsets—lifting ABC from 72% to 82%, RoboDojo from 0/11 to 7/11, and reaching Q = 2/6 zero-input on BEHAVIOR-1K.">我们构建了 <strong>Interact-Harness</strong>：一套轻量、模型无关的外部交互运行层，统一适配三类路线——30 Hz 连续动作块策略（<strong>Ora 9B</strong>）、低频多模态规划器（<strong>Qwen 27B</strong>）以及通过本机 <code>stdio MCP</code> 接入的前沿智能体（<strong>GPT / Codex</strong>）。它只在必要瞬间介入：动作走偏时 8 ms 撤销待发队列并改向（实测 864 ms）；遇到真歧义才开用完即毁的临时旁路问一句（ABC 100 局中 79 局零输入）；经腕部画面与夹力核验的成功和抓空记录直接写成可执行的控制偏置，将 <strong>ABC 提升至 72% → 82%</strong>、<strong>RoboDojo 11 组配对从 0/11 → 7/11</strong>，并在 <strong>BEHAVIOR-1K 第 2 轮零输入自主达到 Q = 2/6</strong>。</p>
     </div>
     <div class="intro"><span class="number">01</span><div><h2 data-en="Rollouts in simulation">仿真录像</h2>
@@ -183,13 +183,10 @@
           <span data-en="Day 1 fix · Day 2 auto">首轮纠偏 · 次轮自主</span>
         </div>
       </div>
-      <div class="atlas-route-tabs" id="atlas-routes" role="group" aria-label="切换底座路线">
-        <button type="button" data-route="0" aria-pressed="true">Ora 9B <span>30 Hz · YAM</span></button>
-        <button type="button" data-route="1" aria-pressed="false">Qwen 27B <span>FlashRobo · R1</span></button>
-        <button type="button" data-route="2" aria-pressed="false">GPT / Codex <span>stdio MCP</span></button>
+      <div class="atlas-essay" id="atlas-essay">
+        <p data-en="Guidance and questioning follow the same restraint. When vision and intent are clear, the runtime stays quiet and lets the policy finish on its own. When a click or note arrives mid-motion, Ora 9B drops queued chunks within 8 ms (864 ms measured redirect), while Qwen 27B passes free-form Chinese or English instructions through semantic.py—compiling an atomic current_subgoal_en and pending_steps queue with no hardcoded task regexes. After two stopped steps or near-zero displacement, the controller runs a safe lift-back and wrist re-look first; only unresolved deadlocks or true preference ambiguity open a disposable Tape() prompt, cleared immediately with +0 main tokens (79/100 ABC episodes zero-input; 19/20 acc, 9/9 prec on CN probing).">引导和提问，用的其实是同一套分寸。画面和指令都清楚时，外层运行层保持安静，让模型自己把活干完；人一旦在半路点了点画面或补了一句要求，<strong>Ora 9B</strong> 队列前的围栏会在 <code>8 ms</code> 内撤回还没发出的动作块（实测 <strong>864 ms</strong> 改向），<strong>Qwen 27B</strong> 那一侧则由通用意图编译层（<code>semantic.py</code>）把中英文长句直接拆成短原子指令 <code>current_subgoal_en</code> 和待办队列 <code>pending_steps</code>，不再靠写死的任务正则去硬匹配。若是连续两步 <code>stopped</code> 或末端几乎不动，底层会先自己微抬退避、用腕部镜头重看一遍；只有自救无果、或者确实拿不准你要哪一个，才在临时旁路 <code>Tape()</code> 里轻问一句，答完即散，主上下文不增一字（ABC 100 局中 <strong>79 局</strong>零输入；中文探测独立评测 <strong>19/20 准确、9/9 精确</strong>）。</p>
+        <p data-en="What helps a robot improve day by day is writing verified lessons into the control layer, not stuffing more text into the prompt. Ora 9B carries incidental drawer crops inside a constant-memory GDN O(1) state and still re-grounds the handle live. Qwen 27B's unified Learning module spans both relative_ee and skills using relative physical keys alone—repeated stops synthesize Pose-First / Hover-Then-Descend steps, while misses patch Δz/Δx/Δy offsets straight into motion.py, with scene isolation and two-fail auto-retire. GPT / Codex runs inside 6 local stdio MCP tools and a fresh ephemeral session per episode while Python owns simulation, depth checks, and memory writes; click any module above or step through the live rollout below.">能让机器人一天比一天省心的，是把核验过的教训写进控制层，而不是反复塞进提示词。<strong>Ora 9B</strong> 用 <code>GDN O(1)</code> 状态带着局部画面快照，只记住哪格抽屉放着什么，落爪时仍看眼前实景；<strong>Qwen 27B</strong> 的统一记忆模块（<code>Learning</code>）同时覆盖桌臂（<code>relative_ee</code>）和轮式双臂（<code>skills</code>），仅以相对物理特征建键——重复停滞沉淀出先调姿态、再平推、再下降的 <strong>Pose-First / Hover-Then-Descend</strong> 分步动作，抓空和滑落直接写成 <code>motion.py</code> 里的 <code>Δz / Δx / Δy</code> 偏置，同时隔开不同场景、旧条目连错两次自动停用。至于 <strong>GPT / Codex</strong>，我们把它关进 <code>6</code> 个本机 <code>stdio MCP</code> 工具与每局全新的 <code>ephemeral</code> 会话里，由 Python 掌管仿真、深度核验和记忆落盘；想看每一路具体怎么跑，直接点上面图里的组件，或在下方切换实录。</p>
       </div>
-
-      <div class="atlas-essay" id="atlas-essay" aria-live="polite"></div>
     </div>
 
     <article class="figure" id="loop">

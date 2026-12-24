@@ -20,7 +20,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   const set=(id,str)=>{const el=$('#'+id);if(el&&el.textContent!==str)el.textContent=str};
   const show=(id,yes)=>{const el=$('#'+id);if(el)el.hidden=!yes};
 
-  /* ---------- Sync Top Codex Architecture Atlas Hotspots, Core Label & Borderless Editorial Essay ---------- */
+  /* ---------- Sync Top Codex Architecture Atlas Hotspots & Core Label ---------- */
   function syncAtlas(){
     const coreMeta=[
       ['Ora 9B','30 Hz · YAM'],
@@ -32,33 +32,6 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     document.querySelectorAll('#arch-atlas .atlas-hotspot').forEach(b=>{
       b.setAttribute('aria-pressed',Number(b.dataset.mode)===mode);
     });
-    document.querySelectorAll('#atlas-routes button').forEach((b,i)=>{
-      b.setAttribute('aria-pressed',i===route);
-    });
-    const essayEl=$('#atlas-essay');
-    if(essayEl){
-      const key=route+'|'+document.documentElement.lang;
-      if(essayEl.dataset.key!==key){
-        essayEl.dataset.key=key;
-        if(route===0){
-          essayEl.innerHTML=`
-            <p><b>${tr('为何能随时引导','Why we can steer')}</b>${tr('不是把整段动作推倒重来，而是在 30 Hz 输出队列前立起一道 <code>8 ms</code> 的拦截栅栏。当你的点选落到此刻的高清原帧，尚未发出的动作块（<code>#82–#84</code>）立刻撤回，新意图在 <strong>864 ms</strong> 内接管下一段轨迹——手还悬在半空，方向就已经转了过来。','Rather than waiting for an entire chunk to finish, an <code>8 ms</code> fence sits in front of the 30 Hz queue. When you click a live frame, pending chunks (<code>#82–#84</code>) drop immediately and the redirected trajectory takes over in <strong>864 ms</strong>.')}</p>
-            <p><b>${tr('为何能克制提问','Why we can ask quietly')}</b>${tr('只有当画面里两只碗都合法、光靠眼睛分不出你的心意时，系统才会在主对话之外开辟一条用完即毁的临时旁路 <code>Tape()</code>。答案一回到执行层，旁路立刻消散，主缓存 <strong>+0 tok</strong>——ABC 100 局里，有 <strong>79 局</strong> 它安静地独自做完，一句话也没打扰你。','Only when visual evidence is genuinely ambiguous does the runtime fork a disposable <code>Tape()</code> side-context. Once answered, the fork vanishes with <strong>+0 tok</strong> added to the main cache—79 of 100 ABC episodes finished in complete silence.')}</p>
-            <p><b>${tr('为何能留下记性','Why it remembers')}</b>${tr('<strong>Ora 9B</strong> 用 <code>GDN O(1)</code> 常量递归随身带着看过的局部快照，只记下“哪格抽屉藏着什么”，而不死板复刻旧动作；再严格区分“仅本次”的临时纠偏与“以后都这样”的长期偏好。等到真正要取物时，它依旧会按眼前的把手重新落爪。','<strong>Ora 9B</strong> carries incidental drawer crops inside a constant-memory <code>GDN O(1)</code> state, recalling <em>where</em> an object lives rather than replaying brittle motions—keeping one-off corrections cleanly separate from lasting habits.')}</p>`;
-        }else if(route===1){
-          essayEl.innerHTML=`
-            <p><b>${tr('为何能随时引导','Why we can steer')}</b>${tr('我们彻底移除了写死任务名、颜色名与尺子的正则模板，改由 <strong>通用意图编译层</strong>（<code>semantic.py</code>）把任意中英文多步长句，编译成当前一步简短的原子英文指令 <code>current_subgoal_en</code>、自动推进的 <code>pending_steps</code> 队列以及 <code>contact</code> / <code>arm</code> 槽位。无论桌臂（<code>relative_ee</code>）还是轮式双臂（<code>skills</code>），都在同一套语义协议里听懂你的指引，再经 RGB-D 深度滤除遮挡误指。','Hardcoded task, color, and ruler regexes are gone. A <strong>universal intent compiler</strong> (<code>semantic.py</code>) distills any free-form Chinese or English multi-step sentence into an atomic <code>current_subgoal_en</code>, an auto-advancing <code>pending_steps</code> queue, and structured <code>contact</code>/<code>arm</code> slots—unified across both <code>relative_ee</code> and <code>skills</code>.')}</p>
-            <p><b>${tr('为何能克制提问','Why we can ask quietly')}</b>${tr('遇到连续 2 步 <code>stopped</code> 或末端几乎未动时，底层会先执行一次安全的<strong>微抬退避 + 腕视重看</strong>自救，避免盲目撞满步数上限；只有自救仍无进展、或开局存在真实歧义时，才在独立中文旁路轻声抛出二选一（每局最多 2 次，答完清空主窗口，独立评测 <strong>19/20 准确、9/9 精确</strong>）。','After two consecutive <code>stopped</code> steps or near-zero displacement, a safe <strong>lift-back &amp; wrist re-look</strong> recovery runs first. Only unresolved deadlocks or true ambiguity open the temporary two-choice prompt (max 2×, <strong>19/20 acc · 9/9 prec</strong>).')}</p>
-            <p><b>${tr('为何能跨任务越做越熟','Why it transfers across tasks')}</b>${tr('统一后的双向可执行记忆（<code>Learning</code>）只用<strong>相对物理特征</strong>建键（空手接近 / 持物搬运 / 桌面近场 / 大幅度旋转 / 高度区间），零任务名与绝对坐标。连续 <code>stopped</code> 自动沉淀 <strong>Pose-First / Hover-Then-Descend</strong>（高位先对齐姿态、再平推、最后下降）；抓空或滑落直接改写 <code>motion.py</code> 中的 <code>Δz / Δx / Δy</code> 接触偏置与停稳条件，并记录每次实际改动。双舱隔离防串台，旧卡连错 2 次自动停用回退。','The unified executable memory (<code>Learning</code>) keys purely on <strong>relative physical features</strong>—no task names, colors, or absolute coordinates. Repeated stops synthesize <strong>Pose-First / Hover-Then-Descend</strong> constraints, while misses write <code>Δz/Δx/Δy</code> offsets straight into <code>motion.py</code>. Scene vaults stay isolated and stale cards retire after two fails.')}</p>`;
-        }else{
-          essayEl.innerHTML=`
-            <p><b>${tr('为何能随时引导','Why we can steer')}</b>${tr('如果直接把闭源智能体裸套在机器人上，上下文会迅速膨胀、失控甚至误读环境状态。我们将 <strong>GPT / Codex</strong> 约束在本机 <code>stdio MCP</code> 的 6 个受控工具之内，关掉 Shell 与网页搜索，由 Python 独占仿真与人工接管：随时 <code>cancel()</code> 中止回滚，所有 <code>act()</code> 都须先经当前深度图核验。','Raw agent wrappers quickly lose control of context and state. We confine <strong>GPT / Codex</strong> to 6 pre-approved local <code>stdio MCP</code> tools with shell and web disabled: Python owns the simulator, takeover, and depth check—canceling cleanly via <code>cancel()</code> and verifying every <code>act()</code> target.')}</p>
-            <p><b>${tr('为何能克制提问','Why we can ask quietly')}</b>${tr('在 <code>guided</code> 模式下，Codex 仅在首帧或新视角发现关键偏好缺失时，通过 <code>ask()</code> 暂停询问最多 2 次；每局启动全新的 <code>ephemeral</code> 会话，避免上一轮对话悄悄污染这一轮判断。','In <code>guided</code> mode, Codex invokes <code>ask()</code> at most twice when key preferences are missing. Each episode runs inside a fresh <code>ephemeral</code> session so prior dialogue never leaks forward.')}</p>
-            <p><b>${tr('为何能留下记性','Why it remembers')}</b>${tr('每局由 <code>start_episode()</code> 锁定任务与记忆库，过程中用 <code>observe()</code> 标记头部百分数地标；直到局末，才由 <code>review()</code> 依据真实恢复证据挑选可复用经验写入命名 SQLite——目前已完成协议与 CPU 替身单测，真实 RoboDojo / BEHAVIOR-1K 仿真结果待回填。','<code>start_episode()</code> locks plan and memory vault; <code>observe()</code> logs head-% landmarks; <code>review()</code> distills verified recovery cards into named SQLite at episode end. Protocol and CPU unit tests pass; live sim benchmarks are queued next.')}</p>
-            <div class="atlas-essay-foot">MCP: <code>start_episode</code> · <code>observe</code> · <code>act</code> · <code>ask</code> · <code>review</code> · <code>cancel</code></div>`;
-        }
-      }
-    }
   }
 
   /* ---------- Token Strip (User-approved bottom KV/Token track) ---------- */
@@ -495,9 +468,6 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       load(Number(btn.dataset.mode));
       root.scrollIntoView({behavior:'smooth',block:'nearest'});
     });
-  });
-  document.querySelectorAll('#atlas-routes button').forEach(btn=>{
-    btn.addEventListener('click',()=>setRoute(Number(btn.dataset.route)));
   });
 
   video.onloadedmetadata=()=>{ready=true;frameScene();jump(time);sync()};
