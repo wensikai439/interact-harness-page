@@ -22,10 +22,10 @@
   <script src="./site/easter-eggs.js?v=20261223q" defer></script>
   <script src="./site/rtc-plates.js?v=20261224rtc4" defer></script>
   <script src="./site/loop.js?v=20261224rtc5" defer></script>
-  <script src="./site/innovations.js?v=20261224rtc4" defer></script>
+  <script src="./site/innovations.js?v=20261225v5" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
-  <script src="./site/bench.js?v=20261224n" defer></script>
-  <script src="./site/pi-modules.js?v=20261223z" defer></script>
+  <script src="./site/bench.js?v=20261225v5" defer></script>
+  <script src="./site/pi-modules.js?v=20261225v5" defer></script>
   <script src="./site/main.js?v=20261223p" defer></script>
 </head>
 <body id="top">
@@ -97,14 +97,14 @@
     <section id="case" class="chapter">
     <div class="results-strip">
       <a href="#benchmarks" data-panel="abc"><span id="headline-abc"></span><strong><b id="start-rate"></b>% → <b id="end-rate"></b>%</strong><small id="headline-gain"></small></a>
-      <a href="#benchmarks" data-panel="robodojo"><span data-en="RoboDojo · 11 pairs · Qwen 27B">RoboDojo · 11 组 · Qwen 27B</span><strong>0/11 → <b>7</b>/11</strong><small data-en="Align 4/4 · Stack 3/3 · −38% time">排列 4/4 · 堆叠 3/3 · 用时 −38%</small></a>
-      <a href="#benchmarks" data-panel="behavior"><span>BEHAVIOR-1K · Qwen 27B</span><strong>Q 0 → <b>3/6</b></strong><small data-en="310 guided 3/6 · zero-input 2/6 · 306 auto 1/3">310 教学 3/6 · 零输入自主 2/6 · 306 自主 1/3</small></a>
+      <a href="#benchmarks" data-panel="robodojo"><span data-en="RoboDojo · Qwen 27B (xhigh)">RoboDojo · Qwen 27B（同版配对）</span><strong>20% → <b>80%</b></strong><small data-en="T2 0-input 75% (6/8) · +50 pp vs text-only">次轮 0 交互 75% (6/8) · 胜纯文本 +50 pp</small></a>
+      <a href="#benchmarks" data-panel="behavior"><span data-en="BEHAVIOR-1K · 15k × 3 tasks">BEHAVIOR-1K · 15k 三任务</span><strong>Q 0.033 → <b>0.211</b></strong><small data-en="0-input 6.3× base · +46% vs text-only">0 交互 +6.3× 基线 · 较纯文本 +46%</small></a>
       <a href="#benchmarks" data-panel="gpt"><span data-en="GPT / Codex · MCP Harness">GPT / Codex · MCP 协议</span><strong><b>6</b> Tools</strong><small data-en="ephemeral stdio · depth-verified · eval queued">独立会话 · 深度核验 · 真实仿真待跑</small></a>
     </div>
     <div class="editorial-lead">
       <h2 class="lead-title" data-en="Show it once">一示即明</h2>
       <p class="lead-body" data-en="Today's robots already know how to stack blocks and open drawers; it is only that every house has its own way of being lived in—a cabinet door carved like a drawer that must be flipped down, a tin whose clasp hides on the side, a cup left half behind something else. To gather fresh data and train from scratch for every small difference would be far too clumsy.">如今的机器人原已学会了叠积木、开抽屉，只是每间屋子都有每间屋子的过法：有的门看似抽屉，得往下翻；有的罐子，卡扣藏在侧边；还有些杯碗，总是半遮半露地摆在手边。若是每遇着一处不同，都要重采一遍数据、再从头训练一回，那便太笨拙了。</p>
-      <p class="lead-body" data-en="We introduce Interact-Harness: a lightweight, model-agnostic runtime that wraps three distinct policy families—30 Hz continuous action-chunk models (Ora 9B), multimodal VLM planners (Qwen 27B), and frontier agentic models via stdio MCP (GPT / Codex). It intervenes only when needed: canceling pending commands within 8 ms to redirect mid-motion (864 ms measured), opening a disposable side-context to ask a single question on genuine ambiguity (79/100 ABC runs needed zero input), and writing verified misses directly into executable control offsets—lifting ABC from 72% to 82%, RoboDojo from 0/11 to 7/11, and reaching Q = 2/6 zero-input on BEHAVIOR-1K.">我们构建了 <strong>Interact-Harness</strong>：一套轻量、模型无关的外部交互运行层，统一适配三类路线——30 Hz 连续动作块策略（<strong>Ora 9B</strong>）、低频多模态规划器（<strong>Qwen 27B</strong>）以及通过本机 <code>stdio MCP</code> 接入的前沿智能体（<strong>GPT / Codex</strong>）。它只在必要瞬间介入：动作走偏时 8 ms 撤销待发队列并改向（实测 864 ms）；遇到真歧义才开用完即毁的临时旁路问一句（ABC 100 局中 79 局零输入）；经腕部画面与夹力核验的成功和抓空记录直接写成可执行的控制偏置，将 <strong>ABC 提升至 72% → 82%</strong>、<strong>RoboDojo 11 组配对从 0/11 → 7/11</strong>，并在 <strong>BEHAVIOR-1K 第 2 轮零输入自主达到 Q = 2/6</strong>。</p>
+      <p class="lead-body" data-en="We introduce Interact-Harness: a lightweight, model-agnostic runtime that wraps three distinct policy families—30 Hz continuous action-chunk models (Ora 9B), multimodal VLM planners (Qwen 27B), and frontier agentic models via stdio MCP (GPT / Codex). It intervenes only when needed: canceling pending commands within 8 ms to redirect mid-motion (864 ms measured), opening a disposable side-context to ask a single question on genuine ambiguity (79/100 ABC runs needed zero input), and compiling lift-verified grasps and misses straight into executable visual anchors and control offsets—lifting ABC from 72% to 82%, RoboDojo from 20% to 80% guided and 75% zero-input (beating text-only memory by +50 pp), and raising 15,000-step BEHAVIOR-1K zero-input mean Q by 6.3× (0.033 → 0.211).">我们构建了 <strong>Interact-Harness</strong>：一套轻量、模型无关的外部交互运行层，统一适配三类路线——30 Hz 连续动作块策略（<strong>Ora 9B</strong>）、多模态规划模型（<strong>Qwen 27B</strong>）以及通过本机 <code>stdio MCP</code> 接入的前沿智能体（<strong>GPT / Codex</strong>）。它只在必要瞬间介入：动作走偏时 8 ms 撤销待发队列并改向（实测 864 ms）；遇到真歧义才开用完即毁的临时旁路问一句（ABC 100 局中 79 局零输入）；经物理起提与腕视核验的经验直接编译为活体视觉锚点与控制层偏置，将 <strong>ABC 提升至 72% → 82%</strong>、<strong>RoboDojo 配对集从 20% 提至 80%（次轮严格 0 交互仍达 75%，净胜纯文本记忆 +50 个百分点）</strong>，并在 <strong>BEHAVIOR-1K 15,000 步三核心任务上将 0 交互均值从 Q = 0.033 提至 0.211（+6.3×）</strong>。</p>
     </div>
     <div class="intro"><span class="number">01</span><div><h2 data-en="Rollouts in simulation">仿真录像</h2>
     <p data-en="Six unedited clips spanning dual-arm tabletops and wheeled mobile manipulation. Watch how clicks, quick answers, or prior-run memory alter the trajectory.">六段未剪辑的仿真录像，涵盖桌面双臂和轮式移动操作。点选、提问或复用上一轮记忆后，动作轨迹怎么变，可以直接看。</p></div></div>
@@ -192,7 +192,7 @@
       </div>
       <div class="atlas-essay" id="atlas-essay">
         <p data-en="When the goal and view are clear, the harness stays quiet and lets the policy run on its own. If someone clicks a target or adds a note mid-motion, Ora 9B drops queued commands within 8 ms (redirecting in 864 ms), while Qwen 27B turns free-form Chinese or English sentences into short step-by-step commands without hardcoded rules. If the arm stalls twice or barely moves, it lifts slightly and re-looks with the wrist camera first; only when it truly cannot resolve a tie or blockage does it open a temporary question box, cleared right after the reply so nothing clutters the main context (79/100 ABC runs needed zero input; 19/20 accuracy and 9/9 precision on Chinese probing).">目标和画面都清楚的时候，外层不做多余干预，让模型自己把活干完。中途如果有人点了目标或补了一句话，<strong>Ora 9B</strong> 会在 <code>8 ms</code> 内撤掉队列里还没发出的动作（实测 <strong>864 ms</strong> 平滑转向）；<strong>Qwen 27B</strong> 则会把中英文长句自动拆成一步步简短指令，不用再靠写死的规则硬匹配。遇到连续卡住或手臂几乎不动，机器人会先自己微抬退开、用腕部相机重看一遍；确实自救不了，或者眼前有两个都合理的目标，才开一个临时小窗问人一句，答完就清空，不留在主对话里。ABC 100 局里有 <strong>79 局</strong>全程零输入，中文提问评测 <strong>19/20 准确、9/9 精确</strong>。</p>
-        <p data-en="To make a robot more reliable over time, verified lessons need to change the actual motion rather than pile up in text prompts. Ora 9B keeps small drawer snapshots in constant memory so it remembers where items live while still re-grounding live before grasping. Qwen 27B shares one experience store across tabletop and mobile dual-arm robots: repeated collisions turn into a lift-over-then-descend detour (Pose-First), and verified grasp misses directly adjust the gripper landing offset (e.g., 3.5 cm left, 1.2 cm deeper). Memories from different rooms stay isolated, and any old rule that fails twice in a row retires automatically. GPT / Codex runs inside a fresh session per episode with only 6 approved tools, while Python handles simulation, depth checks, and memory writes.">想让机器人越用越省心，关键是把确认管用的窍门直接变成下次的动作，而不是反复往提示词里塞长篇大论。<strong>Ora 9B</strong> 用定长记忆存下看过的局部画面，只记东西在哪格抽屉，下次伸手仍看眼前实景；<strong>Qwen 27B</strong> 在桌臂和轮式双臂之间共用一套经验库——反复撞住就沉淀出“先抬高对姿态、再越过挡板、再垂直落爪”（<strong>Pose-First</strong>），抓空或滑落就直接微调落爪位置（例如左移 3.5 cm、下探 1.2 cm）；不同房间的经验彼此隔离、不互相串台，旧窍门如果连错两次就自动淘汰。<strong>GPT / Codex</strong> 则在每局全新会话里只开放 6 个受控工具，仿真、位置核验和经验读写都由本地程序把关。</p>
+        <p data-en="To make a robot more reliable over time, verified lessons need to change the actual motion rather than pile up in text prompts. Ora 9B keeps small drawer snapshots in constant memory so it remembers where items live while still re-grounding live before grasping. Qwen 27B compiles lift-verified grasps into 60-D live RGB-D visual anchors and executable control offsets (ee_bias, contact depth, Pose-First detours) with adaptive thinking caps once a prior is active, cutting zero-input latency by up to 7.4× over text-only memory. Memories stay isolated per scene, stale offsets auto-retire after 2 consecutive fails (verified live on Clean L4 recovery), and AutoDream prunes retired rows between episodes. GPT / Codex runs inside a fresh session per episode with only 6 approved tools, while Python handles simulation, depth checks, and memory writes.">想让机器人越用越省心，关键是把确认管用的窍门直接变成下次的动作，而不是反复往提示词里塞长篇大论。<strong>Ora 9B</strong> 用定长记忆存下看过的局部画面，只记东西在哪格抽屉，下次伸手仍看眼前实景；<strong>Qwen 27B</strong> 只在物理起提验稳后，把抓点编译成 60 维活体 RGB-D 视觉锚点与可执行控制偏置（末端偏移补偿、落爪深度与先抬后放绕障），并在先验生效时自动收紧无效思考，实测在失准物理上比纯文本记忆快 <strong>7.4×</strong>、省 <strong>78%</strong> 词元；不同场景彼此隔离、旧偏置连错 2 次自动停用并由局间 AutoDream 清理。<strong>GPT / Codex</strong> 则在每局全新会话里只开放 6 个受控工具，仿真、位置核验和经验读写都由本地程序把关。</p>
       </div>
     </div>
 
@@ -308,8 +308,8 @@
     </div></div>
     <div class="bench-selector" role="group" aria-label="选择基准明细" data-en-label="Choose benchmark detail">
     <button type="button" data-panel="abc" aria-pressed="true" aria-controls="abc">ABC <span class="tab-sub">Ora 100</span></button>
-    <button type="button" data-panel="robodojo" aria-pressed="false" aria-controls="robodojo">RoboDojo <span class="tab-sub">Qwen 11+3</span></button>
-    <button type="button" data-panel="behavior" aria-pressed="false" aria-controls="behavior">BEHAVIOR-1K <span class="tab-sub">Qwen 4+3</span></button>
+    <button type="button" data-panel="robodojo" aria-pressed="false" aria-controls="robodojo">RoboDojo <span class="tab-sub">T0→T1→T2</span></button>
+    <button type="button" data-panel="behavior" aria-pressed="false" aria-controls="behavior">BEHAVIOR-1K <span class="tab-sub">15k × 3</span></button>
     <button type="button" data-panel="gpt" aria-pressed="false" aria-controls="gpt">GPT / Codex <span class="tab-sub">MCP</span></button>
   </div>
 
@@ -349,45 +349,46 @@
   </article>
 
   <article class="benchmark" id="robodojo" aria-label="RoboDojo" hidden>
-    <p class="run-name">FlashRobo-27B-NVFP4 <span data-en="11 matched pairs + 3 retests">11 组同版配对 + 3 组新护栏复测</span></p>
+    <p class="run-name">FlashRobo-27B-NVFP4 (xhigh · 128k) <span data-en="Matched T0 / T1 / T2 Full / T2 Text-Only ablation">同种子四臂消融（Clean + 失准物理 + P3 安全边界）</span></p>
     <div class="results-top">
       <div class="scoreline">
-        <div><span data-en="Baseline">基础模型</span><strong>0<small>/11</small></strong></div>
-        <div><span>+ Harness</span><strong>7<small>/11</small></strong></div>
-        <div><span data-en="Duration">平均耗时</span><strong>−38<small>%</small></strong></div>
+        <div><span data-en="T0 Baseline">T0 裸基线</span><strong>20<small>% (2/10)</small></strong></div>
+        <div><span data-en="T1 Guided">T1 交互 (≤3)</span><strong>80<small>% (8/10)</small></strong></div>
+        <div><span data-en="T2 Auto Full">T2 0交互全开</span><strong>75<small>% (6/8)</small></strong></div>
+        <div><span data-en="T2 Text-Only">T2 仅纯文本</span><strong>25<small>% (1/4)</small></strong></div>
       </div>
-      <p data-en="All seven alignment and stacking episodes flipped from failure to success while cutting mean episode time by 38%. The four initial pickup attempts failed; after tightening grasp guardrails, a separate three-episode pickup retest succeeded in two of three runs.">排列和堆叠的 7 局全部从失败转为成功，11 局平均耗时缩短 38%。同版拾取的 4 局均未成功；收紧抓取保护规则后，另行复测的 3 局拾取中有 2 局成功。</p>
+      <p data-en="All four arms share the exact same frozen FlashRobo-27B-NVFP4 model, relative_ee actions, and matched seeds with zero GT leakage. T0 runs bare without Harness; T2 Text-Only and T2 Auto Full both run inside Harness at strictly 0 interactions from the same T1 SQLite store, isolating executable visual/kinetic priors (+50 pp over text-only). Core 6 clean layouts hit 100% T1 (6/6) and 83.3% zero-input T2 (5/6); on Dirty Physics (ee_bias [+3, -2, 0] cm), T0 scored 0/3 while T2 Auto Full solved L4 7.4× faster than Text-Only (-78% tokens) and auto-retired stale offsets after 2 fails on Clean L4.">四臂锁定同一冻结权重 FlashRobo-27B-NVFP4、同一 <code>relative_ee</code> 动作接口与同种子，零 GT 泄露。<code>T0</code> 为原生裸跑；<code>T2 Text-Only</code> 与 <code>T2 Auto Full</code> 同套 Harness 壳、同读一份 <code>T1</code> 库、同锁 0 交互，唯一变量是把经验当纯文本提示还是编译成可执行视觉/控制先验（净胜 <strong>+50 pp</strong>）。Clean 核心 6 局达成 <strong>T1 6/6 (100%)、T2 0 交互 5/6 (83.3%)</strong>；失准物理（<code>ee_bias=[+3,-2,0] cm</code>）下 <code>T0 0/3</code>，<code>T2 Auto Full</code> 在 L4 比纯文本快 <strong>7.4×</strong>、省 <strong>78%</strong> 词元，并在切回干净环境时连错 2 步自动停用偏置且 0 交互逆转 <code>1/1</code>。</p>
     </div>
     <div class="matrix-key">
-      <span><i class="gain"></i><span data-en="0 → 1 Gained">失败 → 成功</span> <b>9</b></span>
-      <span><i class="miss"></i><span data-en="Failed">未成功</span> <b>5</b></span>
-      <span><i class="intervened"></i><span data-en="Operator input">含操作者输入</span> <b>14</b></span>
+      <span><i class="both"></i><span data-en="T2 0-input pass">次轮 0 交互通关</span> <b>7</b></span>
+      <span><i class="gain"></i><span data-en="T1 guided pass">T1 交互通关</span> <b>2</b></span>
+      <span><i class="miss"></i><span data-en="Hard boundary / P3 check">长程边界 / 隔离验证</span> <b>4</b></span>
     </div>
     <div class="matrix dojo-matrix" id="dojo-matrix" role="group" aria-label="RoboDojo 配对矩阵" data-en-label="RoboDojo pair matrix"></div>
     <div class="race-card" id="dojo-races"></div>
     <div class="inspect-pair" aria-live="polite">
       <div><b id="dojo-title"></b><span id="dojo-detail"></span></div>
       <div class="pair-actions">
-        <button type="button" id="dojo-next" data-en="Next gain">下一组成功</button>
+        <button type="button" id="dojo-next" data-en="Next highlight">下一项亮点</button>
       </div>
     </div>
-    <p class="meta-note" data-en="Click any tile to inspect seed inputs and time saved. 36 total inputs across the 11 matched pairs (22 points, 8 boxes, 6 text; avg 3.27/ep).">点击任意方格查看该局输入明细与耗时压缩。11 对同版共 36 次输入（22 点选、8 框选、6 文字，局均 3.27 次）。</p>
+    <p class="meta-note" data-en="Click any tile to inspect verified T0 / T1 / T2 Full / T2 Text-Only logs (all audited via flashrobo.report; T2 strictly verified interactions == 0). Also ran T0 baselines on stack_blocks L0 (0/1) and stack_bowls L0 (0/1), bringing all-12 T0 baseline rate to 16.7% (2/12).">点击任意方格查看经 <code>flashrobo.report</code> 审计的实盘明细（全部 <code>T2</code> 均代码级校验 <code>interactions == 0</code>）。另已完成 <code>stack_blocks L0</code>（<code>0/1</code>）与 <code>stack_bowls L0</code>（<code>0/1</code>）同版 <code>T0</code> 基线（12 局全量基线 <code>2/12 = 16.7%</code>）。</p>
   </article>
 
   <article class="benchmark" id="behavior" aria-label="BEHAVIOR-1K" hidden>
-    <p class="run-name">FlashRobo-27B-NVFP4 × R1 Pro <span data-en="Mobile manipulation &amp; multi-trial memory">轮式双臂移动操作与多轮记忆</span></p>
+    <p class="run-name">FlashRobo-27B-NVFP4 × R1 Pro <span data-en="15,000-step 3-task matched ablation (OmniGibson public_test)">15,000 步三核心任务四臂消融（OmniGibson 官方档）</span></p>
     <div class="results-top">
       <div class="scoreline">
-        <div><span data-en="310 Guided / Zero-input">310 教学 / 零输入</span><strong>3/6 · 2/6</strong></div>
-        <div><span data-en="306 Clean auto">306 空库自主</span><strong>1<small>/3</small></strong></div>
-        <div><span data-en="4-task formal mean">正式 4 任务均值</span><strong>0 → 0.067</strong></div>
+        <div><span data-en="T0 Baseline">T0 裸基线</span><strong>0.033</strong></div>
+        <div><span data-en="T2 Text-Only (0 int)">T2 纯文本 (0 int)</span><strong>0.144</strong></div>
+        <div><span data-en="T2 Auto Full (0 int)">T2 全开 (0 int)</span><strong>0.211<small> (+6.3×)</small></strong></div>
       </div>
-      <p data-en="In the 1,800-step 4-task pairing (310/308/309/306), Baseline scored 0 on all 4 tasks while +Harness reached 1/6 on 310 and 0.10 on 308 (mean Q 0 → 0.0667, avg inputs 5.0). In separate 15,000-step multi-trial memory runs (131K token cap, 248 unit tests), route-310 reached Q = 2/6 with zero human input on trial 2, carry-310 reached Q = 3/6 with automatic grasp retry, and fresh-306 reached Q = 1/3 autonomously. Cross-task 310 → 306 verified zero scene leakage and automatic retirement after 2 fails.">在 1,800 步四任务正式配对（310/308/309/306）中，基础策略四项均为 0，+Harness 在 310 图书装箱得 1/6、308 鞋子上架得 0.10（均值 0 → 0.0667，平均输入 5.0 次）。在独立的 15,000 步多轮记忆实验（限 131K token，248 项单测通过）中，route-310 第 2 轮零输入、零提问得 Q = 2/6；carry-310 教学轮最高 Q = 3/6 并验证抓空后自动换抓；fresh-306 空库自主得 1/3；310 → 306 验证了场景站位不串台与连错 2 次自动停用。</p>
+      <p data-en="On the official 15,000-step public_test split across three representative household tasks (picking_up_trash L5, putting_shoes_on_rack L7, boxing_books L9; same seeds, zero GT leakage, all audited via flashrobo.report), bare T0 Baseline averaged Q = 0.033 (262k tokens). At strictly 0 interactions on Trial 2, T2 Text-Only reached Q = 0.144, while T2 Auto Full with lift-verified VisualSkillMemory reached Q = 0.211 (+6.3× vs T0, +46% vs Text-Only): solving trash L5 at Q = 0.333 using 3.1× fewer tokens (84.9k vs 262k) and tripling shoes L7 from Q = 0.100 to 0.300.">在 OmniGibson <code>public_test</code> 15,000 步官方档上，对三项代表性家务任务（<code>picking_up_trash L5</code>、<code>putting_shoes_on_rack L7</code>、<code>boxing_books L9</code>）做严格同种子四臂消融（零 GT 泄露、全量过 <code>flashrobo.report</code>）：原生 <code>T0</code> 均值仅 <strong>Q = 0.033</strong>（均耗 262k tok）；次轮严格 0 交互下，<code>T2 Text-Only</code> 达 <strong>0.144</strong>，而启用物理验收视觉技能库的 <strong><code>T2 Auto Full</code> 达到 0.211（+6.3× vs T0，+46% vs 纯文本）</strong>——其中捡垃圾 L5 仅用 <strong>84.9k</strong> 词元即达 <code>Q = 0.333</code>（较 T0 省 <strong>3.1×</strong>、较纯文本省 <strong>2.2×</strong>），摆鞋子 L7 从 <code>0.100</code> 翻三倍至 <strong><code>0.300</code></strong>。</p>
     </div>
     <div class="matrix-key">
-      <span><i class="both"></i><span data-en="Zero-input milestone">零输入完成子目标</span></span>
-      <span><i class="gain"></i><span data-en="Guided milestone">交互引导完成子目标</span></span>
-      <span><i class="miss"></i><span data-en="Remaining subgoal">未完成子目标（触及 131K 预算）</span></span>
+      <span><i class="both"></i><span data-en="T2 0-input subgoal">T2 0 交互完成子目标</span></span>
+      <span><i class="gain"></i><span data-en="Guided / T1 subgoal">T1 交互引导子目标</span></span>
+      <span><i class="miss"></i><span data-en="Remaining subgoal">未完成子目标（含多室闭门瓶颈）</span></span>
     </div>
     <div class="b1k-board" id="b1k-matrix" role="group" aria-label="BEHAVIOR-1K 子目标进度矩阵" data-en-label="BEHAVIOR-1K subgoal matrix"></div>
     <div class="inspect-pair" aria-live="polite">
@@ -396,7 +397,7 @@
         <button type="button" id="b1k-next" data-en="Next highlight">下一项亮点</button>
       </div>
     </div>
-    <p class="meta-note" data-en="Click any track to inspect subgoal breakdown and memory behavior. Q is native BEHAVIOR-1K subgoal progress; formal pairs ran on 4× RTX 5090 (1,800 steps, fingerprint c32b90ee1346). Natural Chinese probing test: 19/20 accuracy, 9/9 precision.">点击任意任务条查看该轮子目标明细与记忆状态。Q 为 BEHAVIOR-1K 原生子目标进度；正式 4 任务配对运行在 4× RTX 5090（1,800 步，清单 c32b90ee1346）。中文提问判断测试：准确率 19/20，精确率 9/9。</p>
+    <p class="meta-note" data-en="Click any row to inspect audited Q-score, token savings, and ablation comparison. Separate 1,800-step short-horizon baseline ran 9/9 at Q = 0.000; earlier recorded R1 multi-trial demos (route-310 2/6, carry-310 3/6) are preserved in section 01 rollouts. Natural Chinese probing test: 19/20 accuracy, 9/9 precision.">点击任意任务条查看经审计的原生 Q-score、词元压缩与消融明细。另 1,800 步短程基线 9/9 均为 <code>Q = 0.000</code>；早期多轮记忆录像（<code>route-310 2/6</code>、<code>carry-310 3/6</code>）保留于上方 01 仿真录像。中文提问判断测试：准确率 19/20，精确率 9/9。</p>
   </article>
 
   <article class="benchmark" id="gpt" aria-label="GPT / Codex" hidden>
@@ -405,7 +406,7 @@
       <div class="scoreline">
         <div><span data-en="MCP tools">受控工具</span><strong>6<small> ops</small></strong></div>
         <div><span data-en="Mode">会话隔离</span><strong>ephemeral</strong></div>
-        <div><span data-en="Sim eval">真实仿真</span><strong>待跑</strong></div>
+        <div><span data-en="Sim eval">真实仿真</span><strong data-en="Queued">待跑</strong></div>
       </div>
       <p data-en="GPT / Codex connects over local stdio MCP (codex exec --ephemeral) with shell and web tools disabled, keeping the model strictly focused on visual reasoning across 6 pre-approved tools while Python owns simulation, depth verification, manual takeover, and SQLite memory. Verified on CPU mock frames and unit tests; real RoboDojo and BEHAVIOR-1K runs are queued next.">GPT / Codex 通过本机 <code>stdio MCP</code>（<code>codex exec --ephemeral</code>）接入，关闭 Shell 与网页搜索，仅开放 6 个预先批准的机器人工具；Python 独占仿真、深度数据核验、人工接管与 SQLite 长期记忆，避免闭源 Agent 污染上下文或越权改写。目前已完成协议与 CPU 替身单元测试，RoboDojo / BEHAVIOR-1K 真实仿真配对结果待回填。</p>
     </div>

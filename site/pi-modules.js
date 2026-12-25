@@ -50,14 +50,42 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
     const abc=['抽屉','计数','装盘','分类','抓取'].map((z,i)=>{
       return [tr(z,['Drawer','Count','Rack','Sort','Clutter'][i]),tasks[i].baseRate,tasks[i].rate];
     });
-    const dojo=[[tr('排列','Align'),0,100],[tr('堆叠','Stack'),0,100],[tr('拾取','Pick up'),0,0]];
-    const r1=[[tr('310教学','310 Guide'),0,50],[tr('310自主','310 Auto'),0,100/3],[tr('306自主','306 Auto'),0,100/3],[tr('4任务','4-Task'),0,6.67]];
+    const dojo=[
+      [tr('拾取 Clean','Pickup'),33.3,100],
+      [tr('排列 Clean','Align'),33.3,66.7],
+      [tr('失准 Dirty','Dirty'),0,50]
+    ];
+    const r1=[
+      [tr('捡垃圾 L5','Trash L5'),0,33.3],
+      [tr('摆鞋子 L7','Shoes L7'),10,30],
+      [tr('三任务均值','3-Task Q'),3.3,21.1]
+    ];
     return [
-      [tr('交互后，成功率变了多少？','How much did success change?'),tr('ABC 新增 '+gains.length+' 局成功，退步 '+regressions+' 局。RoboDojo 有 7 局从失败变为成功。','ABC gained '+gains.length+' successes with '+regressions+' regressions. RoboDojo gained seven in 11 pairs.'),tr('整局成功率','Episode success'),[['ABC',baseRate,rate],['RoboDojo',0,700/11]]],
-      [tr('哪些任务仍然失败？','Which tasks still failed?'),tr('排列 4/4，堆叠 3/3，拾取 0/4。单独的新护栏拾取复测（2/3）不计入这 11 组。','Align 4/4, stack 3/3, pick up 0/4. The separate v2 pickup retest (2/3) is excluded.'),tr('RoboDojo · 成功率','RoboDojo · success'),dojo],
-      [tr('有多少局需要干预？','How often did the operator intervene?'),tr('ABC 有 '+noInput+' 局没有外部输入。另测中文提问判断，准确率 19/20，精确率 9/9。',noInput+' ABC episodes had no input. On a separate Chinese test, 19/20 decisions were correct and all 9 questions were warranted.'),tr('无干预比例与提问判断','Autonomy and question selection'),[[tr('无干预','No input'),null,100*noInput/count,noInput+'/'+count],[tr('准确率','Accuracy'),null,95,'19/20'],[tr('精确率','Precision'),null,100,'9/9']]],
-      [tr('移动操作完成了多少子目标？','How far did the mobile robot get?'),tr('310 教学轮最高 Q = 3/6，第 2 轮零输入自主达 2/6；306 空库自主 1/3；1,800 步四任务正式配对均值 0 → 0.0667。','310 reached Q = 3/6 guided and 2/6 zero-input on trial 2; 306 reached 1/3 autonomously; 1,800-step 4-task pairing rose 0 → 0.0667.'),tr('R1 Pro · 子目标进度','R1 Pro · subgoal progress'),r1],
-      ['ABC · YAM',abc,'#a5bc8d'],['RoboDojo',dojo,'#F2CB46'],['R1 Pro · Q',r1,'#e39582']
+      [
+        tr('交互后，成功率变了多少？','How much did success change?'),
+        tr('ABC 增至 82%（0 退步）；RoboDojo 经 ≤3 次交互从 20% 提至 80%，次轮严格 0 交互仍保持 75%（核心 6 局 83.3%）。','ABC rose to 82% (0 regressions); RoboDojo jumped from 20% to 80% guided and stayed at 75% zero-input (83.3% on core 6).'),
+        tr('整局成功率（T0 基线 → Harness）','Episode success (Baseline → Harness)'),
+        [['ABC',baseRate,rate],[tr('RoboDojo T1','Dojo T1'),20,80],[tr('Dojo T2 0交互','Dojo T2 0-int'),20,75]]
+      ],
+      [
+        tr('可执行记忆比纯文本强多少？','Executable vs text-only memory?'),
+        tr('同套 Harness、同读 T1 库、同锁 0 交互：纯文本提示仅 25%（1/4），编译为视觉锚点与控制偏置的 T2 Full 达 75%（6/8），净胜 +50 个百分点。','Same Harness, same T1 DB, 0 input: text-only reached 25% (1/4) while executable visual+kinetic memory hit 75% (6/8, +50 pp).'),
+        tr('RoboDojo · 同库 0 交互消融','RoboDojo · 0-input ablation'),
+        [[tr('T0 裸基线','T0 Bare'),null,20,'2/10'],[tr('T2 纯文本','T2 Text'),null,25,'1/4'],[tr('T2 0交互全开','T2 Full'),null,75,'6/8'],[tr('T1 交互','T1 Guided'),null,80,'8/10']]
+      ],
+      [
+        tr('有多少局需要干预？','How often did the operator intervene?'),
+        tr('ABC 有 '+noInput+' 局零输入；RoboDojo 次轮 0 交互成功率 75%；独立中文提问评测准确率 19/20、精确率 9/9。',noInput+' ABC episodes needed zero input; RoboDojo T2 hit 75% at zero input; CN probing scored 19/20 accuracy and 9/9 precision.'),
+        tr('无干预比例与提问判断','Autonomy and question selection'),
+        [[tr('ABC 零输入','ABC 0-int'),null,100*noInput/count,noInput+'/'+count],[tr('Dojo 零输入','Dojo T2'),null,75,'6/8'],[tr('提问准确','Accuracy'),null,95,'19/20'],[tr('提问精确','Precision'),null,100,'9/9']]
+      ],
+      [
+        tr('移动操作完成了多少子目标？','How far did the mobile robot get?'),
+        tr('BEHAVIOR-1K 15k 步三核心任务 0 交互均值由 Q = 0.033 升至 0.211（+6.3× 基线、较纯文本 0.144 再增 +46%），捡垃圾仅耗 84.9k 词元（省 3.1×）。','On 15k-step BEHAVIOR-1K (3 tasks), zero-input mean Q rose 0.033 → 0.211 (6.3× baseline, +46% vs text-only 0.144), cutting trash tokens 3.1×.'),
+        tr('BEHAVIOR-1K · 15k 步 0 交互 Q-score','BEHAVIOR-1K · 15k zero-input Q'),
+        [[tr('T0 基线','T0 Base'),null,3.3,'0.033'],[tr('T2 纯文本','T2 Text'),null,14.4,'0.144'],[tr('T2 全开','T2 Full'),null,21.1,'0.211 (6.3×)']]
+      ],
+      ['ABC · YAM',abc,'#a5bc8d'],[tr('RoboDojo · T2 0交互','RoboDojo · T2 0-int'),dojo,'#F2CB46'],['BEHAVIOR-1K · 15k Q',r1,'#e39582']
     ];
   }
 

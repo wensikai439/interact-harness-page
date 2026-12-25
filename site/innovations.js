@@ -32,12 +32,12 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
     const isT2 = memState.trial === 2;
 
     badge.textContent = isT2
-      ? tr('零输入 Q = 2/6 · 偏移 −3.5 cm · 随动 99.85%', 'Zero-input Q = 2/6 · Δx −3.5 cm · 99.85% hold')
+      ? tr('0 交互 T2：Full 75% vs 纯文本 25% · 提速 7.4×', '0-input T2: Full 75% vs Text-Only 25% · 7.4× faster')
       : tr('第 137 帧抓空 → 自动换抓 Q = 3/6', 'Frame 137 miss → auto-retry Q = 3/6');
 
     caption.textContent = tr(
-      '纯文本提示只把教训塞进对话里，底层机械臂还是按老位置伸手。我们直接把验过的做法落到动作层：反复撞住自动拆成“先抬高对姿态 → 越障平推 → 垂直落爪”，抓空与持稳直接改成落爪微调（桌臂与轮式双臂通用）。',
-      'Plain-text advice rarely shifts the gripper. We write verified lessons straight into motion: repeated stalls synthesize a lift-over-then-descend detour (Pose-First), and verified misses adjust the gripper landing offset across both tabletop and mobile arms.');
+      '纯文本提示只把教训塞进对话里，机械臂遇到物理漂移照样抓空（RoboDojo 1/4 = 25%）。我们只在起提验稳后把经验编译成 60-D 活体视觉锚点与控制偏置，次轮 0 交互直接翻盘到 75%（6/8），失准物理 L4 快 7.4×、省 78% 词元，B1K 0 交互均分 +46%。',
+      'Plain-text advice rarely fixes physical drift (25% on RoboDojo). Compiling lift-verified grasps into 60-D live RGB-D anchors and control offsets lifts zero-input T2 to 75% (+50 pp), runs 7.4× faster on Dirty L4 (-78% tokens), and raises B1K Q by +46%.');
 
     if (!isT2) {
       setVideo(
@@ -83,30 +83,30 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
             <div class="dm-row"><span>${tr('腕部画面随动检查', 'Wrist tracking check')}</span><b class="bad">11.2%</b></div>
             <div class="dm-track"><i class="bad" style="width:11.2%"></i></div>
           </div>
-          <div class="dc-foot bad">${tr('控制器参数未变 · 仍在原位置滑脱（Q = 0/6）', 'Controller pose unchanged · repeats edge slip (Q = 0/6)')}</div>
+          <div class="dc-foot bad">${tr('RoboDojo 同库 0 交互仅 1/4 (25%) · Dirty L4 耗 1562s 仍失败', 'RoboDojo 0-input 1/4 (25%) · Dirty L4 failed after 1562s')}</div>
         </div>
 
         <div class="diff-card active-card">
           <div class="dc-head">
-            <span>${tr('落爪微调与绕障记忆', 'Grasp-offset & detour memory')}</span>
+            <span>${tr('可执行视觉锚点 + 控制偏置', 'Visual anchors + control offsets')}</span>
             <span class="v-pill active">${isT2 ? tr('直接生效', 'APPLIED') : tr('换抓重试', 'AUTO-RETRY')}</span>
           </div>
           <div class="dc-prompt ok">
-            <small>LEARNING · relative_ee &amp; skills</small>
-            <code>{ key: "near_table+rot", mode: "pose_first", dx: -0.035, dz: -0.012 }</code>
+            <small>LEARNING · 60-D RGB-D + kinetic_priors</small>
+            <code>{ anchor: "60D_rgbd", mode: "pose_first", ee_bias: [-3.0, +2.0], dz: -1.2 }</code>
           </div>
           <dl class="dc-kv">
-            <div class="changed"><dt>contact_offset_x</dt><dd>0.00 → <b>−3.50 cm</b></dd></div>
-            <div class="changed"><dt>approach_depth_z</dt><dd>0.00 → <b>−1.20 cm</b></dd></div>
-            <div><dt>human_inputs</dt><dd class="ok"><b>${isT2 ? '0' : '0 (retry)'}</b></dd></div>
+            <div class="changed"><dt>Dirty L4 (0 int)</dt><dd>1562s 0/1 → <b>212s 1/1 (−78% tok)</b></dd></div>
+            <div class="changed"><dt>Clean L5 (0 int)</dt><dd>97.9k 0/1 → <b>20.2k 1/1 (−79% tok)</b></dd></div>
+            <div><dt>BEHAVIOR-1K (0 int)</dt><dd class="ok"><b>Q 0.144 → 0.211 (+46%)</b></dd></div>
           </dl>
           <div class="dc-meter">
-            <div class="dm-row"><span>${tr('腕部画面随动检查', 'Wrist tracking check')}</span><b class="ok">99.85%</b></div>
-            <div class="dm-track"><i class="ok" style="width:99.85%"></i></div>
+            <div class="dm-row"><span>${tr('RoboDojo 0 交互成功率 (T2)', 'RoboDojo 0-input T2 success')}</span><b class="ok">75.0% (6/8)</b></div>
+            <div class="dm-track"><i class="ok" style="width:75%"></i></div>
           </div>
           <div class="dc-foot ok">${isT2
-            ? tr('直接改写腕部接触位置 · 零输入两件入箱（Q = 2/6）', 'Updates wrist contact point directly · 2 books placed (Q = 2/6)')
-            : tr('第 137 帧抓空后立即偏移重抓 · 稳住入箱（Q = 3/6）', 'Frame-137 miss triggers immediate offset re-grasp (Q = 3/6)')}</div>
+            ? tr('视觉重锚定 + 控制偏置直达底层 · 净胜纯文本 +50 pp（B1K route-310 0 输入 Q=2/6）', 'Visual re-anchor + control offsets beat text-only by +50 pp (B1K route-310 0-input Q=2/6)')
+            : tr('第 137 帧抓空后立即偏移重抓 · 稳住入箱（Q = 3/6，腕随动 99.85%）', 'Frame-137 miss triggers immediate offset re-grasp (Q = 3/6, 99.85% wrist hold)')}</div>
         </div>
       </div>`;
 
@@ -127,8 +127,8 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
         : tr(`306 跨任务 · 站位不串台 · 失败计数 ${fuseState.fails}/2`, `306 cross-task · isolated · fails ${fuseState.fails}/2`);
 
     caption.textContent = tr(
-      '把 310 图书装箱攒下的记忆直接带到 306 捡垃圾任务：和书桌绑定的站位记录会被拦住，不会串台；通用偏置如果在新任务连续失败 2 次，就会自动停用，退回基础策略（1/3）。',
-      'Carry 310 book-boxing memory directly into 306 trash pickup: scene-bound poses stay isolated with zero leakage, and any global offset that fails twice retires back to clean autonomy (1/3).');
+      '分场景隔离 + 连错 2 次自动停用已在 RoboDojo 与 R1 Pro 双端实机验证：把失准物理 Dirty L4 库直接带入干净 Clean L4，第 2 步自动熔断错配 ee_bias、AutoDream 清理僵尸条目并 0 交互逆转 1/1；带入 align L8 与 R1 306 均为 0 跨场景泄漏。',
+      'Verified live on both RoboDojo and R1 Pro: loading Dirty L4 offsets onto Clean L4 auto-retired stale ee_bias at step 2, AutoDream pruned them, and recovered to 1/1 at zero input; cross-task transfers to align L8 and R1 306 logged zero leaks.');
 
     if (cross) {
       setVideo(
