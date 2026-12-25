@@ -14,17 +14,17 @@
   <link rel="stylesheet" href="./site/research.css?v=20261224rtc">
   <link rel="stylesheet" href="./site/pi-theme.css?v=20261224rtc">
   <link rel="stylesheet" href="./site/motion.css?v=20261224rtc">
-  <link rel="stylesheet" href="./site/figures.css?v=20261224rtc4">
+  <link rel="stylesheet" href="./site/figures.css?v=20261225v7">
   <script src="./site/appearance.js?v=20261223h"></script>
   <script src="./site/pairs.js?v=20261223h" defer></script>
   <script src="./site/results.js?v=20261223h" defer></script>
   <script src="./site/hero-cinema.js?v=20261223hd" defer></script>
   <script src="./site/easter-eggs.js?v=20261223q" defer></script>
   <script src="./site/rtc-plates.js?v=20261224rtc4" defer></script>
-  <script src="./site/loop.js?v=20261224rtc5" defer></script>
+  <script src="./site/loop.js?v=20261225v7" defer></script>
   <script src="./site/innovations.js?v=20261225v5" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
-  <script src="./site/bench.js?v=20261225v5" defer></script>
+  <script src="./site/bench.js?v=20261225v6" defer></script>
   <script src="./site/pi-modules.js?v=20261225v5" defer></script>
   <script src="./site/main.js?v=20261223p" defer></script>
 </head>
@@ -125,74 +125,239 @@
     </section>
     <section id="interaction" class="chapter">
     <div class="intro"><span class="number">02</span><div>
-      <h2 data-en="Unified framework">统一框架</h2>
-      <p data-en="Clicks, text, and live camera views enter separately around a static policy core (❄). Click any module in the diagram to inspect its step-by-step behavior below.">点选、文字和相机画面分三路进入外层框架，策略权重保持不动（❄）。点击图中任意模块，可在下方查看对应的机制和实录。</p>
+      <h2 data-en="Interact-Harness architecture">Interact-Harness 架构</h2>
+      <p data-en="Keep foundation weights frozen (❄) and move interaction, verification, and executable memory into an external control runtime. Stage 1 captures minimal human guidance; a physical gate filters out unverified noise; Stage 2 compiles verified fixes into visual anchors and control offsets for zero-input autonomy.">不改基础策略权重（❄），把在线介入、物理验收与可执行记忆做成独立外层运行层：首轮用极少交互打通卡点，经物理闸门筛掉未验稳的脏经验，次轮直接以活体视觉锚点与控制偏置实现 0 交互自主执行。点击任意模块或切换下方策略路线，可与下方实录同步联动。</p>
     </div></div>
 
     <div class="arch-atlas" id="arch-atlas">
-      <div class="atlas-canvas">
-        <img src="./site/media/arch_overview.webp?v=20261224v4" alt="Interact-Harness 统一架构图：左侧人工点选、文字描述、实时画面进入外层框架；随时改向与看清位置后送入冻结权重策略核心；顶部虚线环在卡住或拿不准时临时问人一句、答完清空；底部实线闭环顺着箭头依次完成①看成没成、②记下窍门、③下次照做并回传模型；右侧机器人闭环执行" width="1792" height="896">
-        <span class="atlas-shell-tag">INTERACT-HARNESS</span>
+      <div class="arch-board">
 
-        <!-- Left 3 clearly separated inputs -->
-        <div class="atlas-label lbl-point">
-          <b data-en="Point / Box">人工点选</b>
-          <span data-en="Click · Region">点目标 · 框区域</span>
+        <!-- Row 1: 3-Stage Architecture Blueprint (Stage 1 | Physical Gate | Stage 2) -->
+        <div class="arch-trio">
+
+          <!-- STAGE 1 -->
+          <div class="arch-stage stage-1">
+            <div class="arch-stage-hd">
+              <span data-en="Stage 1 · Online Steering &amp; Gated Probing">Stage 1 · 在线引导与克制提问</span>
+              <small data-en="≤ 3 inputs / ep">单局 ≤ 3 交互</small>
+            </div>
+            <div class="arch-art-wrap">
+              <img src="./site/media/arch_v5_interact.webp?v=20261225v6" alt="Stage 1 在线引导、深度扫描与克制提问示意" loading="lazy">
+            </div>
+            <div class="arch-stage-body">
+              <div class="arch-pill-row">
+                <div class="arch-mini-stat">
+                  <span class="am-ico" aria-hidden="true">❄</span>
+                  <div>
+                    <b id="af-core-name">Qwen 27B</b>
+                    <span id="af-core-sub" data-en="Frozen weights">冻结权重 · 不微调</span>
+                  </div>
+                </div>
+                <div class="arch-mini-stat">
+                  <img id="af-live-thumb" src="./site/media/mech/qwen_stack_cam.jpg" alt="" loading="lazy">
+                  <div>
+                    <b data-en="Adaptive Think">自适应思考预算</b>
+                    <span>1024/2048 · 3.5–8×</span>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="arch-node-btn" data-mode="0" aria-pressed="true">
+                <div class="an-top">
+                  <span class="an-title"><i class="an-dot"></i><span data-en="Instant Interrupt &amp; Step Compiler">随时打断 · 拆步与深度核验</span></span>
+                  <span class="an-tag">8 ms / 864 ms</span>
+                </div>
+                <p data-en="Cancel queued chunks mid-motion; split free CN/EN notes into atomic subgoals grounded by live RGB-D depth.">随时撤回在途动作队列；中英文长句自动拆解为短原子指令，点选与框选经当前帧 RGB-D 深度核验并剔除遮挡。</p>
+              </button>
+
+              <button type="button" class="arch-node-btn" data-mode="1" aria-pressed="false">
+                <div class="an-top">
+                  <span class="an-title"><i class="an-dot ochre"></i><span data-en="Stall Recovery &amp; Disposable Probe">先自救 · 不确定性门控轻问</span></span>
+                  <span class="an-tag">Tape() · +0 tok</span>
+                </div>
+                <p data-en="Lift-back and re-look on 2 consecutive stops; open a disposable side-context only on real ambiguity (79/100 ABC zero-input).">连续停滞先微抬退避并用腕视重看；仅遇真歧义或自救无果才启独立旁路轻问一句，答完即焚，主上下文零增长。</p>
+              </button>
+
+              <div class="arch-micro-flow">
+                <span data-en="① Point / Note">① 点选 / 短句</span><i>→</i>
+                <span data-en="② RGB-D Check">② 深度核验</span><i>→</i>
+                <span data-en="③ Self-Rescue">③ 先自救 / 轻问</span><i>→</i>
+                <span data-en="④ Act">④ 闭环执行</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CENTER GATE: Physical Verification & Safety Seal -->
+          <div class="arch-stage stage-gate">
+            <div class="arch-stage-hd">
+              <span data-en="Physical Verification Gate">物理验收闸门</span>
+              <small data-en="Evidence-only">验稳才入库</small>
+            </div>
+            <div class="arch-art-wrap">
+              <img src="./site/media/arch_v5_gate.webp?v=20261225v6" alt="冻结权重与物理起提验收闸门示意" loading="lazy">
+            </div>
+            <div class="arch-stage-body">
+              <div class="gate-stack">
+                <div class="gate-step">
+                  <div class="gate-step-hd"><b data-en="Physical Lift Check">物理起提验稳</b><code>lift ≥ +5 cm</code></div>
+                  <span data-en="Stage grasp in RAM; persist only after sustained physical lift">先暂存内存，仅真实抬稳后才编译落盘</span>
+                </div>
+                <div class="gate-arrow" aria-hidden="true">↓</div>
+                <div class="gate-step">
+                  <div class="gate-step-hd"><b data-en="Wrist Tracking Verify">腕视随动核验</b><code>99.85% hold</code></div>
+                  <span data-en="Reject arm self-occlusion, edge slip, and flat-table hits">过滤手臂自遮挡、边缘滑脱与空触桌面</span>
+                </div>
+                <div class="gate-arrow" aria-hidden="true">↓</div>
+                <div class="gate-step">
+                  <div class="gate-step-hd"><b data-en="Scene-Scoped Isolation">分场景隔离锁</b><code>0 cross-leak</code></div>
+                  <span data-en="Bind visual &amp; bias cards by scene so rooms never bleed">不同房间与任务严格隔离，零跨场景串台</span>
+                </div>
+                <div class="gate-arrow" aria-hidden="true">↓</div>
+                <div class="gate-step">
+                  <div class="gate-step-hd"><b data-en="2-Fail Auto-Retire">连错 2 步熔断</b><code>AutoDream</code></div>
+                  <span data-en="Auto-quarantine stale offsets on 2 misses; prune between runs">错配偏置连错 2 步自动停用，局间自动清理</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAGE 2: Two-Tier Executable Memory -->
+          <div class="arch-stage stage-2">
+            <div class="arch-stage-hd">
+              <span data-en="Stage 2 · Executable Memory &amp; 0-Input">Stage 2 · 可执行双层记忆与 0 交互</span>
+              <small data-en="0 inputs · T2">次轮严格 0 交互</small>
+            </div>
+            <div class="arch-art-wrap">
+              <img src="./site/media/arch_v5_memory.webp?v=20261225v6" alt="双层可执行记忆与先抬后放无碰撞轨迹示意" loading="lazy">
+            </div>
+            <div class="arch-stage-body">
+              <button type="button" class="arch-node-btn" data-mode="2" aria-pressed="false">
+                <div class="an-top">
+                  <span class="an-title"><i class="an-dot slate"></i><span data-en="Tier 1 · Visual Skill Bank">第一层 · 视觉锚点技能库</span></span>
+                  <span class="an-tag">60-D RGB-D</span>
+                </div>
+                <code class="arch-code-chip"><i>60D_rgbd</i> · <em>2px</em> refine · <i>multi_obj</i> re-anchor</code>
+                <p data-en="Re-anchors verified grasp points live on relocated objects with neighborhood exclusion—never replays brittle coordinates.">次轮在当前 RGB-D 画面实时重定位移位目标并支持多物体接力，彻底告别死板轨迹重放。</p>
+              </button>
+
+              <button type="button" class="arch-node-btn" data-mode="2" aria-pressed="false">
+                <div class="an-top">
+                  <span class="an-title"><i class="an-dot rust"></i><span data-en="Tier 2 · Kinetic Control Priors">第二层 · 动力学控制先验库</span></span>
+                  <span class="an-tag">+50 pp vs Text</span>
+                </div>
+                <code class="arch-code-chip"><em>ee_bias</em> [-3,+2] · <i>dz</i> -1.2 · <em>pose_first</em></code>
+                <p data-en="Compiles verified misses into landing offsets and lift-over detours straight in the motion controller, outperforming text-only prompts by +50 pp.">把纠偏直接写成底层位移补偿与先抬越障轨迹，同库 0 交互比纯文本提示净胜 +50 个百分点。</p>
+              </button>
+
+              <div class="arch-kpi-strip">
+                <div class="arch-kpi"><b>75%</b><span data-en="RoboDojo T2 0-int">Dojo 0 交互</span></div>
+                <div class="arch-kpi"><b>7.4×</b><span data-en="Dirty L4 speedup">失准 L4 提速</span></div>
+                <div class="arch-kpi"><b>+6.3×</b><span data-en="B1K 0-input Q">B1K 0 交互 Q</span></div>
+              </div>
+            </div>
+          </div>
+
         </div>
-        <div class="atlas-label lbl-text">
-          <b data-en="Text Note">文字描述</b>
-          <span data-en="Quick note">随口补一句</span>
+
+        <!-- Row 2: Zero-Privilege Firewall & 3 Physical Embodiments -->
+        <div class="arch-infra">
+          <div class="arch-subcard">
+            <div class="arch-subcard-hd">
+              <b data-en="Zero-Privilege Public Interface &amp; Physical Guardrails">零特权公开观测接口与安全护栏</b>
+              <span data-en="Strict evaluation parity">同底座 · 零特权工具</span>
+            </div>
+            <div class="fw-grid">
+              <div class="fw-col">
+                <small data-en="Public Inputs">公开输入</small>
+                <span data-en="Head &amp; wrist RGB-D · joint proprioception · clicks / short notes">头 / 腕 RGB-D 画面 · 关节本体状态 · 点选与短句</span>
+              </div>
+              <div class="fw-wall">
+                <b data-en="NO-CHEAT GATE">防泄露防火墙</b>
+                <span data-en="✗ No GT 3D · ✗ No BDDL">✗ 零 GT 3D · ✗ 零真值</span>
+                <span data-en="✓ Live Depth Verified">✓ 活体深度核验</span>
+              </div>
+              <div class="fw-col">
+                <small data-en="Motion Guardrails">底层动作护栏</small>
+                <span data-en="49 cm reach envelope · 16/12 cm servo window · carry-safe retract">49 cm 可达包络 · 16/12 cm 伺服窗 · 持物禁外沿回拉</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-subcard">
+            <div class="arch-subcard-hd">
+              <b data-en="3 Physical Robot Morphologies · 1 External Runtime">一套外层运行层 · 跨三类真实机器人形态</b>
+              <span data-en="Tabletop &amp; Mobile">桌臂 · 轮式双臂</span>
+            </div>
+            <div class="emb-mini-grid">
+              <div class="emb-mini">
+                <img src="./site/media/mech/qwen_stack_cam.jpg" alt="ARX X5 双臂" loading="lazy">
+                <div class="emb-mini-txt">
+                  <b data-en="Dual ARX X5">ARX X5 双臂</b>
+                  <span>RoboDojo · T2 75%</span>
+                </div>
+              </div>
+              <div class="emb-mini">
+                <img src="./site/media/mech/qwen_r1_cam.jpg" alt="Galaxea R1 Pro 轮式双臂" style="object-position:center 86%" loading="lazy">
+                <div class="emb-mini-txt">
+                  <b>Galaxea R1 Pro</b>
+                  <span>B1K · Q +6.3×</span>
+                </div>
+              </div>
+              <div class="emb-mini">
+                <img src="./site/media/mech/ora_steer_t0.jpg" alt="I2RT YAM 双臂" loading="lazy">
+                <div class="emb-mini-txt">
+                  <b data-en="Dual I2RT YAM">I2RT YAM 双臂</b>
+                  <span>ABC · 72% → 82%</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="atlas-label lbl-cam">
-          <b data-en="Live Vision">实时画面</b>
-          <span data-en="RGB-D · Wrist">相机与深度</span>
+
+        <!-- Row 3: Interactive Wrapped Policy Switcher (syncs with #loop below!) -->
+        <div class="arch-family">
+          <div class="arch-family-top">
+            <b data-en="Model-Agnostic Policy Adapters (click to sync mechanism trace below)">统一适配三类异构基座（点击联动下方机理实录）</b>
+            <div class="arch-family-tabs" id="arch-family-tabs" role="tablist">
+              <button type="button" data-route="0" aria-pressed="false">Ora 9B · 30 Hz</button>
+              <button type="button" data-route="1" aria-pressed="true">Qwen 27B · VLM</button>
+              <button type="button" data-route="2" aria-pressed="false">GPT / Codex · MCP</button>
+            </div>
+          </div>
+          <div class="arch-family-specs">
+            <div class="arch-spec">
+              <small data-en="Online Steering &amp; Probing">在线打断与提问</small>
+              <p id="af-steer"></p>
+            </div>
+            <div class="arch-spec">
+              <small data-en="Executable Memory Form">可执行记忆形态</small>
+              <p id="af-mem"></p>
+            </div>
+            <div class="arch-spec">
+              <small data-en="Audited Benchmark Gain">实盘核验结果</small>
+              <p id="af-gain"></p>
+            </div>
+          </div>
         </div>
 
-        <!-- Top loop: Ask only when unsure (arrows clearly flow Core -> Top Pill -> Core) -->
-        <span class="atlas-subnote sn-probe" data-en="Quiet by default — ask only when stuck or ambiguous, then discard">卡住或拿不准才问一句，答完就清空、不留进主记忆</span>
-        <button type="button" class="atlas-hotspot hs-probe" data-mode="1" aria-pressed="false">
-          <b data-en="Ask Only If Unsure · Clear After Reply">拿不准才问 · 答完即清空</b>
-        </button>
-
-        <!-- Mid-left 2 entry gates -->
-        <button type="button" class="atlas-hotspot hs-steer" data-mode="0" aria-pressed="true">
-          <span class="hs-head"><i class="hs-dot"></i><b data-en="Instant Redirect">随时改向</b></span>
-          <small data-en="Cancel mid-run · split steps">打断旧动作 · 拆小步</small>
-        </button>
-        <button type="button" class="atlas-hotspot hs-ground" data-mode="0" aria-pressed="false">
-          <span class="hs-head"><i class="hs-dot blue"></i><b data-en="3D Depth Check">看清位置</b></span>
-          <small data-en="Check depth · avoid occlusion">核对深度 · 防遮挡</small>
-        </button>
-
-        <!-- Central frozen policy core (title sits strictly inside warm ochre top bar; snowflake stays unobstructed below) -->
-        <div class="atlas-core-slot" id="atlas-core-slot">
-          <span class="ac-name" id="ac-name">Qwen 27B</span>
-          <span class="ac-sub" id="ac-sub" data-en="Frozen weights · R1">不改权重 · 通用底座</span>
+        <!-- Row 4: Bottom 5-Step Agentic Execution Loop -->
+        <div class="arch-exec-loop" aria-label="闭环执行流程" data-en-label="Closed execution loop">
+          <span class="ael-step"><i>01</i><span data-en="Observe / Interrupt">公开观测 · 随时介入</span></span>
+          <span class="ael-arr" aria-hidden="true">→</span>
+          <span class="ael-step"><i>02</i><span data-en="RGB-D Check &amp; Split">深度核验 · 长句拆步</span></span>
+          <span class="ael-arr" aria-hidden="true">→</span>
+          <span class="ael-step"><i>03</i><span data-en="Recover / Ask Briefly">先自救 · 临时轻问</span></span>
+          <span class="ael-arr" aria-hidden="true">→</span>
+          <span class="ael-step"><i>04</i><span data-en="Inject Priors &amp; Act">先验加持 · 闭环执行</span></span>
+          <span class="ael-arr" aria-hidden="true">→</span>
+          <span class="ael-step"><i>05</i><span data-en="Lift Verify / Auto-Retire">物理验收 · 入库或熔断</span></span>
         </div>
 
-        <!-- Bottom 3-step closed feedback loop: strictly numbered ① -> ② -> ③ following arrow Right -> Left! -->
-        <button type="button" class="atlas-hotspot hs-bay hs-bay-verify" data-mode="2" aria-pressed="false">
-          <b data-en="① Check Result">① 看成没成</b>
-          <small data-en="Verify first · retire on 2 fails">抓稳才记 · 连错两次淘汰</small>
-        </button>
-        <button type="button" class="atlas-hotspot hs-bay hs-bay-bias" data-mode="2" aria-pressed="false">
-          <b data-en="② Save Motion Fix">② 记下窍门</b>
-          <small data-en="Tweak grasp · lift over obstacle">微调落爪 · 先抬高绕障</small>
-        </button>
-        <button type="button" class="atlas-hotspot hs-bay hs-bay-scene" data-mode="2" aria-pressed="false">
-          <b data-en="③ Reuse Next Run">③ 下次照做</b>
-          <small data-en="Per-room store · zero-input">分场景存 · 次轮自己用</small>
-        </button>
-
-        <!-- Right output -->
-        <div class="atlas-label lbl-out">
-          <b data-en="Closed-Loop Act">闭环执行</b>
-          <span data-en="Show Day 1 · Auto Day 2">第一轮教一次 · 第二轮自己做</span>
-        </div>
       </div>
+
       <div class="atlas-essay" id="atlas-essay">
-        <p data-en="When the goal and view are clear, the harness stays quiet and lets the policy run on its own. If someone clicks a target or adds a note mid-motion, Ora 9B drops queued commands within 8 ms (redirecting in 864 ms), while Qwen 27B turns free-form Chinese or English sentences into short step-by-step commands without hardcoded rules. If the arm stalls twice or barely moves, it lifts slightly and re-looks with the wrist camera first; only when it truly cannot resolve a tie or blockage does it open a temporary question box, cleared right after the reply so nothing clutters the main context (79/100 ABC runs needed zero input; 19/20 accuracy and 9/9 precision on Chinese probing).">目标和画面都清楚的时候，外层不做多余干预，让模型自己把活干完。中途如果有人点了目标或补了一句话，<strong>Ora 9B</strong> 会在 <code>8 ms</code> 内撤掉队列里还没发出的动作（实测 <strong>864 ms</strong> 平滑转向）；<strong>Qwen 27B</strong> 则会把中英文长句自动拆成一步步简短指令，不用再靠写死的规则硬匹配。遇到连续卡住或手臂几乎不动，机器人会先自己微抬退开、用腕部相机重看一遍；确实自救不了，或者眼前有两个都合理的目标，才开一个临时小窗问人一句，答完就清空，不留在主对话里。ABC 100 局里有 <strong>79 局</strong>全程零输入，中文提问评测 <strong>19/20 准确、9/9 精确</strong>。</p>
-        <p data-en="To make a robot more reliable over time, verified lessons need to change the actual motion rather than pile up in text prompts. Ora 9B keeps small drawer snapshots in constant memory so it remembers where items live while still re-grounding live before grasping. Qwen 27B compiles lift-verified grasps into 60-D live RGB-D visual anchors and executable control offsets (ee_bias, contact depth, Pose-First detours) with adaptive thinking caps once a prior is active, cutting zero-input latency by up to 7.4× over text-only memory. Memories stay isolated per scene, stale offsets auto-retire after 2 consecutive fails (verified live on Clean L4 recovery), and AutoDream prunes retired rows between episodes. GPT / Codex runs inside a fresh session per episode with only 6 approved tools, while Python handles simulation, depth checks, and memory writes.">想让机器人越用越省心，关键是把确认管用的窍门直接变成下次的动作，而不是反复往提示词里塞长篇大论。<strong>Ora 9B</strong> 用定长记忆存下看过的局部画面，只记东西在哪格抽屉，下次伸手仍看眼前实景；<strong>Qwen 27B</strong> 只在物理起提验稳后，把抓点编译成 60 维活体 RGB-D 视觉锚点与可执行控制偏置（末端偏移补偿、落爪深度与先抬后放绕障），并在先验生效时自动收紧无效思考，实测在失准物理上比纯文本记忆快 <strong>7.4×</strong>、省 <strong>78%</strong> 词元；不同场景彼此隔离、旧偏置连错 2 次自动停用并由局间 AutoDream 清理。<strong>GPT / Codex</strong> 则在每局全新会话里只开放 6 个受控工具，仿真、位置核验和经验读写都由本地程序把关。</p>
+        <p data-en="Rather than bolting a chat log onto a robot, we treat human feedback as an external control primitive around a frozen policy. When perception and instructions are clear, the runtime stays silent and lets the base model execute uninterrupted. The moment an operator clicks a target or adds a short note, Ora 9B drops queued commands within 8 ms (redirecting smoothly in 864 ms), while Qwen 27B compiles free-form Chinese or English notes into atomic steps grounded by live RGB-D depth checks that filter self-occlusion. On consecutive stalls, the arm lifts slightly to re-look with the wrist camera first; only genuine preference ties or unresolved blockages open a disposable Tape() prompt that clears right after the answer with zero main-context growth (79/100 ABC runs needed zero input; 19/20 accuracy and 9/9 precision on Chinese probing).">我们不把交互做成挂在模型旁边的聊天记录，而是把人的反馈编译成冻结策略外层的控制原语。画面与指令清楚时，运行层保持静默，把执行权完整交给底座模型；一旦人在中途点选目标或补一句要求，<strong>Ora 9B</strong> 在 <code>8 ms</code> 内撤回队列中未发出的动作（实测 <strong>864 ms</strong> 平滑改向），<strong>Qwen 27B</strong> 则把自由中英文长句拆成原子子目标，并经活体 RGB-D 深度核验过滤遮挡与桌面视差。遇到连续停滞，底层会先微抬退避并用腕部相机重看一遍；只有确实出现偏好歧义或自救无果时，才在用完即焚的独立旁路 <code>Tape()</code> 里轻问一句，答完立刻清空、主上下文零增长（ABC 100 局中 <strong>79 局全程零输入</strong>；中文提问评测 <strong>19/20 准确、9/9 精确</strong>）。</p>
+        <p data-en="Making a robot more reliable over time requires compiling verified physical outcomes into execution rather than piling advice into text prompts. Every candidate lesson must clear a physical verification gate—sustained lift (≥ +5 cm) or wrist-tracking confirmation (99.85%)—before entering our two-tier executable memory: a 60-D live RGB-D Visual Skill Bank that re-anchors grasps on relocated objects without replaying brittle paths, and a Kinetic Prior Bank that writes landing offsets (ee_bias, contact depth) and Pose-First lift-over detours directly into motion while tightening the thinking cap to 1024/2048 (3.5–8× faster per step). Under matched zero-input evaluation from the exact same T1 database, executable memory outperforms plain-text prompting by +50 pp on RoboDojo (75% vs 25%, 7.4× faster on Dirty L4) and raises 15k-step BEHAVIOR-1K mean Q by +46% over text-only (6.3× over bare baseline). Scene-scoped isolation prevents cross-room bleed, stale offsets auto-retire after two consecutive misses (recovered live to 1/1 on Clean L4), and AutoDream prunes retired entries between runs; GPT / Codex operates inside a fresh ephemeral session per episode with strictly six local MCP tools while Python owns simulation, depth checks, and memory writes.">想让机器人越用越稳，关键不是把失败教训越写越长地塞进提示词，而是只把<strong>物理验收通过</strong>的结果编译进执行层。每一条候选经验都必须跨过物理闸门——真实起提持稳（<code>≥ +5 cm</code>）或腕部随动确认（<code>99.85%</code>）——才能写入<strong>双层可执行记忆</strong>：第一层是 <strong>60 维活体 RGB-D 视觉锚点库</strong>，次轮在当前画面里直接重定位移位目标并支持多物体接力，不再死板重放旧轨迹；第二层是<strong>动力学控制先验库</strong>，把测得的末端偏置、落爪深度与先抬越障（<strong>Pose-First</strong>）直接写进底层控制，并在先验激活时自动将思考预算收紧至 <code>1024/2048</code>（单步提速 <strong>3.5–8×</strong>）。在同壳、同库、同 0 交互的严格消融中，可执行记忆较纯文本提示在 RoboDojo 净胜 <strong>+50 个百分点（75% vs 25%）</strong>、失准物理 L4 快 <strong>7.4×</strong>，在 BEHAVIOR-1K 15k 步三任务上较纯文本再增 <strong>+46%</strong>（基线的 <strong>6.3×</strong>）。不同场景彼此隔离，旧偏置一旦在新环境连错 2 步便自动熔断停用并由局间 <strong>AutoDream</strong> 清理（实机带错库跑 Clean L4 第 2 步停用并 0 交互逆转 <code>1/1</code>）；<strong>GPT / Codex</strong> 则在每局全新 <code>ephemeral</code> 会话中仅见 6 个受控本机工具，仿真、深度核验与记忆读写全部由本地运行层把关。</p>
       </div>
     </div>
 

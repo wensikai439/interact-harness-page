@@ -31,15 +31,41 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   const show=(id,yes)=>{const el=$('#'+id);if(el)el.hidden=!yes};
 
   function syncAtlas(){
-    const coreMeta=[
-      ['Ora 9B',tr('不改权重 · 30 Hz 连续策略','Frozen · 30 Hz policy')],
-      ['Qwen 27B',tr('不改权重 · 通用视觉规划','Frozen · VLM planner')],
-      ['GPT / Codex',tr('不改权重 · 6 个受控工具','Frozen · 6 MCP tools')]
+    const families=[
+      {
+        name:'Ora 9B', sub:tr('30 Hz 连续策略 · 不改权重','30 Hz policy · frozen'),
+        thumb:'./site/media/mech/ora_steer_t0.jpg',
+        steer:tr('8 ms 撤销在途动作块，实测 864 ms 平滑改向；两碗歧义时在独立 Tape() 旁路轻问一句，答完即焚。','8 ms chunk cancel, 864 ms measured redirect; isolated Tape() asks once only on true preference ties.'),
+        mem:tr('GDN O(1) 定长递归状态 + 局部抽屉快照（只记物体在哪格，伸手时仍按眼前实时画面重定位把手）。','Constant-size GDN O(1) state + local drawer crops (recalls location cues while re-grounding handles live).'),
+        gain:tr('ABC 100 组配对 72% → 82%（+10 pp · 0 退步），79 局全程零输入，单柜找物 7/7。','ABC 100 pairs 72% → 82% (+10 pp · 0 regressions), 79/100 zero-input, 7/7 single-cabinet.')
+      },
+      {
+        name:'Qwen 27B', sub:tr('多模态规划 · 不改权重','VLM planner · frozen'),
+        thumb:'./site/media/mech/qwen_stack_cam.jpg',
+        steer:tr('中英文长句自动拆解为原子子目标 + 活体 RGB-D 深度核验；连停 2 步先微抬自救，仍受阻才轻问（19/20 准）。','Compiles CN/EN notes into atomic steps with live RGB-D checks; lifts back to recover before asking (19/20 acc).'),
+        mem:tr('物理起提验稳后编译 60-D 视觉锚点与 ee_bias / dz / Pose-First 控制先验；分场景隔离 + 连错 2 步自动熔断 + AutoDream。','Lift-verified 60-D RGB-D visual anchors + ee_bias / dz / Pose-First offsets; scene-isolated + 2-fail auto-retire.'),
+        gain:tr('RoboDojo 20% → 80% 交互 / 75% 0 交互（胜纯文本 +50 pp · Dirty L4 快 7.4×）；BEHAVIOR-1K 0 交互 Q +6.3×。','RoboDojo 20% → 80% guided / 75% 0-input (+50 pp vs text, 7.4× on Dirty L4); BEHAVIOR-1K 0-input Q +6.3×.')
+      },
+      {
+        name:'GPT / Codex', sub:tr('6 个受控工具 · 独立会话','6 MCP tools · ephemeral'),
+        thumb:'./site/media/mech/qwen_r1_cam.jpg',
+        steer:tr('每局启动全新 ephemeral 会话，关闭 Shell 与联网，仅开放 6 个本机 stdio MCP 工具，缺偏好时受控调用 ask()（≤2 次）。','Fresh ephemeral session per episode (no shell/web) with 6 local stdio MCP tools and budgeted ask() (≤ 2).'),
+        mem:tr('Python 独占仿真、活体深度核验与人工接管；局末 review() 仅基于真实恢复证据写入 SQLite 经验库。','Python owns sim, depth verification, and takeover; episode-end review() writes strictly evidence-backed cards.'),
+        gain:tr('6 工具协议与 CPU 替身单元测试全部通过，零 API Key 入库，真实 RoboDojo / BEHAVIOR-1K 仿真配对排队待跑。','Protocol and mock-frame unit tests green with zero keys in repo; live RoboDojo / BEHAVIOR-1K runs queued next.')
+      }
     ][route];
-    set('ac-name',coreMeta[0]);
-    set('ac-sub',coreMeta[1]);
-    document.querySelectorAll('#arch-atlas .atlas-hotspot').forEach(b=>{
-      b.setAttribute('aria-pressed',Number(b.dataset.mode)===mode);
+    set('af-core-name',families.name);
+    set('af-core-sub',families.sub);
+    set('af-steer',families.steer);
+    set('af-mem',families.mem);
+    set('af-gain',families.gain);
+    const thumb=$('#af-live-thumb');
+    if(thumb&&thumb.getAttribute('src')!==families.thumb)thumb.setAttribute('src',families.thumb);
+    document.querySelectorAll('#arch-atlas .arch-node-btn').forEach(b=>{
+      b.setAttribute('aria-pressed',String(Number(b.dataset.mode)===mode));
+    });
+    document.querySelectorAll('#arch-family-tabs button').forEach(b=>{
+      b.setAttribute('aria-pressed',String(Number(b.dataset.route)===route));
     });
   }
 
@@ -746,11 +772,16 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       frameScene();colorRail();refresh();
     }
   }
-  document.querySelectorAll('#arch-atlas .atlas-hotspot').forEach(btn=>{
+  document.querySelectorAll('#arch-atlas .arch-node-btn').forEach(btn=>{
     btn.addEventListener('click',()=>{
       wantsPlay=!motion.matches;
       load(Number(btn.dataset.mode));
       root.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+  document.querySelectorAll('#arch-family-tabs button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      setRoute(Number(btn.dataset.route));
     });
   });
 

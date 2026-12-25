@@ -236,7 +236,7 @@ window.createBench = function createBench({$,tr,onLanguage}) {
       id:'b1k-books9', nameZh:'boxing_books L9 · 多室闭门瓶颈', nameEn:'boxing_books L9 · Multi-room boundary',
       tagZh:'15k 消融 · 诚实边界', tagEn:'15k ablation · honest limit',
       done:0, total:6, kind:'miss', score:'0.000', inputsZh:'T0 / Text / Full 均为 0.000 · Neon 3 交互带入客厅', inputsEn:'T0 / Text / Full = 0.000 · Neon visual 3 ints',
-      detailZh:'全四臂在 L9 均未入箱（目标书本位于闭门邻室、受限于长距多室导航），实测验证 Open-RUA RGB-D 深度锚点准确将底盘引入客厅，诚实计入三任务均值分母。',
+      detailZh:'全四臂在 L9 均未入箱（目标书本位于闭门邻室、受限于长距多室导航），实测验证活体 RGB-D 深度锚点准确将底盘引入客厅，诚实计入三任务均值分母。',
       detailEn:'All arms scored 0.000 on L9 (books sit behind closed adjacent-room doors); included honestly in the 3-task mean denominator.'
     },
     {
