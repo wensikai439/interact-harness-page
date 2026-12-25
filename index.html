@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="./site/layout.css?v=20261224rtc">
   <link rel="stylesheet" href="./site/research.css?v=20261224rtc">
   <link rel="stylesheet" href="./site/pi-theme.css?v=20261224rtc">
-  <link rel="stylesheet" href="./site/motion.css?v=20261225v10">
-  <link rel="stylesheet" href="./site/figures.css?v=20261225v10">
+  <link rel="stylesheet" href="./site/motion.css?v=20261225v11">
+  <link rel="stylesheet" href="./site/figures.css?v=20261225v11">
   <script src="./site/appearance.js?v=20261223h"></script>
   <script src="./site/pairs.js?v=20261223h" defer></script>
   <script src="./site/results.js?v=20261223h" defer></script>
@@ -22,7 +22,7 @@
   <script src="./site/easter-eggs.js?v=20261223q" defer></script>
   <script src="./site/rtc-plates.js?v=20261224rtc4" defer></script>
   <script src="./site/loop.js?v=20261225v7" defer></script>
-  <script src="./site/innovations.js?v=20261225v10" defer></script>
+  <script src="./site/innovations.js?v=20261225v11" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
   <script src="./site/bench.js?v=20261225v6" defer></script>
   <script src="./site/pi-modules.js?v=20261225v10" defer></script>
@@ -427,7 +427,7 @@
     </section>
     <section id="innovations" class="chapter">
     <div class="intro"><span class="number">03</span><div><h2 data-en="Three key innovations">三个关键设计</h2>
-    <p data-en="Three runtime innovations that act directly on execution rather than stuffing prompts: live visual anchors plus kinetic control offsets, scene-scoped isolation with 2-miss auto-fusing, and self-rescue before disposable zero-bloat probing.">把“教一次、稳百回”拆成三处真正动到执行层的设计：用活体视觉锚点与控制偏置取代纯文本记忆、以各屋各记与错二即废守住长期不腐烂、靠先自救与用完即焚的轻问把打扰压到最低。</p></div></div>
+    <p data-en="Three runtime innovations centered on effortless human-robot interaction: multi-modal spatial steering with instant mid-run redirect, self-rescue before disposable zero-bloat probing, and two-tier executable memory that turns one verified cue into zero-input autonomy.">围绕“怎么跟机器人交互才顺手、省心、教一次就记住”做了三处真正动到执行层的设计：用点选/双点配对与深度核验实现在途无损改向、用先自救与用完即焚的轻问把打扰压到最低，再把验稳的交互直接编译成可执行双层记忆。</p></div></div>
     <article class="figure" id="inno-lab">
       <header class="fig-head">
         <div>
@@ -437,18 +437,18 @@
         <output class="inno-badge" id="inno-badge"></output>
       </header>
       <div class="inno-tabs" id="inno-tabs" role="tablist">
-        <button type="button" aria-pressed="true"><small>01 · VISUAL + KINETIC</small><b data-en="Two-tier executable memory">双层可执行记忆</b><span data-en="60-D live anchor + control offset vs text">活体视觉重锚定 + 底层偏置</span></button>
-        <button type="button" aria-pressed="false"><small>02 · ISOLATION + FUSE</small><b data-en="Scene isolation &amp; auto-fuse">各屋各记与错二即废</b><span data-en="0 cross-leak · auto-retire at 2 misses">零串台 · 连错 2 步自动熔断</span></button>
-        <button type="button" aria-pressed="false"><small>03 · STEER + PROBE</small><b data-en="Self-rescue &amp; disposable probe">先自救后轻问 · 零膨胀</b><span data-en="Instant redirect · +0 context tokens">随时改向 · 旁路答完即焚</span></button>
+        <button type="button" aria-pressed="true"><small>01 · INTERACTION MODALITY</small><b data-en="Spatial steering &amp; mid-run redirect">空间转向与在途改向</b><span data-en="Point / paired pins / RGB-D depth · 8 ms redirect">点选/双点配对/长句拆步 · 随时无损改向</span></button>
+        <button type="button" aria-pressed="false"><small>02 · RESTRAINT PROBING</small><b data-en="Self-rescue &amp; disposable probe">先自救后轻问 · 零膨胀</b><span data-en="Autonomous micro-lift · +0 context tokens">先微抬自救 · 1 键轻问答完即焚</span></button>
+        <button type="button" aria-pressed="false"><small>03 · EXECUTABLE MEMORY</small><b data-en="Two-tier executable memory">双层可执行记忆</b><span data-en="60-D live anchor + control offset vs text">活体视觉重锚定 + 底层偏置</span></button>
       </div>
       <div class="inno-grid">
         <div class="inno-stage" id="inno-stage"></div>
         <div class="inno-vid-pane">
           <div class="inno-vid-head">
-            <span id="inno-vid-tag">Qwen 27B · Dirty L4</span>
+            <span id="inno-vid-tag">Qwen 27B · 在线引导 T1</span>
             <span data-en="Audited rollout">真实仿真录像</span>
           </div>
-          <video id="inno-vid" src="./qwen%20harness/demo/Qwen-Dirty-L4.mp4?v=20261225v10" poster="./qwen%20harness/docs/dirty-l4.jpg?v=20261225v10" controls muted loop playsinline preload="metadata"></video>
+          <video id="inno-vid" src="./qwen%20harness/demo/Qwen-Interact-Steer.mp4?v=20261225v11" poster="./qwen%20harness/docs/interact-steer.jpg?v=20261225v11" controls muted loop playsinline preload="metadata"></video>
           <p id="inno-vid-cap"></p>
           <ul class="inno-ev-list" id="inno-ev-list"></ul>
           <div class="inno-kpi-row" id="inno-kpi-row"></div>
