@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="./site/layout.css?v=20261224rtc">
   <link rel="stylesheet" href="./site/research.css?v=20261224rtc">
   <link rel="stylesheet" href="./site/pi-theme.css?v=20261224rtc">
-  <link rel="stylesheet" href="./site/motion.css?v=20261225v9">
-  <link rel="stylesheet" href="./site/figures.css?v=20261225v7">
+  <link rel="stylesheet" href="./site/motion.css?v=20261225v10">
+  <link rel="stylesheet" href="./site/figures.css?v=20261225v10">
   <script src="./site/appearance.js?v=20261223h"></script>
   <script src="./site/pairs.js?v=20261223h" defer></script>
   <script src="./site/results.js?v=20261223h" defer></script>
@@ -22,10 +22,10 @@
   <script src="./site/easter-eggs.js?v=20261223q" defer></script>
   <script src="./site/rtc-plates.js?v=20261224rtc4" defer></script>
   <script src="./site/loop.js?v=20261225v7" defer></script>
-  <script src="./site/innovations.js?v=20261225v5" defer></script>
+  <script src="./site/innovations.js?v=20261225v10" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
   <script src="./site/bench.js?v=20261225v6" defer></script>
-  <script src="./site/pi-modules.js?v=20261225v9" defer></script>
+  <script src="./site/pi-modules.js?v=20261225v10" defer></script>
   <script src="./site/main.js?v=20261223p" defer></script>
 </head>
 <body id="top">
@@ -107,17 +107,20 @@
       <p class="lead-body" data-en="We introduce Interact-Harness: a lightweight, model-agnostic runtime that wraps three distinct policy families—30 Hz continuous action-chunk models (Ora 9B), multimodal VLM planners (Qwen 27B), and frontier agentic models via stdio MCP (GPT / Codex). It intervenes only when needed: canceling pending commands within 8 ms to redirect mid-motion (864 ms measured), opening a disposable side-context to ask a single question on genuine ambiguity (79/100 ABC runs needed zero input), and compiling lift-verified grasps and misses straight into executable visual anchors and control offsets—lifting ABC from 72% to 82%, RoboDojo from 20% to 80% guided and 75% zero-input (beating text-only memory by +50 pp), and raising 15,000-step BEHAVIOR-1K zero-input mean Q by 6.3× (0.033 → 0.211).">我们构建了 <strong>Interact-Harness</strong>：一套轻量、模型无关的外部交互运行层，统一适配三类路线——30 Hz 连续动作块策略（<strong>Ora 9B</strong>）、多模态规划模型（<strong>Qwen 27B</strong>）以及通过本机 <code>stdio MCP</code> 接入的前沿智能体（<strong>GPT / Codex</strong>）。它只在必要瞬间介入：动作走偏时 8 ms 撤销待发队列并改向（实测 864 ms）；遇到真歧义才开用完即毁的临时旁路问一句（ABC 100 局中 79 局零输入）；经物理起提与腕视核验的经验直接编译为活体视觉锚点与控制层偏置，将 <strong>ABC 提升至 72% → 82%</strong>、<strong>RoboDojo 配对集从 20% 提至 80%（次轮严格 0 交互仍达 75%，净胜纯文本记忆 +50 个百分点）</strong>，并在 <strong>BEHAVIOR-1K 15,000 步三核心任务上将 0 交互均值从 Q = 0.033 提至 0.211（+6.3×）</strong>。</p>
     </div>
     <div class="intro"><span class="number">01</span><div><h2 data-en="Rollouts in simulation">仿真录像</h2>
-    <p data-en="Nine unedited simulation rollouts spanning dual-arm tabletops, dirty-physics ablations, stale-bias fusing, and wheeled mobile manipulation.">九段未剪辑的真实仿真录像，涵盖桌面双臂、失准物理对照、错偏置自动熔断与轮式移动操作，直接对比点选介入与次轮 0 交互执行轨迹。</p></div></div>
+    <p data-en="Twelve unedited simulation rollouts spanning live human-in-the-loop steering and probing, zero-input ablations, stale-bias fusing, and wheeled mobile manipulation.">十二段未剪辑真实仿真录像，完整串起“在线点选/反问示教 → 次轮 0 交互提速 7.4–7.6× → 错偏置 2 步自动熔断 → 移动双臂交互与 0 交互复用”。</p></div></div>
     <div class="pi1-dotted-frame"><div class="paper">
       <div class="spotlight">
-      <video id="pi-video" controls controlslist="nodownload" playsinline preload="metadata" poster="./qwen%20harness/docs/dirty-l4.jpg?v=20261225v9" src="./qwen%20harness/demo/Qwen-Dirty-L4.mp4?v=20261225v9"></video>
+      <video id="pi-video" controls controlslist="nodownload" playsinline preload="metadata" poster="./qwen%20harness/docs/interact-steer.jpg?v=20261225v10" src="./qwen%20harness/demo/Qwen-Interact-Steer.mp4?v=20261225v10"></video>
         <div id="films">
-          <button aria-pressed="true"><img src="./qwen%20harness/docs/dirty-l4.jpg?v=20261225v9" alt="" loading="lazy"><span><small data-en="Qwen 27B · Dirty">Qwen 27B · 失准消融</small><b data-en="7.4× faster on dirty physics">失准物理 7.4× 提速</b></span></button>
-          <button aria-pressed="false"><img src="./qwen%20harness/docs/pickup-l5.jpg?v=20261225v9" alt="" loading="lazy"><span><small data-en="Qwen 27B · Pickup">Qwen 27B · 拾取消融</small><b data-en="Alarm clock 7.6× faster">闹钟 0 交互 7.6×</b></span></button>
-          <button aria-pressed="false"><img src="./qwen%20harness/docs/quarantine-l4.jpg?v=20261225v9" alt="" loading="lazy"><span><small data-en="Qwen 27B · Fuse">Qwen 27B · 安全熔断</small><b data-en="Stale-bias auto-fuse 1/1">错偏置 2 步熔断 1/1</b></span></button>
-          <button aria-pressed="false"><img src="./qwen%20harness/docs/align-l12.jpg?v=20261225v9" alt="" loading="lazy"><span><small data-en="Qwen 27B · Align">Qwen 27B · 多物排列</small><b data-en="3-block alignment 0-int">三块沿尺对齐 0 交互</b></span></button>
-          <button aria-pressed="false"><img src="./qwen%20harness/docs/r1-trash-l5.jpg?v=20261225v9" alt="" loading="lazy"><span><small>Qwen 27B · R1 Pro</small><b data-en="Trash pickup -3.1× tok">捡垃圾 0 交互省 3.1×</b></span></button>
-          <button aria-pressed="false"><img src="./qwen%20harness/docs/r1-shoes-l7.jpg?v=20261225v9" alt="" loading="lazy"><span><small>Qwen 27B · R1 Pro</small><b data-en="Shoe rack 3× native Q">整理鞋架 0 交互 3×</b></span></button>
+          <button aria-pressed="true"><img src="./qwen%20harness/docs/interact-steer.jpg?v=20261225v10" alt="" loading="lazy"><span><small data-en="Qwen 27B · T1 Steer">Qwen 27B · 在线交互</small><b data-en="Click &amp; probe bias calibration">蓝车点选反问 + 标定偏置</b></span></button>
+          <button aria-pressed="false"><img src="./qwen%20harness/docs/dirty-l4.jpg?v=20261225v10" alt="" loading="lazy"><span><small data-en="Qwen 27B · Dirty T2">Qwen 27B · 失准消融</small><b data-en="Next run 0-input 7.4× faster">同库 0 交互提速 7.4×</b></span></button>
+          <button aria-pressed="false"><img src="./qwen%20harness/docs/interact-probe.jpg?v=20261225v10" alt="" loading="lazy"><span><small data-en="Qwen 27B · T1 Probe">Qwen 27B · 自救轻问</small><b data-en="Self-rescue then A/B/C probe">闹钟先自救再轻问 1/1</b></span></button>
+          <button aria-pressed="false"><img src="./qwen%20harness/docs/pickup-l5.jpg?v=20261225v10" alt="" loading="lazy"><span><small data-en="Qwen 27B · Clean T2">Qwen 27B · 拾取消融</small><b data-en="Alarm clock 0-input 7.6×">闹钟 0 交互提速 7.6×</b></span></button>
+          <button aria-pressed="false"><img src="./qwen%20harness/docs/quarantine-l4.jpg?v=20261225v10" alt="" loading="lazy"><span><small data-en="Qwen 27B · Safety">Qwen 27B · 安全熔断</small><b data-en="Stale-bias auto-fuse 1/1">错偏置 2 步熔断 1/1</b></span></button>
+          <button aria-pressed="false"><img src="./qwen%20harness/docs/r1-interact-t1.jpg?v=20261225v10" alt="" loading="lazy"><span><small data-en="R1 Pro · T1 Interact">R1 Pro · 移动交互</small><b data-en="3-input mobile steering &amp; commit">移动双臂 3 次交互入库</b></span></button>
+          <button aria-pressed="false"><img src="./qwen%20harness/docs/r1-trash-l5.jpg?v=20261225v10" alt="" loading="lazy"><span><small data-en="R1 Pro · T2 0-int">R1 Pro · 0 交互</small><b data-en="Trash pickup -3.1× tok">捡垃圾 0 交互省 3.1×</b></span></button>
+          <button aria-pressed="false"><img src="./qwen%20harness/docs/r1-shoes-l7.jpg?v=20261225v10" alt="" loading="lazy"><span><small data-en="R1 Pro · T2 0-int">R1 Pro · 0 交互</small><b data-en="Shoe rack 3× native Q">整理鞋架 0 交互 3×</b></span></button>
+          <button aria-pressed="false"><img src="./qwen%20harness/docs/align-l12.jpg?v=20261225v10" alt="" loading="lazy"><span><small data-en="Qwen 27B · Align">Qwen 27B · 多物排列</small><b data-en="3-block alignment 0-int">三块沿尺对齐 0 交互</b></span></button>
           <button aria-pressed="false"><img src="./omni%20harness/demo/Ora.jpg" alt="" loading="lazy"><span><small>Ora 9B · 30 Hz</small><b data-en="864 ms mid-motion redirect">中途 864 ms 改向</b></span></button>
           <button aria-pressed="false"><img src="./omni%20harness/demo/Ora.jpg" alt="" loading="lazy"><span><small>Ora 9B · 30 Hz</small><b data-en="Ask bowl preference">确认碗的偏好</b></span></button>
           <button aria-pressed="false"><img src="./omni%20harness/demo/Demo4.jpg" alt="" loading="lazy"><span><small>Ora 9B · 30 Hz</small><b data-en="Recall closed drawer">找回关上的抽屉</b></span></button>
@@ -129,7 +132,7 @@
     <section id="interaction" class="chapter">
     <div class="intro"><span class="number">02</span><div>
       <h2 data-en="Interact-Harness architecture">Interact-Harness 架构</h2>
-      <p data-en="Keep foundation weights frozen (❄) and move interaction, verification, and executable memory into an external control runtime. Stage 1 captures minimal human guidance; a physical gate filters out unverified noise; Stage 2 compiles verified fixes into visual anchors and control offsets for zero-input autonomy.">不改基础策略权重（❄），把在线介入、物理验收与可执行记忆做成独立外层运行层：首轮用极少交互打通卡点，经物理闸门筛掉未验稳的脏经验，次轮直接以活体视觉锚点与控制偏置实现 0 交互自主执行。点击任意模块或切换下方策略路线，可与下方实录同步联动。</p>
+      <p data-en="Keep foundation weights frozen and move interaction, verification, and executable memory into an external control runtime. Stage 1 captures minimal human guidance; a physical gate filters out unverified noise; Stage 2 compiles verified fixes into visual anchors and control offsets for zero-input autonomy.">不改基础策略权重（<img class="inline-clay-ico" src="./site/media/icons/snow.webp?v=20261225v10" alt="冻结权重">），把在线介入、物理验收与可执行记忆做成独立外层运行层：首轮用极少交互打通卡点，经物理闸门筛掉未验稳的脏经验，次轮直接以活体视觉锚点与控制偏置实现 0 交互自主执行。点击任意模块或切换下方策略路线，可与下方实录同步联动。</p>
     </div></div>
 
     <div class="arch-atlas" id="arch-atlas">
@@ -150,7 +153,7 @@
             <div class="arch-stage-body">
               <div class="arch-pill-row">
                 <div class="arch-mini-stat">
-                  <span class="am-ico" aria-hidden="true">❄</span>
+                  <span class="am-ico clay" aria-hidden="true"><img src="./site/media/icons/snow.webp?v=20261225v10" alt=""></span>
                   <div>
                     <b id="af-core-name">Qwen 27B</b>
                     <span id="af-core-sub" data-en="Frozen weights">冻结权重 · 不微调</span>
@@ -197,7 +200,7 @@
               <small data-en="Verify first">验稳才入库</small>
             </div>
             <div class="arch-art-wrap">
-              <img src="./site/media/arch_v5_gate.webp?v=20261225v9" alt="冻结权重雪花、可爱夹爪稳提积木与验收徽章示意" loading="lazy">
+              <img src="./site/media/arch_v5_gate.webp?v=20261225v10" alt="红叉拦下未验稳、可爱夹爪稳提积木与绿勾放行入库示意" loading="lazy">
             </div>
             <div class="arch-stage-body">
               <div class="gate-stack">
@@ -276,8 +279,13 @@
               </div>
               <div class="fw-wall">
                 <b data-en="NO-CHEAT GATE">防泄露防火墙</b>
-                <span data-en="✗ No GT 3D · ✗ No BDDL">✗ 零 GT 3D · ✗ 零真值</span>
-                <span data-en="✓ Live Depth Verified">✓ 活体深度核验</span>
+                <div class="fw-badges">
+                  <span class="fw-pill"><img class="micro-ico" src="./site/media/icons/cross.webp?v=20261225v10" alt=""><span data-en="No GT 3D">零 GT 3D</span></span>
+                  <span class="fw-pill"><img class="micro-ico" src="./site/media/icons/cross.webp?v=20261225v10" alt=""><span data-en="No BDDL">零真值</span></span>
+                </div>
+                <div class="fw-badges">
+                  <span class="fw-pill ok"><img class="micro-ico" src="./site/media/icons/check.webp?v=20261225v10" alt=""><span data-en="Live Depth Verified">活体深度核验</span></span>
+                </div>
               </div>
               <div class="fw-col">
                 <small data-en="Motion Guardrails">底层动作护栏</small>
@@ -418,39 +426,41 @@
     </article>
     </section>
     <section id="innovations" class="chapter">
-    <div class="intro"><span class="number">03</span><div><h2 data-en="Three key mechanisms">三个关键设计</h2>
-    <p data-en="Adding a chat box beside a robot is rarely enough. These three choices solve distinct problems: applying fixes straight to control offsets, isolating scenes so memories never leak, and keeping questions rare.">只给机器人挂一个对话框通常没用。下面三处设计各管一件事：让纠偏直接改到动作参数、防止不同场景的记忆互相干扰，以及尽量少打扰人。</p></div></div>
+    <div class="intro"><span class="number">03</span><div><h2 data-en="Three key innovations">三个关键设计</h2>
+    <p data-en="Three runtime innovations that act directly on execution rather than stuffing prompts: live visual anchors plus kinetic control offsets, scene-scoped isolation with 2-miss auto-fusing, and self-rescue before disposable zero-bloat probing.">把“教一次、稳百回”拆成三处真正动到执行层的设计：用活体视觉锚点与控制偏置取代纯文本记忆、以各屋各记与错二即废守住长期不腐烂、靠先自救与用完即焚的轻问把打扰压到最低。</p></div></div>
     <article class="figure" id="inno-lab">
       <header class="fig-head">
         <div>
-          <h4 data-en="Mechanism and rollouts">机制与实录对照</h4>
+          <h4 data-en="Core innovations &amp; live rollouts">创新机理与真实录像对照</h4>
           <p id="inno-caption"></p>
         </div>
         <output class="inno-badge" id="inno-badge"></output>
       </header>
       <div class="inno-tabs" id="inno-tabs" role="tablist">
-        <button type="button" aria-pressed="true"><small>01</small><b data-en="Lift-over &amp; grasp offset memory">先抬后放与落爪微调记忆</b></button>
-        <button type="button" aria-pressed="false"><small>02</small><b data-en="Scene isolation &amp; auto-retire">分场景存放与连错淘汰</b></button>
-        <button type="button" aria-pressed="false"><small>03</small><b data-en="Step breakdown &amp; stall recovery">长句拆解与卡住自救提问</b></button>
+        <button type="button" aria-pressed="true"><small>01 · VISUAL + KINETIC</small><b data-en="Two-tier executable memory">双层可执行记忆</b><span data-en="60-D live anchor + control offset vs text">活体视觉重锚定 + 底层偏置</span></button>
+        <button type="button" aria-pressed="false"><small>02 · ISOLATION + FUSE</small><b data-en="Scene isolation &amp; auto-fuse">各屋各记与错二即废</b><span data-en="0 cross-leak · auto-retire at 2 misses">零串台 · 连错 2 步自动熔断</span></button>
+        <button type="button" aria-pressed="false"><small>03 · STEER + PROBE</small><b data-en="Self-rescue &amp; disposable probe">先自救后轻问 · 零膨胀</b><span data-en="Instant redirect · +0 context tokens">随时改向 · 旁路答完即焚</span></button>
       </div>
       <div class="inno-grid">
         <div class="inno-stage" id="inno-stage"></div>
         <div class="inno-vid-pane">
           <div class="inno-vid-head">
-            <span id="inno-vid-tag">R1 Pro · route-310</span>
-            <span data-en="Recorded rollout">仿真录像</span>
+            <span id="inno-vid-tag">Qwen 27B · Dirty L4</span>
+            <span data-en="Audited rollout">真实仿真录像</span>
           </div>
-          <video id="inno-vid" src="./qwen%20harness/demo/R1-Memory.mp4" poster="./qwen%20harness/docs/r1-books.jpg" controls muted loop playsinline preload="none"></video>
+          <video id="inno-vid" src="./qwen%20harness/demo/Qwen-Dirty-L4.mp4?v=20261225v10" poster="./qwen%20harness/docs/dirty-l4.jpg?v=20261225v10" controls muted loop playsinline preload="metadata"></video>
           <p id="inno-vid-cap"></p>
+          <ul class="inno-ev-list" id="inno-ev-list"></ul>
+          <div class="inno-kpi-row" id="inno-kpi-row"></div>
         </div>
       </div>
     </article>
     <div class="runtime">
       <aside>
         <h4 data-en="Three design constraints">三条设计约束</h4>
-        <div><b data-en="Frozen weights across three families">不改权重，兼容三类路线</b><p data-en="The same external interface wraps a 30 Hz continuous policy (Ora 9B), a low-frequency planner (Qwen 27B), and Codex over stdio MCP (GPT) with no finetuning.">同一套外部接口同时适配 30 Hz 连续策略（Ora 9B）、低频规划模型（Qwen 27B）与 stdio MCP 前沿智能体（GPT / Codex），全程不微调。</p></div>
-        <div><b data-en="Quiet by default, clean context">少打扰，对话不留痕</b><p data-en="Only open a temporary dialogue on genuine ambiguity or deadlock, then discard it right away. 79 of 100 ABC runs needed zero input.">仅在无法自行消解的歧义或僵局时开临时旁路问一句，答完即丢；ABC 100 局中 79 局全程零输入。</p></div>
-        <div><b data-en="Verified writes, automatic retire">验过才记，连错两次淘汰</b><p data-en="Only write grasp offsets after wrist-view and force checks pass; keep room poses isolated and retire any rule that fails twice.">经腕部画面和夹力确认有效后，才记为落爪微调；不同房间站位不混用，旧经验连错 2 次自动淘汰。</p></div>
+        <div><b class="clay-hd"><img class="micro-ico" src="./site/media/icons/snow.webp?v=20261225v10" alt=""><span data-en="Frozen weights across three families">不改权重，兼容三类路线</span></b><p data-en="The same external interface wraps a 30 Hz continuous policy (Ora 9B), a low-frequency planner (Qwen 27B), and Codex over stdio MCP (GPT) with no finetuning.">同一套外部接口同时适配 30 Hz 连续策略（Ora 9B）、低频规划模型（Qwen 27B）与 stdio MCP 前沿智能体（GPT / Codex），全程不微调。</p></div>
+        <div><b class="clay-hd"><img class="micro-ico" src="./site/media/icons/check.webp?v=20261225v10" alt=""><span data-en="Quiet by default, clean context">少打扰，对话不留痕</span></b><p data-en="Only open a temporary dialogue on genuine ambiguity or deadlock, then discard it right away. 79 of 100 ABC runs needed zero input.">仅在无法自行消解的歧义或僵局时开临时旁路问一句，答完即丢；ABC 100 局中 79 局全程零输入。</p></div>
+        <div><b class="clay-hd"><img class="micro-ico" src="./site/media/icons/cross.webp?v=20261225v10" alt=""><span data-en="Verified writes, automatic retire">验稳才记，错二即废</span></b><p data-en="Only commit grasp offsets after lift and wrist checks pass; keep room poses isolated and retire any rule that fails twice.">经物理起提和腕部画面确认有效后才入库；不同房间记忆互不串台，旧偏置连错 2 步自动熔断清理。</p></div>
       </aside>
     </div>
     </section>
