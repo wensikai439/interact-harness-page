@@ -35,23 +35,23 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       {
         name:'Ora 9B', sub:tr('30 Hz 连续策略 · 不改权重','30 Hz policy · frozen'),
         thumb:'./site/media/mech/ora_steer_t0.jpg',
-        steer:tr('8 ms 撤销在途动作块，实测 864 ms 平滑改向；两碗歧义时在独立 Tape() 旁路轻问一句，答完即焚。','8 ms chunk cancel, 864 ms measured redirect; isolated Tape() asks once only on true preference ties.'),
-        mem:tr('GDN O(1) 定长递归状态 + 局部抽屉快照（只记物体在哪格，伸手时仍按眼前实时画面重定位把手）。','Constant-size GDN O(1) state + local drawer crops (recalls location cues while re-grounding handles live).'),
-        gain:tr('ABC 100 组配对 72% → 82%（+10 pp · 0 退步），79 局全程零输入，单柜找物 7/7。','ABC 100 pairs 72% → 82% (+10 pp · 0 regressions), 79/100 zero-input, 7/7 single-cabinet.')
+        steer:tr('8 ms 清队、864 ms 改向；真歧义独立 Tape() 轻问即焚。','8 ms flush, 864 ms redirect; disposable Tape() asks once on ties.'),
+        mem:tr('GDN O(1) 递归状态 + 抽屉快照，伸手按实时画面重定位。','O(1) GDN state + local drawer crops re-grounded live on approach.'),
+        gain:tr('ABC 72% → 82%（+10 pp · 0 退步），79 局零输入。','ABC 72% → 82% (+10 pp, 0 regressions), 79/100 zero-input.')
       },
       {
         name:'Qwen 27B', sub:tr('多模态规划 · 不改权重','VLM planner · frozen'),
         thumb:'./site/media/mech/qwen_stack_cam.jpg',
-        steer:tr('中英文长句自动拆解为原子子目标 + 活体 RGB-D 深度核验；连停 2 步先微抬自救，仍受阻才轻问（19/20 准）。','Compiles CN/EN notes into atomic steps with live RGB-D checks; lifts back to recover before asking (19/20 acc).'),
-        mem:tr('物理起提验稳后编译 60-D 视觉锚点与 ee_bias / dz / Pose-First 控制先验；分场景隔离 + 连错 2 步自动熔断 + AutoDream。','Lift-verified 60-D RGB-D visual anchors + ee_bias / dz / Pose-First offsets; scene-isolated + 2-fail auto-retire.'),
-        gain:tr('RoboDojo 20% → 80% 交互 / 75% 0 交互（胜纯文本 +50 pp · Dirty L4 快 7.4×）；BEHAVIOR-1K 0 交互 Q +6.3×。','RoboDojo 20% → 80% guided / 75% 0-input (+50 pp vs text, 7.4× on Dirty L4); BEHAVIOR-1K 0-input Q +6.3×.')
+        steer:tr('长句拆步 + 深度核验；连停先自救，仍阻轻问（19/20）。','Splits notes with RGB-D; self-rescues before probing (19/20).'),
+        mem:tr('起提验稳写入 60-D 锚点与控制偏置；分屋隔离 + 错二即废。','Lift-verified 60-D anchors + control offsets; scene-scoped & auto-fused.'),
+        gain:tr('Dojo 20% → 80% / 75% 0 交互（+50 pp）；B1K Q +6.3×。','Dojo 20% → 80% / 75% 0-input (+50 pp); B1K 0-input Q +6.3×.')
       },
       {
         name:'GPT / Codex', sub:tr('6 个受控工具 · 独立会话','6 MCP tools · ephemeral'),
         thumb:'./site/media/mech/qwen_r1_cam.jpg',
-        steer:tr('每局启动全新 ephemeral 会话，关闭 Shell 与联网，仅开放 6 个本机 stdio MCP 工具，缺偏好时受控调用 ask()（≤2 次）。','Fresh ephemeral session per episode (no shell/web) with 6 local stdio MCP tools and budgeted ask() (≤ 2).'),
-        mem:tr('Python 独占仿真、活体深度核验与人工接管；局末 review() 仅基于真实恢复证据写入 SQLite 经验库。','Python owns sim, depth verification, and takeover; episode-end review() writes strictly evidence-backed cards.'),
-        gain:tr('6 工具协议与 CPU 替身单元测试全部通过，零 API Key 入库，真实 RoboDojo / BEHAVIOR-1K 仿真配对排队待跑。','Protocol and mock-frame unit tests green with zero keys in repo; live RoboDojo / BEHAVIOR-1K runs queued next.')
+        steer:tr('每局独立 ephemeral 会话，禁 Shell/联网，限 6 工具与 ≤2 问。','Fresh ephemeral session (no shell/web), 6 MCP tools & ≤ 2 asks.'),
+        mem:tr('Python 独占仿真与深度核验，局末仅按真实证据写库。','Python owns sim & depth checks; review() writes verified cards only.'),
+        gain:tr('6 工具协议与单测全绿，零密钥入库，真实仿真待跑。','6-tool protocol & mock tests green, zero keys in repo, sim queued.')
       }
     ][route];
     set('af-core-name',families.name);

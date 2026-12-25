@@ -21,8 +21,8 @@
   <script src="./site/hero-cinema.js?v=20261223hd" defer></script>
   <script src="./site/easter-eggs.js?v=20261223q" defer></script>
   <script src="./site/rtc-plates.js?v=20261224rtc4" defer></script>
-  <script src="./site/loop.js?v=20261225v7" defer></script>
-  <script src="./site/innovations.js?v=20261225v11" defer></script>
+  <script src="./site/loop.js?v=20261225v12" defer></script>
+  <script src="./site/innovations.js?v=20261225v12" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
   <script src="./site/bench.js?v=20261225v6" defer></script>
   <script src="./site/pi-modules.js?v=20261225v10" defer></script>
@@ -173,7 +173,7 @@
                   <span class="an-title"><i class="an-dot"></i><span data-en="Instant Interrupt &amp; Step Compiler">随时打断 · 拆步与深度核验</span></span>
                   <span class="an-tag">8 ms / 864 ms</span>
                 </div>
-                <p data-en="Cancel queued chunks mid-motion; split free CN/EN notes into atomic subgoals grounded by live RGB-D depth.">随时撤回在途动作队列；中英文长句自动拆解为短原子指令，点选与框选经当前帧 RGB-D 深度核验并剔除遮挡。</p>
+                <p data-en="Flush queued actions in 8 ms; split notes into depth-checked atomic steps.">8 ms 清队改向；长句自动拆步，点选框选经活体 RGB-D 核验。</p>
               </button>
 
               <button type="button" class="arch-node-btn" data-mode="1" aria-pressed="false">
@@ -181,7 +181,7 @@
                   <span class="an-title"><i class="an-dot ochre"></i><span data-en="Stall Recovery &amp; Disposable Probe">先自救 · 不确定性门控轻问</span></span>
                   <span class="an-tag">Tape() · +0 tok</span>
                 </div>
-                <p data-en="Lift-back and re-look on 2 consecutive stops; open a disposable side-context only on real ambiguity (79/100 ABC zero-input).">连续停滞先微抬退避并用腕视重看；仅遇真歧义或自救无果才启独立旁路轻问一句，答完即焚，主上下文零增长。</p>
+                <p data-en="Lift-back to self-rescue first; ask once in a disposable side bubble on real ties.">连停先微抬自救重看；真歧义才开独立旁路轻问，答完即焚。</p>
               </button>
 
               <div class="arch-micro-flow">
@@ -243,7 +243,7 @@
                   <span class="an-tag">60-D RGB-D</span>
                 </div>
                 <code class="arch-code-chip"><i>60D_rgbd</i> · <em>2px</em> refine · <i>multi_obj</i> re-anchor</code>
-                <p data-en="Re-anchors verified grasp points live on relocated objects with neighborhood exclusion—never replays brittle coordinates.">次轮在当前 RGB-D 画面实时重定位移位目标并支持多物体接力，彻底告别死板轨迹重放。</p>
+                <p data-en="Re-anchors grasps live on moved objects—never replays brittle paths.">次轮按活体 RGB-D 实时重定位移位目标，告别死板轨迹重放。</p>
               </button>
 
               <button type="button" class="arch-node-btn" data-mode="2" aria-pressed="false">
@@ -252,7 +252,7 @@
                   <span class="an-tag">+50 pp vs Text</span>
                 </div>
                 <code class="arch-code-chip"><em>ee_bias</em> [-3,+2] · <i>dz</i> -1.2 · <em>pose_first</em></code>
-                <p data-en="Compiles verified misses into landing offsets and lift-over detours straight in the motion controller, outperforming text-only prompts by +50 pp.">把纠偏直接写成底层位移补偿与先抬越障轨迹，同库 0 交互比纯文本提示净胜 +50 个百分点。</p>
+                <p data-en="Writes landing offsets straight into motion control (+50 pp over text).">纠偏直写底层位移与越障轨迹，0 交互净胜纯文本 +50 pp。</p>
               </button>
 
               <div class="arch-kpi-strip">
@@ -427,7 +427,7 @@
     </section>
     <section id="innovations" class="chapter">
     <div class="intro"><span class="number">03</span><div><h2 data-en="Three key innovations">三个关键设计</h2>
-    <p data-en="Three runtime innovations centered on effortless human-robot interaction: multi-modal spatial steering with instant mid-run redirect, self-rescue before disposable zero-bloat probing, and two-tier executable memory that turns one verified cue into zero-input autonomy.">围绕“怎么跟机器人交互才顺手、省心、教一次就记住”做了三处真正动到执行层的设计：用点选/双点配对与深度核验实现在途无损改向、用先自救与用完即焚的轻问把打扰压到最低，再把验稳的交互直接编译成可执行双层记忆。</p></div></div>
+    <p data-en="Three runtime choices acting straight on execution: spatial redirect, self-rescue before probing, and compiled two-tier memory.">把交互、提问与记忆直接做到执行层：点选改向、先自救后轻问，再编译成 0 交互双层记忆。</p></div></div>
     <article class="figure" id="inno-lab">
       <header class="fig-head">
         <div>
@@ -458,9 +458,9 @@
     <div class="runtime">
       <aside>
         <h4 data-en="Three design constraints">三条设计约束</h4>
-        <div><b class="clay-hd"><img class="micro-ico" src="./site/media/icons/snow.webp?v=20261225v10" alt=""><span data-en="Frozen weights across three families">不改权重，兼容三类路线</span></b><p data-en="The same external interface wraps a 30 Hz continuous policy (Ora 9B), a low-frequency planner (Qwen 27B), and Codex over stdio MCP (GPT) with no finetuning.">同一套外部接口同时适配 30 Hz 连续策略（Ora 9B）、低频规划模型（Qwen 27B）与 stdio MCP 前沿智能体（GPT / Codex），全程不微调。</p></div>
-        <div><b class="clay-hd"><img class="micro-ico" src="./site/media/icons/check.webp?v=20261225v10" alt=""><span data-en="Quiet by default, clean context">少打扰，对话不留痕</span></b><p data-en="Only open a temporary dialogue on genuine ambiguity or deadlock, then discard it right away. 79 of 100 ABC runs needed zero input.">仅在无法自行消解的歧义或僵局时开临时旁路问一句，答完即丢；ABC 100 局中 79 局全程零输入。</p></div>
-        <div><b class="clay-hd"><img class="micro-ico" src="./site/media/icons/cross.webp?v=20261225v10" alt=""><span data-en="Verified writes, automatic retire">验稳才记，错二即废</span></b><p data-en="Only commit grasp offsets after lift and wrist checks pass; keep room poses isolated and retire any rule that fails twice.">经物理起提和腕部画面确认有效后才入库；不同房间记忆互不串台，旧偏置连错 2 步自动熔断清理。</p></div>
+        <div><b class="clay-hd"><img class="micro-ico" src="./site/media/icons/snow.webp?v=20261225v10" alt=""><span data-en="Frozen weights across three families">不改权重，兼容三类路线</span></b><p data-en="One external layer wraps Ora 9B, Qwen 27B, and GPT / Codex with zero finetuning.">同一外层适配 Ora 9B、Qwen 27B 与 GPT / Codex，全程不微调。</p></div>
+        <div><b class="clay-hd"><img class="micro-ico" src="./site/media/icons/check.webp?v=20261225v10" alt=""><span data-en="Quiet by default, clean context">少打扰，对话不留痕</span></b><p data-en="Ask once in a disposable side bubble only on true ties (79/100 ABC zero-input).">仅真歧义开临时旁路轻问即焚，ABC 79/100 局零输入。</p></div>
+        <div><b class="clay-hd"><img class="micro-ico" src="./site/media/icons/cross.webp?v=20261225v10" alt=""><span data-en="Verified writes, automatic retire">验稳才记，错二即废</span></b><p data-en="Write only after physical lift verification; isolate rooms and retire after 2 misses.">物理起提验稳才入库，分屋隔离，旧偏置连错 2 步淘汰。</p></div>
       </aside>
     </div>
     </section>
