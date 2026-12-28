@@ -743,3 +743,38 @@ html[data-theme="dark"] .rtc-stage img { opacity:1 }
   align-self:stretch;
 }
 #inno-memory .inno-execution-chain:focus-visible { outline:2px solid var(--leaf); outline-offset:2px }
+
+/* Innovation gallery: scoped to the three-slide presentation. */
+#innovations .inno-carousel { min-width:0; }
+#innovations .inno-controls { display:flex; align-items:center; gap:12px; margin:0 0 28px; }
+#innovations .inno-pagination { display:flex; flex:1; min-width:0; gap:6px; }
+#innovations .inno-controls button { display:grid; place-items:center; min-width:44px; min-height:44px; padding:8px; border:1px solid var(--line,#d8d9cf); border-radius:50%; background:transparent; color:inherit; cursor:pointer; font:inherit; }
+#innovations .inno-pagination button { display:flex; flex:1; gap:8px; min-width:0; padding:12px; border-color:transparent; border-radius:8px; font-size:14px; line-height:1.5; text-align:left; overflow-wrap:anywhere; }
+#innovations .inno-tab-number { font-family:monospace; flex-shrink:0; opacity:.75; }
+#innovations .inno-prev, #innovations .inno-next { flex-shrink:0; }
+#innovations .inno-pagination [aria-selected="true"] { background:#506b55; color:#fff; }
+#innovations .inno-controls button:hover { border-color:#506b55; }
+#innovations :is(button,a):focus-visible { outline:2px solid #6b8e72; outline-offset:4px; }
+#innovations .inno-position { margin-left:auto; font:13px monospace; opacity:.65; }
+#innovations .inno-slide { scroll-margin-top:110px; min-width:0; animation:inno-page-in .25s ease-out; }
+#innovations .inno-slide[hidden] { display:none; }
+#innovations .inno-slide h3 { font-size:clamp(22px,2.2vw,32px); margin:0 0 12px; line-height:1.35; }
+#innovations .inno-summary { max-width:900px; margin:0 0 28px; line-height:1.7; }
+#innovations .inno-media-pair { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(20px,3vw,40px); align-items:start; }
+#innovations .inno-media-pair figure { margin:0; min-width:0; }
+#innovations .inno-art a { display:block; border-radius:8px; overflow:hidden; background:white; }
+#innovations .inno-art img { display:block; width:100%; height:auto; object-fit:contain; }
+#innovations .inno-demo video { display:block; width:100%; max-width:100%; aspect-ratio:1536/920; object-fit:contain; background:#161b18; border-radius:8px; }
+#innovations .inno-media-pair figcaption { font-size:12px; line-height:1.6; margin-top:12px; opacity:.72; overflow-wrap:anywhere; }
+@keyframes inno-page-in { from { opacity:0; transform:translateX(10px); } to { opacity:1; transform:translateX(0); } }
+@media(max-width:760px) { #innovations .inno-media-pair { grid-template-columns:minmax(0,1fr); gap:24px; } #innovations .inno-controls { gap:8px; margin-bottom:24px; } #innovations .inno-summary { margin-bottom:20px; } }
+@media(prefers-reduced-motion:reduce) { #innovations .inno-slide { animation:none; } }
+
+@media(max-width:760px) {
+  #innovations .inno-controls { display:grid; grid-template-columns:44px 1fr 44px; }
+  #innovations .inno-pagination { grid-column:1 / -1; grid-row:1; flex-direction:column; gap:4px; }
+  #innovations .inno-pagination button { width:100%; padding:10px 12px; }
+  #innovations .inno-prev { grid-column:1; grid-row:2; }
+  #innovations .inno-next { grid-column:3; grid-row:2; }
+  #innovations .inno-position { grid-column:2; grid-row:2; margin:0; text-align:center; }
+}
