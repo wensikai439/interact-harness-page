@@ -60,6 +60,7 @@
   const innovationSection = $('#innovations');
   sublinks.forEach(link => link.addEventListener('click', event => {
     event.preventDefault();
+    if (window.selectInnovation) window.selectInnovation(link.hash);
     $(link.hash).scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'start' });
     history.replaceState(null, '', link.hash);
   }));
@@ -93,9 +94,7 @@
     const inside = bounds.top < 200 && bounds.bottom > 200;
     let activeSub = -1;
     if (inside) {
-      subtargets.forEach((target, i) => {
-        if (target.getBoundingClientRect().top < 200) activeSub = i;
-      });
+      activeSub = Number(innovationSection.dataset.activeInnovation ?? -1);
     }
     sublinks.forEach((link, i) => {
       if (i === activeSub) link.setAttribute('aria-current', 'location');
@@ -110,6 +109,7 @@
       });
     }
   }
+  document.addEventListener('innovationchange', onScroll);
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   new ResizeObserver(onScroll).observe(document.body);
