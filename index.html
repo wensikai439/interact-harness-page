@@ -10,11 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap">
-  <link rel="stylesheet" href="./site/layout.css?v=20261224rtc">
-  <link rel="stylesheet" href="./site/research.css?v=20261224rtc">
+  <link rel="stylesheet" href="./site/layout.css?v=20261228subnav">
+  <link rel="stylesheet" href="./site/research.css?v=20261228rail2">
   <link rel="stylesheet" href="./site/pi-theme.css?v=20261224rtc">
   <link rel="stylesheet" href="./site/motion.css?v=20261225v11">
-  <link rel="stylesheet" href="./site/figures.css?v=20261225v11">
+  <link rel="stylesheet" href="./site/figures.css?v=20261228equalworkflow">
   <script src="./site/appearance.js?v=20261223h"></script>
   <script src="./site/pairs.js?v=20261223h" defer></script>
   <script src="./site/results.js?v=20261223h" defer></script>
@@ -22,11 +22,11 @@
   <script src="./site/easter-eggs.js?v=20261223q" defer></script>
   <script src="./site/rtc-plates.js?v=20261224rtc4" defer></script>
   <script src="./site/loop.js?v=20261225v12" defer></script>
-  <script src="./site/innovations.js?v=20261225v12" defer></script>
+  <script src="./site/innovations.js?v=20261228chain" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
   <script src="./site/bench.js?v=20261225v6" defer></script>
   <script src="./site/pi-modules.js?v=20261225v10" defer></script>
-  <script src="./site/main.js?v=20261223p" defer></script>
+  <script src="./site/main.js?v=20261228subnav" defer></script>
 </head>
 <body id="top">
   <a href="#scene" class="skip" data-en="Skip to 3D room">跳到三维客厅</a>
@@ -70,6 +70,7 @@
     <a href="#case" data-en="Demos">真机 Demo</a>
     <a href="#interaction" data-en="Harness">Harness 架构</a>
     <a href="#innovations" data-en="Design">方法设计</a>
+<ul class="toc-subnav"><li><a href="#inno-probe" data-en="Uncertainty-driven questioning">不确定性提问</a></li><li><a href="#inno-memory" data-en="Dual-track executable memory">双轨可执行记忆</a></li><li><a href="#inno-audit" data-en="Adaptive compute &amp; auditing">自适应计算与审计</a></li></ul>
     <a href="#benchmarks" data-en="Results">评测结果</a>
   </nav>
 
@@ -426,41 +427,125 @@
     </article>
     </section>
     <section id="innovations" class="chapter">
-    <div class="intro"><span class="number">03</span><div><h2 data-en="Three key innovations">三个关键设计</h2>
-    <p data-en="Three runtime choices acting straight on execution: spatial redirect, self-rescue before probing, and compiled two-tier memory.">把交互、提问与记忆直接做到执行层：点选改向、先自救后轻问，再编译成 0 交互双层记忆。</p></div></div>
-    <article class="figure" id="inno-lab">
-      <header class="fig-head">
-        <div>
-          <h4 data-en="Core innovations &amp; live rollouts">创新机理与真实录像对照</h4>
-          <p id="inno-caption"></p>
-        </div>
-        <output class="inno-badge" id="inno-badge"></output>
-      </header>
-      <div class="inno-tabs" id="inno-tabs" role="tablist">
-        <button type="button" aria-pressed="true"><small>01 · INTERACTION MODALITY</small><b data-en="Spatial steering &amp; mid-run redirect">空间转向与在途改向</b><span data-en="Point / paired pins / RGB-D depth · 8 ms redirect">点选/双点配对/长句拆步 · 随时无损改向</span></button>
-        <button type="button" aria-pressed="false"><small>02 · RESTRAINT PROBING</small><b data-en="Self-rescue &amp; disposable probe">先自救后轻问 · 零膨胀</b><span data-en="Autonomous micro-lift · +0 context tokens">先微抬自救 · 1 键轻问答完即焚</span></button>
-        <button type="button" aria-pressed="false"><small>03 · EXECUTABLE MEMORY</small><b data-en="Two-tier executable memory">双层可执行记忆</b><span data-en="60-D live anchor + control offset vs text">活体视觉重锚定 + 底层偏置</span></button>
+    <div class="intro"><span class="number">03</span><div><h2 data-en="Three general innovations">三个通用创新</h2>
+    <p data-en="No fixed question templates and no hand-written per-task lessons: a Causal-VOI side-channel asks one root-cause question only on genuine ambiguity, dual-track executable memory compiles good actions into 0-VLM execution and bad actions into deterministic guardrails, and adaptive thinking throttles with zero-privilege auditing keep every step fast and replay-verifiable.">不靠固定问句模板，也不按任务手工写经验：Causal-VOI 旁路在真歧义时生成直击决策缺口的问题；可执行双轨记忆把好动作编译成 0-VLM 末端执行、把坏动作凝结成确定性护栏；自适应思考节流与零特权审计让每一步又快又可复演。</p></div></div>
+    <nav class="inno-jump" aria-label="创新点导航" data-en-label="Innovation navigation">
+      <a href="#inno-probe" data-en="Open-ended questioning">通用提问</a>
+      <a href="#inno-memory" data-en="Dual-track memory">双轨记忆</a>
+      <a href="#inno-audit" data-en="Reasoning and audit">推理与审计</a>
+    </nav>
+    <article class="figure inno-story inno-lab" id="inno-probe" data-innovation="0">
+      <h3 data-en="Minimal questioning driven by physical uncertainty">基于物理不确定性的最小提问</h3>
+      <p class="inno-value" data-en="Causal-VOI open-ended side-channel diagnosis asks for help when the next decision needs clarification.">Causal-VOI 开放式旁路诊断，让机器人只在当前决策需要澄清时向人提问。</p>
+      <p class="inno-problem" data-en="Problem: consecutive missed grasps, blocked motion, or pre-contact rule ambiguity can lead to repeated failures or the wrong action.">解决的问题：连续空抓、动作受阻或接触前规则歧义时，继续执行容易重复失误或选错动作。</p>
+      <div class="inno-story-grid inno-probe-overview">
+        <figure class="inno-diagram" role="img" aria-label="头视与腕视 RGB-D 和遥测进入物理不确定性门控。过阈后独立 Causal-VOI 旁路定位根因，并生成当前决策所需的问题。" data-en-label="Head and wrist RGB-D and telemetry feed a physical uncertainty gate. When triggered, an independent Causal-VOI probe diagnoses the cause and asks about the pending decision."><div class="inno-sensors"><div><span data-en="Head RGB-D">头视 RGB-D</span></div><div><span data-en="Wrist RGB-D">腕视 RGB-D</span></div><div><span data-en="Public telemetry">公开遥测</span></div></div><span class="inno-diagram-arrow" aria-hidden="true">↓</span><div class="inno-diagram-node"><span data-en="Physical uncertainty gate">物理不确定性门控</span></div><span class="inno-diagram-arrow" aria-hidden="true">↓</span><div class="inno-diagram-node inno-diagram-probe"><span data-en="Causal-VOI diagnostic side-channel">Causal-VOI 诊断旁路</span><br><span data-en="Root cause → pending decision">根因 → 当前决策缺口</span></div><span class="inno-diagram-arrow" aria-hidden="true">↓</span><div class="inno-diagram-node"><span data-en="Generate one open-ended question">生成一条开放式问题</span></div></figure>
+        <div class="inno-paths"><section><h4><span data-en="Workflow">工作流程</span></h4><ol class="inno-flow"><li><span data-en="Detect uncertainty: consecutive missed grasps, blockage or pre-contact rule ambiguity with u ≥ 0.65.">发现不确定性：连续空抓、动作受阻或接触前规则歧义，且 u ≥ 0.65。</span><small class="inno-u-definition"><span data-en="u is a normalized physical-uncertainty score derived from public RGB-D observations, contact state, blockage signals, and telemetry residuals.">u 是由公开 RGB-D 画面、接触状态、动作受阻信号和遥测残差得到的归一化物理不确定性分数。</span></small></li><li><span data-en="Open an independent diagnostic side-channel with head RGB, wrist RGB and telemetry residuals.">开启独立诊断旁路，读取头视 RGB、腕视 RGB 与遥测残差。</span></li><li><span data-en="Diagnose the root cause and identify what information the next decision needs.">自主定位根因，判断下一步缺少什么信息。</span></li><li><span data-en="Ask about the current decision gap, then discard the side-channel after applying the answer.">生成针对当前决策缺口的问题；采纳回答后立即销毁旁路。</span></li></ol></section><div class="inno-metrics inno-probe-metrics"><span><span data-en="Gate u ≥ 0.65">门控 u ≥ 0.65</span></span><span><span data-en="2-message side-channel">独立旁路 2 条消息</span></span><span><span data-en="+0 main-context tokens">主上下文 +0 词元</span></span></div></div>
       </div>
+      <p class="inno-evidence" data-en="Simulation validation: all 11 cross-task trials generated a useful question targeting the current decision.">仿真验证：11/11 个跨任务试验成功生成了针对当前决策的有效问题。</p>
+      <blockquote data-en="“Please confirm: press the red button for 1 once, then the red button for 9 nine times, and finally the blue button?”">“请确认操作规则：是先按数字1对应的红按钮1次，再按数字9对应的红按钮9次，最后按蓝按钮吗？”</blockquote>
+      <details>
+        <summary data-en="Explore cases, demo footage, and technical details">查看案例、演示录像与技术细节</summary>
+        <div class="inno-interactive">
+          <header class="fig-head"><p data-role="inno-caption"></p><output class="inno-badge" data-role="inno-badge"></output></header>
       <div class="inno-grid">
-        <div class="inno-stage" id="inno-stage"></div>
+        <div class="inno-stage" data-role="inno-stage"></div>
         <div class="inno-vid-pane">
           <div class="inno-vid-head">
-            <span id="inno-vid-tag">Qwen 27B · 在线引导 T1</span>
-            <span data-en="Audited rollout">真实仿真录像</span>
+            <span data-role="inno-vid-tag">Qwen 27B · 遥测门控轻问实录</span>
+            <span data-en="Simulation rollout">仿真 rollout 记录</span>
           </div>
-          <video id="inno-vid" src="./qwen%20harness/demo/Qwen-Interact-Steer.mp4?v=20261225v11" poster="./qwen%20harness/docs/interact-steer.jpg?v=20261225v11" controls muted loop playsinline preload="metadata"></video>
-          <p id="inno-vid-cap"></p>
-          <ul class="inno-ev-list" id="inno-ev-list"></ul>
-          <div class="inno-kpi-row" id="inno-kpi-row"></div>
+          <video data-role="inno-vid" controls muted loop playsinline preload="none"></video>
+          <p data-role="inno-vid-cap"></p>
+          <ul class="inno-ev-list" data-role="inno-ev-list"></ul>
+          <div class="inno-kpi-row" data-role="inno-kpi-row"></div>
         </div>
       </div>
+        </div>
+      </details>
+    </article>
+    <article class="figure inno-story inno-lab" id="inno-memory" data-innovation="1">
+      <h3 data-en="Dual-track executable memory driven by physical verification">物理验证驱动的双轨可执行记忆</h3>
+      <p class="inno-value" data-en="Turn verified successes into reusable skills and recurring failures into runtime guardrails.">把验证过的成功动作变成可复用技能，把重复失败变成执行时生效的护栏。</p>
+      <p class="inno-problem" data-en="Problem: text alone is difficult to apply to precise pick-and-place and to intercept recurring failed actions.">解决的问题：单靠文本经验难以复现精确抓放，也难以及时拦住已经反复失败的动作。</p>
+      <figure class="inno-diagram" role="img" aria-label="经过物理验证的成功经验进入视觉技能库供后续执行，反复失败的经验经 AutoDream 凝结进入场景护栏库。" data-en-label="Physically verified successes enter the visual skill library for reuse. Recurring failures are consolidated by AutoDream into scene-specific guardrails."><div class="inno-diagram-node"><span data-en="Execution experience">执行经验</span></div><div class="inno-memory-branches"><div><span aria-hidden="true">↓</span><div class="inno-diagram-node"><span data-en="Verified success">验证成功</span> <span aria-hidden="true">→</span> <span data-en="Visual skill library">视觉技能库</span></div></div><div><span aria-hidden="true">↓</span><div class="inno-diagram-node"><span data-en="Recurring failure">重复失败</span> <span aria-hidden="true">→</span> <span data-en="Scene guardrail library">场景护栏库</span></div></div></div></figure>
+      <div class="inno-dual-path"><section><h4><span data-en="Successful actions · Visual skill path">成功动作 · 视觉技能</span></h4><ol class="inno-flow"><li><span data-en="Physical test lift">物理起提验证</span></li><li><span data-en="60-D live RGB-D anchor">60-D RGB-D 活体视觉锚点</span></li><li><span data-en="visual_skills end-effector skill">visual_skills 末端微技能</span></li><li><span data-en="Reuse in a later task">后续任务复用</span></li></ol></section><section><h4><span data-en="Failed actions · AutoDream guardrail path">失败动作 · AutoDream 护栏</span></h4><ol class="inno-flow"><li><span data-en="Post-episode events.jsonl scan">events.jsonl 局后扫描</span></li><li><span data-en="AutoDream 2.0 offline consolidation">AutoDream 2.0 离线凝结</span></li><li><span data-en="Scene-specific bad_action_rules">场景隔离的 bad_action_rules</span></li><li><span data-en="motion.py runtime interception">motion.py 底层拦截</span></li></ol></section></div>
+      <div class="inno-metrics">
+      <h4 data-en="Key metrics">关键指标</h4>
+      <p data-en="NCC ≥ 0.90 · live depth verification · alignment error ≤ 0.45 cm · ≤ 60 token per guardrail card · ≤ 200 token total">NCC ≥ 0.90 · 活体深度核验 · 精对准误差 ≤ 0.45 cm · 每条护栏卡 ≤ 60 token · 总记忆 ≤ 200 token</p>
+      </div>
+      <p class="inno-evidence" data-en="Simulation validation: stack_blocks completed in 11.2 s, with zero additional VLM tokens during end-effector execution after the skill matched.">仿真验证：stack_blocks 用时 11.2 秒，技能命中后的末端执行阶段新增 VLM 词元为 0。</p>
+      <details>
+        <summary data-en="Explore cases, demo footage, and technical details">查看案例、演示录像与技术细节</summary>
+        <div class="inno-interactive">
+          <header class="fig-head"><p data-role="inno-caption"></p><output class="inno-badge" data-role="inno-badge"></output></header>
+      <div class="inno-grid">
+        <div class="inno-stage" data-role="inno-stage"></div>
+        <div class="inno-vid-pane">
+          <div class="inno-vid-head">
+            <span data-role="inno-vid-tag">Qwen 27B · 遥测门控轻问实录</span>
+            <span data-en="Simulation rollout">仿真 rollout 记录</span>
+          </div>
+          <video data-role="inno-vid" controls muted loop playsinline preload="none"></video>
+          <p data-role="inno-vid-cap"></p>
+          <ul class="inno-ev-list" data-role="inno-ev-list"></ul>
+          <div class="inno-kpi-row" data-role="inno-kpi-row"></div>
+        </div>
+      </div>
+        </div>
+      </details>
+    </article>
+    <article class="figure inno-story inno-lab" id="inno-audit" data-innovation="2">
+      <h3 data-en="Adaptive compute and zero-privilege auditing">自适应计算与零特权审计</h3>
+      <p class="inno-value" data-en="Allocate compute by execution state and make runtime interventions reviewable frame by frame.">按执行状态调整计算预算，并让本地运行层的介入逐帧可查。</p>
+      <p class="inno-problem" data-en="Problem: truncated generation can waste compute, and automatic action rewrites need an audit trail. The budget policy preserves the T0 baseline.">解决的问题：生成截断后会浪费计算，自动改写的动作也需要可追溯。预算策略保持 T0 基线。</p>
+      <div class="inno-story-grid">
+      <figure>
+          <img src="./site/media/inno_fuse.webp" alt="动作护栏与执行审计示意图" data-en-alt="Illustration of motion guardrails and execution auditing">
+          <figcaption data-en="Guardrail illustration">护栏机制示意</figcaption>
+        </figure>
+      <div class="inno-paths">
+      <section>
+      <h4 data-en="Workflow">工作流程</h4>
+      <ol class="inno-flow">
+      <li data-en="The external model sees only public RGB-D and telemetry">外部模型仅访问公开 RGB-D 画面和遥测</li>
+      <li data-en="The local runtime controls macro execution, guardrail rewrites, and budget deductions">本地运行层控制宏执行、护栏改写和预算扣减</li>
+      <li data-en="report.inspect() replays all three operations frame by frame">report.inspect() 逐帧复演上述三类操作</li>
+      </ol>
+      </section>
+      </div>
+      </div>
+      <div class="inno-metrics">
+      <h4 data-en="Key metrics">关键指标</h4>
+      <p data-en="448 fine servo · 1024 guided · 2048 cap after the first generation truncation">448 精伺服 · 1024 引导状态 · 2048 首次生成截断后的收束预算</p>
+      </div>
+      <p class="inno-evidence" data-en="Protocol verification: inspect runtime records frame by frame with report.inspect(); the simulation footage below illustrates execution scenarios.">协议验证：通过 report.inspect() 逐帧核对运行记录；下方仿真录像用于说明执行场景。</p>
+      <details>
+        <summary data-en="Explore cases, demo footage, and technical details">查看案例、演示录像与技术细节</summary>
+        <div class="inno-interactive">
+          <header class="fig-head"><p data-role="inno-caption"></p><output class="inno-badge" data-role="inno-badge"></output></header>
+      <div class="inno-grid">
+        <div class="inno-stage" data-role="inno-stage"></div>
+        <div class="inno-vid-pane">
+          <div class="inno-vid-head">
+            <span data-role="inno-vid-tag">Qwen 27B · 遥测门控轻问实录</span>
+            <span data-en="Simulation rollout">仿真 rollout 记录</span>
+          </div>
+          <video data-role="inno-vid" controls muted loop playsinline preload="none"></video>
+          <p data-role="inno-vid-cap"></p>
+          <ul class="inno-ev-list" data-role="inno-ev-list"></ul>
+          <div class="inno-kpi-row" data-role="inno-kpi-row"></div>
+        </div>
+      </div>
+        </div>
+      </details>
     </article>
     <div class="runtime">
       <aside>
         <h4 data-en="Three design constraints">三条设计约束</h4>
         <div><b class="clay-hd"><img class="micro-ico" src="./site/media/icons/snow.webp?v=20261225v10" alt=""><span data-en="Frozen weights across three families">不改权重，兼容三类路线</span></b><p data-en="One external layer wraps Ora 9B, Qwen 27B, and GPT / Codex with zero finetuning.">同一外层适配 Ora 9B、Qwen 27B 与 GPT / Codex，全程不微调。</p></div>
-        <div><b class="clay-hd"><img class="micro-ico" src="./site/media/icons/check.webp?v=20261225v10" alt=""><span data-en="Quiet by default, clean context">少打扰，对话不留痕</span></b><p data-en="Ask once in a disposable side bubble only on true ties (79/100 ABC zero-input).">仅真歧义开临时旁路轻问即焚，ABC 79/100 局零输入。</p></div>
-        <div><b class="clay-hd"><img class="micro-ico" src="./site/media/icons/cross.webp?v=20261225v10" alt=""><span data-en="Verified writes, automatic retire">验稳才记，错二即废</span></b><p data-en="Write only after physical lift verification; isolate rooms and retire after 2 misses.">物理起提验稳才入库，分屋隔离，旧偏置连错 2 步淘汰。</p></div>
+        <div><b class="clay-hd"><img class="micro-ico" src="./site/media/icons/check.webp?v=20261225v10" alt=""><span data-en="Telemetry-gated, disposable probe">过阈才问，旁路不留痕</span></b><p data-en="Only when physical telemetry ambiguity crosses u ≥ 0.65 does a 2-message side-channel ask one question, then clear at +0 main-context tokens (useful questions in 11/11 trials).">仅当物理遥测歧义超过 u ≥ 0.65，才开 2 消息旁路问 1 句，答完即焚、主上下文 +0（11/11 个试验生成有效问题）。</p></div>
+        <div><b class="clay-hd"><img class="micro-ico" src="./site/media/icons/cross.webp?v=20261225v10" alt=""><span data-en="Dual-track memory, offline consolidation">双轨记忆，局后离线凝结</span></b><p data-en="Good actions compile into 0-VLM skills, bad actions into ≤60 token guardrails; 2 misses trip the breaker and AutoDream 2.0 merges to ≤200 token at episode end.">好动作编译成 0-VLM 技能，坏动作凝成 ≤60 token 护栏卡；连错 2 次熔断，局末 AutoDream 2.0 合并去重到 ≤200 token。</p></div>
       </aside>
     </div>
     </section>
