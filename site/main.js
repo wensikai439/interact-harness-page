@@ -52,8 +52,17 @@
   if (typeof window.createBench === 'function') window.createBench(env);
   if (typeof window.createPiModules === 'function') window.createPiModules(env);
 
-  const links = [...document.querySelectorAll('.toc-nav a[href^="#"]')];
+  const links = [...document.querySelectorAll('.toc-nav > a[href^="#"]')];
   const targets = links.map(el => (el.hash === '#top' ? $('#scene') || document.body : $(el.hash))).filter(Boolean);
+  const sublinks = [...document.querySelectorAll('.toc-subnav a')];
+  const subtargets = sublinks.map(link => $(link.hash));
+  const innovationLink = links.find(link => link.hash === '#innovations');
+  const innovationSection = $('#innovations');
+  sublinks.forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    $(link.hash).scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'start' });
+    history.replaceState(null, '', link.hash);
+  }));
   const chapters = [...document.querySelectorAll('.chapter')];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const reveal=new IntersectionObserver(entries=>{
@@ -80,6 +89,19 @@
     targets.forEach((el, i) => {
       if (i > 0 && el.getBoundingClientRect().top < 200) idx = i;
     });
+    const bounds = innovationSection.getBoundingClientRect();
+    const inside = bounds.top < 200 && bounds.bottom > 200;
+    let activeSub = -1;
+    if (inside) {
+      subtargets.forEach((target, i) => {
+        if (target.getBoundingClientRect().top < 200) activeSub = i;
+      });
+    }
+    sublinks.forEach((link, i) => {
+      if (i === activeSub) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    innovationLink.classList.toggle('is-parent-active', inside);
     if (idx !== current) {
       current = idx;
       links.forEach((el, j) => {

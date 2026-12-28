@@ -21,14 +21,14 @@
 .switches>div:not(:first-child) button[aria-pressed=true] { background:var(--pine); border-color:var(--pine); color:#FAF9F6 }
 .mechanism { display:grid; grid-template-columns:minmax(0,1.27fr) minmax(0,1fr); gap:clamp(17px,2vw,32px); margin:22px 0 18px; align-items:center }
 /* Both mechanism & innovation plates share the exact same dot-grid paper palette. */
-#loop,#budget,#inno-lab {
+#loop,#budget,.inno-lab {
   --node:#fcfbf7; --line:#3a383290; --wire:#635e53; --grid:#c9c4b8;
   --leaf:#4e7054; --leaf-bg:#dce8d6; --camera:#e5edf2; --blue-ink:#577c92;
   --ochre:#d99f26; --honey:#f6d67a; --cream:#f6eed9; --gold-ink:#755317;
   --rust:#b6533e; --rose:#f8e7e1; --dots:#ddd9cf;
   background:radial-gradient(var(--dots) .7px,transparent 1px) 0 0/12px 12px,var(--paper);
 }
-html[data-theme="dark"] :is(#loop,#budget,#inno-lab) {
+html[data-theme="dark"] :is(#loop,#budget,.inno-lab) {
   color-scheme:dark; --paper:#201f1c; --dots:#36342f; --node:#2d2c27; --ink:#f2efe6;
   --ink-body:#dfdbd0; --muted:#b9b5a9; --border:#49473e; --line:#bdb7a486;
   --wire:#bbb6a7; --grid:#504e46; --leaf:#abd0a4; --leaf-bg:#304336;
@@ -36,11 +36,11 @@ html[data-theme="dark"] :is(#loop,#budget,#inno-lab) {
   --honey:#edcc77; --rust:#efa18b; --rose:#4a3029; --linen:#413e36;
   border-color:var(--border);
 }
-html[data-theme="dark"] #inno-lab button:not([aria-pressed=true],.cta) { background:var(--node); border-color:var(--border); color:var(--ink) }
-html[data-theme="dark"] #inno-lab :is(button[aria-pressed=true],button.cta) { color:#24231f }
+html[data-theme="dark"] .inno-lab button:not([aria-pressed=true],.cta) { background:var(--node); border-color:var(--border); color:var(--ink) }
+html[data-theme="dark"] .inno-lab :is(button[aria-pressed=true],button.cta) { color:#24231f }
 
 /* Interactive Core Innovation Explorer (Warm-Clay Diagrams + Live Lab + Synced Rollouts) */
-#inno-lab .inno-badge { font:600 11.5px/1.3 var(--font-mono); padding:6px 11px; border-radius:20px; background:var(--leaf-bg); color:var(--leaf); border:1px solid color-mix(in srgb,var(--leaf) 40%,transparent); white-space:nowrap }
+.inno-lab .inno-badge { font:600 11.5px/1.3 var(--font-mono); padding:6px 11px; border-radius:20px; background:var(--leaf-bg); color:var(--leaf); border:1px solid color-mix(in srgb,var(--leaf) 40%,transparent); white-space:nowrap }
 .inno-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:16px 0 18px }
 .inno-tabs button { text-align:left; padding:10px 13px; border-radius:10px; display:flex; flex-direction:column; gap:2px; font-family:var(--font-sans); transition:transform .16s,border-color .16s,background .16s }
 .inno-tabs button:hover { transform:translateY(-1px) }
@@ -115,7 +115,7 @@ html[data-theme="dark"] .inno-hero-visual > img { filter:brightness(.93) contras
 .dc-prompt { border:1px solid var(--border); border-radius:6px; background:var(--node); padding:8px 10px }
 .dc-prompt.ok { background:var(--cream); border-color:color-mix(in srgb,var(--ochre) 55%,transparent) }
 .dc-prompt small { display:block; font:600 9.5px var(--font-mono); color:var(--muted); letter-spacing:.05em; margin-bottom:3px }
-.dc-prompt code { display:block; font:500 11px/1.45 var(--font-mono); color:var(--ink) }
+.dc-prompt code { display:block; font:500 11px/1.45 var(--font-mono); color:var(--ink); overflow-wrap:anywhere }
 .dc-kv { margin:0; display:flex; flex-direction:column; gap:5px }
 .dc-kv > div { display:flex; justify-content:space-between; align-items:center; padding:5px 8px; border-radius:5px; font:11.5px var(--font-mono); background:color-mix(in srgb,var(--linen) 55%,transparent) }
 .dc-kv > div.changed { background:var(--leaf-bg); border:1px solid color-mix(in srgb,var(--leaf) 35%,transparent) }
@@ -142,6 +142,7 @@ html[data-theme="dark"] .inno-hero-visual > img { filter:brightness(.93) contras
 .gs-row.gs-warn { background:var(--cream); border-color:var(--ochre) }
 .gs-row.gs-passed { opacity:.72 }
 .gs-num { font:700 11px var(--font-mono); color:var(--muted); width:20px; flex:none }
+.gs-num.gs-num-wide { width:36px }
 .gs-body { flex:1; display:flex; flex-direction:column; gap:1px }
 .gs-body b { font:600 12.5px var(--font-sans); color:var(--ink) }
 .gs-body span { font:11px var(--font-sans); color:var(--muted) }
@@ -151,7 +152,15 @@ html[data-theme="dark"] .inno-hero-visual > img { filter:brightness(.93) contras
 .sandbox-drawer.disposed .sd-head { color:var(--leaf) }
 .sd-body { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px }
 .sd-body p { margin:0; font:600 12.5px var(--font-sans); color:var(--ink) }
+.sd-body .sd-telemetry { font:500 10.8px/1.45 var(--font-mono); color:var(--muted); margin-bottom:3px }
 .sd-body.done p { font-weight:500; font-size:12px; color:var(--leaf) }
+.inno-rule-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+.inno-rule-grid .steer-prim-card b code { font:650 11px/1.3 var(--font-mono); overflow-wrap:anywhere }
+.inno-flow { display:flex; flex-wrap:wrap; align-items:center; gap:5px }
+.if-node { font:600 10.5px/1 var(--font-mono); padding:5px 7px; border-radius:6px; border:1px solid var(--border); background:var(--paper); color:var(--ink); white-space:nowrap }
+.if-node.is-final { border-color:color-mix(in srgb,var(--leaf) 55%,transparent); color:var(--leaf); background:var(--leaf-bg) }
+.if-arrow { color:var(--muted); font:600 11px var(--font-mono) }
+.gs-body .dm-track { width:100% }
 
 /* SQLite Vault Audit Table (Tab 2) */
 .vault-table-wrap { overflow-x:auto }
@@ -180,7 +189,7 @@ html[data-theme="dark"] .inno-hero-visual > img { filter:brightness(.93) contras
 .inno-vid-pane p { margin:0; font:12.5px/1.55 var(--font-sans); color:var(--ink-body) }
 
 @media(max-width:960px) {
-  .inno-grid,.diff-cols,.inno-visual-legend { grid-template-columns:1fr }
+  .inno-grid,.diff-cols,.inno-visual-legend,.inno-rule-grid { grid-template-columns:1fr }
   .inno-tabs { grid-template-columns:1fr }
 }
 html[data-theme="dark"] #loop :is(.state-box,button:not([aria-pressed=true],.play,.inset,#answers button,#tokens button,#probe-tokens button)) { background:var(--node); border-color:var(--border) }
@@ -636,3 +645,101 @@ html[data-theme="dark"] .rtc-stage img { opacity:1 }
 #probe-tokens button:disabled { background:transparent; opacity:.6; cursor:default }
 #reticle.simulated { border-style:dashed }
 #reticle.simulated::after { content:"SIM"; font-size:10px; color:white; position:absolute; top:125%; left:50%; transform:translateX(-50%); padding:1px 4px; background:#322b22d9; border-radius:3px }
+
+.inno-jump { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 20px }
+.inno-jump a { color:inherit; border:1px solid currentColor; border-radius:999px; padding:7px 14px; text-decoration:none }
+.inno-jump a:hover { text-decoration:underline }
+.inno-story { margin:0 0 20px; scroll-margin-top:100px; font-family:var(--font-sans) }
+.inno-story h3 { margin:0 0 16px; font-size:clamp(21px,3vw,32px); line-height:1.2 }
+.inno-story-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(16px,4vw,44px); align-items:center }
+.inno-story figure { margin:0 }
+.inno-story figure img { display:block; width:100%; border-radius:10px; aspect-ratio:16/9; object-fit:contain; background:var(--node) }
+.inno-story figcaption { margin-top:6px; color:var(--muted) }
+.inno-story-copy { font-size:15px; line-height:1.65 }
+.inno-story-result { display:grid; gap:4px }
+.inno-story-result strong { font:700 clamp(23px,4vw,42px)/1.15 var(--font-mono) }
+.inno-story-result span { color:var(--muted) }
+.inno-story blockquote { margin:12px 0 0; border-inline-start:3px solid var(--ochre); padding-inline-start:14px }
+.inno-story details { margin-top:18px; border-top:1px solid var(--border); padding-top:12px }
+.inno-story summary { cursor:pointer; font-weight:650 }
+.inno-interactive { font:13px/1.45 var(--font-mono); margin-top:16px }
+@media (max-width:700px) {
+  .inno-story-grid { grid-template-columns:minmax(0,1fr) }
+}
+
+#inno-probe .inno-story-result strong { font:700 clamp(19px,2.6vw,30px)/1.28 var(--font-sans) }
+
+.probe-illustration { margin:0 }
+.probe-illustration > img { max-height:300px; padding:0 }
+.probe-scene-caption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; background:var(--paper); color:var(--ink); padding:9px 12px; border-top:1px solid var(--border) }
+
+/* Innovation mechanism cards */
+#innovations .inno-story { min-width:0; overflow-wrap:anywhere }
+#innovations .inno-value { font-size:1rem; font-weight:650; margin:0 0 6px }
+#innovations .inno-problem,#innovations .inno-scope { color:var(--muted); margin:0 0 14px }
+#innovations .inno-story-grid { align-items:start }
+#innovations .inno-paths { display:grid; gap:12px; min-width:0 }
+#innovations .inno-paths h4,#innovations .inno-metrics h4 { margin:0 0 7px }
+#innovations .inno-flow { display:grid; gap:7px; margin:0; padding:0; list-style:none; counter-reset:innovation-step }
+#innovations .inno-flow li { counter-increment:innovation-step; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start; gap:9px; padding:8px 9px; border:1px solid var(--border); border-radius:8px; background:var(--node) }
+#innovations .inno-flow li::before { content:counter(innovation-step,decimal-leading-zero); color:var(--gold-ink); font-family:var(--font-mono) }
+#innovations .inno-metrics { margin-top:14px; padding:10px 12px; border:1px solid var(--border); border-radius:8px }
+#innovations .inno-metrics p { margin:0 }
+#innovations .inno-evidence { padding:10px 12px; border-inline-start:3px solid var(--leaf); background:var(--leaf-bg); color:var(--leaf) }
+#innovations .inno-grid { align-items:start }
+#innovations :is(.inno-grid,.inno-stage,.inno-vid-pane,.inno-kpi-box) { min-width:0 }
+#innovations .inno-vid-pane .inno-kpi-row { margin-top:0 }
+#innovations .inno-interactive .fig-head { flex-wrap:wrap }
+#innovations .inno-badge { white-space:normal }
+@media (max-width:700px) {
+  #innovations .inno-grid { grid-template-columns:minmax(0,1fr) }
+  #innovations :is(.inno-bar,.inno-vid-head,.probe-scene-caption) { flex-wrap:wrap }
+  #innovations .inno-kpi-row { grid-template-columns:repeat(auto-fit,minmax(min(100%,92px),1fr)) }
+}
+
+/* Mechanism diagrams and compact memory tracks. */
+#inno-probe .inno-probe-overview { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:16px; margin-bottom:16px }
+#inno-probe .inno-paths { align-content:start; padding:clamp(12px,2vw,22px); border:1px solid var(--border); border-radius:12px; background:var(--paper) }
+#innovations .inno-diagram { margin:0; min-width:0; display:grid; align-content:center; gap:7px; padding:clamp(12px,2vw,22px); border:1px solid var(--border); border-radius:12px; background:var(--paper); text-align:center }
+#innovations .inno-diagram-node,#innovations .inno-sensors > div { min-width:0; padding:8px; border:1px solid var(--border); border-radius:8px; background:var(--node) }
+#innovations .inno-diagram-probe { background:var(--cream); color:var(--gold-ink); border-style:dashed }
+#innovations :is(.inno-diagram-arrow,.inno-memory-branches > div > span) { color:var(--gold-ink); font-weight:700 }
+#innovations :is(.inno-sensors,.inno-memory-branches) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+#innovations .inno-sensors { grid-template-columns:repeat(3,minmax(0,1fr)) }
+#inno-probe .inno-flow li > small { grid-column:2; color:var(--muted); font-size:.86em }
+#inno-probe .inno-probe-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; gap:6px; padding:0; border:0 }
+#inno-probe .inno-probe-metrics > span { padding:2px 6px; border:1px solid var(--border); border-radius:7px; background:var(--node); text-align:center }
+#inno-memory .inno-dual-path { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px }
+#inno-memory .inno-dual-path > section { min-width:0; padding:10px; border:1px solid var(--border); border-radius:9px }
+#inno-memory .inno-dual-path h4 { margin:0 0 8px }
+#inno-memory .inno-dual-path ol { grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px }
+#inno-memory .inno-dual-path li { position:relative; display:block; padding:6px; text-align:center }
+#inno-memory .inno-dual-path li::before { content:none }
+#inno-memory .inno-dual-path li:not(:last-child)::after { content:'\2192'; position:absolute; right:-15px; top:50%; transform:translateY(-50%); color:var(--gold-ink) }
+@media (max-width:760px) {
+  #inno-probe .inno-probe-overview,#inno-memory .inno-dual-path,#inno-memory .inno-dual-path ol { grid-template-columns:minmax(0,1fr) }
+  #inno-memory .inno-dual-path li:not(:last-child)::after { content:'\2193'; inset:auto 0 -16px; transform:none }
+}
+
+/* Six-step end-effector execution chain only. */
+#inno-memory .inno-execution-chain {
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-start;
+  gap:4px;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  overflow-x:auto;
+  padding:3px 0 7px;
+}
+#inno-memory .inno-execution-chain > * { flex:0 0 auto }
+#inno-memory .inno-execution-chain .if-node { padding:5px 4px }
+#inno-memory .inno-execution-chain .if-arrow {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  align-self:stretch;
+}
+#inno-memory .inno-execution-chain:focus-visible { outline:2px solid var(--leaf); outline-offset:2px }

@@ -1,30 +1,41 @@
 'use strict';
-window.createInnovations = function ({ $, tr, onLanguage, choices }) {
-  const root = $('#inno-lab');
-  if (!root) return;
+window.createInnovations = function ({ tr, onLanguage }) {
+  const images = [...document.querySelectorAll('#innovations img[data-en-alt]')]
+    .map(img => [img, img.alt]);
+  const translateImages = () => {
+    images.forEach(([img, zh]) => { img.alt = tr(zh, img.dataset.enAlt); });
+  };
+  translateImages();
+  onLanguage(translateImages);
+  document.querySelectorAll('[data-innovation]').forEach(root => {
+    mountInnovation(root, Number(root.dataset.innovation), tr, onLanguage);
+  });
+};
 
-  const stage = $('#inno-stage');
-  const vid = $('#inno-vid');
-  const vidTag = $('#inno-vid-tag');
-  const vidCap = $('#inno-vid-cap');
-  const evList = $('#inno-ev-list');
-  const kpiRow = $('#inno-kpi-row');
-  const caption = $('#inno-caption');
-  const badge = $('#inno-badge');
+function mountInnovation(root, mode, tr, onLanguage) {
+  const find = role => root.querySelector(`[data-role="${role}"]`);
+  const stage = find('inno-stage');
+  const vid = find('inno-vid');
+  const vidTag = find('inno-vid-tag');
+  const vidCap = find('inno-vid-cap');
+  const evList = find('inno-ev-list');
+  const kpiRow = find('inno-kpi-row');
+  const caption = find('inno-caption');
+  const badge = find('inno-badge');
+  const details = root.querySelector('details');
 
   const ICO_CHECK = './site/media/icons/check.webp?v=20261225v11';
   const ICO_CROSS = './site/media/icons/cross.webp?v=20261225v11';
   const ICO_SNOW = './site/media/icons/snow.webp?v=20261225v11';
 
-  let tab = 0; // 0: Spatial Steering & Mid-Run Redirect, 1: Self-Rescue & Disposable Probing, 2: Two-Tier Executable Memory
-  const steerState = { idx: 0 };
-  const gateState = { idx: 0, answered: null };
+  const probeState = { idx: 0, answered: null };
   const memState = { idx: 0 };
+  const throttleState = { idx: 0 };
 
   function setVideo(src, poster, tag, cap, kpis, bullets) {
     if (vid.getAttribute('src') !== src) {
       vid.pause();
-      vid.setAttribute('poster', poster);
+      if (poster) vid.setAttribute('poster', poster); else vid.removeAttribute('poster');
       vid.setAttribute('src', src);
       vid.load();
       vid.play().catch(() => {});
@@ -43,553 +54,564 @@ window.createInnovations = function ({ $, tr, onLanguage, choices }) {
     }
   }
 
-  /* TAB 01: INTERACTION MODALITY — Spatial Steering, Depth Grounding & Mid-Run Redirect */
-  function renderSteering() {
-    const modes = [
-      {
-        btnZh: '点选拆步 (Dojo)', btnEn: 'Point Split (Dojo)',
-        badgeZh: '点选 + RGB-D 核验 · 3 次交互标定 1/1',
-        badgeEn: 'Click + RGB-D check · 3 inputs 1/1',
-        src: './qwen%20harness/demo/Qwen-Interact-Steer.mp4?v=20261225v11',
-        poster: './qwen%20harness/docs/interact-steer.jpg?v=20261225v11',
-        tagZh: 'Qwen 27B · 点选与短句拆步（Dirty L4）',
-        tagEn: 'Qwen 27B · Pointing & Split (L4 T1)',
-        capZh: '中途点选蓝车（d = 0.561 m）并附短句，立刻拆步并校准 [+3, -2] cm 偏移，起提 +9.9 cm 入库。',
-        capEn: 'Mid-run click (d = 0.561 m) + short note splits steps, calibrates [+3, -2] cm, and commits on +9.9 cm lift.',
-        kpis: [
-          ['0.561 m', tr('活体深度核验', 'Live RGB-D')],
-          [tr('3 次', '3'), tr('真实交互通关', 'Real inputs')],
-          ['+9.9 cm', tr('物理起提验稳', 'Verified lift')]
-        ],
-        bullets: [
-          [true, tr('中英文长句自动拆成原子步骤，无需背命令', 'Auto-splits CN/EN notes into atomic steps')],
-          [true, tr('点选框选经当前帧 RGB-D 核验，剔除遮挡', 'Live RGB-D depth check filters occlusion')],
-          [false, tr('纯文字对话难指精确落点，也不能无损打断', 'Plain chat lacks 3D precision & mid-run stops')]
-        ],
-        cards: [
-          {
-            active: true,
-            k: '01 · POINT',
-            tZh: '点选 + 深度核验', tEn: 'Point + RGB-D',
-            dZh: '2D 点击直译 3D 坐标，剔除手臂遮挡。',
-            dEn: 'Maps 2D clicks to depth-verified 3D.',
-            tag: '0.561 m'
-          },
-          {
-            active: false,
-            k: '02 · PAIR',
-            tZh: '一键双点配对', tEn: 'Paired Pins',
-            dZh: '一次标定抓取与落点，免多轮对话。',
-            dEn: 'Links pick & drop in one gesture.',
-            tag: '2 pins'
-          },
-          {
-            active: false,
-            k: '03 · REDIRECT',
-            tZh: '在途无损改向', tEn: 'Mid-Run Turn',
-            dZh: '8 ms 清空旧队列，864 ms 原地转向。',
-            dEn: 'Flushes chunks in 8 ms (864 ms turn).',
-            tag: '8 ms'
-          }
-        ]
-      },
-      {
-        btnZh: '双点改向 (R1)', btnEn: 'Paired Pins (R1)',
-        badgeZh: '双点配对 + 持罐改向 · 原生 Q = 0.333',
-        badgeEn: 'Paired pins + carry redirect · Q = 0.333',
-        src: './qwen%20harness/demo/R1-Interact-T1.mp4?v=20261225v11',
-        poster: './qwen%20harness/docs/r1-interact-t1.jpg?v=20261225v11',
-        tagZh: 'R1 Pro · 双点配对与改向（B1K T1）',
-        tagEn: 'R1 Pro · Paired Pins & Redirect (B1K)',
-        capZh: '一键配对蓝罐→垃圾桶；持罐后 seq 36 在线打断重标桶心 (1.35 m)，不重启精准落桶。',
-        capEn: 'One paired click links can → bin; seq 36 interrupt redirects carry straight into the bin (1.35 m).',
-        kpis: [
-          [tr('4 标点', '4 pins'), tr('双点配对 + 改向', 'Pins + steer')],
-          ['1.35 m', tr('改向目标测距', 'Target depth')],
-          ['Q 0.333', tr('实时落桶核验', 'Native Q')]
-        ],
-        bullets: [
-          [true, tr('一次交互绑定源物与落点，减少来回确认', 'Binds pick & drop in one gesture')],
-          [true, tr('持物中途无损 stop，叠加新点原地改向', 'Mid-carry stop redirects without reset')],
-          [true, tr('试提 held 才晋升技能 #6，未验稳 #7 拦下', 'Lift-verified #6 commits; #7 blocked')]
-        ],
-        cards: [
-          {
-            active: false,
-            k: '01 · POINT',
-            tZh: '点选 + 深度核验', tEn: 'Point + RGB-D',
-            dZh: '头腕三视角统一测距（0.75–2.45 m）。',
-            dEn: 'Unified head & wrist depth (0.75–2.45 m).',
-            tag: 'RGB-D'
-          },
-          {
-            active: true,
-            k: '02 · PAIR',
-            tZh: '蓝罐 → 垃圾桶', tEn: 'Can → Bin Pair',
-            dZh: '单次双点绑定搬运起止，直驱移动操作。',
-            dEn: 'Pairs source and target for mobile carry.',
-            tag: '2.33→2.45m'
-          },
-          {
-            active: true,
-            k: '03 · REDIRECT',
-            tZh: '持罐中途改向', tEn: 'Carry Redirect',
-            dZh: 'seq 36 截停旧规划，保持持物直落桶心。',
-            dEn: 'Seq 36 re-targets drop mid-carry.',
-            tag: 'seq 36'
-          }
-        ]
-      },
-      {
-        btnZh: '864ms 改向 (Ora)', btnEn: '864ms Turn (Ora)',
-        badgeZh: '30 Hz 策略：8 ms 清队 · 864 ms 丝滑改向',
-        badgeEn: '30 Hz policy: 8 ms flush · 864 ms turn',
-        src: './omni%20harness/demo/Point.mp4',
-        poster: './omni%20harness/demo/Ora.jpg',
-        tagZh: 'Ora 9B × ABC · 在途 864 ms 改向录像',
-        tagEn: 'Ora 9B × ABC · 864 ms Redirect',
-        capZh: '夹爪飞向紫碗未松开时轻点粉碗：8 ms 撤回动作队列，1× 原速 864 ms 平滑转向落放。',
-        capEn: 'One tap on the pink bowl mid-flight flushes queued chunks in 8 ms and redirects in 864 ms.',
-        kpis: [
-          ['8 ms', tr('动作队列撤回', 'Queue flush')],
-          ['864 ms', tr('1× 原速改向', '1× redirect')],
-          ['+10 pp', tr('ABC 100 局净升', 'ABC gain')]
-        ],
-        bullets: [
-          [true, tr('8 ms 清空待发动作块，拒绝飞完错误弧线', 'Flushes queued chunks in 8 ms mid-air')],
-          [true, tr('冻结权重即时响应新点击，零重训不重启', 'Frozen 30 Hz policy pivots live')],
-          [true, tr('ABC 100 组 72% → 82%，全程 0 退步', 'ABC 72% → 82% with 0 regressions')]
-        ],
-        cards: [
-          {
-            active: false,
-            k: '01 · POINT',
-            tZh: '轻点直达目标', tEn: 'Direct Tap',
-            dZh: '点选粉碗即生成干净目标裁切与锚点。',
-            dEn: 'One tap sets the live target anchor.',
-            tag: '1 click'
-          },
-          {
-            active: false,
-            k: '02 · PAIR',
-            tZh: '零打字直觉交互', tEn: 'Zero Typing',
-            dZh: '用位置替代方位描述，交互带宽更高。',
-            dEn: 'Direct visual cues replace verbose text.',
-            tag: '0 text'
-          },
-          {
-            active: true,
-            k: '03 · REDIRECT',
-            tZh: '8 ms 清队改向', tEn: '8 ms Redirect',
-            dZh: '未松爪秒切落点，兼顾丝滑与实时可控。',
-            dEn: 'Pivots mid-flight at full 30 Hz smoothness.',
-            tag: '864 ms'
-          }
-        ]
-      }
-    ];
-
-    const m = modes[steerState.idx];
-    badge.textContent = tr(m.badgeZh, m.badgeEn);
-    caption.textContent = tr(
-      '点选、双点配对与长句拆步经 RGB-D 核验落成 3D 目标，动作走偏 8 ms 清队无损改向。',
-      'Clicks, paired pins & notes ground via RGB-D and redirect motion cleanly in 8 ms (864 ms measured).'
-    );
-    setVideo(m.src, m.poster, tr(m.tagZh, m.tagEn), tr(m.capZh, m.capEn), m.kpis, m.bullets);
-
-    stage.innerHTML = `
+  function heroVisual(img, altZh, altEn, items) {
+    return `
       <div class="inno-hero-visual">
-        <img src="./site/media/inno_steer.webp?v=20261225v11" alt="${tr('在途截停旧轨迹、点选粉碗深度核验并平滑改向落放示意', 'Cancelling old path mid-air, depth-verifying tapped pink bowl, and smoothly redirecting')}" loading="lazy">
+        <img src="${img}" alt="${tr(altZh, altEn)}" decoding="async">
         <div class="inno-visual-legend">
-          <div class="ivl-item"><img class="micro-ico" src="${ICO_CROSS}" alt=""><span>${tr('8 ms 在途截停旧轨，不重启回合', '8 ms mid-air cancel, zero reset')}</span></div>
-          <div class="ivl-item"><img class="micro-ico" src="${ICO_CHECK}" alt=""><span>${tr('点选 + 深度核验，丝滑改向直落', 'Click + RGB-D check redirects cleanly')}</span></div>
-        </div>
-      </div>
-
-      <div class="inno-bar">
-        <div class="inno-seg">
-          ${modes.map((item, i) => `
-            <button type="button" data-st="${i}" aria-pressed="${i === steerState.idx}">${tr(item.btnZh, item.btnEn)}</button>
+          ${items.map(([ok, zh, en]) => `
+            <div class="ivl-item"><img class="micro-ico" src="${ok ? ICO_CHECK : ICO_CROSS}" alt=""><span>${tr(zh, en)}</span></div>
           `).join('')}
         </div>
-        <span class="inno-meta"><img class="micro-ico" src="${ICO_SNOW}" alt=""> ${tr('零真值 · 权重冻结', 'Zero GT · Frozen')}</span>
-      </div>
-
-      <div class="steer-prim-grid">
-        ${m.cards.map(c => `
-          <div class="steer-prim-card${c.active ? ' is-on' : ''}">
-            <div class="sp-top">
-              <small>${c.k}</small>
-              <span class="v-pill ${c.active ? 'active' : 'standby'}">${c.tag}</span>
-            </div>
-            <b><img class="micro-ico" src="${ICO_CHECK}" alt=""> ${tr(c.tZh, c.tEn)}</b>
-            <p>${tr(c.dZh, c.dEn)}</p>
-          </div>
-        `).join('')}
       </div>`;
-
-    stage.querySelectorAll('button[data-st]').forEach(b => b.onclick = () => {
-      steerState.idx = Number(b.dataset.st);
-      renderSteering();
-    });
   }
 
-  /* TAB 02: RESTRAINT PROBING — Self-Rescue First & Disposable Zero-Bloat Side Probe */
-  function renderGate() {
+  /* TAB 01: UNIVERSAL QUESTIONING — Causal-VOI Open-Ended Side-Channel Diagnosis */
+  function renderProbe() {
     const modes = [
       {
-        btnZh: '先自救轻问 (Clean)', btnEn: 'Self-Rescue (Clean)',
-        statZh: 'seq 5 先微抬自救 → seq 7 才轻问 → 1/1', statEn: 'seq 5 rescue → seq 7 single probe → 1/1',
-        tier: 1, interactive: false,
-        src: './qwen%20harness/demo/Qwen-Interact-Probe.mp4?v=20261225v11',
-        poster: './qwen%20harness/docs/interact-probe.jpg?v=20261225v11',
-        tagZh: 'Qwen 27B · 先自救再轻问（Clean L5）', tagEn: 'Qwen 27B · Self-Rescue Then Probe',
-        capZh: '第 5 步抓空先自主微抬 +3 cm 重看，仍未稳才在第 7 步轻问（u=0.66），重标一次即通关 1/1。',
-        capEn: 'Frame-5 miss triggers +3 cm self-rescue first; one u=0.66 probe at step 7 finishes 1/1.',
-        kpis: [
-          [tr('1 次', '1'), tr('微抬自主自救', 'Self-rescue')],
-          ['u = 0.66', tr('超阈值才轻问', 'Gate score')],
-          ['19/20', tr('中文提问准确', 'CN accuracy')]
-        ]
+        btnZh: '连续空抓', btnEn: 'Empty Grasp',
+        triggerZh: '右腕连续 2 次空抓 · 接触力 0 N · 目标距 0.41 m',
+        triggerEn: '2 consecutive right-wrist misses · 0 N · target 0.41 m',
+        u: 'u = 0.71',
+        task: 'stack_bowls',
+        image: './site/media/inno_probe.webp',
+        nameZh: '叠碗', nameEn: 'Stack bowls',
+        qZh: '两次都从这只粉碗右侧抓空——你是要抓粉碗，还是旁边那只紫碗？',
+        qEn: 'Two misses right of the pink bowl—grasp the pink bowl or the purple one next to it?',
+        opt1Zh: '1 · 抓粉碗', opt1En: '1 · Pink bowl',
+        opt2Zh: '2 · 抓紫碗', opt2En: '2 · Purple bowl'
       },
       {
-        btnZh: '试答 1 键问 (+0)', btnEn: 'Try 1-Click (+0 tok)',
-        statZh: '独立旁路轻问 · 答完即焚 +0 词元', statEn: 'Disposable probe · freed at +0 tokens',
-        tier: 2, interactive: true,
-        qZh: '桌上有粉、紫两只碗，放哪一只？', qEn: 'Pink or purple bowl—which one?',
-        opt1Zh: '1 · 左碗（粉）', opt1En: '1 · Left (pink)',
-        opt2Zh: '2 · 右碗（紫）', opt2En: '2 · Right (purple)',
-        src: './omni%20harness/demo/Ora.mp4',
-        poster: './omni%20harness/demo/Ora.jpg',
-        tagZh: 'Ora 9B · 不确定性旁路轻问录像', tagEn: 'Ora 9B · Disposable Probe',
-        capZh: '仅在双碗歧义时轻问一句，答完销毁临时对话并记住偏好，ABC 79/100 局零输入。',
-        capEn: 'Asks once on two-bowl ties, clears the probe at +0 tokens (79/100 ABC zero-input).',
-        kpis: [
-          ['+0 tok', tr('主上下文零增长', 'Context diff')],
-          ['79/100', tr('ABC 零输入', 'ABC 0-input')],
-          ['9 / 9', tr('中文提问精确', 'CN precision')]
-        ]
+        btnZh: '持续受阻', btnEn: 'Blocked',
+        triggerZh: '放入 2 次受阻 · 瓶身距隔板 1.2 cm · 偏航 34°',
+        triggerEn: '2 blocked placements · bottle 1.2 cm from divider · yaw 34°',
+        u: 'u = 0.68',
+        task: 'put_bottles',
+        image: './site/media/inno_probe_bottles.png',
+        nameZh: '放瓶子', nameEn: 'Place bottles',
+        qZh: '瓶身总碰隔板——你是要把瓶横放进去，还是换到右边的大格？',
+        qEn: 'The bottle keeps hitting the divider—lay it sideways or move to the larger slot on the right?',
+        opt1Zh: '1 · 横放进格', opt1En: '1 · Lay sideways',
+        opt2Zh: '2 · 换右侧大格', opt2En: '2 · Right slot'
       },
       {
-        btnZh: '遮挡反问 (R1)', btnEn: 'Occlusion Probe (R1)',
-        statZh: '遮挡触发轻问 → 1 次双点即解围', statEn: 'Occlusion probe → 1 paired tap resolves',
-        tier: 2, interactive: false,
-        src: './qwen%20harness/demo/R1-Interact-T1.mp4?v=20261225v11',
-        poster: './qwen%20harness/docs/r1-interact-t1.jpg?v=20261225v11',
-        tagZh: 'R1 Pro · 遮挡轻问与续跑（L1）', tagEn: 'R1 Pro · Occlusion Probe (L1)',
-        capZh: '深度遮挡触发高价值轻问，一键标出蓝罐与垃圾桶即恢复自主落桶（Q = 0.333）。',
-        capEn: 'Depth occlusion fires a concise probe; one paired click restores autonomy (Q = 0.333).',
-        kpis: [
-          [tr('≤ 2 问', '≤ 2'), tr('单局提问上限', 'Ask budget')],
-          ['Q 0.333', tr('原生任务进度', 'Native Q')],
-          ['+0 tok', tr('旁路答完即清', 'Zero bloat')]
-        ]
+        btnZh: '规则歧义', btnEn: 'Rule Ambiguity',
+        triggerZh: '接触前 0.4 s · 三条规则同等置信',
+        triggerEn: '0.4 s before contact · three rules tied',
+        u: 'u = 0.66',
+        task: 'press_by_number',
+        image: './site/media/inno_probe_buttons.png',
+        nameZh: '按数字按钮', nameEn: 'Press numbered buttons',
+        qZh: '1 号键和 3 号键挨着——你是要按编号 3，还是按亮灯的那个？',
+        qEn: 'Buttons 1 and 3 sit side by side—press number 3 or the one that is lit?',
+        opt1Zh: '1 · 按编号 3', opt1En: '1 · Number 3',
+        opt2Zh: '2 · 按亮灯的', opt2En: '2 · Lit button'
       }
     ];
 
-    const m = modes[gateState.idx];
-    const disposed = m.interactive && gateState.answered !== null;
+    const m = modes[probeState.idx];
+    const disposed = probeState.answered !== null;
 
-    badge.textContent = disposed
-      ? tr('临时旁路已销毁 · 主上下文 +0 词元', 'Side-probe cleared · +0 main tokens')
-      : tr(m.statZh, m.statEn);
+    badge.textContent = tr('遥测门控 u ≥ 0.65 · 2 消息旁路生问',
+      'Telemetry gate u ≥ 0.65 · 2-message side-channel');
     caption.textContent = tr(
-      '清晰静默、连停先微抬自救，仅遇真歧义才开独立旁路 1 键轻问，答完即焚 +0 词元。',
-      'Silent when clear, self-rescues on stalls, and asks once in a disposable bubble (+0 tokens).'
+      '无需人工编写问题模板：物理遥测过阈（u ≥ 0.65）才开独立 2 消息多模态旁路，现场生成 1 句直击决策缺口的问题，答完即焚、主上下文 +0。',
+      'No hand-written question templates: only physical telemetry above u ≥ 0.65 opens an independent 2-message multimodal side-channel, generates one root-cause question, then clears it at +0 main-context cost.'
     );
-    setVideo(m.src, m.poster, tr(m.tagZh, m.tagEn), tr(m.capZh, m.capEn), m.kpis, [
-      [true, tr('清晰时完全静默，ABC 79/100 局零输入', 'Silent when clear—79/100 ABC zero-input')],
-      [true, tr('连停先微抬重看自救，能解决绝不打扰人', 'Micro-lift self-rescue runs before asking')],
-      [true, tr('独立 Tape() 答完即焚，主上下文 +0 词元', 'Disposable Tape() clears with +0 tokens')]
-    ]);
 
-    const steps = [
+    setVideo(
+      './qwen%20harness/demo/Qwen-Interact-Probe.mp4?v=20261225v11',
+      './qwen%20harness/docs/interact-probe.jpg?v=20261225v11',
+      tr('Qwen 27B · general_pickup 仿真录像', 'Qwen 27B · general_pickup simulation'),
+      tr('清晰时保持静默，过阈时由独立旁路生成一句问题，回答后清除旁路，主上下文 +0 词元。',
+        'When the telemetry gate fires, the side-channel asks one question and clears after the answer (+0 main tokens).'),
+      [
+        ['u ≥ 0.65', tr('物理遥测门控', 'Telemetry gate')],
+        [tr('2 消息', '2 msgs'), tr('旁路诊断开销', 'Side-channel')],
+        ['11 / 11', tr('测试任务均生成有效问题', 'tested tasks produced useful questions')]
+      ],
+      [
+        [true, tr('按头视、腕视 RGB 与遥测残差现场生成一句根因问题', 'Composes a root-cause question from head and wrist RGB and telemetry residuals')],
+        [true, tr('遥测过阈才开启诊断旁路', 'The telemetry gate controls whether the side-channel runs')],
+        [true, tr('独立两条消息，答完清除，主上下文 +0', 'Two disposable messages, cleared at +0 main-context cost')]
+      ]
+    );
+
+    const rows = [
       {
-        n: '01',
-        t: tr('清晰则静默执行', 'Silent when clear'),
-        sub: tr('ABC 79/100 局零输入 · 局均介入 0.27 次', '79/100 ABC zero-input · 0.27 avg inputs'),
-        st: m.tier === 0 ? 'active' : 'passed'
+        n: '01', row: 'gs-active', pill: 'active', pillLabel: tr('过阈触发', 'GATED'),
+        t: tr('遥测门控', 'Telemetry gate'),
+        sub: tr(`${m.triggerZh} · ${m.u}（阈值 0.65）`, `${m.triggerEn} · ${m.u} (threshold 0.65)`)
       },
       {
-        n: '02',
-        t: tr('连停先微抬自救', 'Micro-lift self-rescue first'),
-        sub: tr('连停 2 步自动微抬 +3 cm 重看，不耗提问额度', 'Auto-lifts +3 cm & re-looks without asking'),
-        st: m.tier === 1 ? 'active' : (m.tier > 1 ? 'passed' : 'standby')
+        n: '02', row: disposed ? 'gs-passed' : 'gs-warn', pill: disposed ? 'standby' : 'warn', pillLabel: disposed ? tr('已清除', 'CLEARED') : tr('旁路诊断', 'PROBE'),
+        t: tr('2 消息多模态诊断旁路', '2-message multimodal side-channel'),
+        sub: tr('头视 + 腕视 RGB + 遥测残差 → 1 句根因问题 · thinking=0 · limit=180 · new_prefix=true',
+          'Head + wrist RGB + telemetry residuals → one root-cause question · thinking=0 · limit=180 · new_prefix=true')
       },
       {
-        n: '03',
-        t: tr('超阈值独立旁路轻问', 'Uncertainty-gated side probe'),
-        sub: tr('A/B/C 1 键解决 · 答完即焚 +0 tok（19/20 准）', 'One-tap A/B/C · freed at +0 tok (19/20 acc)'),
-        st: disposed ? 'disposed' : (m.tier === 2 ? 'warn' : 'standby')
+        n: '03', row: disposed ? 'gs-active' : 'gs-passed', pill: disposed ? 'active' : 'standby', pillLabel: disposed ? tr('已焚毁', 'FREED') : tr('待回答', 'IDLE'),
+        t: tr('一问一答即焚', 'One question, one answer, then burned'),
+        sub: tr('1 键回答后销毁旁路，主上下文 +0 膨胀，只保留 1 行决策结论', 'One-tap answer destroys the probe at +0 main-context growth, keeping one decision line')
       }
     ];
 
     stage.innerHTML = `
-      <div class="inno-hero-visual">
-        <img src="./site/media/inno_probe.webp?v=20261225v11" alt="${tr('先深度自查再弹出独立轻问气泡且记忆零膨胀示意', 'Robot scanning first, detached 2-choice bubble above compact memory stack')}" loading="lazy">
-        <div class="inno-visual-legend">
-          <div class="ivl-item"><img class="micro-ico" src="${ICO_CHECK}" alt=""><span>${tr('先微抬自救，真歧义才弹 1 键问', 'Self-rescues first; asks only on ties')}</span></div>
-          <div class="ivl-item"><img class="micro-ico" src="${ICO_CHECK}" alt=""><span>${tr('悬浮旁路答完即清，主记忆零膨胀', 'Detached bubble clears at +0 bloat')}</span></div>
-        </div>
-      </div>
+      <figure class="inno-hero-visual probe-illustration">
+        <img src="${m.image}" alt="${tr(m.nameZh + '：机器人操作场景示意', m.nameEn + ': illustrated robot task')}">
+        <figcaption class="probe-scene-caption" role="status">
+          <b>${tr(m.nameZh, m.nameEn)} · ${tr(m.btnZh, m.btnEn)}</b>
+          <span>${disposed
+            ? tr(`已确认：${(probeState.answered === 1 ? m.opt1Zh : m.opt2Zh).slice(4)}`,
+              `Confirmed: ${(probeState.answered === 1 ? m.opt1En : m.opt2En).slice(4)}`)
+            : tr('等待确认', 'Awaiting confirmation')}</span>
+        </figcaption>
+      </figure>
 
       <div class="inno-bar">
         <div class="inno-seg">
           ${modes.map((item, i) => `
-            <button type="button" data-rg="${i}" aria-pressed="${i === gateState.idx}">${tr(item.btnZh, item.btnEn)}</button>
+            <button type="button" data-pm="${i}" aria-pressed="${i === probeState.idx}">${tr(item.btnZh, item.btnEn)}</button>
           `).join('')}
         </div>
+        <span class="inno-meta">${m.task} · ${m.u}</span>
       </div>
 
       <div class="gate-stepper">
-        ${steps.map(t => `
-          <div class="gs-row gs-${t.st}">
-            <span class="gs-num">${t.n}</span>
-            <div class="gs-body"><b>${t.t}</b><span>${t.sub}</span></div>
-            <span class="v-pill ${t.st === 'active' ? 'active' : t.st === 'warn' ? 'warn' : t.st === 'disposed' ? 'blocked' : 'standby'}">
-              ${t.st === 'active' ? tr('本例触发', 'ACTIVE') : t.st === 'warn' ? tr('旁路轻问', 'PROBE') : t.st === 'disposed' ? tr('已销毁', 'FREED') : t.st === 'passed' ? tr('已通过', 'PASSED') : tr('休眠', 'IDLE')}
-            </span>
+        ${rows.map(r => `
+          <div class="gs-row ${r.row}">
+            <span class="gs-num">${r.n}</span>
+            <div class="gs-body"><b>${r.t}</b><span>${r.sub}</span></div>
+            <span class="v-pill ${r.pill}">${r.pillLabel}</span>
           </div>
         `).join('')}
       </div>
 
-      ${m.interactive ? `
-        <div class="sandbox-drawer${disposed ? ' disposed' : ''}">
-          <div class="sd-head">
-            <code>DISPOSABLE TAPE() · ${disposed ? 'CLEARED' : 'OPEN'}</code>
-            <span>${tr('主上下文：+0 tok', 'Context: +0 tok')}</span>
-          </div>
-          ${!disposed ? `
-            <div class="sd-body">
-              <p>${tr(m.qZh, m.qEn)}</p>
-              <div class="inno-seg">
-                <button type="button" class="cta" data-ans="1">${tr(m.opt1Zh, m.opt1En)}</button>
-                <button type="button" class="cta" data-ans="2">${tr(m.opt2Zh, m.opt2En)}</button>
-              </div>
-            </div>
-          ` : `
-            <div class="sd-body done">
-              <p><img class="micro-ico" src="${ICO_CHECK}" alt=""> ${tr(`已执行选项 ${gateState.answered}；临时旁路已销毁（+0 tok）。`,
-                      `Dispatched option ${gateState.answered}; probe cleared (+0 tok).`)}</p>
-              <button type="button" data-ans="reset">${tr('再试一次', 'Retry')}</button>
-            </div>
-          `}
+      <div class="sandbox-drawer${disposed ? ' disposed' : ''}">
+        <div class="sd-head">
+          <code>CAUSAL-VOI SIDE-CHANNEL · ${disposed ? 'CLEARED' : 'OPEN'} · thinking=0 · limit=180 · new_prefix=true</code>
+          <span>${tr('主上下文：+0 token', 'Main context: +0 token')}</span>
         </div>
-      ` : ''}`;
+        ${!disposed ? `
+          <div class="sd-body">
+            <div>
+              <p class="sd-telemetry">${tr('遥测：', 'Telemetry: ')}${tr(m.triggerZh, m.triggerEn)}</p>
+              <p>${tr(m.qZh, m.qEn)}</p>
+            </div>
+            <div class="inno-seg">
+              <button type="button" class="cta" data-ans="1">${tr(m.opt1Zh, m.opt1En)}</button>
+              <button type="button" class="cta" data-ans="2">${tr(m.opt2Zh, m.opt2En)}</button>
+            </div>
+          </div>
+        ` : `
+          <div class="sd-body done">
+            <p><img class="micro-ico" src="${ICO_CHECK}" alt=""> ${tr(`已采用「${(probeState.answered === 1 ? m.opt1Zh : m.opt2Zh).slice(4)}」。旁路 2 条消息已销毁（主上下文 +0 token），仅留 1 行决策结论。`,
+                    `Decision: ${(probeState.answered === 1 ? m.opt1En : m.opt2En).slice(4)}; 2 probe messages cleared (+0 main tokens), leaving one decision line.`)}</p>
+            <button type="button" data-ans="reset">${tr('再试一次', 'Retry')}</button>
+          </div>
+        `}
+      </div>
 
-    stage.querySelectorAll('button[data-rg]').forEach(b => b.onclick = () => {
-      gateState.idx = Number(b.dataset.rg);
-      gateState.answered = null;
-      renderGate();
+      <div class="fuse-strip">
+        <span>${tr('无模板提问覆盖全部 11 个测试任务 · 部分案例', 'Template-free questions in all 11 tested tasks · Selected examples')}</span>
+        <code>general_pickup · press_by_number · put_bottles · stack_bowls · hang_mugs · pour_balls_into_vase</code>
+      </div>`;
+
+    stage.querySelectorAll('button[data-pm]').forEach(b => b.onclick = () => {
+      probeState.idx = Number(b.dataset.pm);
+      probeState.answered = null;
+      renderProbe();
     });
-    stage.querySelectorAll('button[data-ans]').forEach(b => b.onclick = () => {
-      gateState.answered = b.dataset.ans === 'reset' ? null : Number(b.dataset.ans);
-      renderGate();
+    stage.querySelectorAll('button[data-ans]').forEach(button => button.onclick = () => {
+      if (button.dataset.ans === 'reset') {
+        probeState.answered = null;
+        renderProbe();
+        stage.querySelector('[data-ans="1"]').focus();
+        return;
+      }
+
+      probeState.answered = Number(button.dataset.ans);
+      renderProbe();
+      stage.querySelector('[data-ans="reset"]').focus({ preventScroll: true });
     });
   }
 
-  /* TAB 03: EXECUTABLE MEMORY — 60-D Live Visual Anchors + Kinetic Control Priors */
+  /* TAB 02: UNIVERSAL MEMORY — Dual-Track Executable Memory + AutoDream 2.0 */
   function renderMemory() {
-    const cases = [
+    const rules = [
+      ['01 · AVOID', 'avoid_high_empty_close',
+        '高位空夹：夹爪还悬在高处就闭合 → 强制先降到目标高度再夹。',
+        'High empty close: closing while still above the target → enforce descending before closing.'],
+      ['02 · AVOID', 'avoid_ceiling_upward',
+        '顶吸上行：触顶后继续向上提 → 截断上行，改走侧向脱离。',
+        'Ceiling upward: pulling up after hitting the top → cut the lift and move sideways.'],
+      ['03 · AVOID', 'avoid_outer_fast_carry',
+        '外沿快运：持物在台沿高速搬运 → 先收回安全带，再降速搬运。',
+        'Outer fast carry: high-speed carry along the table edge → retract to the safe band and slow down.'],
+      ['04 · AVOID', 'avoid_task_failure',
+        '任务失败：同类失败模式 → 记成可执行禁令，不再靠长提示词反复提醒。',
+        'Task failure: recurring failure pattern → stored as an executable ban instead of long prompt reminders.']
+    ];
+
+    const goodBody = `
+      <div class="steer-prim-grid">
+        <div class="steer-prim-card is-on">
+          <div class="sp-top"><small>01 · LIVE ANCHOR</small><span class="v-pill active">NCC ≥ 0.90</span></div>
+          <b><img class="micro-ico" src="${ICO_CHECK}" alt=""> ${tr('60-D RGB-D 活体视觉锚点', '60-D RGB-D live visual anchor')}</b>
+          <p>${tr('次轮 NCC ≥ 0.90 匹配 + 活体深度核验 + 0.45 cm 精对准，物体移位仍可重新锁定。', 'Next-round NCC ≥ 0.90 match, live depth check and 0.45 cm fine alignment re-lock shifted objects.')}</p>
+        </div>
+        <div class="steer-prim-card is-on">
+          <div class="sp-top"><small>02 · VISUAL SKILLS</small><span class="v-pill active">0 VLM · 0 TOKEN</span></div>
+          <b><img class="micro-ico" src="${ICO_CHECK}" alt=""> ${tr('末端微技能', 'End-effector micro-skills')}</b>
+          <p>${tr('固化抓 / 放点与 grasp_z_cm / place_z_cm，底层直接调用，不再让 VLM 逐步重算。', 'Caches grasp and place points plus grasp_z_cm / place_z_cm for direct low-level execution.')}</p>
+        </div>
+        <div class="steer-prim-card">
+          <div class="sp-top"><small>03 · TASK PRIORS</small><span class="v-pill active">OBJECT-AGNOSTIC</span></div>
+          <b><img class="micro-ico" src="${ICO_CHECK}" alt=""> ${tr('task_action_priors 物体无关先验', 'task_action_priors, object-agnostic')}</b>
+          <p>${tr('动作先验不绑定具体物体或任务，换对象仍可直接迁移，无需按任务手写经验。', 'Action priors are not tied to one object or task, so they transfer without hand-written lessons.')}</p>
+        </div>
+      </div>
+      <div class="dc-prompt ok">
+        <small>GOOD-ACTION EXECUTION · ZERO-VLM / ZERO-TOKEN</small>
+        <code>${tr('60-D 锚点 · grasp_z_cm / place_z_cm · 0.45 cm 精对准 · 次轮 0 交互直接执行', '60-D anchor · grasp_z_cm / place_z_cm · 0.45 cm fine alignment · 0-input next-round execution')}</code>
+      </div>
+      <div class="inno-flow inno-execution-chain" tabindex="0">
+        ${['approach', 'descend', 'terminal_close', 'lift', 'carry', 'terminal_release'].map((s, i) => `
+          ${i ? '<span class="if-arrow">→</span>' : ''}<span class="if-node${i === 5 ? ' is-final' : ''}">${s}</span>
+        `).join('')}
+      </div>`;
+
+    const badBody = `
+      <div class="inno-rule-grid">
+        ${rules.map(([k, name, zh, en]) => `
+          <div class="steer-prim-card is-on">
+            <div class="sp-top"><small>${k}</small><span class="v-pill quarantined">AVOID</span></div>
+            <b><img class="micro-ico" src="${ICO_CROSS}" alt=""> <code>${name}</code></b>
+            <p>${tr(zh, en)}</p>
+          </div>
+        `).join('')}
+      </div>
+      <div class="dc-prompt">
+        <small>BAD-ACTION CARD · ≤ 60 TOKEN · TOTAL MEMORY ≤ 200 TOKEN</small>
+        <code>${tr('AVOID 高位空夹 · DO 先降 2.5 cm 再夹 · 连错 2 次熔断 → 接力健康技能 · 局末 AutoDream 合并去重', 'AVOID high empty close · DO descend 2.5 cm before close · 2 misses trip the breaker → hand off to a healthy skill · end-of-episode AutoDream merges and dedupes')}</code>
+      </div>
+      <div class="fuse-strip">
+        <span>${tr('护栏执行时机', 'Guardrail timing')}</span>
+        <code>${tr('动作前查 AVOID 规则 → 命中则改写为目标动作 → 同一先验或视觉技能连续失败 2 次熔断，接力健康技能', 'Check AVOID rules before motion → rewrite to the target action if hit → 2 consecutive misses trip the breaker and hand off to a healthy skill')}</code>
+      </div>`;
+
+    const dreamSteps = [
+      { n: '01', row: 'gs-active', pill: 'active', pillLabel: tr('离线扫描', 'SCAN'),
+        t: tr('局末离线扫描 events.jsonl', 'End-of-episode offline scan of events.jsonl'),
+        sub: tr('AutoDream 2.0 只在局末离线汇总，不占在线推理与上下文', 'AutoDream 2.0 consolidates offline at episode end, costing no online inference or context') },
+      { n: '02', row: 'gs-warn', pill: 'warn', pillLabel: tr('合并', 'MERGE'),
+        t: tr('合并近重复经历', 'Merge near-duplicate traces'),
+        sub: tr('相近的活体锚点与同类护栏规则合并成更短的 DO / AVOID 条目', 'Near-duplicate live anchors and rule families merge into shorter DO / AVOID cards') },
+      { n: '03', row: 'gs-passed', pill: 'standby', pillLabel: '≤ 200 TOKEN',
+        t: tr('去重清理隔离僵尸', 'Dedupe and prune quarantined skills'),
+        sub: tr('清理已隔离 / 失效技能与重复条目，总记忆 ≤ 200 token', 'Removes quarantined or stale skills and duplicates, keeping total memory ≤ 200 token') },
+      { n: '04', row: 'gs-passed', pill: 'active', pillLabel: tr('醒来可用', 'READY'),
+        t: tr('睡后醒来：更短、更稳', 'Wakes up shorter and steadier'),
+        sub: tr('下一局直接调用 ≤ 60 token 坏动作卡与精简 visual_skills', 'Next episode directly uses ≤ 60 token bad-action cards and trimmed visual_skills') }
+    ];
+
+    const dreamBody = `
+      <div class="gate-stepper">
+        ${dreamSteps.map(s => `
+          <div class="gs-row ${s.row}">
+            <span class="gs-num">${s.n}</span>
+            <div class="gs-body"><b>${s.t}</b><span>${s.sub}</span></div>
+            <span class="v-pill ${s.pill}">${s.pillLabel}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="dc-prompt ok">
+        <small>AUTODREAM 2.0 · SLEEP CONSOLIDATION</small>
+        <code>events.jsonl → merge near-duplicates → prune quarantined → ≤ 200 token total memory</code>
+      </div>
+      <div class="fuse-strip">
+        <span>${tr('局后离线凝结', 'Sleep consolidation')}</span>
+        <code>${tr('在线零开销 · 每张 DO/AVOID 卡 ≤ 60 token · 总记忆 ≤ 200 token', 'Zero online cost · ≤ 60 token per DO/AVOID card · ≤ 200 token total memory')}</code>
+      </div>`;
+
+    const modes = [
       {
-        btnZh: '失准 L4 · 7.4×', btnEn: 'Dirty L4 · 7.4×',
-        badgeZh: '0 交互 T2：75% vs 纯文本 25% · 快 7.4×',
-        badgeEn: '0-input T2: 75% vs Text 25% · 7.4× faster',
-        src: './qwen%20harness/demo/Qwen-Dirty-L4.mp4?v=20261225v11',
-        poster: './qwen%20harness/docs/dirty-l4.jpg?v=20261225v11',
-        tagZh: 'Qwen 27B · 失准物理 L4 同库消融', tagEn: 'Qwen 27B · Dirty L4 Ablation',
-        capZh: '同库 0 交互（偏置 [+3, -2] cm）：纯文本 1562 s 失败，双层记忆 211.7 s 一次成功。',
-        capEn: 'Same DB at 0 input ([+3, -2] cm): text fails at 1562 s, two-tier hits 1/1 in 211.7 s.',
+        btnZh: '好动作 → 0-VLM 技能', btnEn: 'Good → 0-VLM Skills',
+        badgeZh: '好动作记忆：60-D 活体锚点 + visual_skills · 次轮 0 交互',
+        badgeEn: 'Good memory: 60-D live anchor + visual_skills · 0-input reuse',
+        img: './site/media/inno_memory.webp?v=20261225v11',
+        altZh: '纯文本提示抓偏与 60-D 活体视觉锚点精准锁定对照',
+        altEn: 'Plain-text miss compared with a 60-D live visual anchor locking on target',
+        legend: [
+          [false, '纯文本提示：物体移位或偏置就抓偏', 'Plain text: misses on shifts or bias'],
+          [true, '活体锚点 + 微技能：次轮 0 交互复现', 'Live anchor + micro-skills: 0-input reuse']
+        ],
+        body: goodBody,
+        src: './qwen%20harness/demo/R1-Memory.mp4?v=20261225v11',
+        poster: './qwen%20harness/docs/r1-books.jpg?v=20261225v11',
+        tagZh: 'R1 Pro · route-310 第二轮 0 输入复现',
+        tagEn: 'R1 Pro · route-310 2nd-round 0-input reuse',
+        capZh: 'route-310 第二轮 0 输入 0 提问复现双件取放入箱：次轮由 60-D 活体锚点 + visual_skills 直接执行（原生 Q = 2/6）。',
+        capEn: 'route-310 round 2 replays two pick-and-place cycles with 0 input and 0 questions via live anchors and visual_skills (native Q = 2/6).',
         kpis: [
-          ['7.4×', tr('失准物理提速', 'L4 speedup')],
-          ['−78%', tr('词元消耗下降', 'Token drop')],
-          ['+50 pp', tr('净胜纯文本', 'vs text-only')]
+          ['0 ' + tr('输入', 'inputs'), tr('次轮 0 交互', '0-input reuse')],
+          ['0 ' + tr('提问', 'questions'), tr('全程自主', 'Autonomous')],
+          ['≥ 0.90', tr('NCC 活体核验', 'NCC live check')]
         ],
-        ragPromptZh: '“上次在蓝车右侧抓偏，请补偿再抓。”',
-        ragPromptEn: '"Drifted right last time—compensate."',
-        ragKv: [
-          ['ee_bias', '0.00 cm'],
-          ['Dirty L4', '1562s · 0/1'],
-          ['tokens', '126.7k tok']
-        ],
-        ragMeter: 11.2,
-        ragFootZh: '只改提示词不动底层坐标，照样抓偏。',
-        ragFootEn: 'Prompt-only advice leaves drift unfixed.',
-        fullCode: '{ anchor: "60D_rgbd", ee_bias: [+3,-2], dz: -1.2 }',
-        fullKv: [
-          ['Dirty L4', '211.7s · 1/1'],
-          ['tokens', '27.8k (−78%)'],
-          ['Dojo T2', '75.0% (6/8)']
-        ],
-        fullMeter: 75.0,
-        fullFootZh: '视觉锚点 + 偏置直达控制器，7 动作抓稳。',
-        fullFootEn: 'Anchor + offset hits 1/1 in 7 moves.'
+        bullets: [
+          [true, tr('60-D RGB-D 活体锚点：次轮 NCC ≥ 0.90 + 活体深度核验 + 0.45 cm 精对准', '60-D RGB-D live anchor: next-round NCC ≥ 0.90, live depth check, 0.45 cm alignment')],
+          [true, tr('visual_skills 固化抓 / 放点与 grasp_z_cm / place_z_cm，0-VLM / 0-token 执行 6 步末端链', 'visual_skills caches grasp/place points plus grasp_z_cm / place_z_cm for a 0-VLM / 0-token chain')],
+          [true, tr('task_action_priors 物体无关先验，换物体仍可直接调用', 'task_action_priors are object-agnostic and still run on new objects')]
+        ]
       },
       {
-        btnZh: '闹钟 L5 · 7.6×', btnEn: 'Pickup L5 · 7.6×',
-        badgeZh: '同库 0 交互：20.2k 1/1 vs 纯文本 97.9k 0/1',
-        badgeEn: '0-input: 20.2k 1/1 vs Text 97.9k 0/1',
-        src: './qwen%20harness/demo/Qwen-Pickup-L5.mp4?v=20261225v11',
-        poster: './qwen%20harness/docs/pickup-l5.jpg?v=20261225v11',
-        tagZh: 'Qwen 27B · 闹钟拾取 L5 同库消融', tagEn: 'Qwen 27B · Pickup L5 Ablation',
-        capZh: 'Clean L5 同库 0 交互：纯文本 1062.6 s 仍 0/1，活体锚点 + 腕视验收 139.1 s 完成。',
-        capEn: 'Clean L5 at 0 input: text stalls 1062.6 s (0/1), live anchor + wrist check finishes in 139.1 s.',
+        btnZh: '坏动作 → 护栏卡', btnEn: 'Bad → Guardrails',
+        badgeZh: '坏动作记忆：bad_action_rules · ≤ 60 token DO/AVOID · 连错 2 次熔断',
+        badgeEn: 'Bad memory: bad_action_rules · ≤ 60 token DO/AVOID · 2-miss breaker',
+        img: './site/media/inno_fuse.webp?v=20261225v11',
+        altZh: '好动作分箱记忆与坏动作被隔离护栏拦下的双轨示意',
+        altEn: 'Dual-track illustration with good actions sorted into bins and bad actions isolated by a guardrail',
+        legend: [
+          [false, '坏动作不再让 VLM 反复重踩坑', 'Bad actions never get replayed by the VLM'],
+          [true, '凝成确定性堰栏卡，局末 AutoDream 去重清理', 'Compiled into deterministic guardrail cards, deduped by AutoDream']
+        ],
+        body: badBody,
+        src: './qwen%20harness/demo/R1-Retry.mp4?v=20261225v11',
+        poster: '',
+        tagZh: 'R1 Pro · 抓空后自动换抓（carry-310）',
+        tagEn: 'R1 Pro · Auto Retry After Miss (carry-310)',
+        capZh: '第 137 帧抓空写入避坑卡，零人工介入自动调整接触位与深度并在第 142 帧持稳，随后完成第二件装箱（原生 Q = 3/6）。',
+        capEn: 'Frame-137 miss writes an avoid card; contact point and depth self-adjust with zero human input, holding steady at frame 142 (native Q = 3/6).',
         kpis: [
-          ['7.6×', tr('执行耗时提速', 'Speedup')],
-          ['−79%', tr('词元直降', 'Token drop')],
-          ['100%', tr('Clean 拾取 T2', 'Pickup T2')]
+          [tr('第 137 帧', 'Frame 137'), tr('写入避坑卡', 'Avoid card')],
+          ['0 ' + tr('人工', 'human'), tr('自动换抓', 'Auto retry')],
+          [tr('第 142 帧', 'Frame 142'), tr('持稳通过', 'Steady hold')]
         ],
-        ragPromptZh: '“上次碰闹钟顶边，先对齐窄边再抓。”',
-        ragPromptEn: '"Hit top rim—align narrow side first."',
-        ragKv: [
-          ['z_bias', '0.00 cm'],
-          ['Clean L5', '1062.6s · 0/1'],
-          ['tokens', '97.9k tok']
-        ],
-        ragMeter: 18.0,
-        ragFootZh: '语言难锁空间深度，反复碰顶夹空。',
-        ragFootEn: 'Verbal hints fail to lock grasp depth.',
-        fullCode: '{ anchor: "60D_rgbd", pose_first: true, dz: -0.6 }',
-        fullKv: [
-          ['Clean L5', '139.1s · 1/1'],
-          ['tokens', '20.2k (−79%)'],
-          ['think_cap', '1024/2048']
-        ],
-        fullMeter: 100.0,
-        fullFootZh: '先旋腕对正再深降，思考预算自动收紧。',
-        fullFootEn: 'Pose-first descent + tighter think cap.'
+        bullets: [
+          [true, tr('bad_action_rules 四条护栏：avoid_high_empty_close / avoid_ceiling_upward / avoid_outer_fast_carry / avoid_task_failure', 'Four bad_action_rules: avoid_high_empty_close / avoid_ceiling_upward / avoid_outer_fast_carry / avoid_task_failure')],
+          [true, tr('坏动作卡 ≤ 60 token DO/AVOID，总记忆 ≤ 200 token，不把整段失败录像塞进上下文', 'Bad-action cards stay ≤ 60 token DO/AVOID and ≤ 200 token total, never dumping failed videos into context')],
+          [true, tr('同一先验或视觉技能连续失败 2 次立即熔断，接力健康技能；局末 AutoDream 合并去重', 'Two consecutive misses trip the breaker and hand off to a healthy skill; AutoDream merges and dedupes')]
+        ]
       },
       {
-        btnZh: '对齐 L12', btnEn: 'Align L12',
-        badgeZh: '多物实时重锚定：3 块沿尺对齐 · 省 38.6%',
-        badgeEn: 'Multi-object anchor: 3 blocks · -38.6% tok',
-        src: './qwen%20harness/demo/Qwen-Align-L12.mp4?v=20261225v11',
-        poster: './qwen%20harness/docs/align-l12.jpg?v=20261225v11',
-        tagZh: 'Qwen 27B · 三块积木沿尺排列（L12）', tagEn: 'Qwen 27B · 3-Block Align (L12)',
-        capZh: '0 输入下 60-D 锚点配合邻域排除，连续重定位并对齐三块紫积木（21 动作，1/1）。',
-        capEn: '0-input 60-D anchors with zone exclusion align all 3 purple blocks (21 moves, 1/1).',
+        btnZh: 'AutoDream 2.0 · 局后离线凝结', btnEn: 'AutoDream 2.0 · Sleep',
+        badgeZh: 'AutoDream 2.0：局末离线扫描 events.jsonl · 合并去重 · 总记忆 ≤ 200 token',
+        badgeEn: 'AutoDream 2.0: offline events.jsonl scan · merge & dedupe · ≤ 200 token total',
+        img: './site/media/inno_fuse.webp?v=20261225v11',
+        altZh: '记忆条目在局末离线合并去重并清出隔离区的示意',
+        altEn: 'Memory entries merged and deduped offline at episode end with quarantined items cleared',
+        legend: [
+          [true, '局末离线扫描 events.jsonl，不占在线推理', 'Offline events.jsonl scan at episode end, zero online cost'],
+          [true, '合并近重复锚点与规则，总记忆 ≤ 200 token', 'Near-duplicate anchors and rules merged, total ≤ 200 token']
+        ],
+        body: dreamBody,
+        src: './qwen%20harness/demo/Qwen-Quarantine-L4.mp4?v=20261225v11',
+        poster: './qwen%20harness/docs/quarantine-l4.jpg?v=20261225v11',
+        tagZh: 'Qwen 27B · 连错熔断与 AutoDream 清理',
+        tagEn: 'Qwen 27B · Breaker & AutoDream Cleanup',
+        capZh: '错偏置连错 2 步立即熔断停用，局末 AutoDream 2.0 扫描 events.jsonl 合并去重清理，随后自愈 1/1。',
+        capEn: 'A wrong bias trips the breaker after 2 misses, AutoDream 2.0 scans events.jsonl to merge and clean up, then recovers to 1/1.',
         kpis: [
-          ['3/3', tr('多物连续重锚', 'Re-anchored')],
-          ['−38.6%', tr('较基线省词元', 'Tokens saved')],
-          ['0', tr('全程人工输入', 'Human inputs')]
+          ['2 ' + tr('次', 'misses'), tr('连错即熔断', 'Breaker trip')],
+          [tr('离线', 'Offline'), tr('events.jsonl 扫描', 'events.jsonl scan')],
+          ['≤ 200 token', tr('总记忆上限', 'Memory budget')]
         ],
-        ragPromptZh: '“把三块紫积木沿尺排齐，别抓重了。”',
-        ragPromptEn: '"Align all 3 blocks without repeats."',
-        ragKv: [
-          ['re_anchor', 'static coords'],
-          ['baseline', '101.5k tok'],
-          ['multi_obj', 'none']
-        ],
-        ragMeter: 33.3,
-        ragFootZh: '死记旧坐标一旦移位就反复抓空。',
-        ragFootEn: 'Static coordinates break once moved.',
-        fullCode: '{ anchor: "60D_rgbd", refine: "2px", excl: "4cm" }',
-        fullKv: [
-          ['Clean L12', '21 mv · 1/1'],
-          ['tokens', '62.3k (−38.6%)'],
-          ['B1K Q', '0.033 → 0.211']
-        ],
-        fullMeter: 83.3,
-        fullFootZh: '逐块匹配 60-D 特征并自动排除已放区。',
-        fullFootEn: 'Matches 60-D features & excludes done zones.'
+        bullets: [
+          [true, tr('AutoDream 2.0 只在局末离线扫描 events.jsonl，不占在线步时与上下文', 'AutoDream 2.0 scans events.jsonl offline between episodes, costing no online time or context')],
+          [true, tr('合并近重复活体锚点与同类护栏规则，清理隔离僵尸技能后再入库', 'Merges near-duplicate live anchors and rule families, prunes quarantined skills before commit')],
+          [true, tr('睡后醒来：更短 DO/AVOID 卡 + 精简 visual_skills，总记忆 ≤ 200 token', 'Wakes up with shorter DO/AVOID cards and trimmed visual_skills under ≤ 200 token')]
+        ]
       }
     ];
 
-    const c = cases[memState.idx];
+    const c = modes[memState.idx];
     badge.textContent = tr(c.badgeZh, c.badgeEn);
     caption.textContent = tr(
-      '物理起提验稳后编译为 60-D 活体锚点 + 底层偏置，次轮 0 交互净胜纯文本 +50 pp。',
-      'Lift-verified holds compile into 60-D anchors + control offsets, beating text by +50 pp at 0 input.'
+      '好动作编译为 0-VLM 末端执行技能，坏动作凝结为 ≤60 token 确定性护栏卡；局末 AutoDream 2.0 离线合并去重，总记忆 ≤200 token。',
+      'Good actions compile into 0-VLM end-effector skills and bad actions into ≤60 token deterministic guardrails; AutoDream 2.0 merges and dedupes offline, keeping total memory ≤200 token.'
     );
-    setVideo(c.src, c.poster, tr(c.tagZh, c.tagEn), tr(c.capZh, c.capEn), c.kpis, [
-      [true, tr('60-D 活体锚点实时重定位，物体移位不失效', '60-D live anchor survives object shifts')],
-      [true, tr('偏差直写控制器，不靠长提示词碰运气', 'Offsets write straight into motion control')],
-      [false, tr('同库纯文本不动落爪坐标，Dojo 仅 25%', 'Text-only leaves drift unfixed (25% Dojo)')]
-    ]);
+    setVideo(c.src, c.poster, tr(c.tagZh, c.tagEn), tr(c.capZh, c.capEn), c.kpis, c.bullets);
 
     stage.innerHTML = `
-      <div class="inno-hero-visual">
-        <img src="./site/media/inno_memory.webp?v=20261225v11" alt="${tr('纯文本提示抓偏 vs 活体视觉锚点与控制偏置精准锁定', 'Plain-text miss vs live visual anchor and offset lock')}" loading="lazy">
-        <div class="inno-visual-legend">
-          <div class="ivl-item"><img class="micro-ico" src="${ICO_CROSS}" alt=""><span>${tr('纯文本提示：移位或偏置照样抓偏', 'Plain text: misses on shifts or bias')}</span></div>
-          <div class="ivl-item"><img class="micro-ico" src="${ICO_CHECK}" alt=""><span>${tr('活体锚点 + 偏置：实时重锁落点', 'Live anchor + offset: locks onto target')}</span></div>
-        </div>
-      </div>
+      ${heroVisual(c.img, c.altZh, c.altEn, c.legend)}
 
       <div class="inno-bar">
         <div class="inno-seg">
-          ${cases.map((item, i) => `
-            <button type="button" data-mc="${i}" aria-pressed="${i === memState.idx}">${tr(item.btnZh, item.btnEn)}</button>
+          ${modes.map((item, i) => `
+            <button type="button" data-mm="${i}" aria-pressed="${i === memState.idx}">${tr(item.btnZh, item.btnEn)}</button>
           `).join('')}
         </div>
-        <span class="inno-meta"><img class="micro-ico" src="${ICO_SNOW}" alt=""> ${tr('同库 0 交互 · 冻结', 'Same DB · 0-int')}</span>
+        <span class="inno-meta"><img class="micro-ico" src="${ICO_SNOW}" alt=""> ${tr('总记忆 ≤ 200 token', 'Total memory ≤ 200 token')}</span>
       </div>
 
-      <div class="diff-cols">
-        <div class="diff-card muted-card">
-          <div class="dc-head">
-            <span class="dc-head-l"><img class="micro-ico" src="${ICO_CROSS}" alt="">${tr('纯文本记忆（RAG）', 'Text-Only RAG')}</span>
-            <span class="v-pill quarantined">${tr('不改动作', 'PROMPT ONLY')}</span>
-          </div>
-          <div class="dc-prompt">
-            <small>TEXT PROMPT</small>
-            <code>${tr(c.ragPromptZh, c.ragPromptEn)}</code>
-          </div>
-          <dl class="dc-kv">
-            ${c.ragKv.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
-          </dl>
-          <div class="dc-meter">
-            <div class="dm-row"><span>${tr('实测表现', 'Measured')}</span><b class="bad">${c.ragMeter}%</b></div>
-            <div class="dm-track"><i class="bad" style="width:${c.ragMeter}%"></i></div>
-          </div>
-          <div class="dc-foot bad">${tr(c.ragFootZh, c.ragFootEn)}</div>
-        </div>
+      ${c.body}`;
 
-        <div class="diff-card active-card">
-          <div class="dc-head">
-            <span class="dc-head-l"><img class="micro-ico" src="${ICO_CHECK}" alt="">${tr('可执行双层记忆', 'Executable Memory')}</span>
-            <span class="v-pill active">${tr('直达控制层', 'COMPILED')}</span>
-          </div>
-          <div class="dc-prompt ok">
-            <small>60-D ANCHOR + KINETIC PRIOR</small>
-            <code>${c.fullCode}</code>
-          </div>
-          <dl class="dc-kv">
-            ${c.fullKv.map(([k, v], idx) => `<div class="${idx < 2 ? 'changed' : ''}"><dt>${k}</dt><dd class="ok"><b>${v}</b></dd></div>`).join('')}
-          </dl>
-          <div class="dc-meter">
-            <div class="dm-row"><span>${tr('0 交互表现', '0-input')}</span><b class="ok">${c.fullMeter}%</b></div>
-            <div class="dm-track"><i class="ok" style="width:${c.fullMeter}%"></i></div>
-          </div>
-          <div class="dc-foot ok">${tr(c.fullFootZh, c.fullFootEn)}</div>
-        </div>
-      </div>`;
-
-    stage.querySelectorAll('button[data-mc]').forEach(b => b.onclick = () => {
-      memState.idx = Number(b.dataset.mc);
+    stage.querySelectorAll('button[data-mm]').forEach(b => b.onclick = () => {
+      memState.idx = Number(b.dataset.mm);
       renderMemory();
     });
   }
 
-  function render() {
-    if (tab === 0) renderSteering();
-    else if (tab === 1) renderGate();
-    else renderMemory();
+  /* TAB 03: REASONING THROTTLE & GUARDRAILS — Adaptive Thinking Budget, Cycle 9.2, Zero-Privilege Audit */
+  function renderThrottle() {
+    const tiers = [
+      {
+        token: '448', pct: 22,
+        nmZh: '精伺服', nmEn: 'Fine servo',
+        descZh: '末端对准 / 下降 / 松爪：只做短链冲刺，不进入长推理链',
+        descEn: 'Alignment, descent and release run as a short servo burst, not a long reasoning chain'
+      },
+      {
+        token: '1024', pct: 50,
+        nmZh: '引导态', nmEn: 'Guided',
+        descZh: '人类点选 / 短句给出目标，策略在预算内完成结构化拆步',
+        descEn: 'Human clicks or short notes set the goal; structured steps fit within the cap'
+      },
+      {
+        token: '2048', pct: 100,
+        nmZh: '首次截断后收束', nmEn: 'Post-truncation cap',
+        descZh: '首次生成截断后，将后续预算收束到 2048，减少无效思考',
+        descEn: 'After the first generation truncation, cap subsequent reasoning at 2048 to reduce wasted compute'
+      }
+    ];
+
+    const modes = [
+      {
+        btnZh: '精伺服 448', btnEn: 'Fine Servo 448',
+        badgeZh: '精伺服 448 token · 零特权逐帧复演',
+        badgeEn: 'Fine servo 448 token · zero-privilege replay',
+        src: './qwen%20harness/demo/R1-Servo.mp4?v=20261225v11',
+        poster: './qwen%20harness/docs/r1-books.jpg?v=20261225v11',
+        tagZh: 'R1 Pro · 精伺服末端执行（正式配对）',
+        tagEn: 'R1 Pro · Fine-Servo Execution (paired run)',
+        capZh: '图书装箱仿真展示末端对准和放置。逐帧预算需查运行日志。',
+        capEn: 'The book-packing simulation illustrates alignment and placement. Check runtime logs for frame-level budgets.',
+        kpis: [
+          ['448', tr('精伺服思考上限', 'Fine-servo cap')],
+          ['0', tr('T0 基线改动', 'T0 changes')],
+          ['59.46 s', tr('正式配对实录', 'Paired rollout')]
+        ]
+      },
+      {
+        btnZh: '引导态 1024', btnEn: 'Guided 1024',
+        badgeZh: '引导态 1024 token · 零特权逐帧复演',
+        badgeEn: 'Guided 1024 token · zero-privilege replay',
+        src: './qwen%20harness/demo/R1-Interact-T1.mp4?v=20261225v11',
+        poster: './qwen%20harness/docs/r1-interact-t1.jpg?v=20261225v11',
+        tagZh: 'R1 Pro · 引导态双点配对（B1K T1）',
+        tagEn: 'R1 Pro · Guided Paired Pins (B1K T1)',
+        capZh: 'B1K 仿真展示双点配对和在途改向。逐帧预算需查运行日志。',
+        capEn: 'The B1K simulation illustrates paired pins and mid-motion redirection. Check runtime logs for frame-level budgets.',
+        kpis: [
+          ['1024', tr('引导态思考上限', 'Guided cap')],
+          ['0', tr('T0 基线改动', 'T0 changes')],
+          ['Q 0.333', tr('原生任务进度', 'Native Q')]
+        ]
+      },
+      {
+        btnZh: '截断后收束 2048', btnEn: 'Post-truncation 2048',
+        badgeZh: '首次截断后收束 2048 token · 不动 T0',
+        badgeEn: 'Post-truncation 2048 token · T0 untouched',
+        src: './qwen%20harness/demo/Qwen-Dirty-L4.mp4?v=20261225v11',
+        poster: './qwen%20harness/docs/dirty-l4.jpg?v=20261225v11',
+        tagZh: 'Qwen 27B · Dirty L4 记忆消融（仿真）',
+        tagEn: 'Qwen 27B · Dirty L4 memory ablation (simulation)',
+        capZh: 'Dirty L4 录像展示纯文本记忆与可执行记忆的对照。2048 是独立的截断后预算规则。',
+        capEn: 'The Dirty L4 footage compares text and executable memory. The 2048 post-truncation rule is a separate mechanism.',
+        kpis: [
+          ['2048', tr('截断后预算上限', 'Post-truncation cap')],
+          ['0', tr('T0 基线改动', 'T0 changes')],
+          ['7.4×', tr('记忆消融提速', 'Memory ablation speedup')]
+        ]
+      }
+    ];
+
+    const m = modes[throttleState.idx];
+
+    badge.textContent = tr(m.badgeZh, m.badgeEn);
+    caption.textContent = tr(
+      '推理只在 harness 侧节流：精伺服 448 / 引导态 1024 / 首次截断后收束 2048，预算收束减少无效思考，保持 T0；外部 Astra High 零特权，report.inspect() 逐帧复演核验。',
+      'Thinking is throttled only on the harness side: 448 fine servo, 1024 guided, 2048 post-truncation cap, to reduce wasted reasoning while preserving T0; external Astra High is zero-privilege and report.inspect() replays every frame.'
+    );
+    setVideo(
+      m.src, m.poster, tr(m.tagZh, m.tagEn), tr(m.capZh, m.capEn), m.kpis,
+      [
+        [true, tr('自适应思考预算：精伺服 448 / 引导态 1024 / 截断后收束 2048，只在 harness 侧扣减，不动 T0', 'Adaptive budget: 448 fine servo / 1024 guided / 2048 post-truncation cap, deducted only on the harness side, T0 untouched')],
+        [true, tr('首次生成截断后收束预算，减少无效思考', 'Cap reasoning after the first generation truncation to reduce wasted compute')],
+        [true, tr('零特权可审计：外部 Astra High 只看公开 RGB-D 与遥测，report.inspect() 逐帧复演核验', 'Zero-privilege audit: external Astra High sees only public RGB-D and telemetry; report.inspect() replays frame by frame')]
+      ]
+    );
+
+    stage.innerHTML = `
+      <div class="inno-bar">
+        <div class="inno-seg">
+          ${modes.map((item, i) => `
+            <button type="button" data-tm="${i}" aria-pressed="${i === throttleState.idx}">${tr(item.btnZh, item.btnEn)}</button>
+          `).join('')}
+        </div>
+        <span class="inno-meta"><img class="micro-ico" src="${ICO_SNOW}" alt=""> ${tr('不动 T0 · 零特权', 'T0 untouched · zero privilege')}</span>
+      </div>
+
+      <div class="gate-stepper">
+        ${tiers.map((t, i) => `
+          <div class="gs-row ${i === throttleState.idx ? 'gs-active' : 'gs-passed'}">
+            <span class="gs-num gs-num-wide">${t.token}</span>
+            <div class="gs-body">
+              <b>${tr(t.nmZh, t.nmEn)} · ${t.token} token</b>
+              <span>${tr(t.descZh, t.descEn)}</span>
+              <div class="dm-track" style="margin-top:5px"><i class="${i === throttleState.idx ? 'ok' : 'bad'}" style="width:${t.pct}%;background:${i === throttleState.idx ? 'var(--leaf)' : 'var(--grid)'}"></i></div>
+            </div>
+            <span class="v-pill ${i === throttleState.idx ? 'active' : 'standby'}">${i === throttleState.idx ? tr('当前档', 'ACTIVE') : t.token + ' token'}</span>
+          </div>
+        `).join('')}
+        <div class="gs-row gs-passed">
+          <span class="gs-num">T0</span>
+          <div class="gs-body"><b>${tr('原始基线：不节流', 'Original baseline: untouched')}</b><span>${tr('所有预算扣减只在 harness 侧发生，T0 按原策略原预算运行', 'All budget deductions stay on the harness side; T0 runs with its original budget')}</span></div>
+          <span class="v-pill standby">${tr('不动 T0', 'UNTOUCHED')}</span>
+        </div>
+      </div>
+
+      <div class="fuse-strip">
+        <b>${tr('截断后收束', 'Post-truncation cap')}</b><small>${tr('内部实现名称：Cycle 9.2', 'Internal implementation name: Cycle 9.2')}</small>
+        <code>448 → 1024 → 2048 · ${tr('首次生成截断后收束', 'cap reasoning after the first generation truncation')}</code>
+        <span class="v-pill warn">${tr('防过思', 'THROTTLED')}</span>
+      </div>
+
+      <div class="steer-prim-grid">
+        <div class="steer-prim-card is-on">
+          <div class="sp-top"><small>ZERO PRIVILEGE</small><span class="v-pill active">${tr('仅公开信息', 'PUBLIC ONLY')}</span></div>
+          <b><img class="micro-ico" src="${ICO_CHECK}" alt=""> ${tr('外部 Astra High 零特权', 'External Astra High, zero privilege')}</b>
+          <p>${tr('只读公开 RGB-D 与遥测，不接触仿真器 GT 或内部状态特权。', 'Reads only public RGB-D and telemetry, with no simulator GT or privileged state.')}</p>
+        </div>
+        <div class="steer-prim-card">
+          <div class="sp-top"><small>GUARDRAIL REWRITE</small><span class="v-pill warn">${tr('显式记录', 'LOGGED')}</span></div>
+          <b><img class="micro-ico" src="${ICO_CHECK}" alt=""> ${tr('宏执行与护栏改写', 'Macro execution & guardrail rewrites')}</b>
+          <p>${tr('每次护栏改写都显式记录并保留在可复演日志中，不静默改动作。', 'Every guardrail rewrite is explicit and journaled for replay, never silent.')}</p>
+        </div>
+        <div class="steer-prim-card is-on">
+          <div class="sp-top"><small>FRAME-BY-FRAME AUDIT</small><span class="v-pill active">report.inspect()</span></div>
+          <b><img class="micro-ico" src="${ICO_CHECK}" alt=""> ${tr('预算扣减逐帧复演', 'Budget deductions replayed frame by frame')}</b>
+          <p>${tr('宏执行、护栏改写、预算扣减均由 report.inspect() 逐帧复演核验。', 'Macro execution, guardrail rewrites and budget deductions are all replayed frame by frame by report.inspect().')}</p>
+        </div>
+      </div>`;
+
+    stage.querySelectorAll('button[data-tm]').forEach(b => b.onclick = () => {
+      throttleState.idx = Number(b.dataset.tm);
+      renderThrottle();
+    });
   }
 
-  choices('#inno-tabs', i => {
-    tab = i;
-    render();
+  const render = [renderProbe, renderMemory, renderThrottle][mode];
+  details.addEventListener('toggle', () => {
+    if (details.open) render();
+    else vid.pause();
   });
-
-  document.addEventListener('inspect-point', () => {
-    tab = 0;
-    const btns = [...root.querySelectorAll('#inno-tabs button')];
-    btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0)));
-    render();
-    root.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
-
-  onLanguage(render);
-  render();
-};
+  if (mode === 0) {
+    document.addEventListener('inspect-point', () => {
+      details.open = true;
+      root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  onLanguage(() => { if (details.open) render(); });
+}
