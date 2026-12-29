@@ -339,12 +339,12 @@ html[data-theme="dark"] .arch-art-wrap { filter:brightness(.93) contrast(1.02) }
 
 /* Static Borderless Editorial Prose Bridge (NO route-switching tabs, NO 9-box clutter!) */
 .atlas-essay {
-  max-width:800px; margin:clamp(32px,3.5vw,48px) 0 34px; padding-top:20px;
+  max-width:800px; margin:clamp(32px,3.5vw,48px) auto 34px; padding-top:20px;
   border-top:1px solid var(--border);
   display:block;
 }
 .atlas-essay p {
-  margin:0; font:400 clamp(15px,1.12vw,16.5px)/1.92 var(--font-sans);
+  margin:0; font:400 clamp(15px,1.12vw,16.5px)/var(--prose-leading) var(--font-sans);
   letter-spacing:.01em; color:var(--ink-body);
 }
 .atlas-essay p strong {
@@ -707,7 +707,7 @@ html[data-theme="dark"] #innovations .inno-art img { filter:invert(1) hue-rotate
 #interaction .arch-capability { margin:2px 0 0; font-size:12px; line-height:1.5; color:var(--ab-body); }
 #interaction .atlas-essay { display:block; }
 #interaction .atlas-essay > h3 { margin:0 0 10px; font:650 clamp(20px,1.65vw,25px)/1.35 var(--font-sans); color:var(--ink); }
-#interaction .atlas-essay .atlas-essay-lead { max-width:760px; line-height:1.75; }
+#interaction .atlas-essay .atlas-essay-lead { max-width:760px; margin-inline:auto; }
 #interaction .arch-design-points { margin-top:20px; }
 #interaction .arch-design-points section { border-top:1px solid var(--border); padding:13px 0; }
 #interaction .arch-design-points h4 { margin:0 0 5px; font:650 15px/1.45 var(--font-sans); color:var(--ink); }
@@ -753,7 +753,7 @@ html[data-theme="dark"] #innovations .inno-art img { filter:invert(1) hue-rotate
 #interaction .hotspot-runtime { left:.2%; top:91.7%; width:99.5%; height:8.1%; }
 #interaction :is(.arch-stage,.arch-runtime) { scroll-margin-top:90px; }
 #interaction :is(.arch-stage,.arch-runtime).is-arch-target { outline:3px solid var(--ab-pine,#2e5a49); outline-offset:3px; }
-#interaction .arch-bridge { margin:-10px 0 20px; max-width:850px; }
+#interaction .arch-bridge { margin:-10px auto 20px; max-width:850px; }
 #interaction .arch-bridge p { margin:0; font:400 clamp(15px,1.1vw,17px)/1.75 var(--font-sans); color:var(--ink-body); }
 #interaction .arch-bridge .arch-bridge-hint { margin-top:8px; font-size:13px; line-height:1.6; color:var(--muted); }
 #interaction .arch-detail-lead { margin:0; font:500 12px/1.55 var(--font-sans); color:var(--ab-body); }
@@ -779,11 +779,11 @@ html[data-theme="dark"] #innovations .inno-art img { filter:invert(1) hue-rotate
 #innovations .inno-sections { min-width:0 }
 #innovations .inno-slide { display:block; min-width:0; scroll-margin-top:100px; padding:0 0 clamp(42px,5vw,72px); margin:0 0 clamp(42px,5vw,72px); border-bottom:1px solid var(--border); animation:none }
 #innovations .inno-slide:last-child { padding-bottom:0; margin-bottom:0; border-bottom:0 }
-#innovations .inno-section-heading { display:flex; align-items:baseline; gap:14px; margin-bottom:10px }
+#innovations .inno-section-heading { display:flex; justify-content:center; align-items:baseline; gap:14px; margin-bottom:10px }
 #innovations .inno-section-number { flex:none; font:650 14px var(--font-mono); color:var(--pine-text) }
 #innovations .inno-section-heading h3 { margin:0 }
-#innovations .inno-summary { max-width:760px; margin:0 0 16px; font:500 clamp(17px,1.5vw,20px)/1.55 var(--font-sans); color:var(--muted) }
-#innovations .inno-explanation { max-width:760px; margin:0 0 28px; font:400 clamp(17px,1.25vw,18px)/1.78 var(--font-sans); color:var(--ink-body) }
+#innovations .inno-summary { max-width:760px; margin:0 auto 16px; font:500 clamp(17px,1.5vw,20px)/1.55 var(--font-sans); color:var(--muted) }
+#innovations .inno-explanation { max-width:760px; margin:0 auto 28px; font:400 clamp(17px,1.25vw,18px)/1.78 var(--font-sans); color:var(--ink-body) }
 #innovations .inno-mobile-nav { display:none }
 @media(max-width:850px) {
   #innovations .inno-mobile-nav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px }
@@ -825,7 +825,7 @@ html[data-theme="dark"] #innovations .inno-art img { filter:invert(1) hue-rotate
 @media(max-width:340px) { #interaction .arch-runtime { height:310px; } }
 
 /* Mechanism / trace / scene reading order and clearly grouped controls. */
-#interaction .arch-section-heading { display:flex; align-items:baseline; gap:14px; margin:0 0 16px; }
+#interaction .arch-section-heading { display:flex; justify-content:center; align-items:baseline; gap:14px; margin:0 0 16px; }
 #interaction .arch-section-number { flex:none; font:650 14px var(--font-mono); color:var(--pine-text); }
 #interaction .arch-section-heading h3 { margin:0; font:650 clamp(22px,2.2vw,32px)/1.35 var(--font-sans); color:var(--ink); }
 @media(max-width:400px) { #interaction .arch-section-heading { gap:10px; } }
