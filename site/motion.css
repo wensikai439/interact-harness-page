@@ -74,8 +74,8 @@
 }
 #room-pins button::before { width:7px; height:7px; border-radius:50%; transform:translate(-3px,calc(var(--stem) - 3px)) }
 #case { padding-top:clamp(25px,4vw,62px) }
-.results-strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-block:1px solid var(--border-strong); margin-bottom:clamp(40px,5vw,76px) }
-.results-strip a { display:grid; align-content:start; gap:8px; padding:24px 14px; font-size:13px; font-weight:560 }
+.results-strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-block:1px solid var(--border-strong); margin-bottom:clamp(30px,4vw,54px) }
+.results-strip a { display:grid; align-content:start; gap:7px; padding:17px 12px; font-size:13px; font-weight:560 }
 .results-strip a+a { border-left:1px solid var(--border) }
 .results-strip strong { font:460 clamp(26px,2.6vw,38px)/1.2 var(--font-serif); color:var(--pine-text); font-variant-numeric:tabular-nums }
 .results-strip b { font-weight:inherit }
@@ -110,3 +110,17 @@
   #films img { aspect-ratio:16/9 }
   #room-pins button { font-size:12px; padding:3px 8px 3px 4px; gap:4px }
 }
+
+/* Task-video guide: keep the caption with the player at every width. */
+#case .film-player { min-width:0; }
+#case .film-player .caption { display:block; padding:14px 0 0; }
+#case #film-name { display:block; font-size:17px; line-height:1.5; margin-bottom:6px; }
+#case #film-note { display:block; font-size:14px; line-height:1.7; color:var(--ink-muted); }
+#case #films button { grid-template-columns:30% minmax(0,1fr); padding:8px; }
+#case #films button > span { min-width:0; overflow-wrap:anywhere; }
+#case #films b { display:block; font-size:14px; line-height:1.45; }
+#case #films .film-desc { display:block; margin:5px 0; padding:0; font-size:12px; line-height:1.55; }
+#case #films small { margin:6px 0 0; font-size:10px; line-height:1.5; }
+#case #films button:focus-visible { outline:2px solid var(--pine,#506b55); outline-offset:2px; }
+@media(max-width:1000px) { #case #films { grid-template-columns:repeat(2,minmax(0,1fr)); } #case #films button { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:580px) { #case #films { grid-template-columns:minmax(0,1fr); } #case #films button { grid-template-columns:30% minmax(0,1fr); } }

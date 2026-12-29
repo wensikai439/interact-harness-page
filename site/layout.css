@@ -96,6 +96,9 @@
   --font-sans: 'Space Grotesk', 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
+  --toc-left: clamp(16px, 1.5vw, 28px);
+  --toc-width: 138px;
+  --toc-content-gap: clamp(52px, 4vw, 68px);
   --bar-h: 62px;
   --wide-max: 1320px;
   --read-max: 920px;
@@ -191,7 +194,7 @@ img,canvas,video { display:block; max-width:100%; height:auto }
 .brand { font-weight:670; font-size:18px; letter-spacing:-.04em; --mark-ink:#1f3a2e; --mark-jaw:#6a9055; --mark-dot:#e5b528 }
 .brand-mark { display:block; flex:none }
 html[data-theme="dark"] .brand { --mark-ink:#f9f8f5; --mark-jaw:#a5c78e; --mark-dot:#f2cb46 }
-.toc-rail { position:fixed; left:clamp(16px,1.5vw,28px); top:50%; transform:translateY(-50%); z-index:4; display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:10px 0; border-left:1px solid color-mix(in srgb,var(--border-strong) 70%,transparent) }
+.toc-rail { position:fixed; left:var(--toc-left); top:50%; transform:translateY(-50%); z-index:4; display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:10px 0; border-left:1px solid color-mix(in srgb,var(--border-strong) 70%,transparent) }
 .toc-rail a { position:relative; padding:7px 12px; font-size:15px; font-weight:500; color:var(--muted); border-radius:0 8px 8px 0; white-space:nowrap; transition:color .18s, background .18s }
 .toc-rail a::before { content:""; position:absolute; left:-1.5px; top:50%; width:2px; height:0; border-radius:2px; background:var(--pine-text); transform:translateY(-50%); transition:height .22s var(--ease) }
 .toc-rail a:hover { color:var(--ink) }
@@ -283,7 +286,7 @@ html[data-theme="dark"] .dock-tag[data-kind="day2"] { background:rgba(110,178,14
 }
 @media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth } }
 
-.toc-rail { width:138px; box-sizing:border-box }
+.toc-rail { width:var(--toc-width); box-sizing:border-box }
 .toc-rail .toc-subnav { list-style:none; padding:0 0 0 14px; margin:0; width:100%; box-sizing:border-box }
 .toc-rail .toc-subnav li { margin:0; padding:0 }
 .toc-rail .toc-subnav a { display:block; font-size:12.5px; line-height:1.45; padding:5px 7px; white-space:normal; overflow-wrap:anywhere }
