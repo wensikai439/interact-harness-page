@@ -10,24 +10,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap">
-  <link rel="stylesheet" href="./site/layout.css?v=20261229railgap">
+  <link rel="stylesheet" href="./site/layout.css?v=20261229vertical">
   <link rel="stylesheet" href="./site/research.css?v=20261229railgap">
   <link rel="stylesheet" href="./site/pi-theme.css?v=20261229layout">
   <link rel="stylesheet" href="./site/motion.css?v=20261229layout">
-  <link rel="stylesheet" href="./site/figures.css?v=20261229routeless">
+  <link rel="stylesheet" href="./site/figures.css?v=20261229ninecombos">
+  <link rel="stylesheet" href="./site/type-scale.css?v=20261229a">
   <script src="./site/appearance.js?v=20261223h"></script>
   <script src="./site/pairs.js?v=20261223h" defer></script>
   <script src="./site/results.js?v=20261223h" defer></script>
   <script src="./site/hero-cinema.js?v=20261223hd" defer></script>
   <script src="./site/easter-eggs.js?v=20261223q" defer></script>
   <script src="./site/rtc-plates.js?v=20261224rtc4" defer></script>
-  <script src="./site/loop.js?v=20261229routeless" defer></script>
-  <script src="./site/architecture-cards.js?v=20261229overview" defer></script>
-  <script src="./site/innovations.js?v=20261228slides" defer></script>
+  <script src="./site/loop.js?v=20261229ninecombos" defer></script>
+  <script src="./site/architecture-cards.js?v=20261229archcompact" defer></script>
+  <script src="./site/innovations.js?v=20261229vertical" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
   <script src="./site/bench.js?v=20261225v6" defer></script>
   <script src="./site/pi-modules.js?v=20261228filmguides" defer></script>
-  <script src="./site/main.js?v=20261228slides" defer></script>
+  <script src="./site/main.js?v=20261229vertical" defer></script>
 </head>
 <body id="top">
   <a href="#scene" class="skip" data-en="Skip to 3D room">跳到三维客厅</a>
@@ -69,8 +70,10 @@
   <nav class="toc-nav toc-rail" aria-label="页面目录" data-en-label="Page contents">
     <a href="#top" data-en="Animation">动画演示</a>
     <a href="#case" data-en="Simulation demos">仿真演示</a>
-    <a href="#interaction" data-en="Harness">Harness 架构</a>
-    <a href="#innovations" data-en="Design">方法设计</a>
+    <div class="toc-innovation-group"><a href="#interaction" data-en="Harness architecture">Harness 架构</a><button type="button" class="toc-sub-toggle" aria-expanded="false" aria-controls="architecture-toc" aria-label="展开 Harness 架构目录">⌄</button></div>
+    <ul class="toc-subnav" id="architecture-toc" hidden><li><a href="#arch-overview" data-en="Architecture overview">架构总览</a></li><li><a href="#arch-runtime-demo" data-en="Runtime mechanism demo">运行机制演示</a></li></ul>
+    <div class="toc-innovation-group"><a href="#innovations" data-en="General innovations">通用创新</a><button type="button" class="toc-sub-toggle" aria-expanded="false" aria-controls="innovation-toc" aria-label="展开通用创新目录" data-en-label="Expand general innovations menu">⌄</button></div>
+    <ul class="toc-subnav" id="innovation-toc" hidden><li><a href="#inno-probe" data-en="01 Uncertainty questioning">01 不确定性提问</a></li><li><a href="#inno-memory" data-en="02 Executable memory">02 双轨可执行记忆</a></li><li><a href="#inno-audit" data-en="03 Compute and auditing">03 自适应计算与审计</a></li></ul>
 <a href="#benchmarks" data-en="Results">评测结果</a>
   </nav>
 
@@ -137,12 +140,22 @@
       <p data-en="Follow the three stages: ask for guidance when needed, verify the physical outcome, then reuse verified experience in a later run.">按三个阶段阅读：需要时请人指导，执行后用物理结果验收，再在后续任务中复用已验证的经验。</p>
     </div></div>
 
+    <div class="arch-section-heading" id="arch-overview"><span class="arch-section-number" aria-hidden="true">01</span><h3 data-en="Architecture overview">架构总览</h3></div>
     <figure class="arch-overview-figure">
-      <a href="./site/media/interact-harness-architecture.png" target="_blank" rel="noopener" aria-label="打开架构总览图原图" data-en-label="Open full-size architecture overview">
+      <div class="arch-image-map">
         <img src="./site/media/interact-harness-architecture.png" width="1672" height="940" loading="eager" alt="Interact-Harness 架构总览：在线交互、物理验证、经验复用与执行，以及本地运行和逐帧审计。" data-en-alt="Interact-Harness architecture overview: online interaction, physical verification, experience reuse and execution, plus local runtime and frame-by-frame audit.">
-      </a>
-      <figcaption data-en="Architecture overview · Open full size">架构总览 · 点击查看原图</figcaption>
+        <button type="button" class="arch-hotspot hotspot-a" data-arch-target="arch-stage-a" aria-label="查看 A 在线交互卡片" data-en-label="Go to A: Online interaction" data-en="A Online interaction">A 在线交互</button>
+        <button type="button" class="arch-hotspot hotspot-b" data-arch-target="arch-stage-b" aria-label="查看 B 物理验证卡片" data-en-label="Go to B: Physical verification" data-en="B Physical verification">B 物理验证</button>
+        <button type="button" class="arch-hotspot hotspot-c" data-arch-target="arch-stage-c" aria-label="查看 C 复用与执行卡片" data-en-label="Go to C: Reuse and execute" data-en="C Reuse and execute">C 复用与执行</button>
+        <button type="button" class="arch-hotspot hotspot-runtime" data-arch-target="arch-runtime" aria-label="查看本地运行与审计说明" data-en-label="Go to local runtime and auditing" data-en="Local runtime and auditing">本地运行与审计</button>
+      </div>
+      <figcaption><span data-en="Architecture overview · Select a region to read its details.">架构总览</span> <a href="./site/media/interact-harness-architecture.png" target="_blank" rel="noopener" data-en="Open full size">查看原图</a></figcaption>
     </figure>
+
+    <div class="arch-bridge">
+      <p data-en="Interact-Harness is a runtime framework connecting model decisions to robot execution. During execution, it detects uncertainty and seeks clarification when needed. It stores physically verified successful actions as reusable skills and consolidates repeated failures into action guardrails. In later execution, it matches experience against current observations, while the local runtime manages execution and auditing.">Interact-Harness 是连接模型决策与机器人执行的运行框架。它在执行中识别不确定性并按需寻求澄清，将经过物理验证的成功动作保存为可复用技能，将重复失败凝结为动作护栏；后续执行依据当前观察匹配经验，并由本地运行层管理执行与审计。</p>
+      <p class="arch-bridge-hint" data-en="The cards below explain A Online Interaction, B Physical Verification, and C Reuse and Execution in order. Select a module in the diagram to jump to its design; local runtime and auditing are explained separately.">下方依次展开 A 在线交互、B 物理验证、C 复用与执行；点击架构图中的模块可跳转至对应设计，本地运行与审计另有详细说明。</p>
+    </div>
 
     <div class="arch-atlas" id="arch-atlas">
       <div class="arch-board">
@@ -151,38 +164,23 @@
         <div class="arch-trio">
 
           <!-- STAGE 1 -->
-          <div class="arch-stage stage-1">
+          <div class="arch-stage stage-1" id="arch-stage-a" tabindex="-1" aria-labelledby="arch-title-a">
             <div class="arch-stage-hd">
-              <span data-en="Steering &amp; Probing">引导与提问</span>
+              <span id="arch-title-a" data-en="A · Online interaction">A · 在线交互</span>
               <small data-en="≤ 3 inputs / ep">单局 ≤ 3 交互</small>
             </div>
             <div class="arch-stage-panels">
               <div class="arch-overview" id="arch-overview-1">
                 <div class="arch-art-wrap">
-              <img src="./site/media/arch_v6_guidance.png" alt="引导与提问：机器人观察桌上的积木，人点选目标，旁边显示提问气泡。" data-en-alt="Guidance and questioning: a robot observes blocks on a table as a person points to a target, with a question bubble." loading="lazy">
+              <img src="./site/media/arch_card_a_v2.png" alt="在线交互流程：观察与遥测、自恢复、按需提问，再继续执行。" data-en-alt="Online interaction flow: observe, recover locally, ask when needed, then continue execution." loading="lazy">
             </div>
-                <p class="arch-stage-intro" data-en="When the target or rule is unclear, a person can point, add an instruction or answer a question.">机器人遇到目标或规则不明确时，人可以点选、补充要求或回答问题。</p>
+                <p class="arch-stage-intro" data-en="The runtime tries local recovery first. If physical uncertainty remains, Causal-VOI asks for the missing decision and uses the answer to continue.">运行层先尝试局部自恢复；若物理不确定性仍在，Causal-VOI 针对决策缺口提问，再利用回答继续执行。</p>
                 <button type="button" class="arch-view-toggle" aria-expanded="false" aria-controls="arch-detail-1" data-en="Technical details">点击查看技术细节</button>
               </div>
               <div class="arch-detail-view" id="arch-detail-1" hidden>
                 <button type="button" class="arch-view-back" aria-controls="arch-overview-1" data-en="← Back to overview">← 返回概览</button>
                 <div class="arch-stage-body">
-              <div class="arch-pill-row">
-                <div class="arch-mini-stat">
-                  <span class="am-ico clay" aria-hidden="true"><img src="./site/media/icons/snow.webp?v=20261225v10" alt=""></span>
-                  <div>
-                    <b id="af-core-name">Qwen 27B</b>
-                    <span id="af-core-sub" data-en="Frozen weights">冻结权重 · 不微调</span>
-                  </div>
-                </div>
-                <div class="arch-mini-stat">
-                  <img id="af-live-thumb" src="./site/media/mech/qwen_stack_cam.jpg" alt="" loading="lazy">
-                  <div>
-                    <b data-en="Adaptive Think">自适应思考预算</b>
-                    <span>1024 / 2048 预算</span>
-                  </div>
-                </div>
-              </div>
+              <p class="arch-detail-lead" data-en="A follows the live execution loop: recover locally, diagnose uncertainty, ask when needed, then resume with the answer.">A 对应在线执行闭环：先局部恢复，再诊断不确定性，必要时提问，并把回答用于后续动作。</p>
 
               <button type="button" class="arch-node-btn" data-mode="0" aria-pressed="true">
                 <div class="an-top">
@@ -197,7 +195,7 @@
                   <span class="an-title"><i class="an-dot ochre"></i><span data-en="Stall Recovery &amp; Disposable Probe">先自救 · 不确定性门控轻问</span></span>
                   <span class="an-tag">临时旁路</span>
                 </div>
-                <p data-en="Lift-back to self-rescue first; ask once in a disposable side bubble on real ties.">连停先微抬自救重看；真歧义才开独立旁路轻问，答完即焚。</p>
+                <p data-en="If recovery cannot resolve a blocked action, empty grasp or pre-contact rule ambiguity, a temporary Causal-VOI side channel diagnoses the gap from public observations and telemetry. The answer guides the next action; the side channel is then discarded.">受阻、空抓或接触前规则不明且自恢复未消除不确定性时，临时 Causal-VOI 旁路依据公开画面和遥测诊断缺口。回答用于下一步动作，旁路随后销毁。</p>
               </button>
 
             </div>
@@ -206,17 +204,17 @@
           </div>
 
           <!-- CENTER GATE: Physical Verification & Safety Seal -->
-          <div class="arch-stage stage-gate">
+          <div class="arch-stage stage-gate" id="arch-stage-b" tabindex="-1" aria-labelledby="arch-title-b">
             <div class="arch-stage-hd">
-              <span data-en="Verify Gate">验收闸门</span>
+              <span id="arch-title-b" data-en="B · Physical verification">B · 物理验证</span>
               <small data-en="Verify first">验稳才入库</small>
             </div>
             <div class="arch-stage-panels">
               <div class="arch-overview" id="arch-overview-2">
                 <div class="arch-art-wrap">
-              <img src="./site/media/arch_v6_verification.png" alt="验收闸门：机器人提起积木并用腕部视角检查，未通过的动作被拦下，通过的经验进入记忆。" data-en-alt="Verification gate: a robot lifts a block and checks it with a wrist camera; unverified actions are rejected and verified experience enters memory." loading="lazy">
+              <img src="./site/media/arch_card_b_v2.png" alt="物理验证流程：起提并核验，成功动作形成微技能，重复失败形成护栏。" data-en-alt="Physical verification flow: test the lift, save verified success as a micro-skill, and turn repeated failures into guardrails." loading="lazy">
             </div>
-                <p class="arch-stage-intro" data-en="The runtime checks whether the action really worked; only physically verified experience enters memory.">系统检查动作是否真正完成，只有通过物理核验的经验才进入记忆。</p>
+                <p class="arch-stage-intro" data-en="A successful lift is physically checked before becoming a reusable skill; repeated failures are condensed into scene-specific guardrails.">成功起提经物理核验后才形成可复用技能；重复失败在局后凝结为场景隔离的动作护栏。</p>
                 <button type="button" class="arch-view-toggle" aria-expanded="false" aria-controls="arch-detail-2" data-en="Technical details">点击查看技术细节</button>
               </div>
               <div class="arch-detail-view" id="arch-detail-2" hidden>
@@ -229,18 +227,18 @@
                 </div>
                 <div class="gate-arrow" aria-hidden="true">↓</div>
                 <div class="gate-step">
-                  <div class="gate-step-hd"><b data-en="Look Close, Hold Sure">看清再放</b><code>99.85% hold</code></div>
-                  <span data-en="Wrist view filters arm occlusion, edge slip, and false touches">腕部画面紧盯，挡住或滑脱立刻拦下</span>
+                   <div class="gate-step-hd"><b data-en="Verify the hold">确认持物</b><code>RGB-D</code></div>
+                   <span data-en="Use the wrist view and telemetry to reject false contact or a slipped object.">用腕部画面和遥测排除虚假接触或滑脱。</span>
                 </div>
                 <div class="gate-arrow" aria-hidden="true">↓</div>
                 <div class="gate-step">
-                  <div class="gate-step-hd"><b data-en="One Room, One Shelf">各屋各记</b><code>0 cross-leak</code></div>
-                  <span data-en="Keep visual &amp; offset cards scoped per scene with zero bleed">换间屋子、换个任务，记忆互不串台</span>
+                   <div class="gate-step-hd"><b data-en="Save verified success">成功经验入库</b><code>visual_skills</code></div>
+                   <span data-en="A verified grasp can become a live RGB-D anchor and executable micro-skill for later use.">通过验证的抓取可保存为活体 RGB-D 锚点和末端微技能。</span>
                 </div>
                 <div class="gate-arrow" aria-hidden="true">↓</div>
                 <div class="gate-step">
-                  <div class="gate-step-hd"><b data-en="Two Misses, Retired">错二即废</b><code>AutoDream</code></div>
-                  <span data-en="Retire stale offsets after 2 misses and sweep between runs">旧偏置连错两回当场作废，局间清理</span>
+                   <div class="gate-step-hd"><b data-en="Condense repeated failures">重复失败成护栏</b><code>AutoDream 2.0</code></div>
+                   <span data-en="After a run, repeated failure patterns become scene-specific bad_action_rules for motion.py.">局后将重复失败模式凝结为场景隔离的 bad_action_rules，交由 motion.py 拦截。</span>
                 </div>
               </div>
             </div>
@@ -249,17 +247,17 @@
           </div>
 
           <!-- STAGE 2: Two-Tier Executable Memory -->
-          <div class="arch-stage stage-2">
+          <div class="arch-stage stage-2" id="arch-stage-c" tabindex="-1" aria-labelledby="arch-title-c">
             <div class="arch-stage-hd">
-              <span data-en="Two-Tier Executable Memory">可执行双层记忆</span>
+              <span id="arch-title-c" data-en="C · Reuse and execute">C · 复用与执行</span>
               <small data-en="0 inputs · T2">次轮严格 0 交互</small>
             </div>
             <div class="arch-stage-panels">
               <div class="arch-overview" id="arch-overview-3">
                 <div class="arch-art-wrap">
-              <img src="./site/media/arch_v6_memory.png" alt="可执行双层记忆：视觉锚点定位积木，动作先验引导夹爪绕过障碍并搬运。" data-en-alt="Two-tier executable memory: a visual anchor locates a block while an action prior guides the gripper around an obstacle to carry it." loading="lazy">
+              <img src="./site/media/arch_card_c_v2.png" alt="复用与执行流程：匹配当前视觉锚点，执行微技能或回退策略，并由护栏保护。" data-en-alt="Reuse and execution flow: match the live visual anchor, execute a micro-skill or fall back to the policy, under guardrails." loading="lazy">
             </div>
-                <p class="arch-stage-intro" data-en="In a similar later situation, the runtime re-anchors from the current view and uses saved action guidance.">下次遇到相似场景时，系统按当前画面重定位并利用已保存的动作依据。</p>
+                <p class="arch-stage-intro" data-en="Match the live view to a saved anchor, execute the micro-skill when it fits, or return to the policy when it does not; retire repeatedly failing skills.">当前画面匹配已有锚点时执行微技能；不匹配则回退策略，连续失效的技能会被停用。</p>
                 <button type="button" class="arch-view-toggle" aria-expanded="false" aria-controls="arch-detail-3" data-en="Technical details">点击查看技术细节</button>
               </div>
               <div class="arch-detail-view" id="arch-detail-3" hidden>
@@ -271,7 +269,7 @@
                   <span class="an-tag">60-D RGB-D</span>
                 </div>
                 <code class="arch-code-chip"><i>60D_rgbd</i> · <em>2px</em> refine · <i>multi_obj</i> re-anchor</code>
-                <p data-en="Re-anchors grasps live on moved objects—never replays brittle paths.">次轮按活体 RGB-D 实时重定位移位目标，告别死板轨迹重放。</p>
+                <p data-en="Match a live RGB-D view to a saved visual anchor and re-locate the target. If no anchor matches, return control to the policy.">将当前 RGB-D 画面与已存视觉锚点匹配并重定位目标；未命中则将控制交还策略。</p>
               </button>
 
               <button type="button" class="arch-node-btn" data-mode="2" aria-pressed="false">
@@ -280,10 +278,10 @@
                   <span class="an-tag" data-en="Control priors">动作先验</span>
                 </div>
                 <code class="arch-code-chip"><em>ee_bias</em> [-3,+2] · <i>dz</i> -1.2 · <em>pose_first</em></code>
-                <p data-en="Writes verified offsets and lift-over paths into motion control.">把已验证的落点偏置与越障轨迹用于底层控制。</p>
+                <p data-en="On a valid match, use the saved end-effector micro-skill under local guardrails. After two consecutive failures, disable that skill and try another healthy one or fall back to the policy.">有效命中后，在本地护栏下执行已保存的末端微技能；同一技能连续失败 2 次即停用，并尝试其他健康技能或回退策略。</p>
               </button>
 
-              <p class="arch-capability" data-en="Later reuse: live visual re-anchoring and scene-specific action guidance.">后续复用：实时视觉重定位与场景内动作依据。</p>
+              <p class="arch-capability" data-en="0-VLM applies to the matched end-effector execution phase, not the entire task.">0-VLM 仅指命中后的末端执行阶段，不代表整个任务不调用 VLM。</p>
             </div>
               </div>
             </div>
@@ -291,93 +289,54 @@
 
         </div>
 
-        <!-- Row 2: Zero-Privilege Firewall & 3 Physical Embodiments -->
-        <section class="arch-infra-section" aria-labelledby="arch-infra-title"><h3 id="arch-infra-title" data-en="Interfaces and robot platforms">接口与机器人平台</h3>
-        <div class="arch-infra">
-          <div class="arch-subcard">
-            <div class="arch-subcard-hd">
-              <b data-en="Zero-Privilege Public Interface &amp; Physical Guardrails">零特权公开观测接口与安全护栏</b>
-              <span data-en="Strict evaluation parity">同底座 · 零特权工具</span>
-            </div>
-            <div class="fw-grid">
-              <div class="fw-col">
-                <small data-en="Public Inputs">公开输入</small>
-                <span data-en="Head &amp; wrist RGB-D · joint proprioception · clicks / short notes">头 / 腕 RGB-D 画面 · 关节本体状态 · 点选与短句</span>
-              </div>
-              <div class="fw-wall">
-                <b data-en="NO-CHEAT GATE">防泄露防火墙</b>
-                <div class="fw-badges">
-                  <span class="fw-pill"><img class="micro-ico" src="./site/media/icons/cross.webp?v=20261225v10" alt=""><span data-en="No GT 3D">零 GT 3D</span></span>
-                  <span class="fw-pill"><img class="micro-ico" src="./site/media/icons/cross.webp?v=20261225v10" alt=""><span data-en="No BDDL">零真值</span></span>
-                </div>
-                <div class="fw-badges">
-                  <span class="fw-pill ok"><img class="micro-ico" src="./site/media/icons/check.webp?v=20261225v10" alt=""><span data-en="Live Depth Verified">活体深度核验</span></span>
-                </div>
-              </div>
-              <div class="fw-col">
-                <small data-en="Motion Guardrails">底层动作护栏</small>
-                <span data-en="49 cm reach envelope · 16/12 cm servo window · carry-safe retract">49 cm 可达包络 · 16/12 cm 伺服窗 · 持物禁外沿回拉</span>
-              </div>
-            </div>
+        <section class="arch-runtime" id="arch-runtime" tabindex="-1" aria-labelledby="arch-runtime-title">
+          <div class="arch-runtime-heading">
+            <h3 id="arch-runtime-title" data-en="Local runtime and auditing · shared by A, B and C">本地运行与审计 · 贯穿 A／B／C</h3>
           </div>
-
-          <div class="arch-subcard">
-            <div class="arch-subcard-hd">
-              <b data-en="3 Physical Robot Morphologies · 1 External Runtime">一套外层运行层 · 跨三类真实机器人形态</b>
-              <span data-en="Tabletop &amp; Mobile">桌臂 · 轮式双臂</span>
-            </div>
-            <div class="emb-mini-grid">
-              <div class="emb-mini">
-                <img src="./site/media/mech/qwen_stack_cam.jpg" alt="ARX X5 双臂" loading="lazy">
-                <div class="emb-mini-txt">
-                  <b data-en="Dual ARX X5">ARX X5 双臂</b>
-                  <span>RoboDojo · 后续复用</span>
-                </div>
-              </div>
-              <div class="emb-mini">
-                <img src="./site/media/mech/qwen_r1_cam.jpg" alt="Galaxea R1 Pro 轮式双臂" style="object-position:center 86%" loading="lazy">
-                <div class="emb-mini-txt">
-                  <b>Galaxea R1 Pro</b>
-                  <span>B1K · 移动操作</span>
-                </div>
-              </div>
-              <div class="emb-mini">
-                <img src="./site/media/mech/ora_steer_t0.jpg" alt="I2RT YAM 双臂" loading="lazy">
-                <div class="emb-mini-txt">
-                  <b data-en="Dual I2RT YAM">I2RT YAM 双臂</b>
-                  <span>ABC · 在线交互</span>
-                </div>
-              </div>
-            </div>
+          <div class="arch-overview" id="arch-runtime-overview">
+            <div class="arch-runtime-art"><img src="./site/media/arch_runtime_audit.svg?v=20261229labelalign" alt="本地运行与审计：公开画面与遥测进入本地运行层，宏执行、护栏改写和预算扣减由报告逐帧核验。" data-en-alt="Local runtime and audit: public observations enter the local runtime; macro execution, guardrail rewrites and budget accounting are replayed frame by frame." loading="lazy"></div>
+            <p class="arch-runtime-intro" data-en="The model sees only public RGB-D and telemetry. The local runtime controls execution, records interventions and makes each one inspectable frame by frame.">模型仅接收公开 RGB-D 画面与遥测；本地运行层控制执行、记录介入，并支持逐帧检查。</p>
+            <button type="button" class="arch-view-toggle" aria-expanded="false" aria-controls="arch-runtime-detail" data-en="Technical details">点击查看技术细节</button>
           </div>
-        </div>
-
+          <div class="arch-detail-view" id="arch-runtime-detail" hidden>
+            <button type="button" class="arch-view-back" aria-controls="arch-runtime-overview" data-en="← Back to overview">← 返回概览</button>
+            <p class="arch-runtime-detail-lead" data-en="Follow the boundary from public input to local execution, then inspect the recorded decisions frame by frame.">从公开输入到本地执行，沿着记录逐帧核查每一步决策。</p>
+            <ol class="arch-runtime-steps">
+              <li><span class="arch-runtime-step-no">01</span><div><h4 data-en="Public input and permission boundary">公开输入与权限边界</h4><p data-en="During a task, the external model receives only public head and wrist RGB-D observations and telemetry. The local runtime keeps execution authority; inspect the input boundary in the run record, without using simulator ground truth.">任务执行时，外部模型只接收公开的头视、腕视 RGB-D 画面与遥测。执行权限留在本地运行层；核查输入边界时以运行记录为准，不使用仿真真值。</p></div></li>
+              <li><span class="arch-runtime-step-no">02</span><div><h4 data-en="Adaptive reasoning budget">自适应推理预算</h4><p data-en="Fine servoing uses 448, guidance uses 1024, and the budget converges to 2048 after a first truncation. T0 remains unchanged. Budget deductions are checked in runtime records, rather than inferred from the video.">精伺服使用 448，引导态使用 1024，首次截断后收束至 2048；T0 基线不变。预算扣减应通过运行记录核查，不能仅凭录像推断。</p></div></li>
+              <li><span class="arch-runtime-step-no">03</span><div><h4 data-en="Local macros and guardrails">本地宏执行与护栏改写</h4><p data-en="When an action is about to run, the local layer controls macro execution and applies guardrail rewrites. The model does not directly rewrite those controls. Check the recorded action sequence and rewrite events to see what actually ran.">动作即将执行时，本地运行层负责宏执行和护栏改写，外部模型不直接改写这些控制项。核查实际动作序列与改写事件，才能确认执行了什么。</p></div></li>
+              <li><span class="arch-runtime-step-no">04</span><div><h4 data-en="Frame-by-frame inspection">逐帧复演运行记录</h4><p data-en="During inspection, report.inspect() replays macro execution, guardrail rewrites and budget accounting frame by frame. The check follows recorded events alongside public observations; this is an audit path, not a performance result.">检查时，report.inspect() 可逐帧复演宏执行、护栏改写和预算扣减，并与公开观测对照。这是一条审计路径，不是性能提升结果。</p></div></li>
+            </ol>
+          </div>
         </section>
-
       </div>
 
       <div class="atlas-essay" id="atlas-essay">
-        <p data-en="The external runtime stays quiet when the task is clear. When guidance is needed, it can incorporate a point, a short instruction or an answer, then check the outcome before saving it for later use.">任务清楚时，外部运行层保持安静。遇到卡点时，它接收点选、短句或问题回答；执行结果通过核验后，才成为后续可用的经验。</p>
+        <h3 data-en="How Harness works during a task">Harness 如何在任务中发挥作用</h3>
+        <p class="atlas-essay-lead" data-en="Robots do not need help at every step. When execution stalls, Interact-Harness decides whether to intervene, checks whether an action actually succeeded, and uses reliable experience in later tasks.">机器人并非每一步都需要人帮助。Interact-Harness 在执行遇阻时判断是否需要介入，核验动作是否真正成功，再将可靠经验用于后续任务。</p>
         <div class="arch-design-points">
-          <section><h3 data-en="When to intervene and ask">何时介入提问</h3><p data-en="The base model stays frozen. The runtime can interrupt queued actions and check a person’s visual point with live RGB-D. When an action is blocked, it first attempts local recovery; if uncertainty remains, it opens a temporary diagnostic exchange. The intervention depends on the model and task.">基础模型权重保持冻结。运行层可中断待发动作，并用实时 RGB-D 核验人的点选；动作受阻时先尝试局部恢复，仍有不确定性才开启临时诊断旁路。介入方式取决于所选模型和任务。</p></section>
-          <section><h3 data-en="How experience is verified and saved">经验如何验证与保存</h3><p data-en="Candidate experience must first pass a physical check. A verified lift or wrist-view confirmation of a held object permits the corresponding experience to enter memory; an unverified action is not saved as a reusable skill.">候选经验先经过物理核验。起提成功或腕部画面确认持物后，才将相应经验写入记忆；未验稳的动作不会直接成为可复用技能。</p></section>
-          <section><h3 data-en="How experience is reused and retired">经验如何复用与停用</h3><p data-en="During later execution, visual anchors re-locate targets from the current view, while scene-specific control priors adjust motion. Repeatedly failing offsets are disabled and cleaned up after the run. GPT / Codex uses a restricted local-tool protocol; its simulation performance has not been established here.">后续执行时，视觉锚点从当前画面重新定位目标，场景隔离的控制先验调整动作。连续失效的偏置会被停用，并在局后清理。GPT / Codex 使用受限的本地工具协议；这里没有将其写成已完成仿真性能验证。</p></section>
+          <section><h4 data-en="Intervene only when help is needed">需要帮助时才介入</h4><p data-en="When an action is blocked, the runtime first tries a local recovery. If the next step remains uncertain, it seeks help through a point, a short instruction, or a targeted question.">动作受阻时先尝试局部恢复；仍无法确定下一步时，再通过点选、简短指令或针对性提问获得帮助。</p></section>
+          <section><h4 data-en="Verify success before saving experience">验证成功，再保存经验</h4><p data-en="A grasp or similar action becomes reusable experience only after lift or hold verification. Repeated failures instead inform action guardrails.">抓取等动作经过起提或持物核验后，才作为可复用经验保存；反复失败则用于形成动作护栏。</p></section>
+          <section><h4 data-en="Reuse in the current scene">按当前场景复用</h4><p data-en="On later runs, the system uses the current view to relocate the target and match available experience. If the experience does not fit or keeps failing, it falls back to the base policy or retires that experience.">后续执行根据当前画面重新定位目标、匹配可用经验；经验不适用或持续失效时，回退到基础策略或停用该经验。</p></section>
         </div>
       </div>
     </div>
 
+    <div class="arch-section-heading" id="arch-runtime-demo"><span class="arch-section-number" aria-hidden="true">02</span><h3 data-en="Runtime mechanism demo">运行机制演示</h3></div>
     <article class="figure" id="loop">
       <header class="fig-head">
-        <div><h4 data-en="Mechanism &amp; rollout sync">核心机制与单路实录</h4><p id="step-note"></p></div>
+        <div class="loop-heading"><p class="loop-heading-label" data-en="Mechanism and one rollout">核心机制与单路实录</p><p class="loop-reading-guide" data-en="Read the mechanism diagram, then the runtime trace, then the scene clip. Changing a model or mechanism can switch to a different task and recording.">先看机制图，再看运行追踪，最后看场景录像；切换机制或模型可能进入另一任务与录像。</p><p id="step-note"></p></div>
         <div class="switches">
-          <div id="modes"><button aria-pressed="true" data-en="01 Steering">01 引导</button><button aria-pressed="false" data-en="02 Probing">02 提问</button><button aria-pressed="false" data-en="03 Memory">03 记忆</button></div>
-          <div id="scope"><button aria-pressed="true" data-en="Just once">仅本次</button><button aria-pressed="false" data-en="From now on">以后都这样</button></div>
-          <div id="runtime-peek"><button aria-pressed="false">Ora 9B</button><button aria-pressed="true">Qwen 27B</button><button aria-pressed="false">GPT / Codex</button></div>
+          <div class="loop-control-group"><span class="loop-control-label" data-en="Mechanism · what happens">机制 · 展示哪种过程</span><div id="modes"><button aria-pressed="true" data-en="01 Steering">01 引导</button><button aria-pressed="false" data-en="02 Probing">02 提问</button><button aria-pressed="false" data-en="03 Memory">03 记忆</button></div></div>
+          <div class="loop-control-group" id="scope-group"><span class="loop-control-label" data-en="Preference scope · only with explicit authorization">偏好范围 · 由用户明确授权</span><div id="scope"><button aria-pressed="true" data-en="Just once">仅本次</button><button aria-pressed="false" data-en="From now on">以后都这样</button></div></div>
+          <div class="loop-control-group"><span class="loop-control-label" data-en="Running model · changes the clip">运行模型 · 切换场景录像</span><div id="runtime-peek"><button aria-pressed="false">Ora 9B</button><button aria-pressed="true">Qwen 27B</button><button aria-pressed="false">GPT / Codex</button></div></div>
         </div>
       </header>
+      <p id="scope-reason" class="loop-scope-reason" hidden></p>
+      <p id="scene-change" class="loop-scene-change" role="status" aria-live="polite"></p>
       <div class="mechanism">
         <div class="circuit">
-          <div class="flow-stage">
+          <div class="flow-stage"><div class="loop-pane-label" data-en="01 Mechanism illustration">01 机制示意</div>
             <div id="mech-plate" class="mech-plate" role="region" aria-label="交互机制对比与优势解析"></div>
             <div id="probe-lane" hidden><div id="probe-tokens"></div></div>
           </div>
@@ -390,7 +349,7 @@
         </div>
         <div class="observatory">
           <div class="state-box">
-            <div class="stamp"><span data-en="Runtime trace">运行追踪</span><span id="stage-id"></span></div>
+            <div class="stamp"><span data-en="02 Runtime trace">02 运行追踪</span><span id="stage-id"></span></div><p id="scope-status" class="loop-scope-status"></p>
             <p id="explanation"></p>
             <div class="state-foot">
               <mark id="state-change"></mark>
@@ -398,7 +357,7 @@
             </div>
           </div>
           <div class="views">
-            <div class="viewport film-pane">
+            <div class="loop-pane-label" data-en="03 Scene recording">03 场景录像</div><p id="video-context" class="loop-video-context"></p><div class="viewport film-pane">
               <video id="scene-film" muted playsinline preload="none" poster="./omni%20harness/demo/Ora.jpg" src="./omni%20harness/demo/Point.mp4"></video>
               <button class="inset" id="framing" aria-pressed="false" data-en-title="Toggle full recording" title="切换完整录像画面" data-en="Ora scene ↗">Ora 录像 ↗</button>
               <i id="reticle" hidden></i>
@@ -407,25 +366,25 @@
           </div>
         </div>
       </div>
-      <div class="swatches">
+      <p class="loop-legend-label" data-en="Cache and trace legend">缓存与追踪图例</p><div class="swatches">
         <span class="prompt" data-en="Prompt">指令</span><span class="obs" data-en="Observation">观测</span><span class="memory" data-en="Memory / probe">记忆 / 探测</span><span class="action" data-en="Action">动作</span><span class="evict" data-en="Evicted">已释放</span><span class="prune" data-en="Rolled back">已回滚</span><span class="tape" data-en="Isolated Tape()">独立 Tape()</span>
       </div>
-      <div class="transport">
+      <div class="transport"><span class="loop-transport-label" data-en="Playback">播放与进度</span>
         <button class="play" id="loop-play"></button><output id="loop-time"></output>
         <input type="range" step="0.01" id="loop-seek" aria-label="录像时间" data-en-label="Recording time">
         <button id="speed" aria-label="播放速度" data-en-label="Playback rate">1×</button>
         <button id="trigger" data-en="Trigger live step">触发干预</button>
       </div>
-      <div class="milestones" id="loop-marks"></div>
+      <div class="milestones" id="loop-marks"></div><p id="operation-hint" class="loop-operation-hint"></p>
     </article>
     </section>
     <section id="innovations" class="chapter">
 <div class="intro"><span class="number">03</span><div><h2  data-en="Three general innovations">三个通用创新</h2><p  data-en="From asking under uncertainty to reusing experience and auditing execution.">从不确定时提问，到经验复用，再到可审计执行。</p></div></div>
-<div class="inno-carousel" role="region" aria-label="创新机制分页" data-en-label="Innovation slides" aria-roledescription="carousel">
-<div class="inno-controls"><button type="button" class="inno-prev" aria-label="上一个创新点" data-en-label="Previous innovation">←</button><div class="inno-pagination" role="tablist" aria-label="选择创新点" data-en-label="Choose an innovation"><button type="button" id="inno-tab-0" role="tab" aria-controls="inno-probe" aria-selected="true" tabindex="0" aria-label="01 不确定性提问" data-en-label="01 Uncertainty-driven questioning"><span class="inno-tab-number">01</span><span data-en="Uncertainty-driven questioning">不确定性提问</span></button><button type="button" id="inno-tab-1" role="tab" aria-controls="inno-memory" aria-selected="false" tabindex="-1" aria-label="02 双轨可执行记忆" data-en-label="02 Dual-track executable memory"><span class="inno-tab-number">02</span><span data-en="Dual-track executable memory">双轨可执行记忆</span></button><button type="button" id="inno-tab-2" role="tab" aria-controls="inno-audit" aria-selected="false" tabindex="-1" aria-label="03 自适应计算与审计" data-en-label="03 Adaptive compute &amp; auditing"><span class="inno-tab-number">03</span><span data-en="Adaptive compute &amp; auditing">自适应计算与审计</span></button></div><button type="button" class="inno-next" aria-label="下一个创新点" data-en-label="Next innovation">→</button><output class="inno-position" aria-live="polite" aria-atomic="true">01 / 03</output></div>
-<article class="inno-slide" id="inno-probe" role="tabpanel" aria-labelledby="inno-tab-0" data-innovation="0"><h3  data-en="Minimal questioning driven by physical uncertainty">基于物理不确定性的最小提问</h3><p class="inno-summary" data-en="Physical uncertainty triggers an independent diagnostic probe: identify the cause, ask, then discard the exchange.">物理不确定性触发独立诊断旁路，定位根因后提问；回答后清除旁路。</p><div class="inno-media-pair"><figure class="inno-art"><a href="./site/media/innovation1_pictorial_v2.png" target="_blank" rel="noopener" aria-label="查看完整示意图（新标签页）" data-en-label="View full diagram (new tab)"><img src="./site/media/innovation1_pictorial_v2.png" width="1774" height="887" alt="公开观察经不确定性门控进入临时诊断旁路，提问澄清后恢复动作并销毁旁路。" data-en-alt="Public observations pass an uncertainty gate into a temporary diagnostic probe; clarification resumes execution and the exchange is discarded."></a><figcaption  data-en="Mechanism illustration · Open full size">机制示意 · 点击查看大图</figcaption></figure><figure class="inno-demo"><video controls muted playsinline preload="metadata" poster="./qwen%20harness/docs/interact-probe.jpg" src="./qwen%20harness/demo/Qwen-Interact-Probe.mp4" aria-label="general_pickup · 旁路提问" data-en-label="general_pickup · Diagnostic questioning"></video><figcaption  data-en="Simulation demo · general_pickup · Diagnostic questioning">仿真 Demo · general_pickup · 旁路提问</figcaption></figure></div></article>
-<article class="inno-slide" id="inno-memory" role="tabpanel" aria-labelledby="inno-tab-1" data-innovation="1" hidden><h3  data-en="Dual-track executable memory driven by physical verification">物理验证驱动的双轨可执行记忆</h3><p class="inno-summary" data-en="Verified successes become reusable skills; recurring failures become action guardrails through post-episode AutoDream consolidation.">成功经验进入可复用技能库；重复失败经 AutoDream 局后凝结为动作护栏。</p><div class="inno-media-pair"><figure class="inno-art"><a href="./site/media/innovation2_executable_memory_v2.png" target="_blank" rel="noopener" aria-label="查看完整示意图（新标签页）" data-en-label="View full diagram (new tab)"><img src="./site/media/innovation2_executable_memory_v2.png" width="1774" height="887" alt="成功动作经验证进入技能库并复用；失败经验进入护栏库，在执行时拦截。" data-en-alt="Verified successful actions enter a skill bank for reuse; failed attempts become guardrails that intercept actions at runtime."></a><figcaption  data-en="Mechanism illustration · Open full size">机制示意 · 点击查看大图</figcaption></figure><figure class="inno-demo"><video controls muted playsinline preload="metadata" poster="./qwen%20harness/docs/r1-books.jpg" src="./qwen%20harness/demo/R1-Memory.mp4" aria-label="route-310 第二轮 · 记忆复用；此片展示成功路径" data-en-label="route-310, round 2 · Memory reuse; this clip illustrates the success path"></video><figcaption  data-en="Simulation demo · route-310, round 2 · Memory reuse; this clip illustrates the success path">仿真 Demo · route-310 第二轮 · 记忆复用；此片展示成功路径</figcaption></figure></div></article>
-<article class="inno-slide" id="inno-audit" role="tabpanel" aria-labelledby="inno-tab-2" data-innovation="2" hidden><h3  data-en="Adaptive compute and zero-privilege auditing">自适应计算与零特权审计</h3><p class="inno-summary" data-en="The external model uses only public RGB-D and telemetry; the local runtime manages budgets and supports frame-by-frame replay.">外部模型仅使用公开 RGB-D 与遥测；本地运行层调节预算并支持逐帧复演。</p><div class="inno-media-pair"><figure class="inno-art"><a href="./site/media/innovation3_compute_audit.png" target="_blank" rel="noopener" aria-label="查看完整示意图（新标签页）" data-en-label="View full diagram (new tab)"><img src="./site/media/innovation3_compute_audit.png" width="1774" height="887" alt="公开输入进入自适应计算与本地运行层，预算、护栏改写和执行记录支持逐帧审计。" data-en-alt="Public inputs feed adaptive compute and the local runtime; budget, rewrite and execution records support frame-by-frame auditing."></a><figcaption  data-en="Mechanism illustration · Open full size">机制示意 · 点击查看大图</figcaption></figure><figure class="inno-demo"><video controls muted playsinline preload="metadata" poster="./qwen%20harness/docs/r1-books.jpg" src="./qwen%20harness/demo/R1-Servo.mp4" aria-label="servo-books · 精伺服场景；预算与审计需另查运行记录" data-en-label="servo-books · Fine-servo scenario; budget and audit verification require runtime records"></video><figcaption  data-en="Simulation demo · servo-books · Fine-servo scenario; budget and audit verification require runtime records">仿真 Demo · servo-books · 精伺服场景；预算与审计需另查运行记录</figcaption></figure></div></article>
+<nav class="inno-mobile-nav" aria-label="创新点目录" data-en-label="Innovation section links"><a href="#inno-probe" data-en="01 Uncertainty questioning">01 不确定性提问</a><a href="#inno-memory" data-en="02 Executable memory">02 双轨可执行记忆</a><a href="#inno-audit" data-en="03 Compute and auditing">03 自适应计算与审计</a></nav>
+<div class="inno-sections">
+<article class="inno-slide" id="inno-probe" data-innovation="0"><div class="inno-section-heading"><span class="inno-section-number">01</span><h3  data-en="Minimal questioning driven by physical uncertainty">基于物理不确定性的最小提问</h3></div><p class="inno-summary" data-en="Physical uncertainty triggers an independent diagnostic probe: identify the cause, ask, then discard the exchange.">物理不确定性触发独立诊断旁路，定位根因后提问；回答后清除旁路。</p><p class="inno-explanation" data-en="An empty grasp, blocked motion or unclear rule can leave the robot unsure why progress stopped. The runtime checks public observations and telemetry for physical uncertainty, then opens a separate Causal-VOI diagnostic channel to identify the decision gap and ask a targeted question. The answer guides subsequent execution and the temporary channel is discarded. The simulation clip shows a questioning scenario.">当抓取落空、动作受阻或操作规则尚不明确时，机器人未必知道失败来自哪里。运行层先根据公开画面与遥测判断物理不确定性，再开启独立的 Causal-VOI 诊断旁路，寻找当前决策缺口并提出针对性问题。人的回答用于继续执行，临时旁路随后清除；右侧仿真录像展示一次提问场景。</p><div class="inno-media-pair"><figure class="inno-art"><a href="./site/media/innovation1_pictorial_v2.png" target="_blank" rel="noopener" aria-label="查看完整示意图（新标签页）" data-en-label="View full diagram (new tab)"><img src="./site/media/innovation1_pictorial_v2.png" width="1774" height="887" alt="公开观察经不确定性门控进入临时诊断旁路，提问澄清后恢复动作并销毁旁路。" data-en-alt="Public observations pass an uncertainty gate into a temporary diagnostic probe; clarification resumes execution and the exchange is discarded."></a><figcaption  data-en="Mechanism illustration · Open full size">机制示意 · 点击查看大图</figcaption></figure><figure class="inno-demo"><video controls muted playsinline preload="metadata" poster="./qwen%20harness/docs/interact-probe.jpg" src="./qwen%20harness/demo/Qwen-Interact-Probe.mp4" aria-label="general_pickup · 旁路提问" data-en-label="general_pickup · Diagnostic questioning"></video><figcaption  data-en="Simulation demo · general_pickup · Diagnostic questioning">仿真 Demo · general_pickup · 旁路提问</figcaption></figure></div></article>
+<article class="inno-slide" id="inno-memory" data-innovation="1"><div class="inno-section-heading"><span class="inno-section-number">02</span><h3  data-en="Dual-track executable memory driven by physical verification">物理验证驱动的双轨可执行记忆</h3></div><p class="inno-summary" data-en="Verified successes become reusable skills; recurring failures become action guardrails through post-episode AutoDream consolidation.">成功经验进入可复用技能库；重复失败经 AutoDream 局后凝结为动作护栏。</p><p class="inno-explanation" data-en="A successful grasp becomes reusable only after physical lift and hold checks. Repeated failures call for safeguards against the same mistake. Dual-track memory saves verified success as visual anchors and end-effector skills, while recurring failure patterns are condensed into scene-specific guardrails after the run. Later execution matches the live view before reuse. The clip shows the successful reuse path only.">一次成功抓取只有经过物理起提与持物核验，才适合保存为后续可复用的视觉锚点和末端技能；反复失败的动作则需要避免再次发生。双轨记忆把成功经验送入技能库，并在局后将重复失败模式凝结为场景护栏。再次执行时，系统依据当前画面匹配和复用经验；右侧录像只展示成功经验的复用路径。</p><div class="inno-media-pair"><figure class="inno-art"><a href="./site/media/innovation2_executable_memory_v2.png" target="_blank" rel="noopener" aria-label="查看完整示意图（新标签页）" data-en-label="View full diagram (new tab)"><img src="./site/media/innovation2_executable_memory_v2.png" width="1774" height="887" alt="成功动作经验证进入技能库并复用；失败经验进入护栏库，在执行时拦截。" data-en-alt="Verified successful actions enter a skill bank for reuse; failed attempts become guardrails that intercept actions at runtime."></a><figcaption  data-en="Mechanism illustration · Open full size">机制示意 · 点击查看大图</figcaption></figure><figure class="inno-demo"><video controls muted playsinline preload="metadata" poster="./qwen%20harness/docs/r1-books.jpg" src="./qwen%20harness/demo/R1-Memory.mp4" aria-label="route-310 第二轮 · 记忆复用；此片展示成功路径" data-en-label="route-310, round 2 · Memory reuse; this clip illustrates the success path"></video><figcaption  data-en="Simulation demo · route-310, round 2 · Memory reuse; this clip illustrates the success path">仿真 Demo · route-310 第二轮 · 记忆复用；此片展示成功路径</figcaption></figure></div></article>
+<article class="inno-slide" id="inno-audit" data-innovation="2"><div class="inno-section-heading"><span class="inno-section-number">03</span><h3  data-en="Adaptive compute and zero-privilege auditing">自适应计算与零特权审计</h3></div><p class="inno-summary" data-en="The external model uses only public RGB-D and telemetry; the local runtime manages budgets and supports frame-by-frame replay.">外部模型仅使用公开 RGB-D 与遥测；本地运行层调节预算并支持逐帧复演。</p><p class="inno-explanation" data-en="Fine servoing and task guidance require different compute budgets, while the external model needs a clear input and execution boundary. The runtime adjusts budgets by task stage, exposes only public RGB-D observations and telemetry to the model, and controls macro execution and guardrail rewrites locally. Records support frame-by-frame replay. The simulation clip shows fine servoing; budget and audit claims require runtime records.">机器人在精细调整与任务引导之间需要不同的推理预算，同时外部模型的可见信息和执行权限必须有明确边界。运行层依据任务阶段调节预算，只向外部模型提供公开 RGB-D 画面与遥测，并在本地控制宏执行和护栏改写。执行记录可供逐帧复演；右侧仿真录像展示精伺服场景，预算与审计需查运行记录。</p><div class="inno-media-pair"><figure class="inno-art"><a href="./site/media/innovation3_compute_audit.png" target="_blank" rel="noopener" aria-label="查看完整示意图（新标签页）" data-en-label="View full diagram (new tab)"><img src="./site/media/innovation3_compute_audit.png" width="1774" height="887" alt="公开输入进入自适应计算与本地运行层，预算、护栏改写和执行记录支持逐帧审计。" data-en-alt="Public inputs feed adaptive compute and the local runtime; budget, rewrite and execution records support frame-by-frame auditing."></a><figcaption  data-en="Mechanism illustration · Open full size">机制示意 · 点击查看大图</figcaption></figure><figure class="inno-demo"><video controls muted playsinline preload="metadata" poster="./qwen%20harness/docs/r1-books.jpg" src="./qwen%20harness/demo/R1-Servo.mp4" aria-label="servo-books · 精伺服场景；预算与审计需另查运行记录" data-en-label="servo-books · Fine-servo scenario; budget and audit verification require runtime records"></video><figcaption  data-en="Simulation demo · servo-books · Fine-servo scenario; budget and audit verification require runtime records">仿真 Demo · servo-books · 精伺服场景；预算与审计需另查运行记录</figcaption></figure></div></article>
 </div>
 </section>
     <section id="benchmarks" class="chapter">

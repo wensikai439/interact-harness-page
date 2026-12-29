@@ -11,7 +11,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     oraProbe:{dir:'omni%20harness/demo/',src:'Ora',poster:'Ora',marks:[2.25,4.1,5.55,19.95],end:20.8,view:[.035,.12,.615,.735],pin:[5.55,.238,.46]},
     oraMem:{dir:'omni%20harness/demo/',src:'Demo4',poster:'Demo4',marks:[48,61.9,64,73],end:76,view:[.063,.109,.57,.76],pin:[62.2,.493,.49]},
     qwenSteer:{dir:'qwen%20harness/demo/',src:'Qwen-Interact-Steer',posterDir:'qwen%20harness/docs/',poster:'interact-steer',marks:[3.0,8.0,15.0,21.0],end:23.5,view:[0,0,1,1],pin:[999,0,0]},
-    qwenProbe:{dir:'qwen%20harness/demo/',src:'Qwen-Interact-Probe',posterDir:'qwen%20harness/docs/',poster:'interact-probe',marks:[2.0,8.0,16.0,21.0],end:23.5,view:[0,0,1,1],pin:[999,0,0]},
+    qwenProbe:{dir:'qwen%20harness/demo/',src:'R1-Servo',posterDir:'qwen%20harness/docs/',poster:'r1-books',marks:[1.5,15.0,30.0,45.0],end:59.46,view:r1CamView,pin:[999,0,0]},
     qwenMem:{dir:'qwen%20harness/demo/',src:'R1-Memory',posterDir:'qwen%20harness/docs/',poster:'r1-books',marks:[1.5,10.5,22.0,40.0],end:50.0,view:r1CamView,pin:[999,0,0]},
     gptRef:{dir:'qwen%20harness/demo/',src:'Qwen-Stack',posterDir:'qwen%20harness/docs/',poster:'stack',marks:[2.0,10.0,18.0,32.0],end:42.0,view:[0,0,1,1],pin:[999,0,0]}
   };
@@ -31,15 +31,6 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   const show=(id,yes)=>{const el=$('#'+id);if(el)el.hidden=!yes};
 
   function syncAtlas(){
-    const families=[
-      {name:'Ora 9B', sub:tr('30 Hz 连续策略 · 不改权重','30 Hz policy · frozen'), thumb:'./site/media/mech/ora_steer_t0.jpg'},
-      {name:'Qwen 27B', sub:tr('多模态规划 · 不改权重','VLM planner · frozen'), thumb:'./site/media/mech/qwen_stack_cam.jpg'},
-      {name:'GPT / Codex', sub:tr('6 个受控工具 · 独立会话','6 MCP tools · ephemeral'), thumb:'./site/media/mech/qwen_r1_cam.jpg'}
-    ][route];
-    set('af-core-name',families.name);
-    set('af-core-sub',families.sub);
-    const thumb=$('#af-live-thumb');
-    if(thumb&&thumb.getAttribute('src')!==families.thumb)thumb.setAttribute('src',families.thumb);
     document.querySelectorAll('#arch-atlas .arch-node-btn').forEach(b=>{
       b.setAttribute('aria-pressed',String(Number(b.dataset.mode)===mode));
     });
@@ -139,7 +130,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     }
     rtcSvg.setAttribute('aria-label', aria);
     rtcSvg.innerHTML=svgHtml;
-    rtcNote.innerHTML=noteHtml;
+    rtcNote.innerHTML=noteHtml+`<span class="rtc-mono">${mode===2?tr('场景线索／技能或控制经验；非用户偏好','Scene cues, skills or control experience; not a user preference'):habit?tr('用户明确选择：以后都这样','Explicit authorization: apply in future runs'):tr('用户明确选择：仅本次','Explicit choice: this run only')}</span>`;
   }
 
   // Bold PI-RTC circular trajectory beads with crisp rim (sized generously for 580px render width)
@@ -620,10 +611,23 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       ['用当前画面核对抽屉与把手后再接近。','Verify drawer and handle live before reaching.'],
       ['只复用位置线索，动作由眼前画面重新生成。','Reuse location only; regenerate grasp from the live view.']
     ];
-    set('step-note',tr(...lines[phase]));
+    const placeholder=route===2 || (route===1&&mode===1);
+    const safeLines=route===2?[
+      tr('参考画面：Qwen-Stack；对应 GPT / Codex Demo 待补。','Reference footage: Qwen-Stack; a matching GPT / Codex demo is pending.'),
+      tr('机制图说明受控工具流程，录像不对应此阶段。','The diagram describes controlled tools; the clip does not show this phase.'),
+      tr('拖动时间轴只浏览参考录像，不代表同一事件的逐帧追踪。','Scrubbing browses reference footage, not a frame-matched trace of this event.'),
+      tr('协议核验与录像内容应分别阅读。','Read protocol checks separately from the reference clip.')
+    ]:route===1&&mode===1?[
+      tr('复用演示：R1-Servo；提问专属 Demo 待补。','Reused demo: R1-Servo; a dedicated questioning demo is pending.'),
+      tr('录像展示书架精伺服片段，不展示本机制的提问触发。','The clip shows shelf servoing, not the questioning trigger.'),
+      tr('机制图中的旁路诊断是流程示意，与录像并非同一事件。','The side-channel diagram is illustrative and does not match the clip event.'),
+      tr('时间轴浏览复用录像，不能据此验证提问成效。','The timeline browses reused footage; it does not validate questioning outcomes.')
+    ]:null;
+    set('step-note',placeholder?safeLines[phase]:tr(...lines[phase]));
     set('stage-id',String(phase+1).padStart(2,'0')+' / 04');
-    set('explanation',tr(...trace[phase]));
-    set('state-change',isG?tr('示例参考画面 · Codex 真实仿真待跑','Reference clip · Codex sim queued'):
+    set('explanation',placeholder?safeLines[phase]:tr(...trace[phase]));
+    set('scope-status',mode===2?tr('此处展示经验记忆，不是用户偏好。','This is experience memory, not a user preference.'):habit?tr('用户已明确选择长期生效；仅在授权范围内保存偏好。','The user explicitly chose future use; save only within that authorization.'):tr('本次输入或回答仅用于当前任务，不自动保存为长期偏好。','This input or answer applies to this run only; no automatic long-term preference.'));
+    set('state-change',placeholder?(route===2?tr('参考画面 · 对应 Demo 待补','Reference footage · matching demo pending'):tr('复用演示 · 提问专属 Demo 待补','Reused demo · questioning demo pending')):isG?tr('示例参考画面 · Codex 真实仿真待跑','Reference clip · Codex sim queued'):
       mode===0&&route===1?tr('长句自动拆小步 · 不靠写死规则','Auto step split · 0 hardcoded rules'):
       mode===0?(habit?tr('写入偏好 · 红果 → 粉碗','Commit rule · red fruit → pink bowl'):tr('仅本局有效 · 不写入偏好','Episode only · no preference write')):
       pro&&route===1?(phase===1?tr('临时小窗 · 1/2 打开','Temp ask · 1/2 OPEN'):tr('主对话零残留 · +0 tok','Main context · +0 tok')):
@@ -680,11 +684,17 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   function step(value){wantsPlay=false;sync();jump(value)}
   function refresh(){
     phase=-1;rail.dataset.stamp='';if(plate)plate.dataset.key='';
-    const names=tr(['输入','门控','解码','核验'],['Prefill','Gate trigger','Decode','Verified']);
+    const names=(route===2||(route===1&&mode===1))?tr(['片段起点','片段中段','片段后段','片段末段'],['Clip start','Middle','Later','Final']):tr(['输入','门控','解码','核验'],['Input','Gate','Decode','Verify']);
     marks.replaceChildren(...names.map((name,i)=>{
       const b=document.createElement('button');b.textContent=name;
       b.onclick=()=>step(clip.marks[i]+(i===0?0:.12));return b;
     }));
+    set('scene-change',tr(`当前为 ${['Ora 9B','Qwen 27B','GPT / Codex'][route]} · ${['引导','提问','记忆'][mode]} 的独立演示场景；切换后并非上一录像的连续镜头。`,`Current scene: ${['Ora 9B','Qwen 27B','GPT / Codex'][route]} · ${['Steering','Questioning','Memory'][mode]}. Switching scenes does not continue the previous recording.`));
+    set('video-context',route===2?tr('参考画面 · Qwen-Stack · 对应 Demo 待补','Reference footage · Qwen-Stack · matching demo pending'):route===1&&mode===1?tr('复用演示 · R1-Servo · 提问专属 Demo 待补','Reused demo · R1-Servo · questioning demo pending'):tr(`当前录像：${clip.src} · ${route===0||mode===2?'对应场景':'引导演示'}`,`Current clip: ${clip.src} · ${route===0||mode===2?'corresponding scene':'steering demo'}`));
+    set('scope-reason',route===0?tr('此状态展示抽屉位置线索，并非用户偏好，因此不显示偏好范围。','This state shows a drawer location cue, not a user preference, so scope is hidden.'):route===1?tr('此状态展示经验证的抓取与控制经验，并非用户偏好，因此不显示偏好范围。','This state shows verified grasp and control experience, not a user preference, so scope is hidden.'):tr('此状态展示受控协议下的经验卡，并非用户偏好，因此不显示偏好范围。','This state shows protocol-governed experience cards, not a user preference, so scope is hidden.'));
+    set('operation-hint',mode===0?tr('操作按钮会跳到干预后的引导阶段；不改变录像本身。','The action button jumps to the post-intervention steering phase; it does not edit the clip.'):mode===1?tr('操作按钮跳到提问触发阶段；占位录像不呈现该提问事件。','The action button jumps to the questioning phase; placeholder footage does not show that event.'):tr('操作按钮跳到经验复用阶段；此处不涉及偏好授权。','The action button jumps to the reuse phase; no preference authorization is implied.'));
+    set('trigger',(route===2||(route===1&&mode===1))?tr('查看参考片段','View reference segment'):mode===0?tr('查看引导后续','Show steering step'):mode===1?tr('查看提问阶段','Show question phase'):tr('查看复用阶段','Show reuse phase'));
+    video.setAttribute('aria-label',root.querySelector('#video-context').textContent);
     playButton(play,wantsPlay);paint();
   }
   function colorRail(){
@@ -711,11 +721,12 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     mode=i;
     const base=activeClip(i,route);
     clip={...base,marks:[...base.marks]};
-    choice=0;ready=failed=false;crop.hidden=true;
+    choice=0;habit=false;ready=failed=false;crop.hidden=true;
+    document.querySelectorAll('#scope button').forEach((b,idx)=>b.setAttribute('aria-pressed',String(idx===0)));
     video.pause();
     time=clip.marks[keepIdx]+(keepIdx===0?0:.12);
     seek.min=clip.marks[0];seek.max=clip.end;
-    show('scope',mode===0&&route===0);
+    show('scope-group',mode!==2);show('scope-reason',mode===2);
     show('runtime-peek',true);
     document.querySelectorAll('#modes button').forEach((b,idx)=>b.setAttribute('aria-pressed',idx===i));
     document.querySelectorAll('#runtime-peek button').forEach((b,idx)=>b.setAttribute('aria-pressed',idx===route));
@@ -736,15 +747,16 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   }
   function setRoute(r){
     const prevSrc='./'+clip.dir+clip.src+'.mp4';
-    route=r;
+    route=r;habit=false;
+    document.querySelectorAll('#scope button').forEach((b,idx)=>b.setAttribute('aria-pressed',String(idx===0)));
     document.querySelectorAll('#runtime-peek button').forEach((b,idx)=>b.setAttribute('aria-pressed',idx===route));
     const nextBase=activeClip(mode,route);
     const nextSrc='./'+nextBase.dir+nextBase.src+'.mp4';
     if(nextSrc!==prevSrc){
-      load(mode,true);
+      load(mode,false);
     }else{
       clip={...nextBase,marks:[...nextBase.marks]};
-      show('scope',mode===0&&route===0);
+      show('scope-group',mode!==2);show('scope-reason',mode===2);
       frameScene();colorRail();refresh();
     }
   }
