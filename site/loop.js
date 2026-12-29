@@ -10,8 +10,8 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     oraSteer:{dir:'omni%20harness/demo/',src:'Point',poster:'Ora',marks:[5.5,14.6,15.464,20.5],end:22.1,view:[.035,.108,.608,.73],pin:[6.55,.324,.556]},
     oraProbe:{dir:'omni%20harness/demo/',src:'Ora',poster:'Ora',marks:[2.25,4.1,5.55,19.95],end:20.8,view:[.035,.12,.615,.735],pin:[5.55,.238,.46]},
     oraMem:{dir:'omni%20harness/demo/',src:'Demo4',poster:'Demo4',marks:[48,61.9,64,73],end:76,view:[.063,.109,.57,.76],pin:[62.2,.493,.49]},
-    qwenSteer:{dir:'qwen%20harness/demo/',src:'R1-Servo',posterDir:'qwen%20harness/docs/',poster:'r1-books',marks:[3.0,15.0,26.0,46.0],end:58.0,view:r1CamView,pin:[999,0,0]},
-    qwenProbe:{dir:'qwen%20harness/demo/',src:'R1-Servo',posterDir:'qwen%20harness/docs/',poster:'r1-books',marks:[2.0,14.0,28.0,48.0],end:58.0,view:r1CamView,pin:[999,0,0]},
+    qwenSteer:{dir:'qwen%20harness/demo/',src:'Qwen-Interact-Steer',posterDir:'qwen%20harness/docs/',poster:'interact-steer',marks:[3.0,8.0,15.0,21.0],end:23.5,view:[0,0,1,1],pin:[999,0,0]},
+    qwenProbe:{dir:'qwen%20harness/demo/',src:'Qwen-Interact-Probe',posterDir:'qwen%20harness/docs/',poster:'interact-probe',marks:[2.0,8.0,16.0,21.0],end:23.5,view:[0,0,1,1],pin:[999,0,0]},
     qwenMem:{dir:'qwen%20harness/demo/',src:'R1-Memory',posterDir:'qwen%20harness/docs/',poster:'r1-books',marks:[1.5,10.5,22.0,40.0],end:50.0,view:r1CamView,pin:[999,0,0]},
     gptRef:{dir:'qwen%20harness/demo/',src:'Qwen-Stack',posterDir:'qwen%20harness/docs/',poster:'stack',marks:[2.0,10.0,18.0,32.0],end:42.0,view:[0,0,1,1],pin:[999,0,0]}
   };
@@ -32,40 +32,16 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
 
   function syncAtlas(){
     const families=[
-      {
-        name:'Ora 9B', sub:tr('30 Hz 连续策略 · 不改权重','30 Hz policy · frozen'),
-        thumb:'./site/media/mech/ora_steer_t0.jpg',
-        steer:tr('8 ms 清队、864 ms 改向；真歧义独立 Tape() 轻问即焚。','8 ms flush, 864 ms redirect; disposable Tape() asks once on ties.'),
-        mem:tr('GDN O(1) 递归状态 + 抽屉快照，伸手按实时画面重定位。','O(1) GDN state + local drawer crops re-grounded live on approach.'),
-        gain:tr('ABC 72% → 82%（+10 pp · 0 退步），79 局零输入。','ABC 72% → 82% (+10 pp, 0 regressions), 79/100 zero-input.')
-      },
-      {
-        name:'Qwen 27B', sub:tr('多模态规划 · 不改权重','VLM planner · frozen'),
-        thumb:'./site/media/mech/qwen_stack_cam.jpg',
-        steer:tr('长句拆步 + 深度核验；连停先自救，仍阻轻问（19/20）。','Splits notes with RGB-D; self-rescues before probing (19/20).'),
-        mem:tr('起提验稳写入 60-D 锚点与控制偏置；分屋隔离 + 错二即废。','Lift-verified 60-D anchors + control offsets; scene-scoped & auto-fused.'),
-        gain:tr('Dojo 20% → 80% / 75% 0 交互（+50 pp）；B1K Q +6.3×。','Dojo 20% → 80% / 75% 0-input (+50 pp); B1K 0-input Q +6.3×.')
-      },
-      {
-        name:'GPT / Codex', sub:tr('6 个受控工具 · 独立会话','6 MCP tools · ephemeral'),
-        thumb:'./site/media/mech/qwen_r1_cam.jpg',
-        steer:tr('每局独立 ephemeral 会话，禁 Shell/联网，限 6 工具与 ≤2 问。','Fresh ephemeral session (no shell/web), 6 MCP tools & ≤ 2 asks.'),
-        mem:tr('Python 独占仿真与深度核验，局末仅按真实证据写库。','Python owns sim & depth checks; review() writes verified cards only.'),
-        gain:tr('6 工具协议与单测全绿，零密钥入库，真实仿真待跑。','6-tool protocol & mock tests green, zero keys in repo, sim queued.')
-      }
+      {name:'Ora 9B', sub:tr('30 Hz 连续策略 · 不改权重','30 Hz policy · frozen'), thumb:'./site/media/mech/ora_steer_t0.jpg'},
+      {name:'Qwen 27B', sub:tr('多模态规划 · 不改权重','VLM planner · frozen'), thumb:'./site/media/mech/qwen_stack_cam.jpg'},
+      {name:'GPT / Codex', sub:tr('6 个受控工具 · 独立会话','6 MCP tools · ephemeral'), thumb:'./site/media/mech/qwen_r1_cam.jpg'}
     ][route];
     set('af-core-name',families.name);
     set('af-core-sub',families.sub);
-    set('af-steer',families.steer);
-    set('af-mem',families.mem);
-    set('af-gain',families.gain);
     const thumb=$('#af-live-thumb');
     if(thumb&&thumb.getAttribute('src')!==families.thumb)thumb.setAttribute('src',families.thumb);
     document.querySelectorAll('#arch-atlas .arch-node-btn').forEach(b=>{
       b.setAttribute('aria-pressed',String(Number(b.dataset.mode)===mode));
-    });
-    document.querySelectorAll('#arch-family-tabs button').forEach(b=>{
-      b.setAttribute('aria-pressed',String(Number(b.dataset.route)===route));
     });
   }
 
@@ -779,12 +755,6 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       root.scrollIntoView({behavior:'smooth',block:'nearest'});
     });
   });
-  document.querySelectorAll('#arch-family-tabs button').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      setRoute(Number(btn.dataset.route));
-    });
-  });
-
   video.onloadedmetadata=()=>{ready=true;frameScene();jump(time);sync()};
   video.onplaying=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(tick)};
   video.onerror=()=>{

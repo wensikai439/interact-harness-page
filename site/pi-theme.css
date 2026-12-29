@@ -1,4 +1,4 @@
-.pi1-dotted-frame { padding:clamp(12px,2.5vw,38px); background:radial-gradient(circle,#b79c625c 1px,transparent 1.2px) center/13px 13px,var(--linen); border:1px solid var(--border); border-radius:18px; margin-bottom:30px }
+.pi1-dotted-frame { padding:clamp(10px,1.9vw,24px); background:radial-gradient(circle,#b79c625c 1px,transparent 1.2px) center/13px 13px,var(--linen); border:1px solid var(--border); border-radius:18px; margin-bottom:30px }
 .architecture { display:grid; grid-template-columns:1fr 1fr; gap:34px 18px; padding:4% }
 .architecture button { position:relative; color:#25241f; padding:16px 8px; font-size:15px; font-weight:400; border:1px solid #504939; background:linear-gradient(110deg,#d6e4c8,#e7e5d9) }
 .architecture b { display:block; font-size:18px }

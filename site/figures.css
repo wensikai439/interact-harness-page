@@ -202,7 +202,7 @@ html[data-theme="dark"] #loop button:hover { outline:1px solid var(--honey) }
 .flow-stage { position:relative; display:flex; flex-direction:column; gap:10px }
 
 /* Section 02 Hero: Warm-Ivory Interactive Architecture Blueprint (Stage 1 | Physical Gate | Stage 2 + Infrastructure + Family Switcher) */
-.arch-atlas { margin-bottom:28px }
+.arch-atlas { margin-bottom:16px }
 .arch-board {
   --ab-paper:#faf9f5; --ab-card:#ffffff; --ab-soft:#f4f1e8; --ab-border:#dfd9cc; --ab-border-strong:#cbc3b2;
   --ab-ink:#1f211c; --ab-body:#424038; --ab-muted:#6b675c;
@@ -378,48 +378,9 @@ html[data-theme="dark"] .arch-art-wrap { filter:brightness(.93) contrast(1.02) }
 .emb-mini-txt b { display:block; font:650 11.5px/1.2 var(--font-sans); color:var(--ab-ink) }
 .emb-mini-txt span { display:block; font:500 10px/1.35 var(--font-mono); color:var(--ab-pine); margin-top:2px }
 
-/* Row 3: Interactive Wrapped Policy Family Bar */
-.arch-family {
-  background:var(--ab-card); border:1px solid var(--ab-border); border-radius:12px; padding:12px 14px;
-  display:flex; flex-direction:column; gap:11px;
-}
-.arch-family-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px }
-.arch-family-top > b { font:650 12.5px var(--font-sans); color:var(--ab-ink) }
-.arch-family-tabs { display:flex; flex-wrap:wrap; gap:6px }
-.arch-family-tabs button {
-  padding:5px 11px; border-radius:7px; font:600 11.5px var(--font-sans); cursor:pointer;
-  border:1px solid var(--ab-border-strong); background:var(--ab-paper); color:var(--ab-body);
-  transition:all .16s;
-}
-.arch-family-tabs button:hover { border-color:var(--ab-ink); color:var(--ab-ink) }
-.arch-family-tabs button[aria-pressed="true"] {
-  background:var(--ab-pine); border-color:var(--ab-pine); color:#fff;
-}
-.arch-family-specs {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;
-  padding-top:10px; border-top:1px solid var(--ab-border);
-}
-.arch-spec small { display:block; font:650 10px var(--font-mono); color:var(--ab-muted); letter-spacing:.04em; text-transform:uppercase; margin-bottom:3px }
-.arch-spec p { margin:0; font:500 12px/1.5 var(--font-sans); color:var(--ab-body) }
-
-/* Row 4: Bottom 5-Step Execution Loop Rail */
-.arch-exec-loop {
-  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;
-  padding:9px 12px; border-radius:10px; border:1px solid var(--ab-border); background:var(--ab-soft);
-}
-.ael-step {
-  display:inline-flex; align-items:center; gap:6px;
-  font:600 11.5px/1.25 var(--font-sans); color:var(--ab-ink);
-}
-.ael-step i {
-  font:700 10px/1 var(--font-mono); padding:3px 5px; border-radius:4px;
-  background:var(--ab-card); border:1px solid var(--ab-border-strong); color:var(--ab-pine);
-}
-.ael-arr { font:600 12px var(--font-mono); color:var(--ab-muted) }
-
 /* Static Borderless Editorial Prose Bridge (NO route-switching tabs, NO 9-box clutter!) */
 .atlas-essay {
-  max-width:74ch; margin:20px auto 34px; padding-top:20px;
+  max-width:74ch; margin:0 auto 34px; padding-top:20px;
   border-top:1px solid var(--border);
   display:grid; gap:16px;
 }
@@ -437,13 +398,11 @@ html[data-theme="dark"] .arch-art-wrap { filter:brightness(.93) contrast(1.02) }
 }
 @media(max-width:980px) {
   .arch-trio,.arch-infra { grid-template-columns:1fr }
-  .arch-family-specs { grid-template-columns:1fr }
   .arch-art-wrap { height:auto; aspect-ratio:16/8.2 }
 }
 @media(max-width:640px) {
   .arch-pill-row,.fw-grid,.emb-mini-grid { grid-template-columns:1fr }
   .arch-micro-flow { flex-wrap:wrap; justify-content:center }
-  .ael-arr { display:none }
 }
 
 /* Section 02 Left Panel: Physical-Intelligence RTC-Style Studio Plate + Beaded Trajectory Overlays (ZERO AI bento/pill/donut slop!) */
@@ -743,3 +702,90 @@ html[data-theme="dark"] .rtc-stage img { opacity:1 }
   align-self:stretch;
 }
 #inno-memory .inno-execution-chain:focus-visible { outline:2px solid var(--leaf); outline-offset:2px }
+
+/* Innovation gallery: scoped to the three-slide presentation. */
+#innovations .inno-carousel { min-width:0; }
+#innovations .inno-controls { display:flex; align-items:center; gap:12px; margin:0 0 28px; }
+#innovations .inno-pagination { display:flex; flex:1; min-width:0; gap:6px; }
+#innovations .inno-controls button { display:grid; place-items:center; min-width:44px; min-height:44px; padding:8px; border:1px solid var(--line,#d8d9cf); border-radius:50%; background:transparent; color:inherit; cursor:pointer; font:inherit; }
+#innovations .inno-pagination button { display:flex; flex:1; gap:8px; min-width:0; padding:12px; border-color:transparent; border-radius:8px; font-size:14px; line-height:1.5; text-align:left; overflow-wrap:anywhere; }
+#innovations .inno-tab-number { font-family:monospace; flex-shrink:0; opacity:.75; }
+#innovations .inno-prev, #innovations .inno-next { flex-shrink:0; }
+#innovations .inno-pagination [aria-selected="true"] { background:#506b55; color:#fff; }
+#innovations .inno-controls button:hover { border-color:#506b55; }
+#innovations :is(button,a):focus-visible { outline:2px solid #6b8e72; outline-offset:4px; }
+#innovations .inno-position { margin-left:auto; font:13px monospace; opacity:.65; }
+#innovations .inno-slide { scroll-margin-top:110px; min-width:0; animation:inno-page-in .25s ease-out; }
+#innovations .inno-slide[hidden] { display:none; }
+#innovations .inno-slide h3 { font-size:clamp(22px,2.2vw,32px); margin:0 0 12px; line-height:1.35; }
+#innovations .inno-summary { max-width:900px; margin:0 0 28px; line-height:1.7; }
+#innovations .inno-media-pair { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(20px,3vw,40px); align-items:start; }
+#innovations .inno-media-pair figure { margin:0; min-width:0; }
+#innovations .inno-art a { display:block; border-radius:8px; overflow:hidden; background:var(--page); }
+#innovations .inno-art img { display:block; width:100%; height:auto; object-fit:contain; mix-blend-mode:multiply; }
+html[data-theme="dark"] #innovations .inno-art img { filter:invert(1) hue-rotate(180deg); mix-blend-mode:screen; }
+#innovations .inno-demo video { display:block; width:100%; max-width:100%; aspect-ratio:1536/920; object-fit:contain; background:#161b18; border-radius:8px; }
+#innovations .inno-media-pair figcaption { font-size:12px; line-height:1.6; margin-top:12px; opacity:.72; overflow-wrap:anywhere; }
+@keyframes inno-page-in { from { opacity:0; transform:translateX(10px); } to { opacity:1; transform:translateX(0); } }
+@media(max-width:760px) { #innovations .inno-media-pair { grid-template-columns:minmax(0,1fr); gap:24px; } #innovations .inno-controls { gap:8px; margin-bottom:24px; } #innovations .inno-summary { margin-bottom:20px; } }
+@media(prefers-reduced-motion:reduce) { #innovations .inno-slide { animation:none; } }
+
+@media(max-width:760px) {
+  #innovations .inno-controls { display:grid; grid-template-columns:44px 1fr 44px; }
+  #innovations .inno-pagination { grid-column:1 / -1; grid-row:1; flex-direction:column; gap:4px; }
+  #innovations .inno-pagination button { width:100%; padding:10px 12px; }
+  #innovations .inno-prev { grid-column:1; grid-row:2; }
+  #innovations .inno-next { grid-column:3; grid-row:2; }
+  #innovations .inno-position { grid-column:2; grid-row:2; margin:0; text-align:center; }
+}
+
+/* Architecture reading path and expandable technical detail. */
+#interaction .arch-stage-intro { margin:0; padding:14px 15px; font:500 14px/1.6 var(--font-sans); color:var(--ab-ink); flex:1; }
+#interaction .arch-stage-details { border-top:1px solid var(--ab-border); }
+#interaction .arch-stage-details > summary, #interaction .arch-infra-details > summary { cursor:pointer; padding:11px 14px; color:var(--ab-pine); font-weight:650; }
+#interaction details > summary:focus-visible { outline:2px solid var(--ab-pine); outline-offset:2px; }
+#interaction .arch-stage-details .arch-stage-body { padding-top:6px; }
+#interaction .arch-capability { margin:2px 0 0; font-size:12px; line-height:1.5; color:var(--ab-body); }
+#interaction .arch-infra-details { min-width:0; }
+#interaction .arch-infra-details > summary { margin:8px 0; border:1px solid var(--ab-border); border-radius:8px; }
+#interaction .atlas-essay { display:block; }
+#interaction .arch-design-points { margin-top:18px; }
+#interaction .arch-design-points section { border-top:1px solid var(--border); padding:15px 0; }
+#interaction .arch-design-points h3 { margin:0 0 6px; font:650 15px/1.45 var(--font-sans); color:var(--ink); }
+#interaction .arch-design-points p { margin:0; font:400 clamp(14px,1.05vw,16px)/1.78 var(--font-sans); color:var(--ink-body); }
+@media(max-width:640px) { #interaction .arch-design-points section { padding:13px 0; } }
+@media(max-width:640px) { #interaction .arch-stage-hd { flex-wrap:wrap; } }
+
+/* Architecture card views stay inside a fixed card frame. */
+#interaction .arch-trio .arch-stage { height:390px; }
+#interaction .arch-stage-panels { position:relative; min-height:0; flex:1; }
+#interaction .arch-overview, #interaction .arch-detail-view { position:absolute; inset:0; min-width:0; overflow-y:auto; overscroll-behavior:contain; }
+#interaction .arch-overview { display:flex; flex-direction:column; }
+#interaction .arch-overview[hidden], #interaction .arch-detail-view[hidden] { display:none; }
+#interaction .arch-overview .arch-art-wrap { flex:none; }
+#interaction .arch-overview .arch-stage-intro { flex:1; }
+#interaction .arch-view-toggle, #interaction .arch-view-back { display:block; width:100%; text-align:left; border:0; border-top:1px solid var(--ab-border); border-radius:0; padding:12px 15px; color:var(--ab-pine); background:var(--ab-card); font:650 13px/1.4 var(--font-sans); cursor:pointer; }
+#interaction .arch-view-back { position:sticky; top:0; z-index:1; border-top:0; border-bottom:1px solid var(--ab-border); }
+#interaction :is(.arch-view-toggle,.arch-view-back):focus-visible { outline:2px solid var(--ab-pine); outline-offset:-3px; }
+#interaction .arch-detail-view .arch-stage-body { padding:12px; }
+#interaction .arch-detail-view:not([hidden]), #interaction .arch-overview:not([hidden]) { animation:arch-view-in .22s ease-out; }
+@keyframes arch-view-in { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:980px) { #interaction .arch-trio .arch-stage { height:400px; } }
+@media(prefers-reduced-motion:reduce) { #interaction .arch-detail-view:not([hidden]), #interaction .arch-overview:not([hidden]) { animation:none; } }
+
+/* Equal-width architecture cards and consistent full-image frame. */
+#interaction .arch-trio { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+#interaction .arch-trio .arch-art-wrap { height:178px; aspect-ratio:auto; padding:8px; }
+#interaction .arch-trio .arch-art-wrap img { width:100%; height:100%; object-fit:contain; object-position:center; }
+@media(max-width:980px) { #interaction .arch-trio { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:375px) { #interaction .arch-trio .arch-art-wrap { height:160px; } }
+
+/* Full architecture overview preserves its white information cards. */
+#interaction .arch-overview-figure { margin:0 0 28px; padding:clamp(8px,1.5vw,20px); border:1px solid var(--border); border-radius:12px; background:var(--surface); }
+#interaction .arch-overview-figure a { display:block; background:#fff; border-radius:6px; overflow:hidden; }
+#interaction .arch-overview-figure img { display:block; width:100%; height:auto; object-fit:contain; }
+#interaction .arch-overview-figure figcaption { padding:10px 2px 0; font-size:12px; color:var(--muted); }
+#interaction .arch-overview-figure a:focus-visible { outline:2px solid var(--pine); outline-offset:3px; }
+#interaction .arch-infra-section { min-width:0; }
+#interaction .arch-infra-section h3 { margin:8px 0 12px; font:650 16px/1.4 var(--font-sans); color:var(--ab-ink); }
+@media(max-width:640px) { #interaction .arch-overview-figure { margin-bottom:20px; padding:7px; } #interaction .arch-overview-figure figcaption { line-height:1.5; } }
