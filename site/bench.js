@@ -92,62 +92,54 @@ window.createBench = function createBench({$,tr,onLanguage}) {
   /* ==================== 2. ROBODOJO INTERACTIVE MATRIX + DURATION RACES ==================== */
   const DOJO_GROUPS = [
     {
-      nameZh:'物品拾取 (Clean)', nameEn:'General pickup (Clean)', stat:'1/3 → T2 3/3',
+      nameZh:'四臂 0 交互满贯（5 胜 · 20/20 过审）', nameEn:'4-Arm 0-Input Grand Slams (5 Wins)', stat:'T0 1/5 → T1 5/5 · T2 5/5',
       eps:[
-        {id:'PK-L2', cls:'both', ok:true, inputs:'T0 0/1 · T1 1/1 (1 int) · T2 Full 1/1 (0 int)', inputsEn:'T0 0/1 · T1 1/1 (1 int) · T2 Full 1/1 (0 int)',
-         noteZh:'海螺（seed=0）：T2 0 交互 7 动 / 11.6k tok / 74.6s 稳拿，较 T0 (79.1k) 省 85.3% 词元、较 Text-Only (32.7k) 快 3.6×。',
-         noteEn:'Conch (seed=0): T2 zero-input passed in 7 moves / 11.6k tok / 74.6s (-85.3% tok vs T0, 3.6× faster than Text-Only).'},
-        {id:'PK-L4', cls:'both', ok:true, inputs:'T0 1/1 · T2 Full 1/1 (0 int, 带 L5 库)', inputsEn:'T0 1/1 · T2 Full 1/1 (0 int, L5 DB)',
-         noteZh:'蓝赛车（seed=1）：挂 L5 记忆库 0 交互自主通关（visual_skill 误匹配 = 0），验证无退步。',
-         noteEn:'Blue car (seed=1): passed autonomously carrying L5 DB with 0 false visual matches (zero regression).'},
-        {id:'PK-L5', cls:'both', ok:true, inputs:'T0 0/1 · Text-Only 0/1 · T2 Full 1/1 (0 int)', inputsEn:'T0 0/1 · Text-Only 0/1 · T2 Full 1/1 (0 int)',
-         noteZh:'直立闹钟（seed=2）：同版 T0 (121.8k) 与纯文本 T2 (97.9k) 均败，T2 Auto Full 仅 7 动 / 20.2k tok / 139.1s 一次打穿（省 79.4% tok）。',
-         noteEn:'Alarm clock (seed=2): both T0 (121.8k) and Text-Only (97.9k) failed; T2 Auto Full succeeded in 7 moves / 20.2k tok / 139.1s.'}
+        {id:'WIN-Lang', cls:'both', ok:true, inputs:'stack_blocks_by_language · T0 0/1 · Text 0/1 · T1 1/1 · T2-Full 1/1 (0 int)', inputsEn:'stack_blocks_by_language · T0 0/1 · Text 0/1 · T1 1/1 · T2-Full 1/1 (0 int)',
+         noteZh:'王牌四臂：T0 (124.4k / 94.4k gen / 3429s) 与纯文本 T2 (127.6k / 2256s) 全败；T2-Full 严格 0 交互仅 7.7k 词元（省 16.2×）、2.1k 生成（压 44.1×）、160.3s（快 21.4×）通关！',
+         noteEn:'Flagship 4-arm win: T0 (124.4k / 3429s) & Text-Only (127.6k / 2256s) fail; 0-input T2-Full passes in 7.7k tok (16.2×), 2.1k gen (44.1×), 160.3s (21.4× faster).'},
+        {id:'WIN-Bowl', cls:'both', ok:true, inputs:'stack_bowls · T0 0/1 · Text 0/1 · T1 1/1 · T2-Full 1/1 (0 int)', inputsEn:'stack_bowls · T0 0/1 · Text 0/1 · T1 1/1 · T2-Full 1/1 (0 int)',
+         noteZh:'薄壁三碗套叠：T0 (127.6k / 3018s) 与纯文本 (126.7k / 1723s) 全败；T1 32.6k 通关，T2-Full 严格 0 交互仅 8.0k 词元（省 16.0×、生成压 39.8×）、165.3s（快 18.3×）稳拿！',
+         noteEn:'Thin-rim 3-bowl stacking: T0 & Text-Only fail; T1 wins in 32.6k, 0-input T2-Full passes in 8.0k tok (16.0× total, 39.8× gen) & 165.3s (18.3× faster).'},
+        {id:'WIN-Blks', cls:'both', ok:true, inputs:'stack_blocks · T0 0/1 · Text 0/1 · T1 1/1 · T2-Full 1/1 (0 int)', inputsEn:'stack_blocks · T0 0/1 · Text 0/1 · T1 1/1 · T2-Full 1/1 (0 int)',
+         noteZh:'三层堆叠：T0 (123.7k / 3065s) 与纯文本 (128.0k / 2266s) 全败；T2-Full 严格 0 交互 9.4k 词元（省 13.2×、生成压 36.5×）、21 宏步、163.3s（快 18.8×）通关！',
+         noteEn:'3-block stacking: T0 & Text-Only fail; 0-input T2-Full wins in 9.4k tok (13.2× total, 36.5× gen), 21 macros, 163.3s (18.8× faster).'},
+        {id:'WIN-Eqn', cls:'both', ok:true, inputs:'solve_equation (8 ÷ 2 = 4) · T0 0/1 · Text 0/1 · T1 1/1 · T2-Full 1/1', inputsEn:'solve_equation (8 ÷ 2 = 4) · T0 0/1 · Text 0/1 · T1 1/1 · T2-Full 1/1',
+         noteZh:'双臂算式交接：T0 (121.5k / 3477s) 与纯文本 (82.1k / 1501s) 全败；T1 31.6k (4 int) 通关，T2-Full 0 交互 29.5k（省 4.1×、生成压 10.0×）、436.6s（快 8.0×）一次复现！',
+         noteEn:'Bimanual handover (8 ÷ 2 = 4): T0 & Text-Only fail; T1 solves in 31.6k, 0-input T2-Full repeats 1/1 in 29.5k tok (10.0× gen drop, 8.0× faster).'},
+        {id:'WIN-Pick', cls:'both', ok:true, inputs:'general_pickup · T0 1/1 · Text 1/1 · T1 1/1 (0 int) · T2-Full 1/1 (0 int)', inputsEn:'general_pickup · T0 1/1 · Text 1/1 · T1 1/1 (0 int) · T2-Full 1/1 (0 int)',
+         noteZh:'无退步与提效对照：T0 需 47.0k / 1011.2s；T1 全程 0 交互即降至 18.4k，T2-Full 再压至 9.5k（省 4.9×、生成压 8.0×、130.8s 快 7.7×），验证零退步。',
+         noteEn:'Zero-regression check: T0 takes 47.0k / 1011.2s; T1 wins with 0 input in 18.4k, T2-Full cuts to 9.5k (4.9× total, 8.0× gen, 7.7× faster).'}
       ]
     },
     {
-      nameZh:'积木排列 (Clean)', nameEn:'Align blocks (Clean)', stat:'1/3 → T1 3/3 · T2 2/3',
+      nameZh:'高宏近胜边界（Cycle 10.33g）', nameEn:'High-Macro Near-Wins (Cycle 10.33g)', stat:'单局 30–60 宏 · 5–10 次真起提', statEn:'30–60 macros · 5–10 verified lifts',
       eps:[
-        {id:'AL-L8', cls:'both', ok:true, inputs:'T0 1/1 · T2 Full 1/1 (0 int, 带 pickup 库)', inputsEn:'T0 1/1 · T2 Full 1/1 (0 int, pickup DB)',
-         noteZh:'seed=1：携带 general_pickup L5 记忆库 0 交互通关，跨任务零视觉污染且词元较 T0 (61.3k → 44.5k) 再省 27.5%。',
-         noteEn:'seed=1: passed with 0 inputs carrying pickup L5 DB (0 cross-task leak) while cutting tokens 27.5% vs T0 (61.3k → 44.5k).'},
-        {id:'AL-L12', cls:'both', ok:true, inputs:'T0 0/1 · T1 1/1 (2 int) · T2 Full 1/1 (0 int)', inputsEn:'T0 0/1 · T1 1/1 (2 int) · T2 Full 1/1 (0 int)',
-         noteZh:'seed=2：T1 仅 11 动 / 36.1k tok / 5.3 分钟通关（省 64.5%），T2 0 交互一次过关（62.3k tok, kinetic wins=6）。',
-         noteEn:'seed=2: T1 passed in 11 moves / 36.1k tok / 5.3 min (-64.5% vs T0); T2 0-input succeeded on first try (62.3k tok).'},
-        {id:'AL-L7', cls:'gain', ok:true, inputs:'T0 0/1 · T1 1/1 (2 int) · T2 Full 0/1', inputsEn:'T0 0/1 · T1 1/1 (2 int) · T2 Full 0/1',
-         noteZh:'seed=1000：T1 23 动仅耗 50.4k tok 达成核心 6 局满贯（较 T0 113.7k 省 55.7%）；T2 0 交互推进 31 动触及 200 步上限。',
-         noteEn:'seed=1000: T1 succeeded in 23 moves / 50.4k tok (-55.7% vs T0) completing the 6/6 T1 sweep; T2 hit 200-step limit.'}
+        {id:'NR-Ring', cls:'gain', ok:true, inputs:'play_stacking_toy · T0 0/1 · T1 60 宏 / 10 次真起提', inputsEn:'play_stacking_toy · T0 0/1 · T1 60 macros / 10 lifts',
+         noteZh:'套圈塔长程任务：128k 预算内持续执行 793 步 / 60 个宏动作 / 10 次物理起提验稳（T0 仅 228 步），验证超长程稳定性。',
+         noteEn:'Ring-stacking tower: sustained 793 steps / 60 macros / 10 verified lifts within 128k budget (vs T0 228 steps).'},
+        {id:'NR-Chrg', cls:'gain', ok:true, inputs:'plug_in_charger · T0 0/1 · T1 45 宏 / 8 次真起提', inputsEn:'plug_in_charger · T0 0/1 · T1 45 macros / 8 lifts',
+         noteZh:'插充电器：仅耗 52.1k 词元完成 45 个 0-tok 宏步与 8 次物理起提验稳，受限于 400 步仿真时长上限。',
+         noteEn:'Charger insertion: 45 macro steps & 8 verified lifts in only 52.1k tokens before the 400-step cap.'},
+        {id:'NR-Twr', cls:'gain', ok:true, inputs:'build_tower & arrange_largest_number · T1 各 50 宏 / 7 次起提', inputsEn:'build_tower & arrange_largest_number · 50 macros / 7 lifts each',
+         noteZh:'搭塔与排最大数：均在 128k 预算内推进 50 个宏步、7 次物理起提验稳，较 T0 动作推进密度暴涨 3× 以上。',
+         noteEn:'Tower building & largest-number: 50 macros and 7 verified lifts each within 128k (>3× T0 action density).'},
+        {id:'NR-Tool', cls:'gain', ok:true, inputs:'store_tools_in_toolbox · Cycle 10.33g 修复 0 动作死锁', inputsEn:'store_tools_in_toolbox · Cycle 10.33g deadlock fix',
+         noteZh:'工具收纳（4 件）：Cycle 10.33g 清除复位后零位移冻结（修复后连续 50/50 非零动作），稳定推进至 44 宏 / 5 次起提。',
+         noteEn:'4-tool storage: Cycle 10.33g cleared post-reset zero-motion freeze (50/50 nonzero steps), reaching 44 macros / 5 lifts.'},
+        {id:'NR-Pres', cls:'gain', ok:true, inputs:'press_by_number · Cycle 10.33g 过单步卡点至 32 宏', inputsEn:'press_by_number · Cycle 10.33g cleared step-11 stall',
+         noteZh:'按数按键：Cycle 10.33g 修复按压回撤反馈后突破第 11 步卡死，推进至 32 宏（完成左键 + 中键多次按压与复位自救）。',
+         noteEn:'Numeric pressing: Cycle 10.33g post-press retract note cleared the s=11 stall, advancing to 32 macros.'}
       ]
     },
     {
-      nameZh:'失准物理 (Dirty +3/−2 cm)', nameEn:'Dirty Physics (+3/−2 cm)', stat:'0/3 → T1 2/3 · T2 1/2',
+      nameZh:'全 33 类规范覆盖与安全护栏', nameEn:'All 33 Canonical Categories & Safety', stat:'T0 21.6 动 → T1 76.3 动 (3.53×)', statEn:'T0 21.6 → T1 76.3 moves (3.53×)',
       eps:[
-        {id:'DP-L4', cls:'both', ok:true, inputs:'T0 0/1 · Text 0/1 · T1 1/1 · T2 Full 1/1 (0 int)', inputsEn:'T0 0/1 · Text 0/1 · T1 1/1 · T2 Full 1/1 (0 int)',
-         noteZh:'四臂锁盘王牌：T0 (127.6k) 与纯文本 (126.7k / 1562s) 全败；T2 Auto Full 仅 7 动 / 27.8k tok / 211.7s 一次打穿（快 7.4×、省 78%）。',
-         noteEn:'Flagship 4-way lock: T0 & Text-Only (126.7k / 1562s) both failed; T2 Auto Full passed in 7 moves / 27.8k tok / 211.7s (7.4× faster).'},
-        {id:'DP-L2', cls:'gain', ok:true, inputs:'T0 0/1 · T1 1/1 (3 int) · Text 0/1 · T2 0/1', inputsEn:'T0 0/1 · T1 1/1 (3 int) · Text 0/1 · T2 0/1',
-         noteZh:'T1 在 3cm/2cm 偏置下通过 60-D 锚点与 18/18 偏置校准通关；T2 0 交互在 v3 上提速 3.5× 但触及 200 步上限。',
-         noteEn:'T1 solved under +3/-2 cm bias with 60-D anchor & 18/18 bias calibration; T2 ran 3.5× faster on v3 before 200-step limit.'},
-        {id:'DP-L5', cls:'miss', ok:false, inputs:'T0 0/1 · T1 0/1 (budget)', inputsEn:'T0 0/1 · T1 0/1 (budget)',
-         noteZh:'失准物理下直立闹钟倒平后圆柱直径逼近夹爪硬件上限，诚实记为失败边界。',
-         noteEn:'Under bias noise, the tipped cylindrical alarm clock approached gripper jaw limits; recorded honestly as a failure.'}
-      ]
-    },
-    {
-      nameZh:'P3 安全与长程新类别', nameEn:'P3 Safety & Hard Categories', stat:'0 泄漏 · 2 错熔断 1/1', statEn:'0 leaks · 2-fail fuse 1/1',
-      eps:[
-        {id:'P3-QR', cls:'both', ok:true, inputs:'P3b 错偏置熔断 · 0 交互逆转 1/1', inputsEn:'P3b Stale-bias fuse · 0-int 1/1',
-         noteZh:'将 Dirty L4 记忆库直接带入干净 Clean L4：第 2 步实机触发 ee_bias_x/y 双双自动停用，AutoDream 清理僵尸条目并 0 交互自主通关 (72.9k tok)！',
-         noteEn:'Loaded Dirty L4 DB onto Clean L4: seq=2 auto-retired both stale ee_bias_x/y, AutoDream pruned them, and recovered to 1/1 at 0 input.'},
-        {id:'P3-IS', cls:'miss', ok:false, inputs:'P3a 跨任务隔离 · 0 偏置/0 技能泄漏', inputsEn:'P3a Cross-scene · 0 bias / 0 skill leak',
-         noteZh:'带 Dirty L4 库跑 Clean align_blocks L8：实查 cross_scene_ee_bias_leaks = 0、cross_scene_visual_skill_leaks = 0，隔离完全生效。',
-         noteEn:'Ran Clean align L8 carrying Dirty L4 DB: verified 0 cross-scene ee_bias leaks and 0 visual_skill leaks.'},
-        {id:'BT-L0', cls:'miss', ok:false, inputs:'put_bottles L0 · T0 0/1 · T1 0/1 (61 动)', inputsEn:'put_bottles L0 · T0 0/1 · T1 0/1 (61 mv)',
-         noteZh:'3 瓶长程任务：seq=6 触发真实主动提问；v3 自适应思考在 128k 预算内承载 61 动 / 420 步 / 0 重试（此前仅 ~20 动）。',
-         noteEn:'3-bottle long-horizon task: live active asking at seq=6; v3 sustained 61 moves / 420 steps / 0 retries in 128k budget.'},
-        {id:'CV-L1', cls:'miss', ok:false, inputs:'cover_blocks L1 · T1 0/1 (54 动)', inputsEn:'cover_blocks L1 · T1 0/1 (54 mv)',
-         noteZh:'三杯盖块长程任务：稳定推进 54 动 / 356 步 / 0 重试，完整盖好全部 3 块并进入揭盖阶段后触及 128k 上限。',
-         noteEn:'3-cup cover task: sustained 54 moves / 356 steps / 0 retries, covered all 3 blocks cleanly before hitting 128k cap.'}
+        {id:'ALL-33', cls:'miss', ok:false, inputs:'全 33 类规范任务全量覆盖（无挑选）', inputsEn:'All 33 canonical non-_random tasks audited',
+         noteZh:'涵盖传送带拾取、旋拧螺丝、倒球/倒液、插管、插钥匙、推/换 T 块、敲木琴、盖杯、收纳等全部 33 类：T0 1/33 (3.0%, 均值 21.6 动) → T1 5/33 (15.2%, 均值 76.3 动, 总计 109+ 次物理验稳)。',
+         noteEn:'Covers all 33 canonical categories (conveyors, screws, pouring, tubes, keys, push_T, xylophone, etc.): T0 1/33 (21.6 mv) → T1 5/33 (76.3 mv, 3.53×).'},
+        {id:'SAF-UT', cls:'both', ok:true, inputs:'464/464 单元测试全绿 · 0 GT 泄露', inputsEn:'464/464 unit tests green · 0 GT leaks',
+         noteZh:'Cycle 10.33g 全仓回归测试 464/464 通过；跨场景 0 泄漏、连错 2 步自动熔断，全部 20/20 胜局臂通过 flashrobo.report.inspect() 原始帧复核。',
+         noteEn:'464/464 main-repo tests passing; 0 cross-scene leaks, 2-miss auto-fuse, and 20/20 winning arms passed flashrobo.report.inspect() with raw frames.'}
       ]
     }
   ];
@@ -160,7 +152,7 @@ window.createBench = function createBench({$,tr,onLanguage}) {
     const item=DOJO_FLAT[idx], tile=dojoTiles[idx];
     if(tile)tile.setAttribute('aria-pressed','true');
     const g=item.group;
-    $('#dojo-title').textContent=item.id+' · '+tr(g.nameZh,g.nameEn)+' · '+(item.cls==='both'?tr('0 交互通关','0-input Pass'):item.ok?tr('T1 交互通关','T1 Guided Pass'):tr('隔离 / 长程边界','Safety / Horizon'));
+    $('#dojo-title').textContent=item.id+' · '+tr(g.nameZh,g.nameEn)+' · '+(item.cls==='both'?tr('0 交互四臂满贯','4-Arm 0-Input Win'):item.ok?tr('高宏近胜边界','High-Macro Near-Win'):tr('全量覆盖与审计','33-Cat Coverage'));
     $('#dojo-detail').textContent=tr(item.inputs,item.inputsEn)+'　/　'+tr(item.noteZh,item.noteEn);
   }
 
@@ -191,16 +183,16 @@ window.createBench = function createBench({$,tr,onLanguage}) {
     });
 
     const raceItems=[
-      {lblZh:'Dirty L4 · 纯文本 vs 0 交互全开', lblEn:'Dirty L4 · Text-Only vs Auto Full', base:1562.1, har:211.7, pct:'−86% (7.4×)'},
-      {lblZh:'Clean L5 · T0 裸基线 vs 0 交互全开', lblEn:'Clean L5 · T0 Base vs Auto Full', base:1563.6, har:139.1, pct:'−91% (11.2×)'},
-      {lblZh:'Clean L2 · T0 裸基线 vs 0 交互全开', lblEn:'Clean L2 · T0 Base vs Auto Full', base:711.0, har:74.6, pct:'−89% (9.5×)'},
-      {lblZh:'Align L12 · T0 裸基线 vs T1 交互', lblEn:'Align L12 · T0 Base vs T1 Guided', base:1110.5, har:316.3, pct:'−72% (3.5×)'}
+      {lblZh:'stack_blocks_by_language · T0 vs T2-Full (0 交互)', lblEn:'stack_blocks_by_language · T0 vs T2-Full (0-int)', base:3429.3, har:160.3, pct:'−95% (21.4×)'},
+      {lblZh:'stack_blocks · T0 vs T2-Full (0 交互)', lblEn:'stack_blocks · T0 vs T2-Full (0-int)', base:3064.9, har:163.3, pct:'−95% (18.8×)'},
+      {lblZh:'stack_bowls · T0 vs T2-Full (0 交互)', lblEn:'stack_bowls · T0 vs T2-Full (0-int)', base:3018.2, har:165.3, pct:'−95% (18.3×)'},
+      {lblZh:'solve_equation · T0 vs T2-Full (0 交互)', lblEn:'solve_equation · T0 vs T2-Full (0-int)', base:3477.3, har:436.6, pct:'−87% (8.0×)'}
     ];
-    const maxS=1620;
+    const maxS=3600;
     races.innerHTML=`
       <div class="race-head">
         <b>${tr('实测净耗时压缩对照（active_s）','Measured Active Duration Speedup (active_s)')}</b>
-        <span>${tr('灰条为 T0 / 纯文本对照 · 金条为 Harness 可执行记忆','Grey: T0 / Text-Only · Gold: Executable Harness')}</span>
+        <span>${tr('灰条为 T0 裸基线 · 金条为 T2-Full 严格 0 交互可执行记忆','Grey: Bare T0 · Gold: Strictly 0-Input T2-Full')}</span>
       </div>
       <div class="race-rows">
         ${raceItems.map(r=>`
@@ -219,39 +211,39 @@ window.createBench = function createBench({$,tr,onLanguage}) {
   /* ==================== 3. BEHAVIOR-1K SUBGOAL MILESTONE BOARD ==================== */
   const B1K_RUNS = [
     {
-      id:'b1k-trash5', nameZh:'picking_up_trash L5 · 0 交互全开', nameEn:'picking_up_trash L5 · T2 Auto Full',
-      tagZh:'15k 消融 · 省 3.1× 词元', tagEn:'15k ablation · 3.1× fewer tok',
-      done:1, total:3, kind:'both', score:'0 → 0.333', inputsZh:'T0 0.000 (262k) · Text 0.333 (187.3k) · Full 0.333 (84.9k)', inputsEn:'T0 0 (262k) · Text 0.333 (187.3k) · Full 0.333 (84.9k)',
-      detailZh:'经起提/释放验收的 VisualSkillMemory 在次轮严格 0 交互下一次抓稳入桶，仅耗 84.9k 词元（比 T0 省 3.1×、比纯文本省 2.2×）。',
-      detailEn:'Lift/release-verified VisualSkillMemory nailed zero-input pickup in just 84.9k tokens (3.1× cheaper than T0, 2.2× cheaper than Text-Only).'
+      id:'b1k-shoes7', nameZh:'putting_shoes_on_rack L7 · 0 交互正迁移', nameEn:'putting_shoes_on_rack L7 · 0-Input Transfer',
+      tagZh:'15k 四臂 · T2-Full 胜纯文本', tagEn:'15k 4-arm · T2-Full > Text',
+      done:1, total:10, kind:'both', score:'0.10 vs 0.00', inputsZh:'T0 0.000 · T1 0.100 · T2-Full 0.100 (0 int) · T2-TextOnly 0.000', inputsEn:'T0 0.000 · T1 0.100 · T2-Full 0.100 (0 int) · T2-TextOnly 0.000',
+      detailZh:'严格同冻结库 0 交互实证：T2-Full 完整保留 T1 的原生进度（Q = 0.100），而裸 T0 与同库纯文本 T2-TextOnly 均跌回 0.000；全部四臂经 audit.json 验证 valid=True。',
+      detailEn:'Strict frozen-DB 0-input transfer: T2-Full retains 100% of T1 native progress (Q = 0.100), while both bare T0 and T2-TextOnly score 0.000 (100% audit valid=True).'
     },
     {
-      id:'b1k-shoes7', nameZh:'putting_shoes_on_rack L7 · 0 交互翻三倍', nameEn:'putting_shoes_on_rack L7 · 3× Q-score',
-      tagZh:'15k 消融 · 3× 基线与纯文本', tagEn:'15k ablation · 3× Base & Text',
-      done:3, total:10, kind:'both', score:'0.10 → 0.30', inputsZh:'T0 0.100 · Text-Only 0.100 · T2 Auto Full 0.300 (0 int)', inputsEn:'T0 0.100 · Text-Only 0.100 · T2 Auto Full 0.300 (0 int)',
-      detailZh:'原生 T0 与 T2 纯文本均停在 Q = 0.100；T2 Auto Full 在严格 0 交互下将原生 BDDL 完成度直接拉升至 Q = 0.300（翻 3 倍）。',
-      detailEn:'Both T0 Baseline and T2 Text-Only plateaued at Q = 0.100; T2 Auto Full tripled native BDDL progress to Q = 0.300 at 0 human inputs.'
+      id:'b1k-trash5', nameZh:'picking_up_trash L5 · 外部引导突破', nameEn:'picking_up_trash L5 · External Guided Win',
+      tagZh:'15k 四臂 · T0 0.00 → T1 0.333', tagEn:'15k 4-arm · T0 0.00 → T1 0.333',
+      done:1, total:3, kind:'gain', score:'0 → 0.333', inputsZh:'T0 0.000 · T1 0.333 · T2-Full 0.000 · T2-TextOnly 0.333', inputsEn:'T0 0.000 · T1 0.333 · T2-Full 0.000 · T2-TextOnly 0.333',
+      detailZh:'15,000 步官方档（131k 预算）：裸 T0 全程 0.000；外部只读 MCP 引导精准夹取并投放至垃圾桶达 Q = 0.333，全部四臂均诚实披露并过审。',
+      detailEn:'Official 15k-step split (131k budget): bare T0 scores 0.000; read-only MCP guidance lifts T1 to Q = 0.333; all four arms audited and reported transparently.'
     },
     {
-      id:'b1k-books9', nameZh:'boxing_books L9 · 多室闭门瓶颈', nameEn:'boxing_books L9 · Multi-room boundary',
-      tagZh:'15k 消融 · 诚实边界', tagEn:'15k ablation · honest limit',
-      done:0, total:6, kind:'miss', score:'0.000', inputsZh:'T0 / Text / Full 均为 0.000 · Neon 3 交互带入客厅', inputsEn:'T0 / Text / Full = 0.000 · Neon visual 3 ints',
-      detailZh:'全四臂在 L9 均未入箱（目标书本位于闭门邻室、受限于长距多室导航），实测验证活体 RGB-D 深度锚点准确将底盘引入客厅，诚实计入三任务均值分母。',
-      detailEn:'All arms scored 0.000 on L9 (books sit behind closed adjacent-room doors); included honestly in the 3-task mean denominator.'
+      id:'b1k-trash12', nameZh:'picking_up_trash L12 · 跨布局复现', nameEn:'picking_up_trash L12 · Layout Generalization',
+      tagZh:'15k 四臂 · T0 0.00 → T1 0.333', tagEn:'15k 4-arm · T0 0.00 → T1 0.333',
+      done:1, total:3, kind:'gain', score:'0 → 0.333', inputsZh:'T0 0.000 · T1 0.333 · T2-Full 0.000 · T2-TextOnly 0.000', inputsEn:'T0 0.000 · T1 0.333 · T2-Full 0.000 · T2-TextOnly 0.000',
+      detailZh:'未见布局 L12 同样由裸基线 0.000 跃升至 T1 0.333，验证外部只读引导与通用防卡死机制跨布局有效。',
+      detailEn:'Unseen layout L12 also rises from bare T0 0.000 to T1 0.333, validating cross-layout generalization of read-only guidance.'
     },
     {
-      id:'b1k-trash1', nameZh:'picking_up_trash L1 · 多布局扩样', nameEn:'picking_up_trash L1 · Multi-layout check',
-      tagZh:'15k 扩样 · T1 交互', tagEn:'15k multi-layout · T1',
-      done:1, total:3, kind:'gain', score:'Q = 0.333', inputsZh:'T1 Guided Q = 0.333 · 跨布局验证通用破环', inputsEn:'T1 Guided Q = 0.333 · Online deadlock breakers',
-      detailZh:'结合在线物理脱困（微抖动脱锁、墙角逃逸与接触抖动解锁）在新布局 L1 上同样稳定拿到 Q = 0.333，零任务特化。',
-      detailEn:'General online deadlock breakers (micro-dither, corner escape, settle unlock) generalized to unseen layout L1 at Q = 0.333.'
+      id:'b1k-books', nameZh:'boxing_books_up_for_storage (L9 / L16)', nameEn:'boxing_books_up_for_storage (L9 / L16)',
+      tagZh:'15k 扩样 · 多室闭门瓶颈', tagEn:'15k expansion · multi-room limit',
+      done:0, total:6, kind:'miss', score:'0.000', inputsZh:'L9 四臂全 0.000 · L16 Repeat-2 已完结 3 臂全过审', inputsEn:'L9 4-arm = 0.000 · L16 Repeat-2 audited',
+      detailZh:'目标书本位于闭门邻室、受限于长距多室开门与导航能力，诚实计入 6 组均分分母，不跳过难例。',
+      detailEn:'Books sit across closed rooms—bounded by multi-room door opening; included honestly in the 6-set mean.'
     },
     {
-      id:'b1k-route310', nameZh:'route-310 / carry-310 · 多轮录像实录', nameEn:'route-310 / carry-310 · Recorded rollouts',
-      tagZh:'早期多轮录屏 · 独立口径', tagEn:'Recorded demos · separate cohort',
-      done:2, total:6, kind:'both', score:'2/6 · 3/6', inputsZh:'第 2 轮 0 输入 2/6 · 第 137 帧自动换抓 3/6', inputsEn:'Trial-2 0-input 2/6 · Frame-137 retry 3/6',
-      detailZh:'上方 01 录像区展示的多轮 R1 Pro 录屏：route-310 第 2 轮 0 输入 2/6，carry-310 教学轮自动换抓 3/6（不与最新 15k 三任务均分混算）。',
-      detailEn:'Recorded multi-trial R1 Pro clips shown in section 01 (route-310 zero-input 2/6, carry-310 auto-retry 3/6; reported separately from the new 3-task mean).'
+      id:'b1k-desk-art', nameZh:'clean_up_your_desk L8 & organizing_art_supplies L7', nameEn:'clean_up_your_desk L8 & organizing_art_supplies L7',
+      tagZh:'15k 桌面/细物 · 两类完整四臂', tagEn:'15k clutter/art · 2 full 4-arm sets',
+      done:0, total:6, kind:'miss', score:'0.000', inputsZh:'两类 8 局全过审 (audit valid=True) · 诚实计入 6 组均值', inputsEn:'8 trials audited (valid=True) · included in 6-set mean',
+      detailZh:'桌面精细小件抓取与收纳属于 R1 Pro 夹爪精度与 131k 预算的长程硬界，全部 8 局完结审计并诚实纳入 5 类总评（6 组均值 T0 0.000 → T1 0.128）。',
+      detailEn:'Fine tabletop clutter & art tools hit R1 Pro jaw-precision and 131k-budget limits; all 8 trials audited and included in the 5-category mean (0.000 → 0.128).'
     }
   ];
   let b1kIdx = 0, b1kRows = [];

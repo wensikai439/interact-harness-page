@@ -4,16 +4,14 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   const trigger=$('#trigger'),pane=$('.film-pane'),reticle=$('#reticle'),crop=$('#crop');
   const rail=$('#tokens'),marks=$('#loop-marks'),speed=$('#speed'),plate=$('#mech-plate');
 
-  // R1 web-ui recordings are 1536x920; crop onto shelf & arms (aspect ~1.53:1 fits 16:10 pane)
-  const r1CamView=[.118,.36,.476,.52];
   const clips={
     oraSteer:{dir:'omni%20harness/demo/',src:'Point',poster:'Ora',marks:[5.5,14.6,15.464,20.5],end:22.1,view:[.035,.108,.608,.73],pin:[6.55,.324,.556]},
     oraProbe:{dir:'omni%20harness/demo/',src:'Ora',poster:'Ora',marks:[2.25,4.1,5.55,19.95],end:20.8,view:[.035,.12,.615,.735],pin:[5.55,.238,.46]},
     oraMem:{dir:'omni%20harness/demo/',src:'Demo4',poster:'Demo4',marks:[48,61.9,64,73],end:76,view:[.063,.109,.57,.76],pin:[62.2,.493,.49]},
-    qwenSteer:{dir:'qwen%20harness/demo/',src:'Qwen-Interact-Steer',posterDir:'qwen%20harness/docs/',poster:'interact-steer',marks:[3.0,8.0,15.0,21.0],end:23.5,view:[0,0,1,1],pin:[999,0,0]},
-    qwenProbe:{dir:'qwen%20harness/demo/',src:'Qwen-Interact-Probe',posterDir:'qwen%20harness/docs/',poster:'interact-probe',marks:[2.0,8.0,16.0,21.0],end:23.5,view:[0,0,1,1],pin:[999,0,0]},
-    qwenMem:{dir:'qwen%20harness/demo/',src:'R1-Memory',posterDir:'qwen%20harness/docs/',poster:'r1-books',marks:[1.5,10.5,22.0,40.0],end:50.0,view:r1CamView,pin:[999,0,0]},
-    gptRef:{dir:'qwen%20harness/demo/',src:'Qwen-Stack',posterDir:'qwen%20harness/docs/',poster:'stack',marks:[2.0,10.0,18.0,32.0],end:42.0,view:[0,0,1,1],pin:[999,0,0]}
+    qwenSteer:{dir:'qwen%20harness/demo/',src:'Dojo-Equation-4Arm',posterDir:'qwen%20harness/docs/',poster:'Dojo-Equation-4Arm',marks:[0.4,2.8,5.6,8.8],end:10.5,view:[0,0,1,1],pin:[999,0,0]},
+    qwenProbe:{dir:'qwen%20harness/demo/',src:'R1-Trash-L5-T1',posterDir:'qwen%20harness/docs/',poster:'R1-Trash-L5-T1',marks:[0.8,5.5,11.0,17.0],end:20.0,view:[0,0,1,1],pin:[999,0,0]},
+    qwenMem:{dir:'qwen%20harness/demo/',src:'Dojo-BlocksLang-4Arm',posterDir:'qwen%20harness/docs/',poster:'Dojo-BlocksLang-4Arm',marks:[0.4,3.0,6.2,9.4],end:11.0,view:[0,0,1,1],pin:[999,0,0]},
+    gptRef:{dir:'qwen%20harness/demo/',src:'Dojo-Bowls-4Arm',posterDir:'qwen%20harness/docs/',poster:'Dojo-Bowls-4Arm',marks:[0.4,3.0,6.2,9.4],end:11.0,view:[0,0,1,1],pin:[999,0,0]}
   };
 
   function activeClip(i=mode,r=route){
@@ -302,8 +300,8 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
           ${tickLabel(1040, 565, 'up', 'act()', GREEN_DARK, tr('核验通过后执行','verified execute'))}
         `}`;
       const note=`
-        <span>${tr('<b>GPT / Codex</b> 仅调用 6 个本地受控工具；仿真、深度核验与人工接管均留在 Python。','<b>GPT / Codex</b> only calls 6 local MCP tools; Python owns sim & depth checks.')}</span>
-        <span class="rtc-mono">${tr('单测通过 · 真实仿真待跑','unit-tested · sim queued')}</span>`;
+        <span>${tr('<b>GPT / Codex</b> 仅经只读 MCP 接入；仿真、深度核验与记忆读写均留在 Python。','<b>GPT / Codex</b> connects via read-only MCP; Python owns sim & depth checks.')}</span>
+        <span class="rtc-mono">${tr('60+ 局真机过审 · 零真值','60+ live audits · 0 GT')}</span>`;
       setStage('steer','GPT Codex stdio MCP gated execution',svg,note);
       return;
     }
@@ -414,8 +412,8 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
           ${targetRing(1362, 554, GREEN)}
         `:beads([[565,555]], '#DCE8F0', SLATE, 1, 0, 16)}`;
       const note=`
-        <span>${tr('<b>GPT / Codex</b> 仅缺关键偏好时触发 <code>ask()</code>（每局最多 2 次），每局独立会话不串台。','<b>GPT / Codex</b> calls <code>ask()</code> only when key preferences are missing (max 2).')}</span>
-        <span class="rtc-mono">${tr('独立会话 · 真实仿真待跑','ephemeral · sim queued')}</span>`;
+        <span>${tr('<b>GPT / Codex</b> 仅在受阻或歧义时经只读 MCP 介入，每局独立会话不串台。','<b>GPT / Codex</b> intervenes via read-only MCP only on blocks/ties (ephemeral).')}</span>
+        <span class="rtc-mono">${tr('独立会话 · 60+ 局真机过审','ephemeral · 60+ live audits')}</span>`;
       setStage('probe','GPT Codex ask() budget',svg,note);
       return;
     }
@@ -472,8 +470,8 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
           ${retired?`<text x="860" y="82" text-anchor="middle" font-family="var(--font-sans)" font-size="31" font-weight="650" fill="${SLATE}">${tr('✓ 腕部随动 99.85% · 分场景存放 · 连错 2 次淘汰','✓ 99.85% wrist hold · scene-isolated · retires @ 2 fails')}</text>`:''}
         `}`;
       const note=`
-        <span>${tr('撞壁或抓空后自动记住<b>先抬后放</b>与<b>落爪微调</b>，第二轮全程零输入；腕部随动 <b>11.2% → 99.85%</b>。','Distills <b>Pose-First</b> detour and <b>grasp offsets</b> for zero-input trial 2 (wrist hold <b>11.2% → 99.85%</b>).')}</span>
-        <span class="rtc-mono">R1 310 · 0/6 → 2/6</span>`;
+        <span>${tr('撞壁或抓空后编译为 <b>60-D 锚点 + 0-tok 状态机</b>，全部 5 项胜局 100% 零输入转化。','Compiles verified holds into <b>60-D anchors + 0-tok FSM</b> (5/5 zero-input conversion).')}</span>
+        <span class="rtc-mono">Dojo 5/5 · 44.1× gen</span>`;
       setStage('memory','Direct wall stall vs Pose-First hover-then-descend over divider',svg,note);
       return;
     }
@@ -528,8 +526,8 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
         ${tickLabel(885, 210, 'up', tr('review() → 写入经验库','review() → SQLite'), GREEN_DARK, tr('仅记录验过的真实恢复','verified recovery only'))}
       `}`;
     const note=`
-      <span>${tr('局末 <b>review()</b> 只把真实恢复成功的做法写进经验库，每局独立会话不串台。','<b>review()</b> writes verified recovery cards into SQLite after each ephemeral run.')}</span>
-      <span class="rtc-mono">${tr('单测通过 · 真实仿真待跑','unit-tested · sim queued')}</span>`;
+      <span>${tr('局末 <b>review()</b> 只把物理验稳的恢复写进 SQLite，每局独立会话不串台。','<b>review()</b> commits physically verified cards into SQLite after each ephemeral run.')}</span>
+      <span class="rtc-mono">${tr('20/20 胜局全过审','20/20 winning arms pass')}</span>`;
     setStage('memory','GPT Codex review() evidence writeback',svg,note);
   }
 
@@ -539,35 +537,35 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       ? tr(route===1?'右转重看':route===2?'目标 B':'右碗',route===1?'look right':route===2?'option B':'right bowl')
       : tr(route===1?'左转重看':route===2?'目标 A':'左碗',route===1?'look left':route===2?'option A':'left bowl');
     const lines=isG&&mode===0?[
-      ['Codex 以独立 ephemeral 会话启动，仅通过 stdio MCP 读写。','Codex launches in an ephemeral session via stdio MCP only.'],
+      ['Codex / Astra 以独立 ephemeral 会话启动，仅通过只读 stdio MCP 读写。','Astra launches in an ephemeral session via read-only stdio MCP only.'],
       ['Python 拦截越权操作，Shell 和网页搜索全关。','Python blocks unsafe calls; shell and web search are disabled.'],
       ['所有点选和地标须先经当前深度图核验再执行 act()。','All clicks and landmarks pass depth checks before act().'],
-      ['协议与 CPU 单测已通，右侧为参考画面，真实仿真待跑。','Protocol tests pass; right video is a ref clip while sim runs are queued.']
+      ['已在 RoboDojo 全 33 类与 B1K 30 局真机过审，右侧为叠碗四臂实录。','Verified live across 33 Dojo + 30 B1K runs; right shows 4-arm bowl stacking.']
     ]:isG&&mode===1?[
-      ['Codex 仅在发现缺失偏好时通过 ask() 暂停询问。','Codex only pauses with ask() when key preferences are missing.'],
-      ['每局最多问 2 次，使用独立会话防止旧上下文泄漏。','Max 2 questions/ep inside a fresh ephemeral session.'],
-      ['答完立即将选择交给控制器继续执行。','Passes the operator choice straight to the controller.'],
-      ['主上下文零污染；右侧借用示例画面占位，真实仿真待跑。','Zero context leakage; ref clip on right, live sim queued.']
+      ['外部 Astra 仅在受阻或歧义时经只读 MCP 给出标点或短句。','External Astra only sends bounded pins/cues over read-only MCP when needed.'],
+      ['每局全新 ephemeral 会话，绝不读取真值、零跨局上下文泄漏。','Fresh ephemeral session per episode—zero GT and zero context leakage.'],
+      ['答完立即将空间坐标交给 Python 底层控制器执行。','Hands verified 3D coordinates straight to the Python controller.'],
+      ['全部 60+ 次真机外部引导均留存完整审计日志（mcp=True）。','All 60+ live external sessions carry audited logs (mcp=True).']
     ]:isG?[
-      ['Codex 以独立 ephemeral 会话启动，仅通过 stdio MCP 读写。','Codex launches in an ephemeral session via stdio MCP only.'],
-      ['Python 锁定仿真、深度核验与人工接管；Shell 和联网全关。','Python owns sim, depth check, and takeover; shell and web are off.'],
-      ['局末 review() 从真实恢复记录中筛选可复用经验。','At episode end, review() picks cards from real recovery evidence.'],
-      ['协议与 CPU 单测已通，右侧为参考画面，真实仿真待跑。','Protocol tests pass; right video is a reference clip while sim runs are queued.']
+      ['外部 Astra 以独立 ephemeral 会话接入，仅读取公开头/腕画面。','External Astra runs in an ephemeral session viewing public cameras only.'],
+      ['Python 锁定仿真、深度核验与 SQLite 写库；Shell 和联网全关。','Python owns sim, depth check, and SQLite memory; shell and web are off.'],
+      ['次轮冻结 DB 严格 0 交互复跑，5/5 胜局全转化且压至 16.0× 词元。','Next trial replays frozen DB at 0 input (5/5 wins, 16.0× fewer tokens).'],
+      ['右侧为叠碗四臂真机实录：T0 0/1 → T1 1/1 → T2-Full 8.0k 1/1。','Right: audited 4-arm stack_bowls rollout (T0 0/1 → T1 1/1 → T2-Full 8.0k 1/1).']
     ]:mode===0&&route===1?[
-      ['操作者发来中英文多步指令或点选书架目标。','Operator sends a free-form note or clicks a shelf target.'],
-      ['先做深度核验，剔除无效深度和机械臂遮挡。','Depth check filters invalid pixels and arm occlusion first.'],
-      ['把长句拆成一步步简短指令，依次送入策略执行。','Splits long notes into short atomic steps and a pending queue.'],
+      ['操作者（外部 Astra）在画面中点选目标并附简短中英文引导。','External operator clicks targets in RGB-D view with concise cues.'],
+      ['先做活体深度核验，剔除无效深度和机械臂遮挡。','Live depth check filters invalid pixels and arm occlusion first.'],
+      ['把多步目标拆成原子指令，支持双臂交接（如 8 ÷ 2 = 4）。','Splits multi-step notes into atomic moves, including bimanual handover.'],
       ['完成后自动推进下一步，桌臂和轮式双臂通用。','Advances automatically across both tabletop and mobile arms.']
     ]:fold?[
-      ['首轮撞壁或抓空后，把确认有效的窍门写入经验库。','Trial 1 logs verified recovery rules and grasp offsets.'],
-      ['第 2 轮全程零输入读取经验，不同房间不串台。','Trial 2 reads experience with zero input and zero room leakage.'],
-      ['直接微调落爪位置（左移 / 下探）并先抬高绕过挡板。','Directly adjusts landing offsets and lifts over obstacles.'],
-      ['腕部随动检查通过（99.85%）；旧经验连错 2 次自动淘汰。','Wrist tracking passed (99.85%); stale rules retire after 2 fails.']
+      ['首轮物理起提验稳后，将视觉锚点与控制偏置写入冻结 SQLite。','Trial 1 commits lift-verified visual anchors & kinetic priors to SQLite.'],
+      ['次轮严格 0 交互读取记忆，不同任务与场景完全隔离。','Trial 2 loads memory at 0 input with strict per-scene isolation.'],
+      ['视觉锚点驱动 0-token 状态机直达落点，AutoDream 2.0 避开错动作。','Visual anchors drive 0-tok waypoint FSM with AutoDream 2.0 guardrails.'],
+      ['Dojo 语言叠块 7.7k 词元通关（生成压 44.1×），同库纯文本 0/1。','Blocks-by-language finishes in 7.7k tok (44.1× gen drop) vs Text-Only 0/1.']
     ]:pro&&route===1?[
-      ['底盘接近书架时遇阻或深度无效，先不打扰人。','Blocked view or bad depth near the shelf—stay quiet first.'],
-      ['连续卡住 2 步先微抬退避+腕部重看，仍受阻再临时问一句。','Lift-back & re-look after 2 stops; ask briefly only if still stuck.'],
-      ['答完立刻清空临时提问，把方向约束交给控制器。','Temporary prompt clears immediately; direction goes to the arm.'],
-      ['中文提问评测 19/20 准确、9/9 精确，主记忆零残留。','CN probing: 19/20 acc, 9/9 prec, +0 main-context tokens.']
+      ['R1 Pro 移动底盘接近目标时遇阻或深度无效，先不打扰人。','When R1 Pro encounters occlusion or stall, stay quiet first.'],
+      ['连续卡住先微抬退避+腕视重看，仍受阻才向外部引导轻问一句。','Micro-lift & wrist re-look first; fire a bounded probe only if still stuck.'],
+      ['答完立刻清空临时提问，把目标约束交给移动双臂控制器。','Temporary prompt clears immediately; target goes to the mobile controller.'],
+      ['右侧为 B1K 捡垃圾 L5 真机实录：T0 0.000 → T1 Q = 0.333。','Right: audited B1K picking_up_trash L5 rollout (T0 0.000 → T1 Q = 0.333).']
     ]:mode===0?[
       ['操作者框选红果，右臂开始抓取。','Operator marks the red fruit; right arm approaches.'],
       ['中途点选粉碗，8 ms 围栏撤销未发动作块。','Mid-motion click triggers the 8 ms fence and cancels pending chunks.'],
@@ -585,14 +583,14 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       ['回到目标抽屉，检查抓取结果。','Return to the remembered drawer and verify grasp.']
     ];
     const trace=isG?[
-      ['GPT / Codex 仅见 6 个 MCP 工具，无需配置 API Key。','Only 6 pre-approved MCP tools; zero API keys in repo.'],
+      ['外部 Astra 仅经只读 MCP 接入，零密钥入库、零 GT 权限。','External Astra uses read-only MCP—zero keys in repo, zero GT.'],
       ['地标和点选均经当前深度图核验，拒绝未看清的猜点。','All landmarks are depth-checked before execution.'],
       ['每局新开 ephemeral 会话，防止旧对话串入。','Fresh ephemeral session per episode prevents context leaks.'],
-      ['右侧借用 RoboDojo 示例帧占位，真实仿真待回填。','Right pane uses a RoboDojo reference clip; live Codex evals queued.']
+      ['右侧为实测过审的叠碗四臂对比（T2-Full 8.0k 1/1 vs 纯文本 0/1）。','Right: audited 4-arm stack_bowls (T2-Full 8.0k 1/1 vs Text 0/1).']
     ]:mode===0&&route===1?[
-      ['右侧为真实 R1 书架画面（已裁剪放大），支持随时点击转向或抓取。','Right: real R1 shelf view cropped large for clarity.'],
+      ['右侧为算式双臂交接（8 ÷ 2 = 4）四臂实录，经 report.inspect 过审。','Right: audited 4-arm bimanual handover (8 ÷ 2 = 4) rollout.'],
       ['去掉写死的任务/颜色正则后，任意中英文指令都能走同一编译接口。','Free-form CN/EN notes share one compiler with no hardcoded regexes.'],
-      ['只把当前一步短英文送入策略，避免长句干扰低频规划器。','Feeds only the atomic step to the planner so context stays short.'],
+      ['只把当前一步短指令送入策略，避免长句干扰低频规划器。','Feeds only the atomic step to the planner so context stays short.'],
       ['同一套意图协议覆盖 RoboDojo (relative_ee) 与 BEHAVIOR-1K (skills)。','One semantic protocol spans relative_ee and skills.']
     ]:mode===0?[
       ['原录像中，操作者先框选红果，机械臂朝紫碗方向推进。','Recorded box marks the red fruit as the arm starts toward purple.'],
@@ -600,20 +598,20 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       ['新观测与点选送入策略，5 个 FSQ 码解出改向轨迹。','View and point enter the static policy; 5 FSQ codes emit the new chunk.'],
       ['红果稳妥落入粉碗，检查下一局是否沿用该偏好。','Fruit lands in the pink bowl; choose whether to retain for next run.']
     ]:pro&&route===1?[
-      ['右侧为真实 R1 书架转向/抓取录像，已放大到机器人视角。','Right: real R1 shelf clip zoomed onto the robot camera.'],
+      ['右侧为 BEHAVIOR-1K 捡垃圾 L5 三视角实录（T0 0.00 → T1 0.333）。','Right: B1K picking_up_trash L5 3-cam rollout (T0 0.00 → T1 0.333).'],
       ['连续停滞时先微抬退避+腕视重看，减少无谓提问。','Lift-back & wrist re-look run first to avoid needless questions.'],
       ['已选定'+endChoice+'，临时对话当场清空。','Selected '+endChoice+'; temporary fork cleared right away.'],
-      ['主滑动窗口新增对话词元为 0，每局提问上限 2 次。','+0 dialogue tokens in main window; max 2 questions/episode.']
+      ['主滑动窗口新增对话词元为 0，单局外部引导严格受控。','+0 dialogue tokens in main window; external prompts strictly bounded.']
     ]:pro?[
       ['左碗和右碗都符合要求，单靠相机分不出偏好。','Both bowls are valid; vision alone cannot resolve preference.'],
       ['在独立 Tape() 旁路检查歧义，问“放哪个碗？”','Isolated Tape() asks “Which bowl should I use?”'],
       ['已选'+endChoice+'，旁路立即释放，主缓存零污染。','Selected '+endChoice+'; probe freed with 0 main-KV leakage.'],
       ['核对腕部画面与夹爪，下一局可零输入沿用。','Verify wrist view and gripper; usable with zero input next run.']
     ]:fold?[
-      ['右侧为 route-310 第 2 轮实录（已放大机器人视角），全程 0 输入。','Right: route-310 trial 2 cropped onto the robot view (0 input).'],
-      ['不同房间站位彼此隔离，桌臂与轮式双臂共用动作经验。','Room poses stay isolated; motion rules span tabletop and mobile arms.'],
-      ['把验过的抓空教训写成落爪微调（±3.5 cm）和先抬后放步骤。','Verified misses write ±3.5 cm grasp offsets and lift-over steps.'],
-      ['腕部随动检查 99.85% 通过；任务入箱得分另计（Q 2/6）。','Wrist check 99.85%; task placement score tracked separately (Q 2/6).']
+      ['右侧为语言叠块四臂满贯实录：T2-Full 0 交互 7.7k 词元通关。','Right: audited 4-arm stack_blocks_by_language (T2-Full 7.7k 1/1).'],
+      ['不同房间与任务彼此隔离，桌臂与轮式双臂共用动作经验。','Rooms and tasks stay isolated; motion rules span tabletop and mobile.'],
+      ['60-D 锚点配合 0-token 状态机，生成词元直降 44.1×。','60-D anchors + 0-tok FSM cut generated tokens by 44.1×.'],
+      ['同冻结库纯文本对照耗时 2256 s 仍 0/1，可执行记忆 160 s 通关。','Matched text-only fails at 2256 s; executable memory wins in 160 s.']
     ]:[
       ['Ora 搜索卷笔刀时看到马克笔，顺手存下局部快照。','Ora spots the marker during search and saves a local crop.'],
       ['新任务找马克笔，召回右柜中层抽屉。','Next task recalls the middle drawer on the right.'],
@@ -623,13 +621,13 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     set('step-note',tr(...lines[phase]));
     set('stage-id',String(phase+1).padStart(2,'0')+' / 04');
     set('explanation',tr(...trace[phase]));
-    set('state-change',isG?tr('示例参考画面 · Codex 真实仿真待跑','Reference clip · Codex sim queued'):
-      mode===0&&route===1?tr('长句自动拆小步 · 不靠写死规则','Auto step split · 0 hardcoded rules'):
+    set('state-change',isG?tr('60+ 局外部 MCP 真机过审','60+ live MCP audits passed'):
+      mode===0&&route===1?tr('长句自动拆小步 · 双臂交接','Auto step split · bimanual'):
       mode===0?(habit?tr('写入偏好 · 红果 → 粉碗','Commit rule · red fruit → pink bowl'):tr('仅本局有效 · 不写入偏好','Episode only · no preference write')):
       pro&&route===1?(phase===1?tr('临时小窗 · 1/2 打开','Temp ask · 1/2 OPEN'):tr('主对话零残留 · +0 tok','Main context · +0 tok')):
       pro?(phase===1?tr('临时提问 · 1/2 打开','Temp ask · 1/2 OPEN'):tr('主缓存零残留 · +0 tok','Main KV · +0 tok')):
-      fold?tr('零输入 Q = 2/6 · 随动 99.85%','Zero-input Q = 2/6 · 99.85% hold'):tr('抽屉快照 · 右柜中层','Saved view · middle right drawer'));
-    set('framing',isG?tr('示例录像 ↗','Ref clip ↗'):route===1?tr('R1 录像 ↗','R1 scene ↗'):tr('Ora 录像 ↗','Ora scene ↗'));
+      fold?tr('5/5 0 交互转化 · 44.1× 生成压缩','5/5 0-int · 44.1× gen drop'):tr('抽屉快照 · 右柜中层','Saved view · middle right drawer'));
+    set('framing',isG?tr('Dojo 实录 ↗','Dojo clip ↗'):route===1?tr('真机实录 ↗','Audited clip ↗'):tr('Ora 录像 ↗','Ora scene ↗'));
     [...marks.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===phase));
     show('probe-lane',pro);
     syncAnswerLabels();
