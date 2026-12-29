@@ -718,7 +718,7 @@ html[data-theme="dark"] .rtc-stage img { opacity:1 }
 #innovations .inno-slide { scroll-margin-top:110px; min-width:0; animation:inno-page-in .25s ease-out; }
 #innovations .inno-slide[hidden] { display:none; }
 #innovations .inno-slide h3 { font-size:clamp(22px,2.2vw,32px); margin:0 0 12px; line-height:1.35; }
-#innovations .inno-summary { max-width:900px; margin:0 0 28px; line-height:1.7; }
+#innovations .inno-summary { max-width:900px; margin:0 auto 28px; line-height:1.7; }
 #innovations .inno-media-pair { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(20px,3vw,40px); align-items:start; }
 #innovations .inno-media-pair figure { margin:0; min-width:0; }
 #innovations .inno-art a { display:block; border-radius:8px; overflow:hidden; background:var(--page); }
