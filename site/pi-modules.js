@@ -12,44 +12,100 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
   }
   const films=[
   [
-    "语言叠块四臂满贯（stack_blocks_by_language L0）",
-    "Language block stacking 4-arm win (stack_blocks_by_language L0)",
-    "./qwen%20harness/demo/Dojo-BlocksLang-4Arm.mp4?v=20261229v2",
-    "./qwen%20harness/docs/Dojo-BlocksLang-4Arm.jpg?v=20261229v2",
-    "观看重点：同种子四臂同框对比——T0（124.4k / 3429s）与纯文本 T2（127.6k / 2256s）均失败；T1 外部引导 4 次通关，次轮 T2-Full 严格 0 交互仅 7.7k 词元（生成压 44.1×）、160.3s（快 21.4×）一次过关。",
-    "Watch for: Same-seed 4-arm comparison—T0 (124.4k / 3429s) and Text-Only T2 (127.6k / 2256s) fail; T1 solves with 4 guided inputs, and 0-input T2-Full finishes in 7.7k tokens (44.1× fewer generated) and 160.3s (21.4× faster)."
+    "指导抓取蓝色玩具车",
+    "Guide a toy-car grasp",
+    "./qwen%20harness/demo/Qwen-Interact-Steer.mp4?v=20261225v10",
+    "./qwen%20harness/docs/interact-steer.jpg?v=20261225v10",
+    "观看重点：留意点选标记、提问与回答出现后，夹爪如何调整位置。",
+    "Watch for: Watch the click markers and questions, and how the gripper changes position after a response."
   ],
   [
-    "算式双臂交接四臂满贯（solve_equation L0：8 ÷ 2 = 4）",
-    "Bimanual handover equation 4-arm win (solve_equation L0)",
-    "./qwen%20harness/demo/Dojo-Equation-4Arm.mp4?v=20261229v2",
-    "./qwen%20harness/docs/Dojo-Equation-4Arm.jpg?v=20261229v2",
-    "观看重点：跨左右工作区的双臂中转与落位——T0 与同冻结库纯文本 T2 全败；T1 外部引导 4 次通关（31.6k），次轮 T2-Full 严格 0 交互 29.5k（生成压 10.0×、提速 8.0×）一次复现 1/1。",
-    "Watch for: Cross-workspace bimanual handover (8 ÷ 2 = 4)—T0 and frozen-DB Text-Only both fail; T1 solves with 4 read-only MCP cues (31.6k), and 0-input T2-Full repeats 1/1 in 29.5k tokens (10.0× fewer generated, 8.0× faster)."
+    "再次抓取，对比经验用法",
+    "Grasp again: compare memory use",
+    "./qwen%20harness/demo/Qwen-Dirty-L4.mp4?v=20261225v10",
+    "./qwen%20harness/docs/dirty-l4.jpg?v=20261225v10",
+    "观看重点：对比两侧夹爪的落点与抓取尝试；这是已有经验下、本轮无需新增人工指导的对照。",
+    "Watch for: Compare gripper placement and grasp attempts on both sides; both runs use prior experience without new human guidance this round."
   ],
   [
-    "薄壁叠碗四臂满贯（stack_bowls L0）",
-    "Thin-rim bowl stacking 4-arm win (stack_bowls L0)",
-    "./qwen%20harness/demo/Dojo-Bowls-4Arm.mp4?v=20261229v2",
-    "./qwen%20harness/docs/Dojo-Bowls-4Arm.jpg?v=20261229v2",
-    "观看重点：三只薄壁圆碗连续套叠——T0（127.6k）与纯文本 T2（126.7k）均失败；T1 外部引导 32.6k 通关，次轮 T2-Full 严格 0 交互仅 8.0k（省 16.0×、生成压 39.8×）、165.3s（快 18.3×）稳稳叠完。",
-    "Watch for: Three thin-rim bowls nested cleanly—T0 (127.6k) and Text-Only (126.7k) fail; T1 wins in 32.6k, and 0-input T2-Full completes in 8.0k tokens (16.0× fewer total, 39.8× fewer generated) and 165.3s (18.3× faster)."
+    "抓取闹钟，调整后再求助",
+    "Grasp an alarm clock, then ask for help",
+    "./qwen%20harness/demo/Qwen-Interact-Probe.mp4?v=20261225v10",
+    "./qwen%20harness/docs/interact-probe.jpg?v=20261225v10",
+    "观看重点：留意夹爪抬起重看、请求帮助，以及重新标点后的下探与起提。",
+    "Watch for: Watch the lift to re-observe, the request for help, and the descent and lift after a new point is marked."
   ],
   [
-    "鞋架整理 0 交互正迁移（putting_shoes_on_rack L7）",
-    "Shoe rack 0-input positive transfer (putting_shoes_on_rack L7)",
-    "./qwen%20harness/demo/R1-Shoes-L7-T2.mp4?v=20261229v2",
-    "./qwen%20harness/docs/R1-Shoes-L7-T2.jpg?v=20261229v2",
-    "观看重点：OmniGibson 15,000 步官方档 R1 Pro 轮式双臂实录——同冻结库严格 0 交互下 T2-Full 完整保留 T1 得分（Q = 0.100），而裸 T0 与同库纯文本 T2-TextOnly 均跌回 0.000。",
-    "Watch for: Official 15,000-step OmniGibson R1 Pro rollout—on the same frozen DB at strictly 0 input, T2-Full preserves 100% of T1 progress (Q = 0.100), whereas bare T0 and Text-Only T2 both drop to 0.000."
+    "再次拾取闹钟",
+    "Pick up the alarm clock again",
+    "./qwen%20harness/demo/Qwen-Pickup-L5.mp4?v=20261225v10",
+    "./qwen%20harness/docs/pickup-l5.jpg?v=20261225v10",
+    "观看重点：对比两侧对闹钟的接近与夹持；本轮无需新增人工指导，不代表此前没有指导。",
+    "Watch for: Compare approach and grasp on both sides; no new guidance is supplied this round, which does not mean there was no prior guidance."
   ],
   [
-    "捡垃圾外部只读引导突破（picking_up_trash L5）",
-    "Guided trash disposal breakthrough (picking_up_trash L5)",
-    "./qwen%20harness/demo/R1-Trash-L5-T1.mp4?v=20261229v2",
-    "./qwen%20harness/docs/R1-Trash-L5-T1.jpg?v=20261229v2",
-    "观看重点：OmniGibson 15,000 步官方档实录——裸 T0 全程 0.000；经隔离只读 MCP 外部引导（零 GT），R1 Pro 跨区定位、抓取并精准入桶达 Q = 0.333（未见布局 L12 亦复现 0.333）。",
-    "Watch for: Official 15,000-step OmniGibson rollout—bare T0 scores 0.000; read-only MCP guidance (zero GT) leads R1 Pro to navigate, grasp, and dispose cleanly to reach Q = 0.333 (reproduced on unseen layout L12)."
+    "旧经验失效后，重新抓取",
+    "Retry after an old correction fails",
+    "./qwen%20harness/demo/Qwen-Quarantine-L4.mp4?v=20261225v10",
+    "./qwen%20harness/docs/quarantine-l4.jpg?v=20261225v10",
+    "观看重点：留意界面中旧偏置由启用变为停用，以及随后重新对准玩具车的动作。",
+    "Watch for: Watch the old offset change from enabled to disabled, followed by realignment with the toy car."
+  ],
+  [
+    "指引移动双臂投放罐子",
+    "Guide a mobile robot to dispose of a can",
+    "./qwen%20harness/demo/R1-Interact-T1.mp4?v=20261225v10",
+    "./qwen%20harness/docs/r1-interact-t1.jpg?v=20261225v10",
+    "观看重点：结合头视与腕视，观察指认、抓取和投放目标调整的先后过程。",
+    "Watch for: Use the head and wrist views to follow target marking, grasping and redirection of the drop location."
+  ],
+  [
+    "移动拾取，将罐子放入桶中",
+    "Pick up and carry a can to the bin",
+    "./qwen%20harness/demo/R1-Trash-L5.mp4?v=20261225v10",
+    "./qwen%20harness/docs/r1-trash-l5.jpg?v=20261225v10",
+    "观看重点：留意移动过程中腕视里的持物状态，以及到达桶口后的下放；本轮无需新增人工指导。",
+    "Watch for: Watch the held can in the wrist view during travel and its lowering at the bin; this round uses no new human guidance."
+  ],
+  [
+    "找到鞋子，搬向鞋架",
+    "Find a shoe and carry it to the rack",
+    "./qwen%20harness/demo/R1-Shoes-L7.mp4?v=20261225v10",
+    "./qwen%20harness/docs/r1-shoes-l7.jpg?v=20261225v10",
+    "观看重点：留意机器人接近鞋子、夹起鞋子并移向鞋架；本轮无需新增人工指导。",
+    "Watch for: Watch the robot approach the shoe, grasp it and move toward the rack; this round uses no new human guidance."
+  ],
+  [
+    "沿标尺整理积木",
+    "Arrange blocks along a ruler",
+    "./qwen%20harness/demo/Qwen-Align-L12.mp4?v=20261225v10",
+    "./qwen%20harness/docs/align-l12.jpg?v=20261225v10",
+    "观看重点：留意夹爪与标尺的接触，以及积木位置如何逐步变化。",
+    "Watch for: Watch contact between the gripper and ruler and the gradual changes in block positions."
+  ],
+  [
+    "指认水果，放入目标碗",
+    "Choose a fruit and place it in a bowl",
+    "./omni%20harness/demo/Point.mp4",
+    "./omni%20harness/demo/Ora.jpg",
+    "观看重点：留意对话中的水果确认、画面点选，以及红果被放入粉碗的过程。",
+    "Watch for: Watch the fruit confirmation, visual selection and placement of the red fruit into the pink bowl."
+  ],
+  [
+    "确认用哪个碗",
+    "Clarify which bowl to use",
+    "./omni%20harness/demo/Ora.mp4",
+    "./omni%20harness/demo/Ora.jpg",
+    "观看重点：留意“用哪个碗”的提问，以及左右碗指令变化后的动作。",
+    "Watch for: Watch the question about which bowl to use and the actions following changes between left and right bowl instructions."
+  ],
+  [
+    "回到先前查看的抽屉",
+    "Return to a previously inspected drawer",
+    "./omni%20harness/demo/Demo4.mp4",
+    "./omni%20harness/demo/Demo4.jpg",
+    "观看重点：留意“这次可以”的授权和带图回忆卡，以及再次打开对应抽屉的动作。",
+    "Watch for: Watch the one-time permission, illustrated recall cards and reopening of the corresponding drawer."
   ]
 ];
   bind('#films',(i,reload)=>{
@@ -86,42 +142,41 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
       return [tr(z,['Drawer','Count','Rack','Sort','Clutter'][i]),tasks[i].baseRate,tasks[i].rate];
     });
     const dojo=[
-      [tr('全 33 类','All 33'),3.0,15.2],
-      [tr('胜局 0 交互','Wins T2'),20.0,100.0],
-      [tr('复杂 4 胜','Complex 4'),0.0,100.0]
+      [tr('拾取 Clean','Pickup'),33.3,100],
+      [tr('排列 Clean','Align'),33.3,66.7],
+      [tr('失准 Dirty','Dirty'),0,50]
     ];
     const r1=[
       [tr('捡垃圾 L5','Trash L5'),0,33.3],
-      [tr('捡垃圾 L12','Trash L12'),0,33.3],
-      [tr('鞋架 L7 T2','Shoes T2'),0,10.0],
-      [tr('6 组均值','6-Set Q'),0,12.8]
+      [tr('摆鞋子 L7','Shoes L7'),10,30],
+      [tr('三任务均值','3-Task Q'),3.3,21.1]
     ];
     return [
       [
         tr('交互后，成功率变了多少？','How much did success change?'),
-        tr('ABC 增至 82%（0 退步）；RoboDojo 全 33 类规范任务由 3.0% (1/33) 升至 15.2% (5/33，5× 基线)，全部 5 胜局 100% 转化为 0 交互 T2-Full。','ABC rose to 82% (0 regressions); all 33 canonical RoboDojo categories scaled 5× from 3.0% (1/33) to 15.2% (5/33), with 5/5 (100%) zero-input T2-Full conversion.'),
-        tr('整局成功率（基线 → Harness）','Episode success (Baseline → Harness)'),
-        [['ABC',baseRate,rate],[tr('Dojo 33类','Dojo 33-cat'),3.0,15.2],[tr('胜局 0 交互','Wins 0-int'),20.0,100.0]]
+        tr('ABC 增至 82%（0 退步）；RoboDojo 经 ≤3 次交互从 20% 提至 80%，次轮严格 0 交互仍保持 75%（核心 6 局 83.3%）。','ABC rose to 82% (0 regressions); RoboDojo jumped from 20% to 80% guided and stayed at 75% zero-input (83.3% on core 6).'),
+        tr('整局成功率（T0 基线 → Harness）','Episode success (Baseline → Harness)'),
+        [['ABC',baseRate,rate],[tr('RoboDojo T1','Dojo T1'),20,80],[tr('Dojo T2 0交互','Dojo T2 0-int'),20,75]]
       ],
       [
         tr('可执行记忆比纯文本强多少？','Executable vs text-only memory?'),
-        tr('同套 Harness、同读一份冻结 T1 库、代码锁死 0 交互：5 套胜局中纯文本 T2 仅 20%（1/5，四项复杂任务全 0/4），可执行 T2-Full 达 100%（5/5），净胜 +80 个百分点。','Same Harness, identical frozen T1 DB, strictly 0 input: text-only T2 scored 20% (1/5; 0/4 on complex tasks) while executable T2-Full hit 100% (5/5, +80 pp).'),
-        tr('RoboDojo · 同冻结库 0 交互消融','RoboDojo · Frozen-DB 0-input ablation'),
-        [[tr('T0 裸基线','T0 Bare'),null,20.0,'1/5'],[tr('T2 纯文本','T2 Text'),null,20.0,'1/5 (0/4 复杂)'],[tr('T2 0交互全开','T2 Full'),null,100.0,'5/5 (+80 pp)'],[tr('T1 外部引导','T1 Guided'),null,100.0,'5/5']]
+        tr('同套 Harness、同读 T1 库、同锁 0 交互：纯文本提示仅 25%（1/4），编译为视觉锚点与控制偏置的 T2 Full 达 75%（6/8），净胜 +50 个百分点。','Same Harness, same T1 DB, 0 input: text-only reached 25% (1/4) while executable visual+kinetic memory hit 75% (6/8, +50 pp).'),
+        tr('RoboDojo · 同库 0 交互消融','RoboDojo · 0-input ablation'),
+        [[tr('T0 裸基线','T0 Bare'),null,20,'2/10'],[tr('T2 纯文本','T2 Text'),null,25,'1/4'],[tr('T2 0交互全开','T2 Full'),null,75,'6/8'],[tr('T1 交互','T1 Guided'),null,80,'8/10']]
       ],
       [
         tr('有多少局需要干预？','How often did the operator intervene?'),
-        tr('ABC 有 '+noInput+' 局零输入；RoboDojo 5 项胜局次轮 0 交互转化 5/5 (100%)；独立中文提问评测准确率 19/20、精确率 9/9。',noInput+' ABC episodes needed zero input; RoboDojo converted 5/5 (100%) wins to zero-input T2; CN probing scored 19/20 accuracy and 9/9 precision.'),
-        tr('无干预转化与提问判断','Autonomy conversion & question gating'),
-        [[tr('ABC 零输入','ABC 0-int'),null,100*noInput/count,noInput+'/'+count],[tr('Dojo 0交互转化','Dojo T2'),null,100,'5/5'],[tr('提问准确','Accuracy'),null,95,'19/20'],[tr('提问精确','Precision'),null,100,'9/9']]
+        tr('ABC 有 '+noInput+' 局零输入；RoboDojo 次轮 0 交互成功率 75%；独立中文提问评测准确率 19/20、精确率 9/9。',noInput+' ABC episodes needed zero input; RoboDojo T2 hit 75% at zero input; CN probing scored 19/20 accuracy and 9/9 precision.'),
+        tr('无干预比例与提问判断','Autonomy and question selection'),
+        [[tr('ABC 零输入','ABC 0-int'),null,100*noInput/count,noInput+'/'+count],[tr('Dojo 零输入','Dojo T2'),null,75,'6/8'],[tr('提问准确','Accuracy'),null,95,'19/20'],[tr('提问精确','Precision'),null,100,'9/9']]
       ],
       [
         tr('移动操作完成了多少子目标？','How far did the mobile robot get?'),
-        tr('BEHAVIOR-1K 15k 步五大类 6 套完整四臂（30 局全过审）：裸 T0 全 0.000；T1 外部引导升至均值 0.128（3/6 正分），putting_shoes_on_rack L7 实证 0 交互 T2-Full 0.100 > 纯文本 0.000。','On 15k-step BEHAVIOR-1K across 5 categories (6 full 4-arm sets, 30 audited trials): bare T0 scored 0.000; T1 external guidance lifted mean Q to 0.128 (3/6 positive), and Shoes L7 proved 0-input T2-Full 0.100 > Text-Only 0.000.'),
-        tr('BEHAVIOR-1K · 五大类 15k 原生 Q','BEHAVIOR-1K · 5-cat 15k native Q'),
-        [[tr('T0 基线 (6组)','T0 Base'),null,0.0,'0.000'],[tr('T1 引导均值','T1 Mean'),null,12.8,'0.128 (3/6)'],[tr('鞋架 L7 0交互','Shoes T2'),null,10.0,'0.100 vs 0.00'],[tr('捡垃圾 L5/12','Trash L5/12'),null,33.3,'0.333']]
+        tr('BEHAVIOR-1K 15k 步三核心任务 0 交互均值由 Q = 0.033 升至 0.211（+6.3× 基线、较纯文本 0.144 再增 +46%），捡垃圾仅耗 84.9k 词元（省 3.1×）。','On 15k-step BEHAVIOR-1K (3 tasks), zero-input mean Q rose 0.033 → 0.211 (6.3× baseline, +46% vs text-only 0.144), cutting trash tokens 3.1×.'),
+        tr('BEHAVIOR-1K · 15k 步 0 交互 Q-score','BEHAVIOR-1K · 15k zero-input Q'),
+        [[tr('T0 基线','T0 Base'),null,3.3,'0.033'],[tr('T2 纯文本','T2 Text'),null,14.4,'0.144'],[tr('T2 全开','T2 Full'),null,21.1,'0.211 (6.3×)']]
       ],
-      ['ABC · YAM',abc,'#a5bc8d'],[tr('RoboDojo · 33 类','RoboDojo · 33-cat'),dojo,'#F2CB46'],['BEHAVIOR-1K · 5 类',r1,'#e39582']
+      ['ABC · YAM',abc,'#a5bc8d'],[tr('RoboDojo · T2 0交互','RoboDojo · T2 0-int'),dojo,'#F2CB46'],['BEHAVIOR-1K · 15k Q',r1,'#e39582']
     ];
   }
 
