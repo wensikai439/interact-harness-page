@@ -12,6 +12,22 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
   }
   const films=[
   [
+    "LIBERO-Pro 语言扰动三臂闭环（libero_spatial__lan__0）",
+    "LIBERO-Pro language OOD 3-arm loop (libero_spatial__lan__0)",
+    "./qwen%20harness/demo/Libero-SpatialLan-3Arm.mp4?v=20261230v3",
+    "./qwen%20harness/docs/Libero-SpatialLan-3Arm.jpg?v=20261230v3",
+    "观看重点：Round 7 100% 过审实录——T0（85.3k / 1947s）与同库纯文本 T2（73k / 1563s）全败；Stage 1 外部只读 MCP 1 次双点配对即以 35.4k / 685s 翻盘，Stage 2 T2-Full 严格 0 交互仅 12.1k / 247s（快 7.9×）直接通关。",
+    "Watch for: 100% audited Round 7 rollout—T0 (85.3k / 1947s) and frozen-DB Text-Only (73k / 1563s) fail; Stage 1 solves via 1 read-only MCP paired pin (35.4k / 685s), and Stage 2 0-input T2-Full repeats 1/1 in 12.1k / 247s (7.9× faster)."
+  ],
+  [
+    "LIBERO-Pro 换位扰动 0 交互提速 18.4×（libero_object__swap__0）",
+    "LIBERO-Pro swap OOD 18.4× 0-input speedup (libero_object__swap__0)",
+    "./qwen%20harness/demo/Libero-ObjSwap-T0vsT2.mp4?v=20261230v3",
+    "./qwen%20harness/docs/Libero-ObjSwap-T0vsT2.jpg?v=20261230v3",
+    "观看重点：Franka 单臂跨形态 0 交互验证——T0（96.2k / 2288s）、T1 与同库纯文本 T2（62k / 1323s）全败；T2-Full 经 AutoDream 提炼验稳技能后严格 0 交互仅 7.6k 词元（生成压 19.3×）、124s（快 18.4×）一把入篮。",
+    "Watch for: Cross-embodiment 0-input validation on Franka Panda—T0 (96.2k / 2288s), T1, and Text-Only (62k) all fail; 0-input T2-Full distills verified skills to solve in 7.6k tokens (19.3× fewer generated) and 124s (18.4× faster)."
+  ],
+  [
     "语言叠块四臂满贯（stack_blocks_by_language L0）",
     "Language block stacking 4-arm win (stack_blocks_by_language L0)",
     "./qwen%20harness/demo/Dojo-BlocksLang-4Arm.mp4?v=20261229v2",
@@ -82,38 +98,44 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
 
   function charts() {
     const {gains,regressions,rate,baseRate,noInput,count,tasks}=window.abcResults;
-    const abc=['抽屉','计数','装盘','分类','抓取'].map((z,i)=>{
-      return [tr(z,['Drawer','Count','Rack','Sort','Clutter'][i]),tasks[i].baseRate,tasks[i].rate];
-    });
+    const abc=[
+      [tr('抽屉','Drawer'),tasks[0].baseRate,tasks[0].rate],
+      [tr('分类','Sort'),tasks[3].baseRate,tasks[3].rate]
+    ];
     const dojo=[
-      [tr('全 33 类','All 33'),3.0,15.2],
-      [tr('胜局 0 交互','Wins T2'),20.0,100.0],
-      [tr('复杂 4 胜','Complex 4'),0.0,100.0]
+      [tr('全33类','33-Cat'),3.0,15.2],
+      [tr('胜局T2','Wins T2'),20.0,100.0]
+    ];
+    const libero=[
+      ['Pilot16',18.8,25.0],
+      [tr('语言OOD','Lan OOD'),0.0,50.0]
+    ];
+    const rde=[
+      [tr('v3均分','v3 Mean'),60.6,63.6],
+      [tr('D2-3完','D2-3'),55.0,70.0]
     ];
     const r1=[
-      [tr('捡垃圾 L5','Trash L5'),0,33.3],
-      [tr('捡垃圾 L12','Trash L12'),0,33.3],
-      [tr('鞋架 L7 T2','Shoes T2'),0,10.0],
-      [tr('6 组均值','6-Set Q'),0,12.8]
+      [tr('捡垃圾','Trash'),0,33.3],
+      [tr('鞋架T2','Shoes'),0,10.0]
     ];
     return [
       [
-        tr('交互后，成功率变了多少？','How much did success change?'),
-        tr('ABC 增至 82%（0 退步）；RoboDojo 全 33 类规范任务由 3.0% (1/33) 升至 15.2% (5/33，5× 基线)，全部 5 胜局 100% 转化为 0 交互 T2-Full。','ABC rose to 82% (0 regressions); all 33 canonical RoboDojo categories scaled 5× from 3.0% (1/33) to 15.2% (5/33), with 5/5 (100%) zero-input T2-Full conversion.'),
-        tr('整局成功率（基线 → Harness）','Episode success (Baseline → Harness)'),
-        [['ABC',baseRate,rate],[tr('Dojo 33类','Dojo 33-cat'),3.0,15.2],[tr('胜局 0 交互','Wins 0-int'),20.0,100.0]]
+        tr('跨五大基准，成功率提升了多少？','How much did success improve across 5 benchmarks?'),
+        tr('ABC 升至 82%；RoboDojo 全 33 类增至 15.2% (5×)；LIBERO-Pro 四类 OOD 扰动严格 0 交互 T2-Full 达 25.0%（语言扰动 0% → 50%，libero_object 25% → 75%）；RDE v3 跨日均分与 D2–3 全面领先。','ABC rose to 82%; RoboDojo all 33 categories scaled 5× to 15.2%; LIBERO-Pro 0-input T2-Full reached 25.0% (lan 0%→50%, object suite 25%→75%); RDE v3 swept multi-day reward & completion.'),
+        tr('跨基准基线 → Harness 对比','Cross-benchmark Baseline → Harness'),
+        [['ABC',baseRate,rate],[tr('Dojo 33类','Dojo 33'),3.0,15.2],[tr('LIBERO 0交互','LIBERO T2'),18.8,25.0],[tr('RDE D2-3','RDE D2-3'),55.0,70.0]]
       ],
       [
         tr('可执行记忆比纯文本强多少？','Executable vs text-only memory?'),
-        tr('同套 Harness、同读一份冻结 T1 库、代码锁死 0 交互：5 套胜局中纯文本 T2 仅 20%（1/5，四项复杂任务全 0/4），可执行 T2-Full 达 100%（5/5），净胜 +80 个百分点。','Same Harness, identical frozen T1 DB, strictly 0 input: text-only T2 scored 20% (1/5; 0/4 on complex tasks) while executable T2-Full hit 100% (5/5, +80 pp).'),
-        tr('RoboDojo · 同冻结库 0 交互消融','RoboDojo · Frozen-DB 0-input ablation'),
-        [[tr('T0 裸基线','T0 Bare'),null,20.0,'1/5'],[tr('T2 纯文本','T2 Text'),null,20.0,'1/5 (0/4 复杂)'],[tr('T2 0交互全开','T2 Full'),null,100.0,'5/5 (+80 pp)'],[tr('T1 外部引导','T1 Guided'),null,100.0,'5/5']]
+        tr('同冻结库严格 0 交互消融：RoboDojo 5 胜局 T2-Full 100% vs 纯文本 20% (+80 pp)；LIBERO-Pro Pilot 16 全量 T2-Full 25.0% (4/16) vs 纯文本 6.2% (1/16，4 项胜局纯文本 0/4)，耗时提速 5.7–18.4×。','Frozen-DB strictly 0-input ablation: RoboDojo 100% vs 20% (+80 pp); LIBERO-Pro Pilot 16 T2-Full 25.0% (4/16) vs Text-Only 6.2% (1/16; 0/4 on T2-Full wins), 5.7–18.4× faster.'),
+        tr('同冻结库 0 交互消融（Full vs Text-Only）','Frozen-DB 0-input ablation (Full vs Text)'),
+        [[tr('Dojo 纯文本','Dojo Text'),null,20.0,'1/5'],[tr('Dojo 全开','Dojo Full'),null,100.0,'5/5 (+80 pp)'],[tr('LIBERO 纯文本','LIB Text'),null,6.2,'1/16'],[tr('LIBERO 全开','LIB Full'),null,25.0,'4/16 (4.0×)']]
       ],
       [
-        tr('有多少局需要干预？','How often did the operator intervene?'),
-        tr('ABC 有 '+noInput+' 局零输入；RoboDojo 5 项胜局次轮 0 交互转化 5/5 (100%)；独立中文提问评测准确率 19/20、精确率 9/9。',noInput+' ABC episodes needed zero input; RoboDojo converted 5/5 (100%) wins to zero-input T2; CN probing scored 19/20 accuracy and 9/9 precision.'),
-        tr('无干预转化与提问判断','Autonomy conversion & question gating'),
-        [[tr('ABC 零输入','ABC 0-int'),null,100*noInput/count,noInput+'/'+count],[tr('Dojo 0交互转化','Dojo T2'),null,100,'5/5'],[tr('提问准确','Accuracy'),null,95,'19/20'],[tr('提问精确','Precision'),null,100,'9/9']]
+        tr('跨日多任务记忆如何减少物理失误？','How does cross-day memory cut physical failures?'),
+        tr('Robot Daily Exam 三组 18 天配对（18/18 fb=0）：进入跨日记忆的 Days 2–3，R2 物理掉落由 12 次降至 3 次（−75%），v3 满意度达裸 Codex 3.3×，v1 Day 2 冲上 0.8182 且居民消息降 31%。','Across 3 paired RDE seeds (18 days, 18/18 fb=0): post-memory Days 2–3 drops fell −75% (3 vs 12), v3 satisfaction hit 3.3× Stock, and v1 Day 2 jumped to 0.8182 with −31% resident messages.'),
+        tr('跨日安全与提问门控表现','Cross-day safety & question gating'),
+        [[tr('RDE 掉落降幅','RDE −Drops'),null,75.0,'3 vs 12 (−75%)'],[tr('LIBERO 过审','LIB Audit'),null,100,'96/96'],[tr('提问准确','Accuracy'),null,95,'19/20'],[tr('提问精确','Precision'),null,100,'9/9']]
       ],
       [
         tr('移动操作完成了多少子目标？','How far did the mobile robot get?'),
@@ -121,7 +143,7 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
         tr('BEHAVIOR-1K · 五大类 15k 原生 Q','BEHAVIOR-1K · 5-cat 15k native Q'),
         [[tr('T0 基线 (6组)','T0 Base'),null,0.0,'0.000'],[tr('T1 引导均值','T1 Mean'),null,12.8,'0.128 (3/6)'],[tr('鞋架 L7 0交互','Shoes T2'),null,10.0,'0.100 vs 0.00'],[tr('捡垃圾 L5/12','Trash L5/12'),null,33.3,'0.333']]
       ],
-      ['ABC · YAM',abc,'#a5bc8d'],[tr('RoboDojo · 33 类','RoboDojo · 33-cat'),dojo,'#F2CB46'],['BEHAVIOR-1K · 5 类',r1,'#e39582']
+      ['ABC · YAM',abc,'#a5bc8d'],[tr('RoboDojo · 33 类','RoboDojo · 33-cat'),dojo,'#F2CB46'],['LIBERO-Pro · Franka',libero,'#7fb3c8'],['RDE · 18d Home',rde,'#92bfa0'],['BEHAVIOR-1K · R1',r1,'#e39582']
     ];
   }
 
@@ -162,7 +184,7 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
 
   function plot(el,sets,focus,forceReplay=false) {
     const stack=!focus && el.clientWidth<660;
-    const w=focus?480:stack?460:940, h=focus?262:270;
+    const w=focus?480:stack?460:1020, h=focus?262:270;
     const y=v=>h-40-(h-91)*v/100;
     let svg='',start=50,labels=[];
     const text=(x,y,s,size=13,color='currentColor',extra='')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" text-anchor="middle"'+extra+'>'+s+'</text>';
@@ -174,12 +196,12 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
       if(stack)start=50;
       const step=(w-64)/(stack?bars.length:count);
       svg+='<g transform="translate(0 '+(stack?h*group:0)+')">';
-      if(!focus)svg+=text(start+step*bars.length/2,19,title,15);
+      if(!focus)svg+=text(start+step*bars.length/2,19,title,14);
       if(!group||stack)for(const v of [0,25,50,75,100]){
         svg+=text(23,y(v)+4,v+'%',12)+'<path stroke="currentColor" opacity=".19" stroke-dasharray="3 4" d="M50 '+y(v)+' H'+(w-14)+'"/>';
       }
       bars.forEach(([name,base,value,tag])=>{
-        const cx=start+step/2,dx=focus?26:18,bw=focus?37:25;
+        const cx=start+step/2,dx=focus?26:17,bw=focus?37:22;
         const x1=cx-dx,x2=base===null?cx:cx+dx;
         const shownVal=baseOnly?0:value;
         const tipMsg=name+(base===null?': '+fmt(value):': '+tr('基线 ','Base ')+fmt(base)+' → +Harness '+fmt(value)+(value>base?' (+'+parseFloat((value-base).toFixed(1))+' pp)':''));

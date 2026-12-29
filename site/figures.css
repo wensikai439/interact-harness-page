@@ -368,7 +368,7 @@ html[data-theme="dark"] .arch-art-wrap { filter:brightness(.93) contrast(1.02) }
 }
 .fw-pill.ok { border-color:var(--ab-pine-bd); background:color-mix(in srgb,var(--ab-pine-bg) 85%,var(--ab-card)) }
 
-.emb-mini-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px }
+.emb-mini-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px }
 .emb-mini {
   border:1px solid var(--ab-border); border-radius:8px; background:var(--ab-soft); overflow:hidden;
   display:flex; flex-direction:column;
@@ -401,7 +401,8 @@ html[data-theme="dark"] .arch-art-wrap { filter:brightness(.93) contrast(1.02) }
   .arch-art-wrap { height:auto; aspect-ratio:16/8.2 }
 }
 @media(max-width:640px) {
-  .arch-pill-row,.fw-grid,.emb-mini-grid { grid-template-columns:1fr }
+  .arch-pill-row,.fw-grid { grid-template-columns:1fr }
+  .emb-mini-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .arch-micro-flow { flex-wrap:wrap; justify-content:center }
 }
 

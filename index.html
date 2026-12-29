@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="./site/layout.css?v=20261229railgap">
   <link rel="stylesheet" href="./site/research.css?v=20261229spacing">
   <link rel="stylesheet" href="./site/pi-theme.css?v=20261229layout">
-  <link rel="stylesheet" href="./site/motion.css?v=20261229center">
-  <link rel="stylesheet" href="./site/figures.css?v=20261229spacing">
+  <link rel="stylesheet" href="./site/motion.css?v=20261230v3">
+  <link rel="stylesheet" href="./site/figures.css?v=20261230v3">
   <script src="./site/appearance.js?v=20261223h"></script>
   <script src="./site/pairs.js?v=20261223h" defer></script>
   <script src="./site/results.js?v=20261223h" defer></script>
@@ -25,8 +25,8 @@
   <script src="./site/architecture-cards.js?v=20261229overview" defer></script>
   <script src="./site/innovations.js?v=20261228slides" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
-  <script src="./site/bench.js?v=20261229v2" defer></script>
-  <script src="./site/pi-modules.js?v=20261229v2" defer></script>
+  <script src="./site/bench.js?v=20261230v3" defer></script>
+  <script src="./site/pi-modules.js?v=20261230v3" defer></script>
   <script src="./site/main.js?v=20261228slides" defer></script>
 </head>
 <body id="top">
@@ -99,8 +99,10 @@
     <div class="results-strip">
       <a href="#benchmarks" data-panel="abc"><span id="headline-abc"></span><strong><b id="start-rate"></b>% → <b id="end-rate"></b>%</strong><small id="headline-gain"></small></a>
       <a href="#benchmarks" data-panel="robodojo"><span data-en="RoboDojo · All 33 Categories">RoboDojo · 全 33 类规范评测</span><strong>3.0% → <b>15.2%</b></strong><small data-en="5/5 (100%) 0-int T2 · up to 44.1× gen speedup">5/5 (100%) 0 交互转化 · 生成压至 44.1×</small></a>
+      <a href="#benchmarks" data-panel="libero"><span data-en="LIBERO-Pro · 48 T0 + 4-Arm OOD">LIBERO-Pro · 48 局 + 四臂 OOD</span><strong>18.8% → <b>25.0%</b></strong><small data-en="0-int T2 4× Text-Only · up to 18.4× faster">0 交互 T2 达纯文本 4× · 提速 18.4×</small></a>
+      <a href="#benchmarks" data-panel="rde"><span data-en="Robot Daily Exam · 3 Seeds (18 Days)">Robot Daily Exam · 3 组 18 天</span><strong><b>−75%</b> Drops</strong><small data-en="v3 sweeps D1–3 · 3.3× sat · 18/18 fb=0">v3 三天全胜 · 满意度 3.3× · 18/18 fb=0</small></a>
       <a href="#benchmarks" data-panel="behavior"><span data-en="BEHAVIOR-1K · 5 Categories (R1 Pro)">BEHAVIOR-1K · 5 类 30 局全审</span><strong>0.000 → <b>0.128</b></strong><small data-en="Shoes L7 0-int 0.10 > Text 0.00 · Trash 0.333">鞋架 L7 0 交互胜纯文本 · 捡垃圾 0.333</small></a>
-      <a href="#benchmarks" data-panel="gpt"><span data-en="External Astra High · Read-Only MCP">外部 Astra High · 只读 MCP</span><strong><b>100%</b> External</strong><small data-en="ephemeral stdio · depth-verified · 0 GT leak">独立只读会话 · 活体深度核验 · 零真值</small></a>
+      <a href="#benchmarks" data-panel="gpt"><span data-en="External Astra High · Read-Only MCP">外部 Astra High · 只读 MCP</span><strong><b>100%</b> External</strong><small data-en="4 morphologies · depth-verified · 0 GT leak">跨 4 形态 · 活体深度核验 · 零真值审计</small></a>
     </div>
     <div class="editorial-lead">
       <h2 class="lead-title" data-en="Ask to understand, learn to act"><span class="lead-phrase">问有所解，</span><span class="lead-phrase">学有所用</span></h2>
@@ -112,10 +114,12 @@
     <p data-en="From initial guidance to experience reuse, watch robots ask for help, adjust their actions and draw on prior experience. Choose a video from the list to explore interaction and execution across tasks.">从首次指导到经验复用，观看机器人如何在任务中请求帮助、调整动作，并在后续执行中利用已有经验。选择列表中的视频，查看不同场景下的交互与执行过程。</p></div></div>
     <div class="pi1-dotted-frame"><div class="paper">
       <div class="spotlight">
-      <div class="film-player"><video id="pi-video" controls controlslist="nodownload" playsinline preload="metadata" poster="./qwen%20harness/docs/Dojo-BlocksLang-4Arm.jpg?v=20261229v2" src="./qwen%20harness/demo/Dojo-BlocksLang-4Arm.mp4?v=20261229v2"></video>
+      <div class="film-player"><video id="pi-video" controls controlslist="nodownload" playsinline preload="metadata" poster="./qwen%20harness/docs/Libero-SpatialLan-3Arm.jpg?v=20261230v3" src="./qwen%20harness/demo/Libero-SpatialLan-3Arm.mp4?v=20261230v3"></video>
         <div class="caption"><b id="film-name"></b><span id="film-note"></span></div></div>
         <div id="films" role="group" aria-label="选择仿真演示" data-en-label="Choose a simulation demo">
-          <button type="button" aria-pressed="true"><img src="./qwen%20harness/docs/Dojo-BlocksLang-4Arm.jpg?v=20261229v2" alt="" loading="lazy"><span><b data-en="Language block stacking (4-arm)">语言叠块四臂满贯（0 交互 7.7k）</b><span class="film-desc" data-en="T0 &amp; text-only fail; 0-input T2-Full solves in 7.7k tok (44.1× fewer gen).">T0 与纯文本全败；次轮 0 交互 7.7k 词元、生成压 44.1× 通关。</span><small data-en="Audited · Qwen 27B · RoboDojo">过审实录 · Qwen 27B · RoboDojo</small></span></button>
+          <button type="button" aria-pressed="true"><img src="./qwen%20harness/docs/Libero-SpatialLan-3Arm.jpg?v=20261230v3" alt="" loading="lazy"><span><b data-en="LIBERO-Pro language OOD 3-arm loop">LIBERO-Pro 语言扰动三臂闭环（0 交互 12.1k）</b><span class="film-desc" data-en="T0 &amp; Text-Only fail; 1 MCP pin solves T1, then 0-input T2 wins 7.9× faster.">T0 与纯文本全败；1 次标点翻盘 T1，次轮 0 交互 12.1k 快 7.9×。</span><small data-en="Audited · Franka · LIBERO-Pro">100% 过审 · Franka · LIBERO-Pro</small></span></button>
+          <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/Libero-ObjSwap-T0vsT2.jpg?v=20261230v3" alt="" loading="lazy"><span><b data-en="LIBERO-Pro swap OOD 18.4× 0-input win">LIBERO-Pro 换位 0 交互提速 18.4×（7.6k）</b><span class="film-desc" data-en="T0, T1 &amp; Text-Only fail; 0-input T2-Full solves in 7.6k / 124s (19.3× gen drop).">T0、T1 与纯文本全败；0 交互 T2-Full 仅 7.6k / 124s 一把入篮。</span><small data-en="Audited · Franka · LIBERO-Pro">100% 过审 · Franka · LIBERO-Pro</small></span></button>
+          <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/Dojo-BlocksLang-4Arm.jpg?v=20261229v2" alt="" loading="lazy"><span><b data-en="Language block stacking (4-arm)">语言叠块四臂满贯（0 交互 7.7k）</b><span class="film-desc" data-en="T0 &amp; text-only fail; 0-input T2-Full solves in 7.7k tok (44.1× fewer gen).">T0 与纯文本全败；次轮 0 交互 7.7k 词元、生成压 44.1× 通关。</span><small data-en="Audited · Qwen 27B · RoboDojo">过审实录 · Qwen 27B · RoboDojo</small></span></button>
           <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/Dojo-Equation-4Arm.jpg?v=20261229v2" alt="" loading="lazy"><span><b data-en="Bimanual handover equation (8 ÷ 2 = 4)">算式双臂交接四臂满贯（8 ÷ 2 = 4）</b><span class="film-desc" data-en="4 read-only MCP cues solve handover; 0-input T2 repeats 1/1 (10× gen drop).">外部只读 MCP 4 次引导通关，次轮 0 交互 1/1 复现（快 8.0×）。</span><small data-en="Audited · Qwen 27B · RoboDojo">过审实录 · Qwen 27B · RoboDojo</small></span></button>
           <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/Dojo-Bowls-4Arm.jpg?v=20261229v2" alt="" loading="lazy"><span><b data-en="Thin-rim bowl stacking (4-arm)">薄壁叠碗四臂满贯（0 交互 8.0k）</b><span class="film-desc" data-en="T0 &amp; text-only stall; 0-input T2-Full finishes in 8.0k tok (18.3× faster).">T0 与纯文本耗尽预算失败；次轮 0 交互 8.0k（快 18.3×）叠完。</span><small data-en="Audited · Qwen 27B · RoboDojo">过审实录 · Qwen 27B · RoboDojo</small></span></button>
           <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/R1-Shoes-L7-T2.jpg?v=20261229v2" alt="" loading="lazy"><span><b data-en="Shoe rack 0-input positive transfer (L7)">鞋架整理 0 交互正迁移（L7）</b><span class="film-desc" data-en="Frozen-DB 0-input T2-Full retains Q = 0.100 while text-only &amp; T0 score 0.000.">15k 官方档同冻结库 0 交互：T2-Full 0.100 完整保留，纯文本 0.000。</span><small data-en="Audited · Qwen 27B · R1 Pro · BEHAVIOR-1K">过审实录 · Qwen 27B · R1 Pro · BEHAVIOR-1K</small></span></button>
@@ -316,29 +320,36 @@
 
           <div class="arch-subcard">
             <div class="arch-subcard-hd">
-              <b data-en="3 Physical Robot Morphologies · 1 External Runtime">一套外层运行层 · 跨三类真实机器人形态</b>
-              <span data-en="Tabletop &amp; Mobile">桌臂 · 轮式双臂</span>
+              <b data-en="4 Physical Robot Morphologies · 1 External Runtime">一套外层运行层 · 跨四类真实机器人形态</b>
+              <span data-en="Single / Dual / Mobile">单臂 · 双臂 · 轮式双臂</span>
             </div>
             <div class="emb-mini-grid">
               <div class="emb-mini">
                 <img src="./site/media/mech/qwen_stack_cam.jpg" alt="ARX X5 双臂" loading="lazy">
                 <div class="emb-mini-txt">
                   <b data-en="Dual ARX X5">ARX X5 双臂</b>
-                  <span>RoboDojo · 后续复用</span>
+                  <span data-en="RoboDojo · 0-int reuse">RoboDojo · 0 交互复用</span>
+                </div>
+              </div>
+              <div class="emb-mini">
+                <img src="./site/media/mech/libero_franka_cam.jpg" alt="Franka Panda 单臂" loading="lazy">
+                <div class="emb-mini-txt">
+                  <b data-en="Franka Panda">Franka Panda 单臂</b>
+                  <span data-en="LIBERO-Pro · OOD 25%">LIBERO-Pro · OOD 25%</span>
                 </div>
               </div>
               <div class="emb-mini">
                 <img src="./site/media/mech/qwen_r1_cam.jpg" alt="Galaxea R1 Pro 轮式双臂" style="object-position:center 86%" loading="lazy">
                 <div class="emb-mini-txt">
                   <b>Galaxea R1 Pro</b>
-                  <span>B1K · 移动操作</span>
+                  <span data-en="B1K &amp; RDE · Mobile">B1K &amp; RDE · 跨日移动</span>
                 </div>
               </div>
               <div class="emb-mini">
                 <img src="./site/media/mech/ora_steer_t0.jpg" alt="I2RT YAM 双臂" loading="lazy">
                 <div class="emb-mini-txt">
                   <b data-en="Dual I2RT YAM">I2RT YAM 双臂</b>
-                  <span>ABC · 在线交互</span>
+                  <span data-en="ABC · Live steer">ABC · 在线交互</span>
                 </div>
               </div>
             </div>
@@ -423,7 +434,7 @@
 </section>
     <section id="benchmarks" class="chapter">
     <div class="intro"><span class="number">04</span><div><h2 data-en="Matched evaluations">同种子配对评测</h2>
-    <p data-en="Using the same random seeds, compare each baseline policy side by side against Interact-Harness across ABC, all 33 RoboDojo categories, 5 BEHAVIOR-1K categories, and live external GPT / Codex MCP audits.">同一批随机种子下，逐局对比基线策略和接入 Interact-Harness 后的表现，覆盖 ABC、RoboDojo 全 33 类、BEHAVIOR-1K 五大类，以及已真机跑通 60+ 局审计的外部 GPT / Codex MCP。</p></div></div>
+    <p data-en="Using the same random seeds, compare each baseline policy side by side against Interact-Harness across ABC, all 33 RoboDojo categories, LIBERO-Pro (48 T0 + 4-arm OOD), Robot Daily Exam (3 paired seeds, 18 days), 5 BEHAVIOR-1K categories, and live external GPT / Codex MCP audits.">同一批随机种子下，逐局对比基线策略与接入 Interact-Harness 后的表现，覆盖 ABC、RoboDojo 全 33 类、LIBERO-Pro 四类 OOD 扰动、Robot Daily Exam 18 天跨日家务、BEHAVIOR-1K 五大类，以及隔离只读外部 GPT / Codex MCP 全量审计。</p></div></div>
     <div class="pi1-dotted-frame"><div class="paper explorer">
       <div id="pi1-q-list"></div><div><h4 id="pi1-ablation-title"></h4><svg id="pi1-ablation-svg" viewBox="0 0 480 262" role="img"></svg></div>
     </div></div>
@@ -443,8 +454,10 @@
     </div></div>
     <div class="bench-selector" role="group" aria-label="选择基准明细" data-en-label="Choose benchmark detail">
     <button type="button" data-panel="abc" aria-pressed="true" aria-controls="abc">ABC <span class="tab-sub">Ora 100</span></button>
-    <button type="button" data-panel="robodojo" aria-pressed="false" aria-controls="robodojo">RoboDojo <span class="tab-sub">33 类全量</span></button>
-    <button type="button" data-panel="behavior" aria-pressed="false" aria-controls="behavior">BEHAVIOR-1K <span class="tab-sub">5 类 R1 Pro</span></button>
+    <button type="button" data-panel="robodojo" aria-pressed="false" aria-controls="robodojo">RoboDojo <span class="tab-sub" data-en="33 Cats">33 类全量</span></button>
+    <button type="button" data-panel="libero" aria-pressed="false" aria-controls="libero">LIBERO-Pro <span class="tab-sub" data-en="48 + 4-Arm">48+四臂</span></button>
+    <button type="button" data-panel="rde" aria-pressed="false" aria-controls="rde">Robot Daily Exam <span class="tab-sub" data-en="3 Seeds · 18d">3 组 18 天</span></button>
+    <button type="button" data-panel="behavior" aria-pressed="false" aria-controls="behavior">BEHAVIOR-1K <span class="tab-sub" data-en="5 Cats · R1">5 类 R1 Pro</span></button>
     <button type="button" data-panel="gpt" aria-pressed="false" aria-controls="gpt">GPT / Codex <span class="tab-sub">MCP</span></button>
   </div>
 
@@ -508,6 +521,59 @@
       </div>
     </div>
     <p class="meta-note" data-en="Click any tile to inspect audited T0 / T1 / T2-Full / T2-TextOnly metrics (20/20 winning arms passed flashrobo.report.inspect with raw frames; T2 strictly verified interactions == 0).">点击任意方格查看经 <code>flashrobo.report.inspect()</code> 全原始帧过审的实盘明细（5 套胜局共 <strong>20/20 臂</strong>全部零 issue，<code>T2</code> 代码级锁死 <code>interactions == 0</code>）。</p>
+  </article>
+
+  <article class="benchmark" id="libero" aria-label="LIBERO-Pro" hidden>
+    <p class="run-name">FlashRobo-27B-NVFP4 × Franka Panda (BF16-KV · Round 7) <span data-en="Scale-48 T0 baseline + Pilot-16 4-arm OOD audit (96/96 report.inspect pass)">Scale-48 T0 基线 + Pilot-16 四臂 OOD 扰动全量过审（96/96 零问题）</span></p>
+    <div class="results-top">
+      <div class="scoreline">
+        <div><span data-en="T0 Baseline (48/16)">T0 裸基线</span><strong>18.8<small>% (9/48 · 3/16)</small></strong></div>
+        <div><span data-en="T1 Guided (≤5 int)">T1 外部引导</span><strong>18.8<small data-en="% (2.1× faster)">% (2.1× 快)</small></strong></div>
+        <div><span data-en="T2-Full (0-int)">T2-Full 0交互</span><strong>25.0<small>% (4/16)</small></strong></div>
+        <div><span data-en="T2 Text-Only">T2 纯文本对照</span><strong>6.2<small>% (1/16)</small></strong></div>
+      </div>
+      <p data-en="Evaluated on LIBERO-Pro across all 4 unseen OOD perturbations (object / swap / lan / task) × 4 suites (libero_spatial, libero_object, libero_goal, libero_10) with symmetric public object photo cards and 100% external read-only gpt-6.3-astra high MCP. Scale-48 bare T0 scores 9/48 (18.8%; Pilot-16 3/16, avg 100.1k tok, 2377s). Interact-Harness cuts T1 runtime 2.1× (60.8k / 1149s) and lifts strictly 0-input T2-Full to 4/16 (25.0%, +33% relative over T0 and 4.0× frozen-DB T2 Text-Only 1/16)—including 2/4 (50%) on language OOD (vs T0 0%) and 3/4 (75%) on libero_object, with 5.7–18.4× speedups (down to 7.6k tok / 124s) and 96/96 zero-issue flashrobo.report.inspect() audit pass.">在 LIBERO-Pro 全部 <strong>4 类未见 OOD 扰动（<code>object / swap / lan / task</code>）× 4 大套件</strong>上使用对称公开物体照片卡与 100% 外部 <code>gpt-6.3-astra high</code> 只读 MCP 完成评测（全部 <strong>96/96 局 <code>flashrobo.report.inspect()</code> 零问题过审</strong>，<code>T2</code> 锁死 <code>interactions == 0</code>）。Scale-48 裸 <code>T0</code> 为 <code>9/48 (18.8%)</code>（Pilot-16 为 <code>3/16</code>，均耗 <code>100.1k / 2377s</code>）；接入 Interact-Harness 后 <code>T1</code> 提速 <strong><code>2.1×</code></strong>（<code>60.8k / 1149s</code>），严格 0 交互 <strong><code>T2-Full</code> 跃升至 <code>4/16 (25.0%)</code>（相对基线 <code>+33%</code>、同冻结库纯文本 <code>T2 Text-Only 1/16 = 6.2%</code> 的 <code>4.0×</code>）</strong>——其中语言扰动 <code>lan</code> 从 <code>0%</code> 升至 <strong><code>50%</code></strong>、<code>libero_object</code> 达 <strong><code>75% (3/4)</code></strong>，四项 0 交互胜局上纯文本全败（<code>0/4</code>），耗时提速 <strong><code>5.7–18.4×</code></strong>（最快 <code>7.6k tok / 124s</code>）。</p>
+    </div>
+    <div class="matrix-key">
+      <span><i class="both"></i><span data-en="0-input T2-Full win (Text-Only 0/4)">0 交互 T2-Full 胜出（纯文本全 0/4）</span> <b>4</b></span>
+      <span><i class="gain"></i><span data-en="T1 guided speedup">T1 外部引导提效</span> <b>1</b></span>
+      <span><i class="miss"></i><span data-en="OOD horizon / fixture boundary (audited)">OOD 步数与机构边界（全过审）</span> <b>11</b></span>
+    </div>
+    <div class="matrix dojo-matrix" id="libero-matrix" role="group" aria-label="LIBERO-Pro 四臂矩阵" data-en-label="LIBERO-Pro 4-arm matrix"></div>
+    <div class="race-card" id="libero-races"></div>
+    <div class="inspect-pair" aria-live="polite">
+      <div><b id="libero-title"></b><span id="libero-detail"></span></div>
+      <div class="pair-actions">
+        <button type="button" id="libero-next" data-en="Next highlight">下一项亮点</button>
+      </div>
+    </div>
+    <p class="meta-note" data-en="Click any tile to inspect audited Round 7 LIBERO-Pro metrics (96/96 runs passed flashrobo.report.inspect; official PEAR bad_tasks.json exclusions applied identically to all arms; zero task/object hardcoding).">点击任意方格查看 Round 7 全量过审指标（共 <strong>96/96 局</strong>经 <code>flashrobo.report.inspect()</code> 零问题校验；全臂统一排除官方 <code>bad_tasks.json</code> 坏例，零任务/物体硬编码）。</p>
+  </article>
+
+  <article class="benchmark" id="rde" aria-label="Robot Daily Exam" hidden>
+    <p class="run-name">Codex + Interact-Harness × R1 Pro (rdev3-home-10d-nav · Days 1–3) <span data-en="3 independent paired seeds · 18 evaluated days · 18/18 camera_fallbacks == 0">3 组独立多日配对 · 18 个评测日 · 18/18 零渲染降级</span></p>
+    <div class="results-top">
+      <div class="scoreline">
+        <div><span data-en="v3 3-Day Mean">v3 三日均分</span><strong>0.636<small> vs 0.606</small></strong></div>
+        <div><span data-en="D2–3 Drops (3-Seed)">D2–3 掉落 (三组)</span><strong>−75<small>% (3 vs 12)</small></strong></div>
+        <div><span data-en="v3 D2–3 Satisfaction">v3 D2–3 满意度</span><strong>3.3×<small> (0.207 vs 0.062)</small></strong></div>
+        <div><span data-en="Peak Day 2 Jump">v1 Day 2 峰值</span><strong>0.818<small> (+80% vs D1)</small></strong></div>
+      </div>
+      <p data-en="Paired multi-day household evaluation on official rde:1204-world with deepseek/deepseek-v4.1-flash residents and identical client.py across R0 Stock Codex and R2 Interact-Harness + Codex (3 independent 3-day seeds = 18 evaluated days, 18/18 camera_fallbacks == 0). Across all 3 seeds, post-memory Days 2–3 physical drops fall 75.0% (3 vs 12; all days 11 vs 20 = −45%) backed by 173 preference cards, 42 verified skills, and 104 physical verification gates (5 hazards caught pre-submit). On latest Harness v3, R2 sweeps R0 across every metric (3-day mean reward 0.6364 vs 0.6061, completion 0.667 vs 0.600, satisfaction +66.7%; post-memory D2–3 drops −80%, sat 3.3×). On Seed v1, Day 2 jumps +80% over Day 1 to 0.8182 (8/10 done, 0 drops, −31% resident messages).">基于官方 <code>rde:1204-world</code> 物理环境、任务与评测器及 <code>deepseek/deepseek-v4.1-flash</code> 居民模型，在严格共享对称 <code>client.py</code> 条件下完成 <strong>3 组独立 3 日配对（共 18 个评测日，<code>18/18</code> 天 <code>camera_fallbacks == 0</code>）</strong>。跨日记忆生效后的 Days 2–3，三组汇总物理掉落由裸 Codex 的 <code>12</code> 次直降至 <strong><code>3</code> 次（<code>−75.0%</code></strong>，全 9 天 <code>11 vs 20 = −45%</code>），累计沉淀 <strong>173 张居民偏好卡、42 项跨日验稳技能与 104 次物理闸门核验（提前拦下 5 次破损/过载风险）</strong>。最新 <strong>Harness v3</strong> 三天全指标胜出（均分 <code>0.6364 > 0.6061</code>、D2–3 掉落 <code>−80%</code>、满意度 <strong><code>3.3×</code></strong>）；Seed v1 的 Day 2 冲至 <strong><code>0.8182</code>（较首日 <code>+80%</code>、<code>0</code> 掉落、居民消息少 <code>31%</code>）</strong>。</p>
+    </div>
+    <div class="matrix-key">
+      <span><i class="both"></i><span data-en="v3 total sweep &amp; 3-seed drop cut">v3 全指标胜出 / 三组掉落 −75%</span></span>
+      <span><i class="gain"></i><span data-en="Peak Day 2 cross-day jump">Day 2 跨日跃升峰值 (0.818)</span></span>
+      <span><i class="miss"></i><span data-en="v2 stop-loss ablation (honest disclosure)">v2 止损消融对照（诚实披露）</span></span>
+    </div>
+    <div class="b1k-board" id="rde-matrix" role="group" aria-label="Robot Daily Exam 多日配对明细" data-en-label="Robot Daily Exam multi-day paired breakdown"></div>
+    <div class="inspect-pair" aria-live="polite">
+      <div><b id="rde-title"></b><span id="rde-detail"></span></div>
+      <div class="pair-actions">
+        <button type="button" id="rde-next" data-en="Next highlight">下一项亮点</button>
+      </div>
+    </div>
+    <p class="meta-note" data-en="Transparent rendering disclosure: all 18 evaluated days use official rde:1204-world physics, tasks, and verifier with MuJoCo EGL offscreen rendering (18/18 camera_fallbacks == 0, symmetric client.py across R0 and R2). Source &amp; audited JSON: rde harness/AUDITED_RESULTS.json.">透明渲染披露：全部 18 个评测日采用官方 <code>rde:1204-world</code> 物理仿真、任务与官方评测器，配合 MuJoCo EGL 离屏渲染（<code>18/18</code> 天 <code>camera_fallbacks == 0</code>，<code>R0</code> 与 <code>R2</code> 严格共用同一 <code>client.py</code>）。原始归档：<code>rde harness/AUDITED_RESULTS.json</code>。</p>
   </article>
 
   <article class="benchmark" id="behavior" aria-label="BEHAVIOR-1K" hidden>

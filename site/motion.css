@@ -74,13 +74,12 @@
 }
 #room-pins button::before { width:7px; height:7px; border-radius:50%; transform:translate(-3px,calc(var(--stem) - 3px)) }
 #case { padding-top:clamp(25px,4vw,62px) }
-.results-strip { display:grid; container-type:inline-size; grid-template-columns:repeat(4,minmax(0,1fr)); border-block:1px solid var(--border-strong); margin-bottom:clamp(30px,4vw,54px) }
-.results-strip a { display:grid; align-content:start; gap:7px; padding:17px 12px; font-size:13px; font-weight:560 }
-@supports (grid-template-rows:subgrid) {
-  .results-strip a { grid-row:span 3; grid-template-rows:subgrid }
-}
+.results-strip { display:grid; container-type:inline-size; grid-template-columns:repeat(3,minmax(0,1fr)); border-block:1px solid var(--border-strong); margin-bottom:clamp(30px,4vw,54px) }
+.results-strip a { display:grid; align-content:start; gap:7px; padding:17px 14px; font-size:13px; font-weight:560 }
 .results-strip a+a { border-left:1px solid var(--border) }
-.results-strip strong { font:460 clamp(26px,3.3cqi,38px)/1.2 var(--font-serif); color:var(--pine-text); font-variant-numeric:tabular-nums }
+.results-strip a:nth-child(3n+1) { border-left:0 }
+.results-strip a:nth-child(n+4) { border-top:1px solid var(--border) }
+.results-strip strong { font:460 clamp(24px,3.0cqi,36px)/1.2 var(--font-serif); color:var(--pine-text); font-variant-numeric:tabular-nums }
 .results-strip b { font-weight:inherit }
 .results-strip small { font-size:12px; font-weight:400 }
 .results-strip a:hover { background:var(--pine-soft) }
@@ -98,14 +97,15 @@
   #films button { grid-template-columns:minmax(0,1fr); align-content:start }
   #films span { padding:2px 2px 4px }
   .results-strip { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .results-strip a:nth-child(3) { border-left:0 }
+  .results-strip a:nth-child(3n+1) { border-left:1px solid var(--border) }
+  .results-strip a:nth-child(odd) { border-left:0 }
   .results-strip a:nth-child(n+3) { border-top:1px solid var(--border) }
 }
 @media(max-width:580px){
   .results-strip a { font-size:11px; padding:15px 7px }
   .results-strip span { min-height:3.1em }
   .results-strip small { font-size:11px }
-  .results-strip strong { font-size:clamp(20px,5.9vw,26px) }
+  .results-strip strong { font-size:clamp(18px,5.0vw,24px); white-space:nowrap }
   #films { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
   #films button { font-size:12px; grid-template-columns:36% 1fr; gap:6px }
   #films small { font-size:10px }

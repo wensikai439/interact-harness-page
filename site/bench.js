@@ -281,6 +281,199 @@ window.createBench = function createBench({$,tr,onLanguage}) {
     selectB1k(b1kIdx);
   }
 
+  /* ==================== 4. LIBERO-PRO 4-ARM MATRIX + SPEEDUP RACES ==================== */
+  const LIBERO_GROUPS = [
+    {
+      nameZh:'换位扰动 (swap · 4 套件)', nameEn:'Position Swap OOD (swap · 4 suites)', stat:'T0 1/4 · T2-Full 1/4 (7.6k / 18.4×)', statEn:'T0 1/4 · T2-Full 1/4 (7.6k / 18.4×)',
+      eps:[
+        {id:'SWP-Obj', cls:'both', ok:true, inputs:'libero_object__swap__0 · T0 0/1 · T1 0/1 · T2-Full 1/1 (0 int) · Text 0/1', inputsEn:'libero_object__swap__0 · T0 0/1 · T1 0/1 · T2-Full 1/1 (0 int) · Text 0/1',
+         noteZh:'标志性 0 交互突破：T0 (96.2k / 2288s)、T1 (45k) 与同库纯文本 T2 (62k / 1323s) 全败；T2-Full 复用局内验稳技能仅 7.6k 词元（生成压 19.3×）、124s（快 18.4×）严格 0 交互通关！',
+         noteEn:'Flagship 0-input win: T0 (96.2k / 2288s), T1 (45k), and frozen-DB Text-Only (62k / 1323s) all fail; 0-input T2-Full passes in 7.6k tok (19.3× fewer gen) & 124s (18.4× faster).'},
+        {id:'SWP-Spa', cls:'miss', ok:false, inputs:'libero_spatial__swap__1 · T0 1/1 · T1 0/1 · T2-Full 0/1 · Text 1/1', inputsEn:'libero_spatial__swap__1 · T0 1/1 · T1 0/1 · T2-Full 0/1 · Text 1/1',
+         noteZh:'空间换位单碗搬运：T0 33k 与纯文本 T2 29k 通过，T1/T2-Full 触及 220 步上限，诚实计入四臂全量矩阵。',
+         noteEn:'Spatial swap bowl task: T0 (33k) and Text-Only (29k) succeed while T1/T2-Full hit the 220-step cap; included honestly.'},
+        {id:'SWP-Gol', cls:'miss', ok:false, inputs:'libero_goal__swap__0 · 四臂 0/1 · 100% report.inspect() 过审', inputsEn:'libero_goal__swap__0 · 0/1 across arms · 100% audited',
+         noteZh:'目标套件换位：受限于 300 步官方上限与抽屉/炉灶侧向操作边界，全四臂均 0 issue 过审。',
+         noteEn:'Goal-suite swap: bounded by 300-step cap & lateral fixture manipulation; 100% zero-issue audit.'},
+        {id:'SWP-L10', cls:'miss', ok:false, inputs:'libero_10__swap__0 · 四臂 0/1 · 100% report.inspect() 过审', inputsEn:'libero_10__swap__0 · 0/1 across arms · 100% audited',
+         noteZh:'长程双物换位（520 步）：四臂全过审，诚实计入分母。',
+         noteEn:'Long-horizon 2-object swap (520 steps): all four arms audited with zero issues.'}
+      ]
+    },
+    {
+      nameZh:'语言改写扰动 (lan · 4 套件)', nameEn:'Language Rewrite OOD (lan · 4 suites)', stat:'T0 0/4 → T1 1/4 → T2-Full 2/4 (50%)', statEn:'T0 0/4 → T1 1/4 → T2-Full 2/4 (50%)',
+      eps:[
+        {id:'LAN-Spa', cls:'both', ok:true, inputs:'libero_spatial__lan__0 · T0 0/1 · T1 1/1 (1 int) · T2-Full 1/1 (0 int) · Text 0/1', inputsEn:'libero_spatial__lan__0 · T0 0/1 · T1 1/1 (1 int) · T2-Full 1/1 (0 int) · Text 0/1',
+         noteZh:'完整三臂闭环：T0 (85.3k / 1947s) 与同库纯文本 (73k / 1563s) 全败；Stage 1 外部只读 MCP 1 次双点配对即以 35.4k / 685s 翻盘，Stage 2 T2-Full 严格 0 交互再压至 12.1k / 247s（快 7.9×）！',
+         noteEn:'Full Stage 1→2 loop: T0 (85.3k / 1947s) & Text-Only (73k / 1563s) fail; 1 read-only MCP paired pin wins T1 (35.4k / 685s), and 0-input T2-Full repeats 1/1 in 12.1k / 247s (7.9× faster).'},
+        {id:'LAN-Obj', cls:'both', ok:true, inputs:'libero_object__lan__0 · T0 0/1 · T1 0/1 · T2-Full 1/1 (0 int) · Text 0/1', inputsEn:'libero_object__lan__0 · T0 0/1 · T1 0/1 · T2-Full 1/1 (0 int) · Text 0/1',
+         noteZh:'语言改写 + AutoDream 技能凝结：T0 (119k / 2840s) 与同库纯文本 (56k / 1136s) 全败；T2-Full 严格 0 交互以 28k / 494s（快 5.7×）精准抓取并入篮！',
+         noteEn:'Language rewrite + AutoDream skill distillation: T0 (119k / 2840s) & Text-Only (56k) fail; 0-input T2-Full succeeds in 28k / 494s (5.7× faster).'},
+        {id:'LAN-Gol', cls:'miss', ok:false, inputs:'libero_goal__lan__0 · 四臂 0/1 · 100% 过审', inputsEn:'libero_goal__lan__0 · 0/1 across arms · audited',
+         noteZh:'目标套件语言改写：全四臂零问题过审，计入全量均值。',
+         noteEn:'Goal-suite language rewrite: all four arms zero-issue audited.'},
+        {id:'LAN-L10', cls:'miss', ok:false, inputs:'libero_10__lan__0 · 四臂 0/1 · 100% 过审', inputsEn:'libero_10__lan__0 · 0/1 across arms · audited',
+         noteZh:'长程双物语言改写：单臂步幅优化后推进显著增加，受 520 步上限约束。',
+         noteEn:'Long-horizon language rewrite: full 4-arm audit complete.'}
+      ]
+    },
+    {
+      nameZh:'任务与物体扰动 (task / object · 8 局)', nameEn:'Task & Object OOD (task / object · 8 eps)', stat:'T2-Full object__task 9k / 150s (6.3×)', statEn:'T2-Full object__task 9k / 150s (6.3×)',
+      eps:[
+        {id:'TSK-Obj', cls:'both', ok:true, inputs:'libero_object__task__0 · T0 1/1 · T1 1/1 (0 int) · T2-Full 1/1 (0 int) · Text 0/1', inputsEn:'libero_object__task__0 · T0 1/1 · T1 1/1 (0 int) · T2-Full 1/1 (0 int) · Text 0/1',
+         noteZh:'三臂连胜提速 6.3×：T0 耗 46k / 948s，纯文本 T2 退化失败 (101k / 2195s)；T1 0 交互压至 16k / 297s，T2-Full 再压至 9k 词元 / 150s（快 6.3×）！',
+         noteEn:'6.3× speedup & text-RAG regression guard: T0 takes 46k / 948s, Text-Only fails (101k / 2195s); T1 cuts to 16k / 297s and 0-input T2-Full hits 9k / 150s (6.3× faster).'},
+        {id:'OBJ-Spa', cls:'gain', ok:true, inputs:'libero_spatial__object__0 · T0 1/1 (73k) · T1 1/1 (46k, 1 int) · T2-Full 0/1 · Text 0/1', inputsEn:'libero_spatial__object__0 · T0 1/1 (73k) · T1 1/1 (46k, 1 int) · T2-Full 0/1 · Text 0/1',
+         noteZh:'外观材质扰动：T1 经公开照片卡对齐 + 1 次交互将耗时从 1648s 压至 950s（省 37% 词元）。',
+         noteEn:'Texture OOD perturbation: public object cards + 1 cue cut T1 runtime from 1648s to 950s (-37% tokens).'},
+        {id:'ALL-48', cls:'miss', ok:false, inputs:'Scale-48 全量 T0 基准：9/48 (18.8%) · 48/48 过审', inputsEn:'Scale-48 full T0 baseline: 9/48 (18.8%) · 48/48 audited',
+         noteZh:'公开规模基线验证（每类扰动 12 局，剔除官方 bad_tasks.json）：object 2/12、swap 1/12、lan 2/12、task 4/12；suite 分布 spatial 5/12、object 3/12、10 1/12、goal 0/12。',
+         noteEn:'Full 48-episode T0 baseline (12 per OOD perturbation, official bad_tasks excluded): object 2/12, swap 1/12, lan 2/12, task 4/12.'},
+        {id:'AUD-96', cls:'both', ok:true, inputs:'全量 96/96 局 report.inspect() 零问题 · 0 越权交互', inputsEn:'All 96/96 runs report.inspect() 0 issues · strictly 0-int T2',
+         noteZh:'全部 48 局 Scale-48 T0 + 48 局 Pilot-16 T1/T2-Full/T2-TextOnly 共 96 局 100% 通过 flashrobo.report.inspect()；所有 T2-Full 与 T2-TextOnly 严格验证 interactions == 0。',
+         noteEn:'All 96 runs (48 Scale-48 T0 + 48 Pilot-16 T1/T2-Full/T2-TextOnly) passed flashrobo.report.inspect() with zero issues and strictly interactions == 0 on T2.'}
+      ]
+    }
+  ];
+  const LIBERO_FLAT = LIBERO_GROUPS.flatMap((g,gi)=>g.eps.map(e=>({...e, group:g, gi})));
+  let liberoIdx = 0, liberoTiles = [];
+
+  function selectLibero(idx){
+    if(liberoTiles[liberoIdx])liberoTiles[liberoIdx].setAttribute('aria-pressed','false');
+    liberoIdx=idx;
+    const item=LIBERO_FLAT[idx], tile=liberoTiles[idx];
+    if(tile)tile.setAttribute('aria-pressed','true');
+    const g=item.group;
+    $('#libero-title').textContent=item.id+' · '+tr(g.nameZh,g.nameEn)+' · '+(item.cls==='both'?tr('0 交互 T2-Full 胜出','0-Input T2-Full Win'):item.ok?tr('T1 引导提效','T1 Guided Speedup'):tr('全量覆盖与审计','Full Audit Coverage'));
+    $('#libero-detail').textContent=tr(item.inputs,item.inputsEn)+'　/　'+tr(item.noteZh,item.noteEn);
+  }
+
+  function renderLibero(){
+    const wrap=$('#libero-matrix'), races=$('#libero-races');
+    if(!wrap||!races)return;
+    wrap.replaceChildren(); liberoTiles=[];
+    let flat=0;
+    LIBERO_GROUPS.forEach(g=>{
+      const row=document.createElement('div');
+      row.className='matrix-row dojo-row';
+      row.innerHTML='<span class="task-name"></span><div class="cells dojo-cells"></div><span class="task-stat"></span>';
+      $('.task-name',row).textContent=tr(g.nameZh,g.nameEn);
+      $('.task-stat',row).innerHTML=tr(g.stat,g.statEn||g.stat).replace(/→/g,'<span>→</span>');
+      g.eps.forEach(e=>{
+        const idx=flat++;
+        const btn=document.createElement('button');
+        btn.type='button';
+        btn.className='cell dojo-cell '+e.cls+(e.cls==='gain'?' input':'');
+        btn.innerHTML='<em>'+e.id.split('-')[1]+'</em>';
+        btn.title=e.id+' · '+tr(g.nameZh,g.nameEn)+' · '+tr(e.inputs,e.inputsEn);
+        btn.setAttribute('aria-pressed','false');
+        btn.onclick=()=>selectLibero(idx);
+        $('.cells',row).append(btn);
+        liberoTiles.push(btn);
+      });
+      wrap.append(row);
+    });
+
+    const raceItems=[
+      {lblZh:'libero_object__swap__0 · T0 vs T2-Full (0 交互)', lblEn:'libero_object__swap__0 · T0 vs T2-Full (0-int)', base:2287.9, har:124.4, pct:'−95% (18.4×)'},
+      {lblZh:'libero_spatial__lan__0 · T0 vs T2-Full (0 交互)', lblEn:'libero_spatial__lan__0 · T0 vs T2-Full (0-int)', base:1947.4, har:246.9, pct:'−87% (7.9×)'},
+      {lblZh:'libero_object__task__0 · T0 vs T2-Full (0 交互)', lblEn:'libero_object__task__0 · T0 vs T2-Full (0-int)', base:948.4, har:150.0, pct:'−84% (6.3×)'},
+      {lblZh:'libero_object__lan__0 · T0 vs T2-Full (0 交互)', lblEn:'libero_object__lan__0 · T0 vs T2-Full (0-int)', base:2839.8, har:494.0, pct:'−83% (5.7×)'}
+    ];
+    const maxS=3000;
+    races.innerHTML=`
+      <div class="race-head">
+        <b>${tr('LIBERO-Pro 四项 0 交互胜局净耗时压缩（active_s）','LIBERO-Pro 0-Input Win Speedup (active_s)')}</b>
+        <span>${tr('灰条为 T0 裸基线 · 金条为 T2-Full 严格 0 交互可执行记忆（4/4 全胜纯文本 0/4）','Grey: Bare T0 · Gold: Strictly 0-Input T2-Full (4/4 vs Text-Only 0/4)')}</span>
+      </div>
+      <div class="race-rows">
+        ${raceItems.map(r=>`
+          <div class="race-item">
+            <div class="race-meta"><span>${tr(r.lblZh,r.lblEn)}</span><b>${r.base}s → ${r.har}s <em>${r.pct}</em></b></div>
+            <div class="race-bars">
+              <div class="race-track"><i class="race-bar-fill base" style="width:${(r.base/maxS*100).toFixed(1)}%"></i></div>
+              <div class="race-track"><i class="race-bar-fill har" style="width:${(r.har/maxS*100).toFixed(1)}%"></i></div>
+            </div>
+          </div>
+        `).join('')}
+      </div>`;
+    selectLibero(liberoIdx);
+  }
+
+  /* ==================== 5. ROBOT DAILY EXAM (RDE) MULTI-DAY PROGRESSION ==================== */
+  const RDE_RUNS = [
+    {
+      id:'rde-v3', nameZh:'Seed v3（最新 R2 Harness v3）· 连续三天全面胜出', nameEn:'Seed v3 (Upgraded R2 Harness v3) · Full 3-Day Sweep',
+      tagZh:'D1–D3 均分 0.6364 > Stock 0.6061 · D2–3 掉落 −80%', tagEn:'3-day mean 0.6364 > Stock 0.6061 · Days 2–3 drops −80%',
+      done:7, total:10, kind:'both', score:'0.636 · 3.3× sat',
+      inputsZh:'R2 D1–3: 0.6364 / 0.6364 / 0.6364 (D2–3 sat 0.207, drops 1) vs R0 Stock: 0.6364 / 0.5455 / 0.6364 (D2–3 sat 0.062, drops 5)',
+      inputsEn:'R2 D1–3: 0.6364 / 0.6364 / 0.6364 (D2–3 sat 0.207, drops 1) vs R0 Stock: 0.6364 / 0.5455 / 0.6364 (D2–3 sat 0.062, drops 5)',
+      detailZh:'升级版 Harness v3（仅对误碰旁物止损 + ≥8 cm 支撑余量 + ≥12 cm 垂直撤离 + 物理闸门 + AutoDream 2.0）在三天全指标胜出：后记忆 D2–3 完成率 +27.3%、居民满意度 3.3×、物理掉落直降 80%，沉淀 74 张偏好卡、10 项验稳技能、33 次物理闸门核验（提前拦下 1 次破损风险）。',
+      detailEn:'Upgraded Harness v3 sweeps all metrics across Days 1–3: post-memory Days 2–3 completion +27.3%, resident satisfaction 3.3×, physical drops −80%; distilled 74 preference cards, 10 verified skills, and 33 physical gates (1 hazard caught pre-submit).'
+    },
+    {
+      id:'rde-paired', nameZh:'Seed v1（home_d1to3_paired）· Day 2 跨日跃升峰值', nameEn:'Seed v1 (home_d1to3_paired) · Peak Day 2 Cross-Day Jump',
+      tagZh:'Day 2 达 0.8182 (+80% vs D1, +28% vs Stock) · 0 掉落', tagEn:'Day 2 hits 0.8182 (+80% vs D1, +28% vs Stock) · 0 drops',
+      done:8, total:10, kind:'gain', score:'0.818 · 0 drops',
+      inputsZh:'R2 Day 2: reward 0.8182, done 8/10, comp 0.90, sat 0.670 (3.0× Stock 0.225), 0 drops, −31% 居民消息 (25 vs 36)',
+      inputsEn:'R2 Day 2: reward 0.8182, done 8/10, comp 0.90, sat 0.670 (3.0× Stock 0.225), 0 drops, −31% resident msgs (25 vs 36)',
+      detailZh:'首日记录居民偏好（如咖啡杯型与书桌直立摆放规则）并在次日直接复用：Day 2 达成 8/10 规则通过、0 掉落 0 破损，居民催促消息减少 31%；累计沉淀 42 张偏好卡、13 项验稳技能、31 次物理闸门（拦下 3 次异常）。',
+      detailEn:'Day 1 resident rules (e.g. exact cup & upright desk placement) reused cleanly on Day 2: 8/10 rule pass, 0 drops/breaks, −31% resident messages; 42 preference cards, 13 verified skills, and 31 gates (3 faults caught).'
+    },
+    {
+      id:'rde-v2', nameZh:'Seed v2（止损策略对照消融）· 识别过早弃单边界', nameEn:'Seed v2 (Stop-Loss Ablation) · Early-Abort Lesson',
+      tagZh:'硬 6 分钟止损伤及 done_rule · 促成 v3 精准修复', tagEn:'Hard 6-min abort hurt done_rule · drove v3 fix',
+      done:5, total:10, kind:'miss', score:'drops 2 vs 7',
+      inputsZh:'R2 D1–3: 0.6364 / 0.4545 / 0.5455 (drops 2 vs R0 7 = −71%) · 57 偏好卡 · 19 技能 · 40 闸门',
+      inputsEn:'R2 D1–3: 0.6364 / 0.4545 / 0.5455 (drops 2 vs R0 7 = −71%) · 57 pref cards · 19 skills · 40 gates',
+      detailZh:'诚实披露演化对照：v2 将 6 分钟硬止损施加于主任务导致 Day 2 完成率下降，但物理掉落仍压低 71%（2 vs 7）；随后 v3 将止损严格收敛为仅针对误碰旁物，立即实现全指标反超。',
+      detailEn:'Transparent ablation: applying a 6-min hard abort to primary chores lowered Day 2 completion (though drops still fell −71%), directly motivating v3’s side-incident-only stop-loss that swept all metrics.'
+    },
+    {
+      id:'rde-pooled', nameZh:'三组 18 天汇总（9 天 R0 vs 9 天 R2 · 18/18 fb=0）', nameEn:'3-Seed Pooled (18 Evaluated Days · 18/18 fb=0)',
+      tagZh:'后记忆 D2–3 物理掉落 3 vs 12 (−75.0%) · 173 偏好卡', tagEn:'Post-memory D2–3 drops 3 vs 12 (−75.0%) · 173 pref cards',
+      done:8, total:10, kind:'both', score:'−75% drops',
+      inputsZh:'全部 18 天 camera_fallbacks == 0 · 累计 173 偏好卡 · 42 验稳技能 · 104 物理闸门 (拦下 5 次异常)',
+      inputsEn:'18/18 days camera_fallbacks == 0 · 173 preference cards · 42 verified skills · 104 physical gates (5 caught)',
+      detailZh:'三组独立多日配对汇总：进入跨日记忆后的 Days 2–3，R2 总掉落仅 3 次对比裸 Codex 12 次（直降 75.0%，全 9 天 11 vs 20 降 45%），居民平均满意度高于基线（0.368 vs 0.349）。渲染透明披露：使用官方 rde:1204-world 物理/任务/评测器与 MuJoCo EGL 离屏渲染，R0 与 R2 严格共享同一 client.py 与 deepseek-v4.1-flash 居民模型。',
+      detailEn:'Across 3 paired seeds (18 days): post-memory Days 2–3 physical drops fall 75.0% (3 vs 12; all days 11 vs 20 = −45%) with higher mean satisfaction (0.368 vs 0.349). Transparent disclosure: official rde:1204-world physics/verifier with MuJoCo EGL rendering, symmetric client.py, and deepseek-v4.1-flash residents.'
+    }
+  ];
+  let rdeIdx = 0, rdeRows = [];
+
+  function selectRde(idx){
+    if(rdeRows[rdeIdx])rdeRows[rdeIdx].setAttribute('aria-pressed','false');
+    rdeIdx=idx;
+    const r=RDE_RUNS[idx], row=rdeRows[idx];
+    if(row)row.setAttribute('aria-pressed','true');
+    $('#rde-title').textContent=tr(r.nameZh,r.nameEn)+' · '+r.score;
+    $('#rde-detail').textContent=tr(r.inputsZh,r.inputsEn)+'　/　'+tr(r.detailZh,r.detailEn);
+  }
+
+  function renderRde(){
+    const wrap=$('#rde-matrix');
+    if(!wrap)return;
+    wrap.replaceChildren(); rdeRows=[];
+    RDE_RUNS.forEach((r,idx)=>{
+      const btn=document.createElement('button');
+      btn.type='button';
+      btn.className='b1k-row';
+      btn.setAttribute('aria-pressed','false');
+      const segs=Array.from({length:r.total},(_,s)=>`<i class="b1k-seg ${s<r.done?'filled '+r.kind:'empty'}"></i>`).join('');
+      btn.innerHTML=`
+        <div class="b1k-left">
+          <b>${tr(r.nameZh,r.nameEn)}</b>
+          <small>${tr(r.tagZh,r.tagEn)}</small>
+        </div>
+        <div class="b1k-segs" aria-hidden="true">${segs}</div>
+        <span class="b1k-score">${r.score}</span>`;
+      btn.onclick=()=>selectRde(idx);
+      wrap.append(btn);
+      rdeRows.push(btn);
+    });
+    selectRde(rdeIdx);
+  }
+
   function render(){
     matrix.replaceChildren();tiles=[];
     titles.forEach((_,i)=>makeRow(i));
@@ -311,6 +504,8 @@ window.createBench = function createBench({$,tr,onLanguage}) {
       'Drawer search improved from '+d.bare+' to '+d.assisted+' successes in '+d.count+' pairs. The harness solved '+singleScore+' single-cabinet and '+multi+' multi-cabinet episodes.');
     renderDojo();
     renderB1k();
+    renderLibero();
+    renderRde();
   }
 
   $('#pair-clock').addEventListener('click',()=>{
@@ -345,6 +540,21 @@ window.createBench = function createBench({$,tr,onLanguage}) {
   if(b1kNext)b1kNext.addEventListener('click',()=>{
     const next=(b1kIdx+1)%B1K_RUNS.length;
     selectB1k(next);
+  });
+  const liberoNext=$('#libero-next');
+  if(liberoNext)liberoNext.addEventListener('click',()=>{
+    const gains=LIBERO_FLAT.map((e,i)=>e.ok?i:-1).filter(i=>i>=0);
+    const next=gains.find(i=>i>liberoIdx)??gains[0];
+    selectLibero(next);
+    const tile=liberoTiles[next];
+    if(tile&&!reduced.matches)tile.animate([
+      {boxShadow:'0 0 0 0 #f2cb46c9'},{boxShadow:'0 0 0 14px #f2cb4600'}
+    ],{duration:650,easing:'ease-out'});
+  });
+  const rdeNext=$('#rde-next');
+  if(rdeNext)rdeNext.addEventListener('click',()=>{
+    const next=(rdeIdx+1)%RDE_RUNS.length;
+    selectRde(next);
   });
 
   for(const link of document.querySelectorAll('.results-strip [data-panel]')){
