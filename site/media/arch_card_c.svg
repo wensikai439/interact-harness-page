@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc"><title id="title">C · Reuse &amp; execute</title><desc id="desc">Match a current RGB-D view to a saved anchor, execute a micro-skill on a match, otherwise return to policy; guard and retire stale skills.</desc>
+<defs>
+<marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2 2L10 6 2 10" fill="none" stroke="#405a64" stroke-width="2.5"/></marker>
+<marker id="greenarrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2 2L10 6 2 10" fill="none" stroke="#4f9274" stroke-width="2.5"/></marker>
+<symbol id="robot" viewBox="0 0 100 126"><rect x="15" y="8" width="70" height="61" rx="20" fill="#f9f1df" stroke="#a99570" stroke-width="3"/><rect x="25" y="21" width="50" height="36" rx="10" fill="#d8e9d9" stroke="#759381" stroke-width="2"/><path d="M35 41q5-9 10 0m10 0q5-9 10 0" fill="none" stroke="#638465" stroke-width="3"/><rect x="28" y="70" width="44" height="35" rx="13" fill="#f9f1df" stroke="#a99570" stroke-width="3"/><path d="M28 77 8 91l5 17m59-31 20 14-5 17M39 104l-5 18m27-18 5 18" fill="none" stroke="#b99248" stroke-width="8" stroke-linecap="round"/></symbol>
+<symbol id="gripper" viewBox="0 0 94 108"><rect x="25" y="12" width="44" height="39" rx="9" fill="#a7d1e2" stroke="#2c4f5f" stroke-width="3"/><path d="M35 12V7q12-11 24 0v5M25 42 11 65l12 32 12-10-8-22 10-18m32-5 14 23-12 32-12-10 8-22-10-18" fill="#f6cd78" stroke="#2c4f5f" stroke-width="3" stroke-linejoin="round"/><circle cx="39" cy="31" r="3" fill="#2c4f5f"/><circle cx="55" cy="31" r="3" fill="#2c4f5f"/></symbol>
+<symbol id="cube" viewBox="0 0 68 68"><path d="M8 18 34 6l26 12v34L34 65 8 52Z" fill="#e8a785" stroke="#a6624c" stroke-width="3"/><path d="m8 18 26 13 26-13M34 31v34" fill="none" stroke="#a6624c" stroke-width="3"/></symbol>
+</defs>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#233944}.title{font-size:31px;font-weight:700}.body{font-size:25px;font-weight:700}.sub{font-size:19px;font-weight:500}.mini{font-size:18px;font-weight:700}.line{fill:none;stroke:#405a64;stroke-width:4;marker-end:url(#arrow)}.green{stroke:#4f9274;marker-end:url(#greenarrow)}.dash{stroke-dasharray:9 8}
+</style>
+<rect width="1200" height="680" fill="#faf9f5"/>
+<rect x="22" y="20" width="1156" height="640" rx="30" fill="#fffefa" stroke="#e2ede7" stroke-width="3"/>
+<rect x="43" y="42" width="1114" height="68" rx="23" fill="#e2ede7"/>
+<text x="68" y="87" class="title">C · Reuse &amp; execute</text>
+<use href="#gripper" x="80" y="164" width="101" height="120"/>
+<use href="#cube" x="161" y="229" width="59" height="59"/>
+<rect x="243" y="154" width="383" height="106" rx="19" fill="#eaf3f7" stroke="#a2bdc7" stroke-width="2.5"/>
+<text x="434.5" y="203.0" text-anchor="middle" class="body">Live scene + saved anchor</text><text x="434.5" y="235.0" text-anchor="middle" class="sub">RGB-D re-anchoring</text>
+<path d="M627 207H658" class="line"/>
+<path d="M790 144 914 207 790 270 666 207Z" fill="#e8f0f4" stroke="#9cb8c4" stroke-width="2.5"/>
+<text x="790" y="201" text-anchor="middle" class="body">Match?</text>
+<text x="790" y="229" text-anchor="middle" class="sub">Current view</text>
+<path d="M790 271V319" class="line"/>
+<circle cx="790" cy="326" r="7" fill="#405a64"/>
+<path d="M782 326H355V365" class="line green"/>
+<path d="M798 326H987V365" class="line"/>
+<rect x="76" y="366" width="531" height="109" rx="19" fill="#e8f3e6" stroke="#8fb488" stroke-width="2.5"/>
+<text x="341.5" y="416.5" text-anchor="middle" class="body">Matched → micro-skill</text><text x="341.5" y="448.5" text-anchor="middle" class="sub">0 VLM during end-effector execution</text>
+<rect x="645" y="366" width="480" height="109" rx="19" fill="#fff0e5" stroke="#d2ac87" stroke-width="2.5"/>
+<text x="885.0" y="416.5" text-anchor="middle" class="body">No match → policy</text><text x="885.0" y="448.5" text-anchor="middle" class="sub">Continue normal planning</text>
+<path d="M355 476V516H790" class="line green"/>
+<path d="M987 476V516H790" class="line"/>
+<rect x="286" y="517" width="795" height="102" rx="19" fill="#eaf2f5" stroke="#9bb8c3" stroke-width="2.5"/>
+<text x="683.5" y="564.0" text-anchor="middle" class="body">Guarded execution</text><text x="683.5" y="596.0" text-anchor="middle" class="sub">Repeated failure → disable stale skill or fallback</text>
+</svg>

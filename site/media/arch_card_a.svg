@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc"><title id="title">A · Online interaction</title><desc id="desc">Public observation, local recovery, uncertainty-gated Causal-VOI question, then resumed execution.</desc>
+<defs>
+<marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2 2L10 6 2 10" fill="none" stroke="#405a64" stroke-width="2.5"/></marker>
+<marker id="greenarrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2 2L10 6 2 10" fill="none" stroke="#4f9274" stroke-width="2.5"/></marker>
+<symbol id="robot" viewBox="0 0 100 126"><rect x="15" y="8" width="70" height="61" rx="20" fill="#f9f1df" stroke="#a99570" stroke-width="3"/><rect x="25" y="21" width="50" height="36" rx="10" fill="#d8e9d9" stroke="#759381" stroke-width="2"/><path d="M35 41q5-9 10 0m10 0q5-9 10 0" fill="none" stroke="#638465" stroke-width="3"/><rect x="28" y="70" width="44" height="35" rx="13" fill="#f9f1df" stroke="#a99570" stroke-width="3"/><path d="M28 77 8 91l5 17m59-31 20 14-5 17M39 104l-5 18m27-18 5 18" fill="none" stroke="#b99248" stroke-width="8" stroke-linecap="round"/></symbol>
+<symbol id="gripper" viewBox="0 0 94 108"><rect x="25" y="12" width="44" height="39" rx="9" fill="#a7d1e2" stroke="#2c4f5f" stroke-width="3"/><path d="M35 12V7q12-11 24 0v5M25 42 11 65l12 32 12-10-8-22 10-18m32-5 14 23-12 32-12-10 8-22-10-18" fill="#f6cd78" stroke="#2c4f5f" stroke-width="3" stroke-linejoin="round"/><circle cx="39" cy="31" r="3" fill="#2c4f5f"/><circle cx="55" cy="31" r="3" fill="#2c4f5f"/></symbol>
+<symbol id="cube" viewBox="0 0 68 68"><path d="M8 18 34 6l26 12v34L34 65 8 52Z" fill="#e8a785" stroke="#a6624c" stroke-width="3"/><path d="m8 18 26 13 26-13M34 31v34" fill="none" stroke="#a6624c" stroke-width="3"/></symbol>
+</defs>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#233944}.title{font-size:31px;font-weight:700}.body{font-size:25px;font-weight:700}.sub{font-size:19px;font-weight:500}.mini{font-size:18px;font-weight:700}.line{fill:none;stroke:#405a64;stroke-width:4;marker-end:url(#arrow)}.green{stroke:#4f9274;marker-end:url(#greenarrow)}.dash{stroke-dasharray:9 8}
+</style>
+<rect width="1200" height="680" fill="#faf9f5"/>
+<rect x="22" y="20" width="1156" height="640" rx="30" fill="#fffefa" stroke="#dce9f5" stroke-width="3"/>
+<rect x="43" y="42" width="1114" height="68" rx="23" fill="#dce9f5"/>
+<text x="68" y="87" class="title">A · Online interaction</text>
+<use href="#robot" x="72" y="153" width="105" height="133"/>
+<rect x="220" y="159" width="245" height="105" rx="19" fill="#edf4f7" stroke="#9dbbc8" stroke-width="2.5"/>
+<text x="342.5" y="207.5" text-anchor="middle" class="body">RGB-D + telemetry</text><text x="342.5" y="239.5" text-anchor="middle" class="sub">Observe the scene</text>
+<rect x="506" y="159" width="250" height="105" rx="19" fill="#f6eee0" stroke="#cabb9c" stroke-width="2.5"/>
+<text x="631.0" y="207.5" text-anchor="middle" class="body">Self-recovery</text><text x="631.0" y="239.5" text-anchor="middle" class="sub">Interrupt and replan</text>
+<path d="M466 211H500" class="line"/>
+<path d="M756 211H790" class="line"/>
+<path d="M905 148 1024 211 905 274 786 211Z" fill="#e9f2f5" stroke="#89aaba" stroke-width="2.5"/>
+<text x="905" y="205" text-anchor="middle" class="body">Still uncertain?</text>
+<text x="905" y="233" text-anchor="middle" class="sub">Decision gate</text>
+<path d="M905 275V320" class="line"/>
+<rect x="608" y="321" width="270" height="125" rx="19" fill="#fff1e7" stroke="#d2a387" stroke-width="2.5"/>
+<text x="743.0" y="379.5" text-anchor="middle" class="body">Causal-VOI</text><text x="743.0" y="411.5" text-anchor="middle" class="sub">Ask one targeted question</text>
+<text x="962" y="308" text-anchor="middle" class="mini">YES</text>
+<path d="M1025 211H1100V467" class="line"/>
+<text x="1065" y="187" text-anchor="middle" class="mini">NO</text>
+<rect x="77" y="321" width="463" height="125" rx="19" fill="#e8f0f5" stroke="#a4bac8" stroke-width="2.5"/>
+<text x="308.5" y="379.5" text-anchor="middle" class="body">Public view + residuals</text><text x="308.5" y="411.5" text-anchor="middle" class="sub">Disposable side channel</text>
+<path d="M541 384H600" class="line"/>
+<rect x="608" y="493" width="470" height="105" rx="19" fill="#e9f3e8" stroke="#9ab995" stroke-width="2.5"/>
+<text x="843.0" y="541.5" text-anchor="middle" class="body">Use answer → continue</text><text x="843.0" y="573.5" text-anchor="middle" class="sub">Discard side channel after use</text>
+<path d="M743 447V486" class="line green"/>
+<path d="M1100 467V546H1081" class="line green"/>
+<rect x="77" y="493" width="463" height="105" rx="19" fill="#f1f4f6" stroke="#a8b9c2" stroke-width="2.5"/>
+<text x="308.5" y="541.5" text-anchor="middle" class="body">Frozen policy</text><text x="308.5" y="573.5" text-anchor="middle" class="sub">No weight updates</text>
+<path d="M541 546H600" class="line green"/>
+</svg>
