@@ -9,13 +9,13 @@
   <link rel="icon" type="image/svg+xml" href="./site/art/mark.svg?v=20261223c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=ZCOOL+KuaiLe&display=swap">
-  <link rel="stylesheet" href="./site/layout.css?v=20261230font">
-  <link rel="stylesheet" href="./site/research.css?v=20261230font">
-  <link rel="stylesheet" href="./site/pi-theme.css?v=20261230polish">
-  <link rel="stylesheet" href="./site/motion.css?v=20261230polish">
-  <link rel="stylesheet" href="./site/figures.css?v=20261230polish">
-  <link rel="stylesheet" href="./site/type-scale.css?v=20261230font">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./site/layout.css?v=20261230ed">
+  <link rel="stylesheet" href="./site/research.css?v=20261230ed">
+  <link rel="stylesheet" href="./site/pi-theme.css?v=20261230ed">
+  <link rel="stylesheet" href="./site/motion.css?v=20261230ed">
+  <link rel="stylesheet" href="./site/figures.css?v=20261230ed">
+  <link rel="stylesheet" href="./site/type-scale.css?v=20261230ed">
   <script src="./site/appearance.js?v=20261223h"></script>
   <script src="./site/pairs.js?v=20261230v2" defer></script>
   <script src="./site/results.js?v=20261230v2" defer></script>
@@ -150,7 +150,9 @@
         <p data-en="Turn brief human feedback into physically verified skills and runtime guardrails without modifying base policy weights.">在不改动任何基座权重的前提下，将极少量人工反馈转化为经物理验收的可执行技能与运行期护栏。</p>
       </div></div>
 
-      <div class="arch-section-heading" id="arch-overview"><span class="arch-section-number" aria-hidden="true">01</span><h3 data-en="Architecture overview">架构总览</h3></div>
+      <div class="arch-subhead" id="arch-overview">
+        <div class="arch-section-heading"><span class="arch-section-number" aria-hidden="true">01</span><h3 data-en="Architecture overview">架构总览</h3></div>
+      </div>
       <figure class="arch-overview-figure">
         <div class="arch-image-map">
           <img src="./site/media/interact-harness-architecture.png" width="1672" height="940" loading="eager" alt="Interact-Harness 架构总览：在线交互、物理验收闸门、经验复用与本地可审计运行层。" data-en-alt="Interact-Harness architecture overview: online interaction, physical verification gate, experience reuse, and auditable local runtime.">
@@ -160,19 +162,21 @@
 
       <div class="arch-bridge">
         <div class="arch-bridge-copy">
-          <p data-en="End-to-end robot policies fail in unfamiliar homes for two distinct reasons: perceptual ambiguity (which cup, which latch) and physical contact drift (a gripper skimming 2 cm high or colliding with a divider). Naive prompt injection or text-only RAG fails to solve either—stuffing chat logs bloats context and degrades planning, while telling a frozen VLM “grasp lower next time” rarely shifts its 3D trajectory reliably.">端到端具身策略进入真实环境时，失败往往源自两类截然不同的瓶颈：<strong>意图与视觉歧义</strong>（抓哪一只杯子、拉哪一侧暗扣）以及<strong>物理接触漂移</strong>（落爪偏高 2 cm、平推撞上隔板）。单纯把纠偏对话塞进文本提示词既无法精准落到三维末端坐标，还会随回合拉长拖垮规划上下文。</p>
-          <p data-en="Interact-Harness inserts a deterministic local runtime between frozen models and robot controllers across three stages: (A) non-blocking spatial steering and uncertainty-gated questioning when local self-rescue fails; (B) a physical verification gate that promotes only lift- and hold-verified motions into reusable skills while routing repeated misses into offline AutoDream guardrails; and (C) live RGB-D re-anchoring with zero-VLM micro-skill execution, consecutive-miss quarantine fuses, and frame-by-frame audit logging."><strong>Interact-Harness</strong> 在冻结策略与机械臂控制器之间构建三段式本地运行层：<strong>在线交互层</strong>先尝试微抬重看自救，仅在真歧义或持续受阻时承接空间点选、在途打断与临时旁路轻问；<strong>物理验收闸门</strong>只把经起提与持物核验的真实成功写入技能库，并将重复失败经 <strong>AutoDream</strong> 局后凝结为场景护栏；<strong>复用与执行层</strong>在次轮严格零人工输入下按实时 RGB-D 重锚定目标，以 <code>0-VLM</code> 末端微技能快速完成操作，同时通过场景隔离、连错熔断与逐帧审计锁死安全边界。</p>
+          <p data-en="End-to-end robot policies fail in unfamiliar homes for two distinct reasons: perceptual ambiguity (which cup, which latch) and physical contact drift (a gripper skimming 2 cm high or colliding with a divider). Naive prompt injection or text-only RAG fails to solve either—stuffing chat logs bloats context and degrades planning, while telling a frozen VLM “grasp lower next time” rarely shifts its 3D trajectory reliably.">端到端具身策略进入真实环境时，失败往往源自两类截然不同的瓶颈：意图与视觉歧义（抓哪一只杯子、拉哪一侧暗扣）以及物理接触漂移（落爪偏高 2 cm、平推撞上隔板）。单纯把纠偏对话塞进文本提示词既无法精准落到三维末端坐标，还会随回合拉长拖垮规划上下文。</p>
+          <p data-en="Interact-Harness inserts a deterministic local runtime between frozen models and robot controllers across three stages: online spatial steering and isolated questioning when self-rescue fails; a physical verification gate that promotes only lift- and hold-verified motions into reusable skills while routing repeated misses into offline AutoDream guardrails; and live RGB-D re-anchoring with zero-VLM micro-skill execution, consecutive-miss quarantine fuses, and frame-by-frame audit logging.">Interact-Harness 在冻结策略与机械臂控制器之间构建三段式本地运行层：在线交互层先尝试微抬重看自救，仅在真歧义或持续受阻时承接空间点选、在途打断与临时旁路轻问；物理验收闸门只把经起提与持物核验的真实成功写入技能库，并将重复失败经 AutoDream 局后凝结为场景护栏；复用与执行层在次轮严格零人工输入下按实时 RGB-D 重锚定目标，以零词元末端微技能快速完成操作。</p>
         </div>
         <div class="arch-design-points">
-          <section class="pillar-amber"><div class="pillar-head"><span class="pillar-num">01</span><span class="pillar-kpi">8 ms · 864 ms</span></div><h4 data-en="Sub-second interrupt &amp; 3D click grounding">亚秒级在途打断与三维点选</h4><p data-en="Cancels queued chunks in 8 ms (864 ms measured mid-air redirect) and projects single/paired UI clicks via RGB-D depth into occlusion-filtered 3D targets and zero-token XY hover alignment.">8 ms 撤回待发动作段（实测 864 ms 空中改向）；画面单点与抓→放双点经 RGB-D 射线投影滤除遮挡，直驱末端悬停对准。</p></section>
-          <section class="pillar-sage"><div class="pillar-head"><span class="pillar-num">02</span><span class="pillar-kpi">99.85% · +80 pp</span></div><h4 data-en="Physical verification gate &amp; dual-track memory">物理验收闸门与双轨记忆</h4><p data-en="Separates verified skills (live RGB-D anchors, Pose-First hover detours, 99.85% wrist hold) from failure-derived guardrails distilled offline by AutoDream—beating text-only RAG by +80 pp on RoboDojo.">将起提验稳技能（视觉锚点、先抬后放绕障、99.85% 腕部随动）与 AutoDream 失败护栏分轨沉淀，在 RoboDojo 净胜纯文本 +80 pp。</p></section>
-          <section class="pillar-sky"><div class="pillar-head"><span class="pillar-num">03</span><span class="pillar-kpi" data-en="0 bleed · 2-miss fuse">0 串台 · 2 次熔断</span></div><h4 data-en="Scene isolation &amp; consecutive-miss fuse">场景隔离与连错自动熔断</h4><p data-en="Scopes SQLite experience strictly by room and task layout (zero cross-scene bleed) and automatically quarantines any prior after 2 consecutive execution misses, falling back cleanly to the base policy.">经验按房间与布局严格分库隔离（跨场景 0 泄漏），任何旧经验连续失效 2 次即自动熔断停用并安全回退基座策略。</p></section>
-          <section class="pillar-sand"><div class="pillar-head"><span class="pillar-num">04</span><span class="pillar-kpi" data-en="4 robots · 0 GT">4 本体 · 零真值</span></div><h4 data-en="Cross-embodiment protocol &amp; zero-privilege audit">跨本体统一协议与零特权审计</h4><p data-en="One runtime spans bimanual YAM, ARX X5, Franka Panda, and wheeled R1 Pro; external guides connect over read-only stdio MCP seeing only public RGB-D + telemetry, verified end-to-end by report.inspect().">同一套运行协议横跨 YAM、ARX X5、Franka 与轮式双臂 R1 Pro；外部模型仅经只读 MCP 见公开画面与遥测，全程逐帧可复演审计。</p></section>
+          <section><div class="pillar-meta">01 · <span>8 ms / 864 ms</span></div><h4 data-en="Sub-second interrupt &amp; 3D click grounding">亚秒级在途打断与三维点选</h4><p data-en="Cancels queued chunks in 8 ms (864 ms measured mid-air redirect) and projects single/paired UI clicks via RGB-D depth into occlusion-filtered 3D targets and zero-token XY hover alignment.">8 ms 撤回待发动作段（实测 864 ms 空中改向）；画面单点与抓→放双点经 RGB-D 射线投影滤除遮挡，直驱末端悬停对准。</p></section>
+          <section><div class="pillar-meta">02 · <span>99.85% / +80 pp</span></div><h4 data-en="Physical verification gate &amp; dual-track memory">物理验收闸门与双轨记忆</h4><p data-en="Separates verified skills (live RGB-D anchors, Pose-First hover detours, 99.85% wrist hold) from failure-derived guardrails distilled offline by AutoDream—beating text-only RAG by +80 pp on RoboDojo.">将起提验稳技能（视觉锚点、先抬后放绕障、99.85% 腕部随动）与 AutoDream 失败护栏分轨沉淀，在 RoboDojo 净胜纯文本 +80 pp。</p></section>
+          <section><div class="pillar-meta">03 · <span data-en="0 bleed / 2-miss fuse">0 串台 / 2 次熔断</span></div><h4 data-en="Scene isolation &amp; consecutive-miss fuse">场景隔离与连错自动熔断</h4><p data-en="Scopes SQLite experience strictly by room and task layout (zero cross-scene bleed) and automatically quarantines any prior after 2 consecutive execution misses, falling back cleanly to the base policy.">经验按房间与布局严格分库隔离（跨场景 0 泄漏），任何旧经验连续失效 2 次即自动熔断停用并安全回退基座策略。</p></section>
+          <section><div class="pillar-meta">04 · <span data-en="4 robots / 0 GT">4 本体 / 零真值</span></div><h4 data-en="Cross-embodiment protocol &amp; zero-privilege audit">跨本体统一协议与零特权审计</h4><p data-en="One runtime spans bimanual YAM, ARX X5, Franka Panda, and wheeled R1 Pro; external guides connect over read-only stdio MCP seeing only public RGB-D + telemetry, verified end-to-end by report.inspect().">同一套运行协议横跨 YAM、ARX X5、Franka 与轮式双臂 R1 Pro；外部模型仅经只读 MCP 见公开画面与遥测，全程逐帧可复演审计。</p></section>
         </div>
       </div>
 
-      <div class="arch-section-heading" id="arch-runtime-demo"><span class="arch-section-number" aria-hidden="true">02</span><h3 data-en="Runtime mechanism">运行机制演示</h3></div>
-      <p class="arch-sub-lead" data-en="Auto-playing walkthrough of spatial steering, isolated questioning, and zero-input skill reuse.">动画自动演示点选改口、克制提问与双层记忆复用三个阶段。</p>
+      <div class="arch-subhead arch-subhead-ruled" id="arch-runtime-demo">
+        <div class="arch-section-heading"><span class="arch-section-number" aria-hidden="true">02</span><h3 data-en="Runtime mechanism">运行机制演示</h3></div>
+        <p class="arch-sub-lead" data-en="Auto-playing walkthrough of spatial steering, isolated questioning, and zero-input skill reuse.">动画自动演示点选改口、克制提问与双层记忆复用三个阶段。</p>
+      </div>
 
       <article class="figure" id="loop">
         <div class="loop-bar">
@@ -214,13 +218,9 @@
 
       <div class="inno-sections">
         <article class="inno-slide" id="inno-interact" data-innovation="0">
-          <div class="inno-section-heading"><span class="inno-section-number">01</span><h3 data-en="Spatial click steering, mid-run interrupt &amp; uncertainty-gated probing">空间点选、亚秒级在途打断与不确定性旁路轻问</h3></div>
-          <p class="inno-summary" data-en="Steer directly on live RGB-D views without waiting for bad chunks to finish, and ask at most one targeted question in a disposable side channel only when self-rescue cannot resolve physical uncertainty.">在实时画面上直接点选改口，不必等错误动作走完；遇阻先自主退避重看，唯有物理不确定性或推理异常拉长时才开临时旁路轻问一句，答完立刻清空。</p>
-          <p class="inno-prose" data-en="To make human feedback fast and low-effort, Interact-Harness pairs an 8 ms action-queue cancel path (864 ms measured mid-air bowl redirect on 30 Hz Ora 9B) with RGB-D ray-projected single-point and pick-to-place paired pinning plus a free-form CN/EN atomic step compiler. When progress stalls, the runtime first executes lift-back wrist re-inspection; only if depth invalidity, action disagreement, stall history, or abnormally long single-turn reasoning (overthinking uncertainty) persists does it trigger an isolated Causal-VOI side channel (Tape()). The operator's choice routes straight into control and the probe context is immediately discarded—leaving +0 dialogue tokens in the main policy window while keeping 79/100 ABC episodes fully autonomous and achieving 19/20 accuracy (9/9 precision) on natural Chinese probing.">为把人的介入成本压到最低，运行层融合了 <strong>8 ms 待发队列撤回</strong>（30 Hz Ora 9B 实测 <strong>864 ms</strong> 空中换碗）、<strong>RGB-D 射线投影单/双点配对指认</strong>（自动滤除手臂遮挡并支持 0-tok 悬停对齐），以及无需写死规则的<strong>中英文长句原子步骤编译器</strong>。执行停滞时系统先做微抬与腕视重看自救；只有深度异常、策略分歧、连续卡顿或单轮推理词元异常拉长（过思不确定性信号）仍无法消除时，才通过 <code>Causal-VOI</code> 门控打开独立旁路 <code>Tape()</code> 轻问一句。回答直达控制器后旁路当场销毁，主窗口新增对话词元为 <strong>0</strong>——ABC 100 局中 <strong>79 局全程零人工输入</strong>，中文主动提问实测 <strong>19/20 准确、9/9 精确</strong>。</p>
-          <div class="inno-specs">
-            <span data-en="8 ms cancel · 864 ms redirect">8 ms 队列撤回 · 864 ms 空中改向</span>
-            <span data-en="79/100 ABC zero-input rate">ABC 79/100 局零人工干预</span>
-            <span data-en="19/20 probe acc · +0 main-ctx tok">提问 19/20 准确 · 主窗口 +0 残留</span>
+          <div class="inno-copy">
+            <div class="inno-section-heading"><span class="inno-section-number">01</span><h3 data-en="Spatial click steering, mid-run interrupt &amp; uncertainty-gated probing">空间点选、亚秒级在途打断与不确定性旁路轻问</h3></div>
+            <p class="inno-prose" data-en="Interact-Harness cancels queued action chunks in 8 ms (864 ms measured mid-air redirect on 30 Hz Ora 9B) and projects live RGB-D single or paired clicks into occlusion-filtered 3D hover alignment. When stalled, the robot first attempts lift-back wrist self-rescue; only persistent depth invalidity, action disagreement, or overthinking uncertainty opens an isolated Causal-VOI side channel that is immediately discarded after the reply—adding +0 tokens to the main policy context while keeping 79/100 ABC episodes fully autonomous and achieving 19/20 accuracy (9/9 precision) on natural Chinese probing.">运行层以 8 ms 待发队列撤回（30 Hz Ora 9B 实测 864 ms 空中换碗）衔接实时 RGB-D 单/双点配对指认，自动滤除手臂遮挡并直驱悬停对齐。执行受阻时系统先做微抬腕视自救；仅当深度异常、策略分歧或单轮过思不确定性仍未消除时，才开启用完即毁的独立旁路轻问一句——答完当场清空、主窗口零词元残留，在 ABC 100 局中实现 79 局全程零干预，中文主动提问实测 19/20 准确（9/9 精确）。</p>
           </div>
           <div class="inno-media-pair">
             <figure class="inno-art">
@@ -239,13 +239,9 @@
         </article>
 
         <article class="inno-slide" id="inno-memory" data-innovation="1">
-          <div class="inno-section-heading"><span class="inno-section-number">02</span><h3 data-en="Physically verified dual-track executable memory &amp; AutoDream">物理验收驱动的双轨可执行记忆与 AutoDream 凝结</h3></div>
-          <p class="inno-summary" data-en="Text reminders alone do not ground 3D contact; only lift- and hold-verified motions graduate into live RGB-D executable skills, while recurring failures condense offline into collision guardrails.">光把文字教训塞进提示词难以落地为精准三维接触；唯独通过物理起提与持物验收的动作才沉淀为可执行技能，反复失误则经 AutoDream 局后凝结为场景护栏。</p>
-          <p class="inno-prose" data-en="Every manipulation attempt passes through a deterministic physical verification gate checking lift displacement and wrist-view hold stability (99.85% wrist tracking). Verified successes enter the Success Track as live RGB-D visual anchors, Pose-First hover-then-descend obstacle detours, and 0-VLM kinematic micro-skills that execute without burning policy tokens. Unverified grasps are blocked from contaminating the skill bank; instead, repeated failure patterns are consolidated post-episode by AutoDream into the Failure Track—enforcing scene-specific offset bounds, clearance margins, and side-incident stop-loss at runtime. Under strictly 0 new interactions on identical frozen stores, executable memory beats text-only RAG by +80 pp on RoboDojo (100% vs 20%, compressing generated tokens 10–44.1× and runtime up to 21.4×), reaches 4.0× on LIBERO-Pro (25.0% vs 6.2%, up to 18.4× faster), retains Q = 0.100 vs 0.000 on BEHAVIOR-1K shoes, and cuts Robot Daily Exam multi-day physical drops by 75%.">每次操作都必须通过确定性的<strong>物理验收闸门</strong>（起提位移与腕部持物复核，实测腕部随动 <strong>99.85%</strong>）。验稳成功动作进入<strong>正向技能轨</strong>，沉淀为活体 RGB-D 视觉锚点、先抬后放（Pose-First）越障轨迹与 <code>0-VLM</code> 运动学微技能，次轮零人工输入按实时画面重锚定直接执行；未验稳样本一律拦截，反复失败模式则由局后 <strong>AutoDream</strong> 凝结为<strong>负向护栏轨</strong>，在运行期主动拦截碰撞与过载。在完全相同的冻结经验库与严格 0 交互消融下，可执行记忆在 RoboDojo 以 <strong>100% vs 20%（+80 pp）</strong> 完胜纯文本（生成词元压减 <strong>10–44.1×</strong>、耗时提速最高 <strong>21.4×</strong>），在 LIBERO-Pro 达纯文本 <strong>4.0×</strong>（最高提速 <strong>18.4×</strong>），在 BEHAVIOR-1K 鞋架完整保留 <code>0.100</code>（纯文本跌回 <code>0.000</code>），并在 Robot Daily Exam 将跨日物理掉落直降 <strong>75%</strong>。</p>
-          <div class="inno-specs">
-            <span data-en="Dojo 100% vs 20% Text-Only (+80 pp)">RoboDojo 100% vs 纯文本 20% (+80 pp)</span>
-            <span data-en="Up to 21.4× faster · 44.1× fewer gen tok">最高提速 21.4× · 生成词元压减 44.1×</span>
-            <span data-en="LIBERO 4.0× Text · RDE −75% drops">LIBERO 4.0× 纯文本 · RDE 掉落 −75%</span>
+          <div class="inno-copy">
+            <div class="inno-section-heading"><span class="inno-section-number">02</span><h3 data-en="Physically verified dual-track executable memory &amp; AutoDream">物理验收驱动的双轨可执行记忆与 AutoDream 凝结</h3></div>
+            <p class="inno-prose" data-en="Every manipulation passes a deterministic lift-and-hold verification gate (99.85% wrist tracking). Verified successes enter the skill track as live RGB-D anchors, Pose-First hover detours, and zero-VLM micro-skills; recurring failures condense post-episode via AutoDream into runtime collision and clearance guardrails. Under strictly 0 new interactions on identical frozen databases, executable memory beats text-only RAG by +80 pp on RoboDojo (100% vs 20%, 21.4× faster, 44.1× fewer tokens), reaches 4.0× on LIBERO-Pro (18.4× faster), retains 0.100 vs 0.000 on BEHAVIOR-1K shoes, and cuts Robot Daily Exam physical drops by 75%.">每次操作均需通过起提位移与腕部持物验收闸门（腕部随动 99.85%）：验稳成功动作沉淀为活体 RGB-D 视觉锚点、先抬后放绕障与零词元微技能，反复失败则由 AutoDream 局后凝结为运行期碰撞护栏。在完全相同的冻结库与严格 0 交互消融下，可执行记忆在 RoboDojo 以 100% vs 20%（+80 pp）完胜纯文本并提速 21.4×、压减词元 44.1×，在 LIBERO-Pro 达纯文本 4.0×（提速 18.4×），在 BEHAVIOR-1K 保留 0.100 vs 0.000，并将跨日家务掉落直降 75%。</p>
           </div>
           <div class="inno-media-pair">
             <figure class="inno-art">
@@ -264,13 +260,9 @@
         </article>
 
         <article class="inno-slide" id="inno-guard" data-innovation="2">
-          <div class="inno-section-heading"><span class="inno-section-number">03</span><h3 data-en="Adaptive compute, scene-isolated quarantine fuse &amp; zero-privilege audit">自适应推理预算、场景隔离熔断与零特权逐帧审计</h3></div>
-          <p class="inno-summary" data-en="Bound context and compute dynamically, isolate memories per scene with automatic 2-miss quarantine, and enforce a read-only zero-GT boundary audited frame by frame.">按任务阶段动态分配思考预算与折叠上下文；记忆按场景严格隔离且连错 2 次自动熔断；外部模型零特权隔离，所有改写与执行全程逐帧留痕可复演。</p>
-          <p class="inno-prose" data-en="Long-horizon household manipulation easily breaks naive agent loops through context blow-up, stale memory bleed across rooms, or silent simulator shortcuts. Interact-Harness enforces three runtime invariants: (1) adaptive thinking budgets paired with folded-window observation eviction allocate deep reasoning to recovery while keeping fine servoing fast; (2) every SQLite memory record is scoped to its room/scene key (zero cross-room leakage) and guarded by an automatic consecutive-miss fuse that retires any stale prior after 2 failures and restores base-policy control; and (3) external frontier guides (gpt-6.3-astra high) connect strictly over isolated read-only stdio MCP with shell and web disabled, fresh ephemeral sessions per episode, and public RGB-D + telemetry inputs only—with every macro step, guardrail rewrite, and token budget verified end-to-end by flashrobo.report.inspect().">长程具身执行最易死于三类工程隐患：上下文膨胀、跨房间记忆串台，以及隐蔽的评测作弊路径。Interact-Harness 在本地运行层锁死三条硬不变量：其一，<strong>自适应推理预算与折叠窗口</strong>按精细伺服与遇阻恢复动态调配思考配额，及时驱逐陈旧观测防止爆窗；其二，<strong>分场景 SQLite 隔离与 2 次连错熔断</strong>确保不同房间与任务布局零串台，任何陈旧经验连续 2 步失效即自动熔断停用并平滑回退基座策略；其三，<strong>零特权只读 <code>stdio MCP</code> 与逐帧审计</strong>使外部前沿引导模型（<code>gpt-6.3-astra high</code>）禁 Shell、禁联网、每局独立 <code>ephemeral</code> 会话且仅见公开头/腕 RGB-D 与遥测，全部宏执行、护栏改写与词元账本均通过 <code>flashrobo.report.inspect()</code> 原始帧逐帧复核。</p>
-          <div class="inno-specs">
-            <span data-en="0 cross-scene leakage · 2-miss auto-fuse">跨场景 0 泄漏 · 连错 2 次自动熔断</span>
-            <span data-en="Read-only MCP · 0 simulator GT">只读 MCP 隔离 · 零仿真真值接触</span>
-            <span data-en="100% report.inspect() frame audit">100% 原始帧 report.inspect() 过审</span>
+          <div class="inno-copy">
+            <div class="inno-section-heading"><span class="inno-section-number">03</span><h3 data-en="Adaptive compute, scene-isolated quarantine fuse &amp; zero-privilege audit">自适应推理预算、场景隔离熔断与零特权逐帧审计</h3></div>
+            <p class="inno-prose" data-en="To keep long-horizon household execution safe and reproducible, Interact-Harness enforces three runtime invariants: adaptive thinking budgets with folded-window eviction prevent context blow-up; per-room SQLite scoping eliminates cross-scene bleed while a 2-miss quarantine fuse automatically retires stale priors and falls back to the base policy; and external guides (gpt-6.3-astra high) run strictly over read-only stdio MCP with zero shell, network, or simulator ground-truth access, verified end-to-end by flashrobo.report.inspect().">为守住长程具身执行的安全与可复现边界，运行层在本地锁死三条不变量：自适应推理预算与折叠窗口动态分配思考配额并驱逐陈旧观测；分房间与布局的 SQLite 隔离实现跨场景零串台，旧经验连错 2 次即自动熔断并平滑回退基座策略；外部前沿模型经只读 stdio MCP 接入，禁 Shell、禁联网、零仿真真值接触，所有宏步、护栏改写与词元账本均经 flashrobo.report.inspect() 逐帧过审。</p>
           </div>
           <div class="inno-media-pair">
             <figure class="inno-art">
