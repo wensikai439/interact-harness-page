@@ -10,24 +10,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap">
-  <link rel="stylesheet" href="./site/layout.css?v=20261229railgap">
-  <link rel="stylesheet" href="./site/research.css?v=20261229spacing">
-  <link rel="stylesheet" href="./site/pi-theme.css?v=20261229layout">
-  <link rel="stylesheet" href="./site/motion.css?v=20261230v3">
-  <link rel="stylesheet" href="./site/figures.css?v=20261230v3">
+  <link rel="stylesheet" href="./site/layout.css?v=20261229vertical">
+  <link rel="stylesheet" href="./site/research.css?v=20261229railgap">
+  <link rel="stylesheet" href="./site/pi-theme.css?v=20261229noora">
+  <link rel="stylesheet" href="./site/evaluation.css?v=20261230nolinks">
+  <link rel="stylesheet" href="./site/motion.css?v=20261229noora">
+  <link rel="stylesheet" href="./site/figures.css?v=20261230archcopy">
+  <link rel="stylesheet" href="./site/type-scale.css?v=20261230archcopy">
   <script src="./site/appearance.js?v=20261223h"></script>
-  <script src="./site/pairs.js?v=20261223h" defer></script>
-  <script src="./site/results.js?v=20261223h" defer></script>
   <script src="./site/hero-cinema.js?v=20261223hd" defer></script>
   <script src="./site/easter-eggs.js?v=20261223q" defer></script>
-  <script src="./site/rtc-plates.js?v=20261224rtc4" defer></script>
-  <script src="./site/loop.js?v=20261229v2" defer></script>
-  <script src="./site/architecture-cards.js?v=20261229overview" defer></script>
-  <script src="./site/innovations.js?v=20261228slides" defer></script>
+  <script src="./site/rtc-plates.js?v=20261229noora" defer></script>
+  <script src="./site/loop.js?v=20261229noora" defer></script>
+  <script src="./site/architecture-cards.js?v=20261230overview" defer></script>
+  <script src="./site/innovations.js?v=20261229noora" defer></script>
   <script src="./site/study.js?v=20261223c" defer></script>
-  <script src="./site/bench.js?v=20261230v3" defer></script>
-  <script src="./site/pi-modules.js?v=20261230v3" defer></script>
-  <script src="./site/main.js?v=20261228slides" defer></script>
+  <script src="./site/bench.js?v=20261230cbe33cf-tabs" defer></script>
+  <script src="./site/evaluation.js?v=20261230stabletabs4" defer></script>
+  <script src="./site/pi-modules.js?v=20261229redesign" defer></script>
+  <script src="./site/main.js?v=20261229vertical" defer></script>
 </head>
 <body id="top">
   <a href="#scene" class="skip" data-en="Skip to 3D room">跳到三维客厅</a>
@@ -69,8 +70,10 @@
   <nav class="toc-nav toc-rail" aria-label="页面目录" data-en-label="Page contents">
     <a href="#top" data-en="Animation">动画演示</a>
     <a href="#case" data-en="Simulation demos">仿真演示</a>
-    <a href="#interaction" data-en="Harness">Harness 架构</a>
-    <a href="#innovations" data-en="Design">方法设计</a>
+    <div class="toc-innovation-group"><a href="#interaction" data-en="Harness architecture">Harness 架构</a><button type="button" class="toc-sub-toggle" aria-expanded="false" aria-controls="architecture-toc" aria-label="展开 Harness 架构目录">⌄</button></div>
+    <ul class="toc-subnav" id="architecture-toc" hidden><li><a href="#arch-overview" data-en="Architecture overview">架构总览</a></li><li><a href="#arch-runtime-demo" data-en="Runtime mechanism demo">运行机制演示</a></li></ul>
+    <div class="toc-innovation-group"><a href="#innovations" data-en="General innovations">通用创新</a><button type="button" class="toc-sub-toggle" aria-expanded="false" aria-controls="innovation-toc" aria-label="展开通用创新目录" data-en-label="Expand general innovations menu">⌄</button></div>
+    <ul class="toc-subnav" id="innovation-toc" hidden><li><a href="#inno-probe" data-en="01 Uncertainty questioning">01 不确定性提问</a></li><li><a href="#inno-memory" data-en="02 Executable memory">02 双轨可执行记忆</a></li><li><a href="#inno-audit" data-en="03 Compute and auditing">03 自适应计算与审计</a></li></ul>
 <a href="#benchmarks" data-en="Results">评测结果</a>
   </nav>
 
@@ -97,13 +100,29 @@
     </section>
     <section id="case" class="chapter">
     <div class="results-strip">
-      <a href="#benchmarks" data-panel="abc"><span id="headline-abc"></span><strong><b id="start-rate"></b>% → <b id="end-rate"></b>%</strong><small id="headline-gain"></small></a>
-      <a href="#benchmarks" data-panel="robodojo"><span data-en="RoboDojo · All 33 Categories">RoboDojo · 全 33 类规范评测</span><strong>3.0% → <b>15.2%</b></strong><small data-en="5/5 (100%) 0-int T2 · up to 44.1× gen speedup">5/5 (100%) 0 交互转化 · 生成压至 44.1×</small></a>
-      <a href="#benchmarks" data-panel="libero"><span data-en="LIBERO-Pro · 48 T0 + 4-Arm OOD">LIBERO-Pro · 48 局 + 四臂 OOD</span><strong>18.8% → <b>25.0%</b></strong><small data-en="0-int T2 4× Text-Only · up to 18.4× faster">0 交互 T2 达纯文本 4× · 提速 18.4×</small></a>
-      <a href="#benchmarks" data-panel="rde"><span data-en="Robot Daily Exam · 3 Seeds (18 Days)">Robot Daily Exam · 3 组 18 天</span><strong><b>−75%</b> Drops</strong><small data-en="v3 sweeps D1–3 · 3.3× sat · 18/18 fb=0">v3 三天全胜 · 满意度 3.3× · 18/18 fb=0</small></a>
-      <a href="#benchmarks" data-panel="behavior"><span data-en="BEHAVIOR-1K · 5 Categories (R1 Pro)">BEHAVIOR-1K · 5 类 30 局全审</span><strong>0.000 → <b>0.128</b></strong><small data-en="Shoes L7 0-int 0.10 > Text 0.00 · Trash 0.333">鞋架 L7 0 交互胜纯文本 · 捡垃圾 0.333</small></a>
-      <a href="#benchmarks" data-panel="gpt"><span data-en="External Astra High · Read-Only MCP">外部 Astra High · 只读 MCP</span><strong><b>100%</b> External</strong><small data-en="4 morphologies · depth-verified · 0 GT leak">跨 4 形态 · 活体深度核验 · 零真值审计</small></a>
+      <a href="#robodojo"><span data-en="RoboDojo · five tasks passed by T1 · paired four arms">RoboDojo · T1 成功的 5 类任务 · 四臂配对</span><strong>20% → <b>100%</b></strong><small data-en="Five selected tasks: T0 1/5, T1 5/5, Text-Only 1/5, T2-Full 5/5">同一组 5 类：T0 1/5、T1 5/5、纯文本 1/5、T2-Full 5/5</small></a>
+      <a href="#behavior" ><span data-en="BEHAVIOR-1K · FlashRobo-27B-NVFP4 · 6 selected task-layout cases">BEHAVIOR-1K · FlashRobo-27B-NVFP4 · 指定 6 套任务布局</span><strong>Q 0.000 → <b>0.128</b></strong><small data-en="README reports T0 / T1 mean native BDDL Q; 3 of 6 T1 cases score above zero">README 报告 T0／T1 原生 BDDL Q 均值；T1 有 3/6 套取得正分</small></a>
+      <a href="#libero-pro"><span data-en="LIBERO-Pro · FlashRobo-27B-NVFP4 · Pilot-16 paired cases">LIBERO-Pro · FlashRobo-27B-NVFP4 · Pilot-16 配对案例</span><strong>18.8% → <b>25.0%</b></strong><small data-en="README reports Pilot-16 T0 3/16 and T2-Full 4/16; Scale-48 T0 9/48 is separate">README 报告 Pilot-16 T0 3/16、T2-Full 4/16；Scale-48 T0 9/48 单列</small></a>
     </div>
+    <section class="result-feature" aria-labelledby="result-feature-title">
+      <div class="result-feature-head"><span class="result-kicker" data-en="EVALUATION AT A GLANCE">评测概览</span><h2 id="result-feature-title" data-en="Paired results across three benchmarks">三个基准的配对结果</h2><p data-en="FlashRobo-27B-NVFP4 is evaluated in three separate benchmarks: RoboDojo, BEHAVIOR-1K and LIBERO-Pro. Each keeps its own task scope, metric and sample size. RDE appears as a fourth tab in the evaluation section below.">FlashRobo-27B-NVFP4 分别在 RoboDojo、BEHAVIOR-1K 和 LIBERO-Pro 上接受评测。三项基准各有自己的任务范围、指标与样本量；RDE 在下方评测区的第四个标签中展示。</p></div>
+      <p class="evaluation-model-banner" data-en="Evaluated robot model: FlashRobo-27B-NVFP4 · T1 external guidance: GPT-6.3 Astra High">被评测机器人模型：FlashRobo-27B-NVFP4 · T1 外部引导：GPT-6.3 Astra High</p>
+      <div class="result-panels">
+        <section class="result-panel" data-benchmark-preview="robodojo" aria-labelledby="result-dojo-title"><div class="result-panel-head"><span class="result-panel-index">01</span><div><h3 id="result-dojo-title">RoboDojo</h3><p data-en="FlashRobo-27B-NVFP4 · ARX X5 · five tasks passed by T1 · episode success (%)">FlashRobo-27B-NVFP4 · ARX X5 · T1 成功的 5 类任务 · 整局成功率（%）</p></div></div><h4 class="result-model-title" data-en="Paired four-arm result · n=5">四臂配对结果 · n=5</h4><div class="result-bars" role="group" aria-label="RoboDojo 五类任务四臂成功率" data-en-label="RoboDojo success rates across five paired task types">
+          <button class="result-bar" type="button" aria-pressed="true" data-detail="五类配对任务：T0 Baseline 为 1/5（20%）。" data-detail-en="Five paired tasks: T0 Baseline passed 1/5 (20%)." style="--value:20;--bar:#687b83"><span class="result-bar-label">T0 Baseline</span><span class="result-bar-track"><i></i></span><strong>20% <small>1/5</small></strong></button>
+          <button class="result-bar" type="button" aria-pressed="false" data-detail="五类配对任务：T1 Guided 为 5/5（100%）。" data-detail-en="Five paired tasks: T1 Guided passed 5/5 (100%)." style="--value:100;--bar:#b38336"><span class="result-bar-label">T1 Guided</span><span class="result-bar-track"><i></i></span><strong>100% <small>5/5</small></strong></button>
+          <button class="result-bar" type="button" aria-pressed="false" data-detail="五类配对任务：T2 Text-Only 为 1/5（20%），本轮无新增交互。" data-detail-en="Five paired tasks: T2 Text-Only passed 1/5 (20%) with no new interactions." style="--value:20;--bar:#8b6a94"><span class="result-bar-label">T2 Text-Only</span><span class="result-bar-track"><i></i></span><strong>20% <small>1/5</small></strong></button>
+          <button class="result-bar" type="button" aria-pressed="false" data-detail="五类配对任务：T2-Full 为 5/5（100%），本轮无新增交互。" data-detail-en="Five paired tasks: T2-Full passed 5/5 (100%) with no new interactions." style="--value:100;--bar:#327e70"><span class="result-bar-label">T2-Full</span><span class="result-bar-track"><i></i></span><strong>100% <small>5/5</small></strong></button>
+        </div><p class="result-panel-note" data-en="This preview covers only the five selected tasks. The separate 33-task T0/T1 coverage is listed below the detailed table.">此预览仅代表入选的 5 类任务；全 33 类 T0／T1 覆盖结果列在下方详细表之后。</p><p class="result-selection" aria-live="polite"></p></section>
+        <section class="result-panel" data-benchmark-preview="behavior" aria-labelledby="result-b1k-title" hidden><div class="result-panel-head"><span class="result-panel-index">02</span><div><h3 id="result-b1k-title">BEHAVIOR-1K</h3><p data-en="Qwen 27B · R1 Pro · five categories / six selected cases · mean native BDDL Q (0–1)">Qwen 27B · R1 Pro · 五大类／6 套指定案例 · 原生 BDDL Q 均值（0–1）</p></div></div><h4 class="result-model-title">Qwen 27B <small data-en="README-reported · six-case mean">README 报告 · 六套均值</small></h4><div class="result-bars" role="group" aria-label="BEHAVIOR-1K six-case mean native BDDL Q" data-en-label="BEHAVIOR-1K six-case mean native BDDL Q">
+          <button class="result-bar" type="button" aria-pressed="true" data-detail="README 报告：六套指定案例 T0 平均原生 BDDL Q 为 0.000。" data-detail-en="README reports T0 mean native BDDL Q of 0.000 across six selected cases." style="--value:0.0;--bar:#687b83"><span class="result-bar-label">T0 Baseline</span><span class="result-bar-track"><i></i></span><strong>Q 0.000 <small>n=6</small></strong></button>
+          <button class="result-bar" type="button" aria-pressed="false" data-detail="README 报告：六套指定案例 T1 平均原生 BDDL Q 为 0.128，其中 3/6 套取得正分。" data-detail-en="README reports T1 mean native BDDL Q of 0.128; 3/6 cases scored above zero." style="--value:12.8;--bar:#b38336"><span class="result-bar-label">T1 Guided</span><span class="result-bar-track"><i></i></span><strong>Q 0.128 <small data-en="3/6 positive">3/6 正分</small></strong></button>
+        </div><p class="result-panel-note" data-en="The README gives task-level T2 scores, but no official mean for the new six-case T2 arms. No mean is inferred here.">README 公布了新版 T2 逐任务分数，但没有公布六套 T2 官方均值；此处不自行汇总。</p><p class="result-selection" aria-live="polite"></p></section>
+         <section class="result-panel" data-benchmark-preview="libero-pro" aria-labelledby="result-libero-title" hidden><div class="result-panel-head"><span class="result-panel-index">03</span><div><h3 id="result-libero-title">LIBERO-Pro</h3><p data-en="Franka Panda · task success (%) · Pilot-16 paired cases">Franka Panda · 任务成功率（%）· Pilot-16 配对案例</p></div></div><h4 class="result-model-title">FlashRobo-27B-NVFP4 <small data-en="README-reported · Pilot-16">README 报告 · Pilot-16</small></h4><div class="result-bars" role="group" aria-label="LIBERO-Pro Pilot-16 success rates"><button class="result-bar" type="button" aria-pressed="true" data-detail="Pilot-16 四臂配对：T0 为 3/16（18.8%）。" data-detail-en="Pilot-16 paired arms: T0 passes 3/16 cases (18.8%)." style="--value:18.8;--bar:#687b83"><span class="result-bar-label">T0 Baseline</span><span class="result-bar-track"><i></i></span><strong>18.8% <small>3/16</small></strong></button><button class="result-bar" type="button" aria-pressed="false" data-detail="Pilot-16 四臂配对：T1 为 3/16（18.8%）。" data-detail-en="Pilot-16 paired arms: T1 passes 3/16 cases (18.8%)." style="--value:18.8;--bar:#b38336"><span class="result-bar-label">T1 Guided</span><span class="result-bar-track"><i></i></span><strong>18.8% <small>3/16</small></strong></button><button class="result-bar" type="button" aria-pressed="false" data-detail="Pilot-16 四臂配对：T2 Text-Only 为 1/16（6.2%）。" data-detail-en="Pilot-16 paired arms: T2 Text-Only passes 1/16 cases (6.2%)." style="--value:6.2;--bar:#8b6a94"><span class="result-bar-label">T2 Text-Only</span><span class="result-bar-track"><i></i></span><strong>6.2% <small>1/16</small></strong></button><button class="result-bar" type="button" aria-pressed="false" data-detail="Pilot-16 四臂配对：T2-Full 为 4/16（25.0%）。" data-detail-en="Pilot-16 paired arms: T2-Full passes 4/16 cases (25.0%)." style="--value:25;--bar:#327e70"><span class="result-bar-label">T2-Full</span><span class="result-bar-track"><i></i></span><strong>25.0% <small>4/16</small></strong></button></div><p class="result-panel-note" data-en="Scale-48 is a separate T0 coverage run: 9/48 (18.8%). It is not pooled with Pilot-16.">Scale-48 是独立的 T0 覆盖实验：9/48（18.8%），不与 Pilot-16 合并。</p><p class="result-selection" aria-live="polite"></p></section>
+      </div>
+      <div class="result-stages"><div><b>T0 Baseline</b><span data-en="Bare run: interaction and memory off.">原生运行：关闭交互与记忆。</span></div><div><b>T1 Guided</b><span data-en="Limited guidance; verified experience is stored.">限定次数引导，保存经验证的经验。</span></div><div><b>T2 Zero-input</b><span data-en="Next trial, strictly zero new interactions. Text-Only uses text; T2-Full uses executable experience from the same frozen T1 store.">下一轮严格 0 次新增交互。T2 Text-Only 使用文字提示，T2-Full 使用同一冻结 T1 经验库中的可执行经验。</span></div></div>
+      <div class="result-feature-foot"><span data-en="All figures are reported by the repository README at cbe33cf; this page has not independently rerun the benchmarks.">数字依据仓库 cbe33cf 的 README 报告；网页未独立复跑基准。</span></div>
+    </section>
     <div class="editorial-lead">
       <h2 class="lead-title" data-en="Ask to understand, learn to act"><span class="lead-phrase">问有所解，</span><span class="lead-phrase">学有所用</span></h2>
       <p class="lead-body" data-en="When faced with unfamiliar objects and operating rules, a robot must decide not only what to do next, but also when to ask for help. A failed grasp may reflect a positioning error or an operation it has not yet understood. Effective interaction starts by identifying the difficulty, asking a targeted question, and using the feedback in subsequent execution.">面对陌生物体和操作规则，机器人需要判断的不只是“下一步怎么做”，还有“何时需要帮助”。一次抓取失败，可能来自位置偏差，也可能来自尚未理解的操作方式。有效的交互，需要先识别困难，再提出有针对性的问题，并将反馈用于后续执行。</p>
@@ -114,16 +133,18 @@
     <p data-en="From initial guidance to experience reuse, watch robots ask for help, adjust their actions and draw on prior experience. Choose a video from the list to explore interaction and execution across tasks.">从首次指导到经验复用，观看机器人如何在任务中请求帮助、调整动作，并在后续执行中利用已有经验。选择列表中的视频，查看不同场景下的交互与执行过程。</p></div></div>
     <div class="pi1-dotted-frame"><div class="paper">
       <div class="spotlight">
-      <div class="film-player"><video id="pi-video" controls controlslist="nodownload" playsinline preload="metadata" poster="./qwen%20harness/docs/R1-Keys.jpg?v=20261230v5" src="./omni%20harness/demo/R1-Keys.mp4?v=20261230v5"></video>
+      <div class="film-player"><video id="pi-video" controls controlslist="nodownload" playsinline preload="metadata" poster="./qwen%20harness/docs/interact-steer.jpg?v=20261225v10" src="./qwen%20harness/demo/Qwen-Interact-Steer.mp4?v=20261225v10"></video>
         <div class="caption"><b id="film-name"></b><span id="film-note"></span></div></div>
         <div id="films" role="group" aria-label="选择仿真演示" data-en-label="Choose a simulation demo">
-          <button type="button" aria-pressed="true"><img src="./qwen%20harness/docs/R1-Keys.jpg?v=20261230v5" alt="" loading="lazy"><span><b data-en="R1 Pro mobile visual Q&amp;A &amp; approach">R1 Pro 移动操作视觉问答与靠近（实录 UI）</b><span class="film-desc" data-en="Ask about cup color, inspect head view, then steer mobile base to approach cleanly.">实时问答“杯子是什么颜色？→ 靠近蓝杯子”，轮式底盘协同响应。</span><small data-en="Mobile Manipulation · Real UI · R1 Pro">移动操作 · 真实网页 UI · R1 Pro</small></span></button>
-          <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/R1-Live.jpg?v=20261230v5" alt="" loading="lazy"><span><b data-en="R1 Pro wheeled base &amp; mid-run interrupt">R1 Pro 咖啡台底盘平移与随时改口（实录 UI）</b><span class="film-desc" data-en="4-camera switching, wheeled base translation, and live pause/interrupt console.">四视角切换、轮式底盘平移对位与实时打断改口控制台实录。</span><small data-en="Mobile Manipulation · Real UI · R1 Pro">移动操作 · 真实网页 UI · R1 Pro</small></span></button>
-          <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/R1-Base-Handoff.jpg?v=20261230v5" alt="" loading="lazy"><span><b data-en="R1 Pro base docking to bimanual handoff">R1 Pro 底盘停稳与双臂接手多视角（实录 UI）</b><span class="film-desc" data-en="Synchronized 3rd-person, head &amp; right-wrist replay from base docking to cup grasp.">第三视角、头部与右腕三路同步：底盘停稳后双臂无缝接手。</span><small data-en="Mobile Manipulation · Real UI · R1 Pro">移动操作 · 真实网页 UI · R1 Pro</small></span></button>
-          <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/R1-Trash-L5-T1.jpg?v=20261230v5" alt="" loading="lazy"><span><b data-en="BEHAVIOR-1K R1 Pro guided trash disposal (L5)">BEHAVIOR-1K 客厅捡垃圾标点引导（实录 UI）</b><span class="film-desc" data-en="Click blue can on floor in Interact Qwen UI; R1 Pro navigates &amp; reaches Q = 0.333.">在真实网页 UI 点选地面蓝罐，R1 Pro 跨区投放达 Q = 0.333（裸 T0 0.000）。</span><small data-en="Mobile Manipulation · Real UI · BEHAVIOR-1K">移动操作 · 真实网页 UI · BEHAVIOR-1K</small></span></button>
-          <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/R1-Shoes-L7-T2.jpg?v=20261230v5" alt="" loading="lazy"><span><b data-en="BEHAVIOR-1K R1 Pro 0-input shoe rack (L7)">BEHAVIOR-1K 玄关鞋架 0 交互正迁移（实录 UI）</b><span class="film-desc" data-en="0-input T2-Full reuses frozen skills in Interact Qwen UI to preserve Q = 0.100.">严格 0 交互复用冻结库，玄关导航归位球鞋保 Q = 0.100（纯文本 0.000）。</span><small data-en="Mobile Manipulation · Real UI · BEHAVIOR-1K">移动操作 · 真实网页 UI · BEHAVIOR-1K</small></span></button>
-          <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/Libero-SpatialLan-3Arm.jpg?v=20261230v5" alt="" loading="lazy"><span><b data-en="LIBERO-Pro single-pin guidance &amp; 0-input reuse">LIBERO-Pro 单次点选引导与 0 交互复现（实录 UI）</b><span class="film-desc" data-en="Real Interact Qwen UI: 1 paired pin + memory drawer, then 0-input dual-view 7.9× win.">真实网页 UI 实点黑碗沿与记忆抽屉，次轮双路 0 交互 12.1k 快 7.9×。</span><small data-en="Audited · Real UI · Franka · LIBERO-Pro">100% 过审 · 真实网页 UI · LIBERO-Pro</small></span></button>
-          <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/Dojo-Stack-UI.jpg?v=20261230v5" alt="" loading="lazy"><span><b data-en="RoboDojo live web UI interaction &amp; check">RoboDojo 双臂叠块在线交互与核对（实录 UI）</b><span class="film-desc" data-en="Real browser capture: click-to-switch wrist view, scheduled close check &amp; verification.">真实浏览器录屏：FlashRobo 27B +Harness 腕部切换、预约合爪与纠偏核对。</span><small data-en="Real UI · ARX X5 · RoboDojo">真实网页 UI · ARX X5 · RoboDojo</small></span></button>
+          <button type="button" aria-pressed="true"><img src="./qwen%20harness/docs/interact-steer.jpg?v=20261225v10" alt="" loading="lazy"><span><b data-en="Guide a toy-car grasp">指导抓取蓝色玩具车</b><span class="film-desc" data-en="Point out the target and answer questions during grasping.">点选目标，并回答抓取过程中的问题。</span><small data-en="Simulation · Qwen 27B · RoboDojo">仿真 · Qwen 27B · RoboDojo</small></span></button>
+          <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/dirty-l4.jpg?v=20261225v10" alt="" loading="lazy"><span><b data-en="Grasp again: compare memory use">再次抓取，对比经验用法</b><span class="film-desc" data-en="Compare grasping with text reminders and executable experience.">对比文字提示与可执行经验下的抓取过程。</span><small data-en="Simulation · Qwen 27B · RoboDojo">仿真 · Qwen 27B · RoboDojo</small></span></button>
+          <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/interact-probe.jpg?v=20261225v10" alt="" loading="lazy"><span><b data-en="Grasp an alarm clock, then ask for help">抓取闹钟，调整后再求助</b><span class="film-desc" data-en="After a missed grasp, adjust and ask for a new grasp point.">抓空后先调整，再请人重新指认抓点。</span><small data-en="Simulation · Qwen 27B · RoboDojo">仿真 · Qwen 27B · RoboDojo</small></span></button>
+          <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/pickup-l5.jpg?v=20261225v10" alt="" loading="lazy"><span><b data-en="Pick up the alarm clock again">再次拾取闹钟</b><span class="film-desc" data-en="Compare pickup actions with two ways of using prior experience.">对比两种经验使用方式下的拾取动作。</span><small data-en="Simulation · Qwen 27B · RoboDojo">仿真 · Qwen 27B · RoboDojo</small></span></button>
+          <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/quarantine-l4.jpg?v=20261225v10" alt="" loading="lazy"><span><b data-en="Retry after an old correction fails">旧经验失效后，重新抓取</b><span class="film-desc" data-en="Disable an unsuitable position offset and adjust the grasp.">停用不合适的位置偏置，继续调整抓取。</span><small data-en="Simulation · Qwen 27B · RoboDojo">仿真 · Qwen 27B · RoboDojo</small></span></button>
+          <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/r1-interact-t1.jpg?v=20261225v10" alt="" loading="lazy"><span><b data-en="Guide a mobile robot to dispose of a can">指引移动双臂投放罐子</b><span class="film-desc" data-en="Mark the can and bin, then redirect while the can is held.">指认罐子与垃圾桶，并在持物时调整目标。</span><small data-en="Simulation · Qwen 27B · R1 Pro · BEHAVIOR-1K">仿真 · Qwen 27B · R1 Pro · BEHAVIOR-1K</small></span></button>
+          <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/r1-trash-l5.jpg?v=20261225v10" alt="" loading="lazy"><span><b data-en="Pick up and carry a can to the bin">移动拾取，将罐子放入桶中</b><span class="film-desc" data-en="Follow navigation, carrying and lowering the can.">观察跨区域移动、持罐搬运与下放。</span><small data-en="Simulation · Qwen 27B · R1 Pro · BEHAVIOR-1K">仿真 · Qwen 27B · R1 Pro · BEHAVIOR-1K</small></span></button>
+          <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/r1-shoes-l7.jpg?v=20261225v10" alt="" loading="lazy"><span><b data-en="Find a shoe and carry it to the rack">找到鞋子，搬向鞋架</b><span class="film-desc" data-en="Locate a shoe in the hallway, grasp it and carry it.">从走廊寻找鞋子，再抓起并搬运。</span><small data-en="Simulation · Qwen 27B · R1 Pro · BEHAVIOR-1K">仿真 · Qwen 27B · R1 Pro · BEHAVIOR-1K</small></span></button>
+          <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/align-l12.jpg?v=20261225v10" alt="" loading="lazy"><span><b data-en="Arrange blocks along a ruler">沿标尺整理积木</b><span class="film-desc" data-en="Follow successive alignment adjustments across the blocks.">观察多块积木的连续对齐与调整。</span><small data-en="Simulation · Qwen 27B · RoboDojo">仿真 · Qwen 27B · RoboDojo</small></span></button>
         </div>
       </div>
     </div></div>
@@ -134,254 +155,57 @@
       <p data-en="Follow the three stages: ask for guidance when needed, verify the physical outcome, then reuse verified experience in a later run.">按三个阶段阅读：需要时请人指导，执行后用物理结果验收，再在后续任务中复用已验证的经验。</p>
     </div></div>
 
+    <div class="arch-section-heading" id="arch-overview"><span class="arch-section-number" aria-hidden="true">01</span><h3 data-en="Architecture overview">架构总览</h3></div>
     <figure class="arch-overview-figure">
-      <a href="./site/media/interact-harness-architecture.png" target="_blank" rel="noopener" aria-label="打开架构总览图原图" data-en-label="Open full-size architecture overview">
+      <div class="arch-image-map">
         <img src="./site/media/interact-harness-architecture.png" width="1672" height="940" loading="eager" alt="Interact-Harness 架构总览：在线交互、物理验证、经验复用与执行，以及本地运行和逐帧审计。" data-en-alt="Interact-Harness architecture overview: online interaction, physical verification, experience reuse and execution, plus local runtime and frame-by-frame audit.">
-      </a>
-      <figcaption data-en="Architecture overview · Open full size">架构总览 · 点击查看原图</figcaption>
+      </div>
+      <figcaption><span data-en="Architecture overview">架构总览</span> </figcaption>
     </figure>
 
-    <div class="arch-atlas" id="arch-atlas">
-      <div class="arch-board">
-
-        <!-- Row 1: 3-Stage Architecture Blueprint (Stage 1 | Physical Gate | Stage 2) -->
-        <div class="arch-trio">
-
-          <!-- STAGE 1 -->
-          <div class="arch-stage stage-1">
-            <div class="arch-stage-hd">
-              <span data-en="Steering &amp; Probing">引导与提问</span>
-              <small data-en="≤ 5 inputs / ep">单局 ≤ 5 交互</small>
-            </div>
-            <div class="arch-stage-panels">
-              <div class="arch-overview" id="arch-overview-1">
-                <div class="arch-art-wrap">
-              <img src="./site/media/arch_v6_guidance.png" alt="引导与提问：机器人观察桌上的积木，人点选目标，旁边显示提问气泡。" data-en-alt="Guidance and questioning: a robot observes blocks on a table as a person points to a target, with a question bubble." loading="lazy">
-            </div>
-                <p class="arch-stage-intro" data-en="When the target or rule is unclear, a person can point, add an instruction or answer a question.">机器人遇到目标或规则不明确时，人可以点选、补充要求或回答问题。</p>
-                <button type="button" class="arch-view-toggle" aria-expanded="false" aria-controls="arch-detail-1" data-en="Technical details">点击查看技术细节</button>
-              </div>
-              <div class="arch-detail-view" id="arch-detail-1" hidden>
-                <button type="button" class="arch-view-back" aria-controls="arch-overview-1" data-en="← Back to overview">← 返回概览</button>
-                <div class="arch-stage-body">
-              <div class="arch-pill-row">
-                <div class="arch-mini-stat">
-                  <span class="am-ico clay" aria-hidden="true"><img src="./site/media/icons/snow.webp?v=20261225v10" alt=""></span>
-                  <div>
-                    <b id="af-core-name">Qwen 27B</b>
-                    <span id="af-core-sub" data-en="Frozen weights">冻结权重 · 不微调</span>
-                  </div>
-                </div>
-                <div class="arch-mini-stat">
-                  <img id="af-live-thumb" src="./site/media/mech/qwen_stack_cam.jpg" alt="" loading="lazy">
-                  <div>
-                    <b data-en="Adaptive Think">自适应思考预算</b>
-                    <span>1024 / 2048 预算</span>
-                  </div>
-                </div>
-              </div>
-
-              <button type="button" class="arch-node-btn" data-mode="0" aria-pressed="true">
-                <div class="an-top">
-                  <span class="an-title"><i class="an-dot"></i><span data-en="Instant Interrupt &amp; Step Compiler">随时打断 · 拆步与深度核验</span></span>
-                  <span class="an-tag">动作中断</span>
-                </div>
-                <p data-en="Flush queued actions in 8 ms; split notes into depth-checked atomic steps.">8 ms 清队改向；长句自动拆步，点选框选经活体 RGB-D 核验。</p>
-              </button>
-
-              <button type="button" class="arch-node-btn" data-mode="1" aria-pressed="false">
-                <div class="an-top">
-                  <span class="an-title"><i class="an-dot ochre"></i><span data-en="Stall Recovery &amp; Disposable Probe">先自救 · 不确定性门控轻问</span></span>
-                  <span class="an-tag">临时旁路</span>
-                </div>
-                <p data-en="Lift-back to self-rescue first; ask once in a disposable side bubble on real ties.">连停先微抬自救重看；真歧义才开独立旁路轻问，答完即焚。</p>
-              </button>
-
-            </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- CENTER GATE: Physical Verification & Safety Seal -->
-          <div class="arch-stage stage-gate">
-            <div class="arch-stage-hd">
-              <span data-en="Verify Gate">验收闸门</span>
-              <small data-en="Verify first">验稳才入库</small>
-            </div>
-            <div class="arch-stage-panels">
-              <div class="arch-overview" id="arch-overview-2">
-                <div class="arch-art-wrap">
-              <img src="./site/media/arch_v6_verification.png" alt="验收闸门：机器人提起积木并用腕部视角检查，未通过的动作被拦下，通过的经验进入记忆。" data-en-alt="Verification gate: a robot lifts a block and checks it with a wrist camera; unverified actions are rejected and verified experience enters memory." loading="lazy">
-            </div>
-                <p class="arch-stage-intro" data-en="The runtime checks whether the action really worked; only physically verified experience enters memory.">系统检查动作是否真正完成，只有通过物理核验的经验才进入记忆。</p>
-                <button type="button" class="arch-view-toggle" aria-expanded="false" aria-controls="arch-detail-2" data-en="Technical details">点击查看技术细节</button>
-              </div>
-              <div class="arch-detail-view" id="arch-detail-2" hidden>
-                <button type="button" class="arch-view-back" aria-controls="arch-overview-2" data-en="← Back to overview">← 返回概览</button>
-                <div class="arch-stage-body">
-              <div class="gate-stack">
-                <div class="gate-step">
-                  <div class="gate-step-hd"><b data-en="Lift First, Save Later">抬稳才记</b><code>lift ≥ +5 cm</code></div>
-                  <span data-en="Hold in RAM first; only sustained physical lifts enter memory">先暂存内存，没真正抬稳绝不写库</span>
-                </div>
-                <div class="gate-arrow" aria-hidden="true">↓</div>
-                <div class="gate-step">
-                  <div class="gate-step-hd"><b data-en="Look Close, Hold Sure">看清再放</b><code>99.85% hold</code></div>
-                  <span data-en="Wrist view filters arm occlusion, edge slip, and false touches">腕部画面紧盯，挡住或滑脱立刻拦下</span>
-                </div>
-                <div class="gate-arrow" aria-hidden="true">↓</div>
-                <div class="gate-step">
-                  <div class="gate-step-hd"><b data-en="One Room, One Shelf">各屋各记</b><code>0 cross-leak</code></div>
-                  <span data-en="Keep visual &amp; offset cards scoped per scene with zero bleed">换间屋子、换个任务，记忆互不串台</span>
-                </div>
-                <div class="gate-arrow" aria-hidden="true">↓</div>
-                <div class="gate-step">
-                  <div class="gate-step-hd"><b data-en="Two Misses, Retired">错二即废</b><code>AutoDream</code></div>
-                  <span data-en="Retire stale offsets after 2 misses and sweep between runs">旧偏置连错两回当场作废，局间清理</span>
-                </div>
-              </div>
-            </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- STAGE 2: Two-Tier Executable Memory -->
-          <div class="arch-stage stage-2">
-            <div class="arch-stage-hd">
-              <span data-en="Two-Tier Executable Memory">可执行双层记忆</span>
-              <small data-en="0 inputs · T2">次轮严格 0 交互</small>
-            </div>
-            <div class="arch-stage-panels">
-              <div class="arch-overview" id="arch-overview-3">
-                <div class="arch-art-wrap">
-              <img src="./site/media/arch_v6_memory.png" alt="可执行双层记忆：视觉锚点定位积木，动作先验引导夹爪绕过障碍并搬运。" data-en-alt="Two-tier executable memory: a visual anchor locates a block while an action prior guides the gripper around an obstacle to carry it." loading="lazy">
-            </div>
-                <p class="arch-stage-intro" data-en="In a similar later situation, the runtime re-anchors from the current view and uses saved action guidance.">下次遇到相似场景时，系统按当前画面重定位并利用已保存的动作依据。</p>
-                <button type="button" class="arch-view-toggle" aria-expanded="false" aria-controls="arch-detail-3" data-en="Technical details">点击查看技术细节</button>
-              </div>
-              <div class="arch-detail-view" id="arch-detail-3" hidden>
-                <button type="button" class="arch-view-back" aria-controls="arch-overview-3" data-en="← Back to overview">← 返回概览</button>
-                <div class="arch-stage-body">
-              <button type="button" class="arch-node-btn" data-mode="2" aria-pressed="false">
-                <div class="an-top">
-                  <span class="an-title"><i class="an-dot slate"></i><span data-en="Tier 1 · Visual Skill Bank">第一层 · 视觉锚点技能库</span></span>
-                  <span class="an-tag">60-D RGB-D</span>
-                </div>
-                <code class="arch-code-chip"><i>60D_rgbd</i> · <em>2px</em> refine · <i>multi_obj</i> re-anchor</code>
-                <p data-en="Re-anchors grasps live on moved objects—never replays brittle paths.">次轮按活体 RGB-D 实时重定位移位目标，告别死板轨迹重放。</p>
-              </button>
-
-              <button type="button" class="arch-node-btn" data-mode="2" aria-pressed="false">
-                <div class="an-top">
-                  <span class="an-title"><i class="an-dot rust"></i><span data-en="Tier 2 · Kinetic Control Priors">第二层 · 动力学控制先验库</span></span>
-                  <span class="an-tag" data-en="Control priors">动作先验</span>
-                </div>
-                <code class="arch-code-chip"><em>ee_bias</em> [-3,+2] · <i>dz</i> -1.2 · <em>pose_first</em></code>
-                <p data-en="Writes verified offsets and lift-over paths into motion control.">把已验证的落点偏置与越障轨迹用于底层控制。</p>
-              </button>
-
-              <p class="arch-capability" data-en="Later reuse: live visual re-anchoring and scene-specific action guidance.">后续复用：实时视觉重定位与场景内动作依据。</p>
-            </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Row 2: Zero-Privilege Firewall & 3 Physical Embodiments -->
-        <section class="arch-infra-section" aria-labelledby="arch-infra-title"><h3 id="arch-infra-title" data-en="Interfaces and robot platforms">接口与机器人平台</h3>
-        <div class="arch-infra">
-          <div class="arch-subcard">
-            <div class="arch-subcard-hd">
-              <b data-en="Zero-Privilege Public Interface &amp; Physical Guardrails">零特权公开观测接口与安全护栏</b>
-              <span data-en="Strict evaluation parity">同底座 · 零特权工具</span>
-            </div>
-            <div class="fw-grid">
-              <div class="fw-col">
-                <small data-en="Public Inputs">公开输入</small>
-                <span data-en="Head &amp; wrist RGB-D · joint proprioception · clicks / short notes">头 / 腕 RGB-D 画面 · 关节本体状态 · 点选与短句</span>
-              </div>
-              <div class="fw-wall">
-                <b data-en="NO-CHEAT GATE">防泄露防火墙</b>
-                <div class="fw-badges">
-                  <span class="fw-pill"><img class="micro-ico" src="./site/media/icons/cross.webp?v=20261225v10" alt=""><span data-en="No GT 3D">零 GT 3D</span></span>
-                  <span class="fw-pill"><img class="micro-ico" src="./site/media/icons/cross.webp?v=20261225v10" alt=""><span data-en="No BDDL">零真值</span></span>
-                </div>
-                <div class="fw-badges">
-                  <span class="fw-pill ok"><img class="micro-ico" src="./site/media/icons/check.webp?v=20261225v10" alt=""><span data-en="Live Depth Verified">活体深度核验</span></span>
-                </div>
-              </div>
-              <div class="fw-col">
-                <small data-en="Motion Guardrails">底层动作护栏</small>
-                <span data-en="49 cm reach envelope · 16/12 cm servo window · carry-safe retract">49 cm 可达包络 · 16/12 cm 伺服窗 · 持物禁外沿回拉</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="arch-subcard">
-            <div class="arch-subcard-hd">
-              <b data-en="4 Physical Robot Morphologies · 1 External Runtime">一套外层运行层 · 跨四类真实机器人形态</b>
-              <span data-en="Single / Dual / Mobile">单臂 · 双臂 · 轮式双臂</span>
-            </div>
-            <div class="emb-mini-grid">
-              <div class="emb-mini">
-                <img src="./site/media/mech/qwen_stack_cam.jpg" alt="ARX X5 双臂" loading="lazy">
-                <div class="emb-mini-txt">
-                  <b data-en="Dual ARX X5">ARX X5 双臂</b>
-                  <span data-en="RoboDojo · 0-int reuse">RoboDojo · 0 交互复用</span>
-                </div>
-              </div>
-              <div class="emb-mini">
-                <img src="./site/media/mech/libero_franka_cam.jpg" alt="Franka Panda 单臂" loading="lazy">
-                <div class="emb-mini-txt">
-                  <b data-en="Franka Panda">Franka Panda 单臂</b>
-                  <span data-en="LIBERO-Pro · OOD 25%">LIBERO-Pro · OOD 25%</span>
-                </div>
-              </div>
-              <div class="emb-mini">
-                <img src="./site/media/mech/qwen_r1_cam.jpg" alt="Galaxea R1 Pro 轮式双臂" style="object-position:center 86%" loading="lazy">
-                <div class="emb-mini-txt">
-                  <b>Galaxea R1 Pro</b>
-                  <span data-en="B1K &amp; RDE · Mobile">B1K &amp; RDE · 跨日移动</span>
-                </div>
-              </div>
-              <div class="emb-mini">
-                <img src="./site/media/mech/ora_steer_t0.jpg" alt="I2RT YAM 双臂" loading="lazy">
-                <div class="emb-mini-txt">
-                  <b data-en="Dual I2RT YAM">I2RT YAM 双臂</b>
-                  <span data-en="ABC · Live steer">ABC · 在线交互</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        </section>
-
+    <div class="arch-bridge">
+      <div class="arch-bridge-copy">
+        <p data-en="Interact-Harness connects model decisions with robot execution. It helps a robot decide when to ask for clarification and which actions are reliable enough to keep.">Interact-Harness 是连接模型决策与机器人执行的运行框架。面对陌生物体、操作规则和接触误差，它帮助系统判断何时需要人的澄清、哪些动作值得留作经验。</p>
+        <p data-en="When execution stalls, public observations and physical feedback guide a targeted question. Verified successes become reusable skills; repeated failures inform guardrails. Later runs match experience to the current scene under local execution and audit.">执行遇阻时，框架依据公开画面与物理反馈定位不确定性，再按需提问。成功动作经物理核验后才成为可复用技能，重复失败则用于形成动作护栏。下一轮仍需根据当前观察匹配经验，并由本地运行层管理执行与审计。</p>
+        <p data-en="Across the evaluations, the Guided setup completes more RoboDojo tasks than T0. Native BDDL Q rises on six selected BEHAVIOR-1K cases; T2-Full completes more zero-input LIBERO-Pro Pilot-16 cases than Text-Only.">数据卡片展示整套配置在不同任务中的表现：RoboDojo 的引导配置完成了更多任务；BEHAVIOR-1K 指定六套任务的原生 BDDL Q 均值上升；LIBERO-Pro 的零新增交互对照中，T2-Full 在 Pilot-16 完成的案例多于纯文本配置。这些趋势值得进一步逐任务分析。</p>
+        <p data-en="None of these comparisons isolates one question or skill. Each benchmark has a different metric and sample; Pilot-16 and Scale-48 remain separate. Task outcomes and runtime records are needed to examine failures and guardrails.">这些对照不能把差异归因于某一次提问或某一条技能。三个基准的指标和样本不同，Pilot-16 与 Scale-48 也分别统计；具体成功、失败及护栏行为，仍需结合逐任务结果和运行记录核对。</p>
       </div>
-
-      <div class="atlas-essay" id="atlas-essay">
-        <p data-en="The external runtime stays quiet when the task is clear. When guidance is needed, it can incorporate a point, a short instruction or an answer, then check the outcome before saving it for later use.">任务清楚时，外部运行层保持安静。遇到卡点时，它接收点选、短句或问题回答；执行结果通过核验后，才成为后续可用的经验。</p>
-        <div class="arch-design-points">
-          <section><h3 data-en="When to intervene and ask">何时介入提问</h3><p data-en="The base model stays frozen. The runtime can interrupt queued actions and check a person’s visual point with live RGB-D. When an action is blocked, it first attempts local recovery; if uncertainty remains, it opens a temporary diagnostic exchange. The intervention depends on the model and task.">基础模型权重保持冻结。运行层可中断待发动作，并用实时 RGB-D 核验人的点选；动作受阻时先尝试局部恢复，仍有不确定性才开启临时诊断旁路。介入方式取决于所选模型和任务。</p></section>
-          <section><h3 data-en="How experience is verified and saved">经验如何验证与保存</h3><p data-en="Candidate experience must first pass a physical check. A verified lift or wrist-view confirmation of a held object permits the corresponding experience to enter memory; an unverified action is not saved as a reusable skill.">候选经验先经过物理核验。起提成功或腕部画面确认持物后，才将相应经验写入记忆；未验稳的动作不会直接成为可复用技能。</p></section>
-          <section><h3 data-en="How experience is reused and retired">经验如何复用与停用</h3><p data-en="During later execution, visual anchors re-locate targets from the current view, while 0-token waypoint macros and scene-specific control priors adjust motion. Repeatedly failing offsets are disabled and pruned after the run; external agents connect strictly over read-only stdio MCP with full audit logs across 33 RoboDojo categories and 30 BEHAVIOR-1K trials.">后续执行时，视觉锚点从当前画面重新定位目标，0-token 状态机与场景隔离的控制先验调整动作。连续失效的偏置会被停用并在局后清理；外部引导者仅经只读 <code>stdio MCP</code> 接入，已在 RoboDojo 全 33 类与 BEHAVIOR-1K 30 局完成全量审计留痕。</p></section>
-        </div>
-      </div>
+      <aside class="arch-evidence" aria-labelledby="arch-evidence-title">
+        <h4 id="arch-evidence-title" data-en="What the evaluations show">评测中的整体表现</h4>
+        <ol>
+          <li><span class="arch-evidence-scope" data-en="RoboDojo · 33 task types · episode success">RoboDojo · 全 33 类任务 · 整局成功率</span><strong>15.2% <small>5/33</small> <em>vs</em> 3.0% <small>1/33</small></strong><p data-en="T1 Guided (up to five interactions per trial) versus T0 Baseline; this compares the full guided configuration, not questioning alone.">T1 Guided（每局至多 5 次交互）对比 T0 Baseline；这是整套引导配置的比较，不能单独归因于提问。</p><a href="#robodojo" data-en="RoboDojo details →">RoboDojo 详情 →</a></li>
+          <li><span class="arch-evidence-scope" data-en="BEHAVIOR-1K · six selected cases · mean native BDDL Q">BEHAVIOR-1K · 指定 6 套任务 · 平均原生 BDDL Q</span><strong>0.128 <em>vs</em> 0.000</strong><p data-en="T1 Guided versus T0 Baseline; 3/6 T1 cases scored above zero. The six cases do not represent the full benchmark.">T1 Guided 对比 T0 Baseline，T1 有 3/6 套取得正分；这六套不代表全基准。</p><a href="#behavior" data-en="BEHAVIOR-1K details →">BEHAVIOR-1K 详情 →</a></li>
+          <li><span class="arch-evidence-scope" data-en="LIBERO-Pro · Pilot-16 · task success">LIBERO-Pro · Pilot-16 · 任务成功率</span><strong>25.0% <small>4/16</small> <em>vs</em> 6.2% <small>1/16</small></strong><p data-en="Zero-input T2-Full versus T2 Text-Only on the same 16 paired cases; this compares complete reuse configurations, separately from Scale-48.">同组 16 套配对案例中，严格零新增交互的 T2-Full 对比 T2 Text-Only；这是完整复用配置对照，与 Scale-48 分开统计。</p><a href="#libero-pro" data-en="LIBERO-Pro details →">LIBERO-Pro 详情 →</a></li>
+        </ol>
+        <p class="arch-evidence-note" data-en="These benchmarks use different samples and metrics. The comparisons do not isolate a single mechanism; execution auditing is checked in runtime records.">三个基准的样本与指标不同；这些对照不能拆分出单一机制的增益，执行审计仍需核对运行记录。</p>
+      </aside>
     </div>
 
+      <div class="atlas-essay" id="atlas-essay">
+        <h3 data-en="How Harness works during a task">Harness 如何在任务中发挥作用</h3>
+        <p class="atlas-essay-lead" data-en="Robots do not need help at every step. When execution stalls, Interact-Harness decides whether to intervene, checks whether an action actually succeeded, and uses reliable experience in later tasks.">机器人并非每一步都需要人帮助。Interact-Harness 在执行遇阻时判断是否需要介入，核验动作是否真正成功，再将可靠经验用于后续任务。</p>
+        <div class="arch-design-points">
+          <section><h4 data-en="Intervene only when help is needed">需要帮助时才介入</h4><p data-en="When an action is blocked, the runtime first tries a local recovery. If the next step remains uncertain, it seeks help through a point, a short instruction, or a targeted question.">动作受阻时先尝试局部恢复；仍无法确定下一步时，再通过点选、简短指令或针对性提问获得帮助。</p></section>
+          <section><h4 data-en="Verify success before saving experience">验证成功，再保存经验</h4><p data-en="A grasp or similar action becomes reusable experience only after lift or hold verification. Repeated failures instead inform action guardrails.">抓取等动作经过起提或持物核验后，才作为可复用经验保存；反复失败则用于形成动作护栏。</p></section>
+          <section><h4 data-en="Reuse in the current scene">按当前场景复用</h4><p data-en="On later runs, the system uses the current view to relocate the target and match available experience. If the experience does not fit or keeps failing, it falls back to the base policy or retires that experience.">后续执行根据当前画面重新定位目标、匹配可用经验；经验不适用或持续失效时，回退到基础策略或停用该经验。</p></section>
+        </div>
+      </div>
+
+    <div class="arch-section-heading" id="arch-runtime-demo"><span class="arch-section-number" aria-hidden="true">02</span><h3 data-en="Runtime mechanism demo">运行机制演示</h3></div>
     <article class="figure" id="loop">
       <header class="fig-head">
-        <div><h4 data-en="Mechanism &amp; rollout sync">核心机制与单路实录</h4><p id="step-note"></p></div>
+        <div class="loop-heading"><p class="loop-heading-label" data-en="Mechanism and one rollout">核心机制与单路实录</p><p class="loop-reading-guide" data-en="Read the mechanism diagram, then the runtime trace, then the scene clip. Changing a model or mechanism can switch to a different task and recording.">先看机制图，再看运行追踪，最后看场景录像；切换机制或模型可能进入另一任务与录像。</p><p id="step-note"></p></div>
         <div class="switches">
-          <div id="modes"><button aria-pressed="true" data-en="01 Steering">01 引导</button><button aria-pressed="false" data-en="02 Probing">02 提问</button><button aria-pressed="false" data-en="03 Memory">03 记忆</button></div>
-          <div id="scope"><button aria-pressed="true" data-en="Just once">仅本次</button><button aria-pressed="false" data-en="From now on">以后都这样</button></div>
-          <div id="runtime-peek"><button aria-pressed="false">Ora 9B</button><button aria-pressed="true">Qwen 27B</button><button aria-pressed="false">GPT / Codex</button></div>
+          <div class="loop-control-group"><span class="loop-control-label" data-en="Mechanism · what happens">机制 · 展示哪种过程</span><div id="modes"><button aria-pressed="true" data-en="01 Steering">01 引导</button><button aria-pressed="false" data-en="02 Probing">02 提问</button><button aria-pressed="false" data-en="03 Memory">03 记忆</button></div></div>
+          <div class="loop-control-group" id="scope-group"><span class="loop-control-label" data-en="Preference scope · only with explicit authorization">偏好范围 · 由用户明确授权</span><div id="scope"><button aria-pressed="true" data-en="Just once">仅本次</button><button aria-pressed="false" data-en="From now on">以后都这样</button></div></div>
+          <div class="loop-control-group"><span class="loop-control-label" data-en="Running model · changes the clip">运行模型 · 切换场景录像</span><div id="runtime-peek"><button aria-pressed="true">Qwen 27B</button><button aria-pressed="false">GPT / Codex</button></div></div>
         </div>
       </header>
+      <p id="scope-reason" class="loop-scope-reason" hidden></p>
+      <p id="scene-change" class="loop-scene-change" role="status" aria-live="polite"></p>
       <div class="mechanism">
         <div class="circuit">
-          <div class="flow-stage">
+          <div class="flow-stage"><div class="loop-pane-label" data-en="01 Mechanism illustration">01 机制示意</div>
             <div id="mech-plate" class="mech-plate" role="region" aria-label="交互机制对比与优势解析"></div>
             <div id="probe-lane" hidden><div id="probe-tokens"></div></div>
           </div>
@@ -394,7 +218,7 @@
         </div>
         <div class="observatory">
           <div class="state-box">
-            <div class="stamp"><span data-en="Runtime trace">运行追踪</span><span id="stage-id"></span></div>
+            <div class="stamp"><span data-en="02 Runtime trace">02 运行追踪</span><span id="stage-id"></span></div><p id="scope-status" class="loop-scope-status"></p>
             <p id="explanation"></p>
             <div class="state-foot">
               <mark id="state-change"></mark>
@@ -402,225 +226,75 @@
             </div>
           </div>
           <div class="views">
-            <div class="viewport film-pane">
-              <video id="scene-film" muted playsinline preload="none" poster="./omni%20harness/demo/Ora.jpg" src="./omni%20harness/demo/Point.mp4"></video>
-              <button class="inset" id="framing" aria-pressed="false" data-en-title="Toggle full recording" title="切换完整录像画面" data-en="Ora scene ↗">Ora 录像 ↗</button>
+            <div class="loop-pane-label" data-en="03 Scene recording">03 场景录像</div><p id="video-context" class="loop-video-context"></p><div class="viewport film-pane">
+              <video id="scene-film" muted playsinline preload="none" poster="./qwen%20harness/docs/interact-steer.jpg" src="./qwen%20harness/demo/Qwen-Interact-Steer.mp4"></video>
+              <button class="inset" id="framing" aria-pressed="false" data-en-title="Toggle full recording" title="切换完整录像画面" data-en="R1 scene ↗">R1 录像 ↗</button>
               <i id="reticle" hidden></i>
               <canvas id="crop" width="112" height="112" hidden></canvas>
             </div>
           </div>
         </div>
       </div>
-      <div class="swatches">
+      <p class="loop-legend-label" data-en="Cache and trace legend">缓存与追踪图例</p><div class="swatches">
         <span class="prompt" data-en="Prompt">指令</span><span class="obs" data-en="Observation">观测</span><span class="memory" data-en="Memory / probe">记忆 / 探测</span><span class="action" data-en="Action">动作</span><span class="evict" data-en="Evicted">已释放</span><span class="prune" data-en="Rolled back">已回滚</span><span class="tape" data-en="Isolated Tape()">独立 Tape()</span>
       </div>
-      <div class="transport">
+      <div class="transport"><span class="loop-transport-label" data-en="Playback">播放与进度</span>
         <button class="play" id="loop-play"></button><output id="loop-time"></output>
         <input type="range" step="0.01" id="loop-seek" aria-label="录像时间" data-en-label="Recording time">
         <button id="speed" aria-label="播放速度" data-en-label="Playback rate">1×</button>
         <button id="trigger" data-en="Trigger live step">触发干预</button>
       </div>
-      <div class="milestones" id="loop-marks"></div>
+      <div class="milestones" id="loop-marks"></div><p id="operation-hint" class="loop-operation-hint"></p>
     </article>
     </section>
     <section id="innovations" class="chapter">
 <div class="intro"><span class="number">03</span><div><h2  data-en="Three general innovations">三个通用创新</h2><p  data-en="From asking under uncertainty to reusing experience and auditing execution.">从不确定时提问，到经验复用，再到可审计执行。</p></div></div>
-<div class="inno-carousel" role="region" aria-label="创新机制分页" data-en-label="Innovation slides" aria-roledescription="carousel">
-<div class="inno-controls"><button type="button" class="inno-prev" aria-label="上一个创新点" data-en-label="Previous innovation">←</button><div class="inno-pagination" role="tablist" aria-label="选择创新点" data-en-label="Choose an innovation"><button type="button" id="inno-tab-0" role="tab" aria-controls="inno-probe" aria-selected="true" tabindex="0" aria-label="01 不确定性提问" data-en-label="01 Uncertainty-driven questioning"><span class="inno-tab-number">01</span><span data-en="Uncertainty-driven questioning">不确定性提问</span></button><button type="button" id="inno-tab-1" role="tab" aria-controls="inno-memory" aria-selected="false" tabindex="-1" aria-label="02 双轨可执行记忆" data-en-label="02 Dual-track executable memory"><span class="inno-tab-number">02</span><span data-en="Dual-track executable memory">双轨可执行记忆</span></button><button type="button" id="inno-tab-2" role="tab" aria-controls="inno-audit" aria-selected="false" tabindex="-1" aria-label="03 自适应计算与审计" data-en-label="03 Adaptive compute &amp; auditing"><span class="inno-tab-number">03</span><span data-en="Adaptive compute &amp; auditing">自适应计算与审计</span></button></div><button type="button" class="inno-next" aria-label="下一个创新点" data-en-label="Next innovation">→</button><output class="inno-position" aria-live="polite" aria-atomic="true">01 / 03</output></div>
-<article class="inno-slide" id="inno-probe" role="tabpanel" aria-labelledby="inno-tab-0" data-innovation="0"><h3  data-en="Minimal questioning driven by physical uncertainty">基于物理不确定性的最小提问</h3><p class="inno-summary" data-en="Physical uncertainty triggers an independent diagnostic probe: identify the cause, ask, then discard the exchange.">物理不确定性触发独立诊断旁路，定位根因后提问；回答后清除旁路。</p><div class="inno-media-pair"><figure class="inno-art"><a href="./site/media/innovation1_pictorial_v2.png" target="_blank" rel="noopener" aria-label="查看完整示意图（新标签页）" data-en-label="View full diagram (new tab)"><img src="./site/media/innovation1_pictorial_v2.png" width="1774" height="887" alt="公开观察经不确定性门控进入临时诊断旁路，提问澄清后恢复动作并销毁旁路。" data-en-alt="Public observations pass an uncertainty gate into a temporary diagnostic probe; clarification resumes execution and the exchange is discarded."></a><figcaption  data-en="Mechanism illustration · Open full size">机制示意 · 点击查看大图</figcaption></figure><figure class="inno-demo"><video controls muted playsinline preload="metadata" poster="./qwen%20harness/docs/Dojo-Bowls-4Arm.jpg?v=20261229v2" src="./qwen%20harness/demo/Dojo-Bowls-4Arm.mp4?v=20261229v2" aria-label="stack_bowls · 因果提问与四臂对照" data-en-label="stack_bowls · Causal probing &amp; 4-arm comparison"></video><figcaption  data-en="Simulation demo · stack_bowls · Causal probing &amp; 4-arm win (T2-Full 8.0k 1/1)">仿真 Demo · stack_bowls · 因果提问与四臂满贯（0 交互 8.0k 1/1）</figcaption></figure></div></article>
-<article class="inno-slide" id="inno-memory" role="tabpanel" aria-labelledby="inno-tab-1" data-innovation="1" hidden><h3  data-en="Dual-track executable memory driven by physical verification">物理验证驱动的双轨可执行记忆</h3><p class="inno-summary" data-en="Verified successes become reusable skills; recurring failures become action guardrails through post-episode AutoDream consolidation.">成功经验进入可复用技能库；重复失败经 AutoDream 局后凝结为动作护栏。</p><div class="inno-media-pair"><figure class="inno-art"><a href="./site/media/innovation2_executable_memory_v2.png" target="_blank" rel="noopener" aria-label="查看完整示意图（新标签页）" data-en-label="View full diagram (new tab)"><img src="./site/media/innovation2_executable_memory_v2.png" width="1774" height="887" alt="成功动作经验证进入技能库并复用；失败经验进入护栏库，在执行时拦截。" data-en-alt="Verified successful actions enter a skill bank for reuse; failed attempts become guardrails that intercept actions at runtime."></a><figcaption  data-en="Mechanism illustration · Open full size">机制示意 · 点击查看大图</figcaption></figure><figure class="inno-demo"><video controls muted playsinline preload="metadata" poster="./qwen%20harness/docs/Dojo-BlocksLang-4Arm.jpg?v=20261229v2" src="./qwen%20harness/demo/Dojo-BlocksLang-4Arm.mp4?v=20261229v2" aria-label="stack_blocks_by_language · 0 交互可执行记忆复用" data-en-label="stack_blocks_by_language · 0-input executable memory reuse"></video><figcaption  data-en="Simulation demo · stack_blocks_by_language · 0-input T2-Full 7.7k (44.1× gen drop)">仿真 Demo · 语言叠块 · 0 交互可执行记忆复用（7.7k · 生成压 44.1×）</figcaption></figure></div></article>
-<article class="inno-slide" id="inno-audit" role="tabpanel" aria-labelledby="inno-tab-2" data-innovation="2" hidden><h3  data-en="Adaptive compute and zero-privilege auditing">自适应计算与零特权审计</h3><p class="inno-summary" data-en="The external model uses only public RGB-D and telemetry; the local runtime manages budgets and supports frame-by-frame replay.">外部模型仅使用公开 RGB-D 与遥测；本地运行层调节预算并支持逐帧复演。</p><div class="inno-media-pair"><figure class="inno-art"><a href="./site/media/innovation3_compute_audit.png" target="_blank" rel="noopener" aria-label="查看完整示意图（新标签页）" data-en-label="View full diagram (new tab)"><img src="./site/media/innovation3_compute_audit.png" width="1774" height="887" alt="公开输入进入自适应计算与本地运行层，预算、护栏改写和执行记录支持逐帧审计。" data-en-alt="Public inputs feed adaptive compute and the local runtime; budget, rewrite and execution records support frame-by-frame auditing."></a><figcaption  data-en="Mechanism illustration · Open full size">机制示意 · 点击查看大图</figcaption></figure><figure class="inno-demo"><video controls muted playsinline preload="metadata" poster="./qwen%20harness/docs/R1-Shoes-L7-T2.jpg?v=20261229v2" src="./qwen%20harness/demo/R1-Shoes-L7-T2.mp4?v=20261229v2" aria-label="putting_shoes_on_rack L7 · 15k 步零特权审计实录" data-en-label="putting_shoes_on_rack L7 · 15k-step zero-privilege audited rollout"></video><figcaption  data-en="Simulation demo · putting_shoes_on_rack L7 · 15k audited 0-input transfer (0.10 > Text 0.00)">仿真 Demo · 鞋架 L7 · 15k 步零特权全过审 0 交互迁移（0.10 > 纯文本 0.00）</figcaption></figure></div></article>
+<nav class="inno-mobile-nav" aria-label="创新点目录" data-en-label="Innovation section links"><a href="#inno-probe" data-en="01 Uncertainty questioning">01 不确定性提问</a><a href="#inno-memory" data-en="02 Executable memory">02 双轨可执行记忆</a><a href="#inno-audit" data-en="03 Compute and auditing">03 自适应计算与审计</a></nav>
+<div class="inno-sections">
+<article class="inno-slide" id="inno-probe" data-innovation="0"><div class="inno-section-heading"><span class="inno-section-number">01</span><h3  data-en="Minimal questioning driven by physical uncertainty">基于物理不确定性的最小提问</h3></div><p class="inno-summary" data-en="Physical uncertainty triggers an independent diagnostic probe: identify the cause, ask, then discard the exchange.">物理不确定性触发独立诊断旁路，定位根因后提问；回答后清除旁路。</p><p class="inno-explanation" data-en="An empty grasp, blocked motion or unclear rule can leave the robot unsure why progress stopped. The runtime checks public observations and telemetry for physical uncertainty, then opens a separate Causal-VOI diagnostic channel to identify the decision gap and ask a targeted question. The answer guides subsequent execution and the temporary channel is discarded. The simulation clip shows a questioning scenario.">当抓取落空、动作受阻或操作规则尚不明确时，机器人未必知道失败来自哪里。运行层先根据公开画面与遥测判断物理不确定性，再开启独立的 Causal-VOI 诊断旁路，寻找当前决策缺口并提出针对性问题。人的回答用于继续执行，临时旁路随后清除；右侧仿真录像展示一次提问场景。</p><div class="inno-media-pair"><figure class="inno-art"><a href="./site/media/innovation1_pictorial_v2.png" target="_blank" rel="noopener" aria-label="查看完整示意图（新标签页）" data-en-label="View full diagram (new tab)"><img src="./site/media/innovation1_pictorial_v2.png" width="1774" height="887" alt="公开观察经不确定性门控进入临时诊断旁路，提问澄清后恢复动作并销毁旁路。" data-en-alt="Public observations pass an uncertainty gate into a temporary diagnostic probe; clarification resumes execution and the exchange is discarded."></a><figcaption  data-en="Mechanism illustration · Open full size">机制示意 · 点击查看大图</figcaption></figure><figure class="inno-demo"><video controls muted playsinline preload="metadata" poster="./qwen%20harness/docs/interact-probe.jpg" src="./qwen%20harness/demo/Qwen-Interact-Probe.mp4" aria-label="general_pickup · 旁路提问" data-en-label="general_pickup · Diagnostic questioning"></video><figcaption  data-en="Simulation demo · general_pickup · Diagnostic questioning">仿真 Demo · general_pickup · 旁路提问</figcaption></figure></div></article>
+<article class="inno-slide" id="inno-memory" data-innovation="1"><div class="inno-section-heading"><span class="inno-section-number">02</span><h3  data-en="Dual-track executable memory driven by physical verification">物理验证驱动的双轨可执行记忆</h3></div><p class="inno-summary" data-en="Verified successes become reusable skills; recurring failures become action guardrails through post-episode AutoDream consolidation.">成功经验进入可复用技能库；重复失败经 AutoDream 局后凝结为动作护栏。</p><p class="inno-explanation" data-en="A successful grasp becomes reusable only after physical lift and hold checks. Repeated failures call for safeguards against the same mistake. Dual-track memory saves verified success as visual anchors and end-effector skills, while recurring failure patterns are condensed into scene-specific guardrails after the run. Later execution matches the live view before reuse. The clip shows the successful reuse path only.">一次成功抓取只有经过物理起提与持物核验，才适合保存为后续可复用的视觉锚点和末端技能；反复失败的动作则需要避免再次发生。双轨记忆把成功经验送入技能库，并在局后将重复失败模式凝结为场景护栏。再次执行时，系统依据当前画面匹配和复用经验；右侧录像只展示成功经验的复用路径。</p><div class="inno-media-pair"><figure class="inno-art"><a href="./site/media/innovation2_executable_memory_v2.png" target="_blank" rel="noopener" aria-label="查看完整示意图（新标签页）" data-en-label="View full diagram (new tab)"><img src="./site/media/innovation2_executable_memory_v2.png" width="1774" height="887" alt="成功动作经验证进入技能库并复用；失败经验进入护栏库，在执行时拦截。" data-en-alt="Verified successful actions enter a skill bank for reuse; failed attempts become guardrails that intercept actions at runtime."></a><figcaption  data-en="Mechanism illustration · Open full size">机制示意 · 点击查看大图</figcaption></figure><figure class="inno-demo"><video controls muted playsinline preload="metadata" poster="./qwen%20harness/docs/r1-books.jpg" src="./qwen%20harness/demo/R1-Memory.mp4" aria-label="route-310 第二轮 · 记忆复用；此片展示成功路径" data-en-label="route-310, round 2 · Memory reuse; this clip illustrates the success path"></video><figcaption  data-en="Simulation demo · route-310, round 2 · Memory reuse; this clip illustrates the success path">仿真 Demo · route-310 第二轮 · 记忆复用；此片展示成功路径</figcaption></figure></div></article>
+<article class="inno-slide" id="inno-audit" data-innovation="2"><div class="inno-section-heading"><span class="inno-section-number">03</span><h3  data-en="Adaptive compute and zero-privilege auditing">自适应计算与零特权审计</h3></div><p class="inno-summary" data-en="The external model uses only public RGB-D and telemetry; the local runtime manages budgets and supports frame-by-frame replay.">外部模型仅使用公开 RGB-D 与遥测；本地运行层调节预算并支持逐帧复演。</p><p class="inno-explanation" data-en="Fine servoing and task guidance require different compute budgets, while the external model needs a clear input and execution boundary. The runtime adjusts budgets by task stage, exposes only public RGB-D observations and telemetry to the model, and controls macro execution and guardrail rewrites locally. Records support frame-by-frame replay. The simulation clip shows fine servoing; budget and audit claims require runtime records.">机器人在精细调整与任务引导之间需要不同的推理预算，同时外部模型的可见信息和执行权限必须有明确边界。运行层依据任务阶段调节预算，只向外部模型提供公开 RGB-D 画面与遥测，并在本地控制宏执行和护栏改写。执行记录可供逐帧复演；右侧仿真录像展示精伺服场景，预算与审计需查运行记录。</p><div class="inno-media-pair"><figure class="inno-art"><a href="./site/media/innovation3_compute_audit.png" target="_blank" rel="noopener" aria-label="查看完整示意图（新标签页）" data-en-label="View full diagram (new tab)"><img src="./site/media/innovation3_compute_audit.png" width="1774" height="887" alt="公开输入进入自适应计算与本地运行层，预算、护栏改写和执行记录支持逐帧审计。" data-en-alt="Public inputs feed adaptive compute and the local runtime; budget, rewrite and execution records support frame-by-frame auditing."></a><figcaption  data-en="Mechanism illustration · Open full size">机制示意 · 点击查看大图</figcaption></figure><figure class="inno-demo"><video controls muted playsinline preload="metadata" poster="./qwen%20harness/docs/r1-books.jpg" src="./qwen%20harness/demo/R1-Servo.mp4" aria-label="servo-books · 精伺服场景；预算与审计需另查运行记录" data-en-label="servo-books · Fine-servo scenario; budget and audit verification require runtime records"></video><figcaption  data-en="Simulation demo · servo-books · Fine-servo scenario; budget and audit verification require runtime records">仿真 Demo · servo-books · 精伺服场景；预算与审计需另查运行记录</figcaption></figure></div></article>
 </div>
 </section>
     <section id="benchmarks" class="chapter">
-    <div class="intro"><span class="number">04</span><div><h2 data-en="Matched evaluations">同种子配对评测</h2>
-    <p data-en="Using the same random seeds, compare each baseline policy side by side against Interact-Harness across ABC, all 33 RoboDojo categories, LIBERO-Pro (48 T0 + 4-arm OOD), Robot Daily Exam (3 paired seeds, 18 days), 5 BEHAVIOR-1K categories, and live external GPT / Codex MCP audits.">同一批随机种子下，逐局对比基线策略与接入 Interact-Harness 后的表现，覆盖 ABC、RoboDojo 全 33 类、LIBERO-Pro 四类 OOD 扰动、Robot Daily Exam 18 天跨日家务、BEHAVIOR-1K 五大类，以及隔离只读外部 GPT / Codex MCP 全量审计。</p></div></div>
-    <div class="pi1-dotted-frame"><div class="paper explorer">
-      <div id="pi1-q-list"></div><div><h4 id="pi1-ablation-title"></h4><svg id="pi1-ablation-svg" viewBox="0 0 480 262" role="img"></svg></div>
-    </div></div>
-    <div class="pi1-dotted-frame"><div class="paper">
-      <div class="emb-head">
-        <div>
-          <h4 data-en="Results by task and embodiment">各任务与本体的表现</h4>
-          <p data-en="Grey marks the baseline. Green and yellow show episode success; coral shows subgoal progress.">灰色为基线，绿色和黄色为整局成功率，珊瑚色为子目标完成进度。</p>
-        </div>
-        <div class="emb-controls" id="emb-controls">
-          <button type="button" data-mode="compare" aria-pressed="true" data-en="Compare">对比展开</button>
-          <button type="button" data-mode="base" aria-pressed="false" data-en="Baseline only">仅看基线</button>
-          <button type="button" id="emb-replay" data-en="Replay ↻">重播动画 ↻</button>
-        </div>
+    <div class="intro"><span class="number">04</span><div><h2 data-en="Evaluation and scope">评测结果</h2><p data-en="Switch horizontally among RoboDojo, BEHAVIOR-1K, LIBERO-Pro and Robot Daily Exam. Each result keeps its own task scope, metric and cohort.">横向切换 RoboDojo、BEHAVIOR-1K、LIBERO-Pro 与 Robot Daily Exam；各自标明任务范围、指标和样本批次。</p></div></div>
+     <section class="flashrobo-part" aria-labelledby="flashrobo-part-title">
+      <div class="flashrobo-heading"><span class="result-kicker" data-en="PART 1 · FLASHROBO EVALUATION">PART 1 · FLASHROBO 测评</span><h3 id="flashrobo-part-title" data-en="FlashRobo-27B-NVFP4 evaluation">FlashRobo-27B-NVFP4 测评</h3><p data-en="FlashRobo-27B-NVFP4 is the evaluated robot model; GPT-6.3 Astra High provides external guidance in T1. RoboDojo and LIBERO-Pro measure success rate; BEHAVIOR-1K measures native BDDL Q.">被评测机器人模型为 FlashRobo-27B-NVFP4；GPT-6.3 Astra High 在 T1 提供外部引导。RoboDojo 与 LIBERO-Pro 使用成功率，BEHAVIOR-1K 使用原生 BDDL Q。</p></div>
+        <div class="evaluation-conditions"><div><b data-en="Comparison conditions">实验条件</b><p data-en="The evaluated robot model in RoboDojo, BEHAVIOR-1K and LIBERO-Pro is FlashRobo-27B-NVFP4; T1 external guidance uses GPT-6.3 Astra High. The README reports task, layout and seed controls. RoboDojo T1 allows at most five interactions per trial; T2 Text-Only and T2-Full use the same frozen T1 store and have zero new interactions. BEHAVIOR-1K uses R1 Pro public_test at 15,000 steps and a 131k budget per case. Cohorts and metrics stay separate.">RoboDojo、BEHAVIOR-1K 和 LIBERO-Pro 的被评测机器人模型是 FlashRobo-27B-NVFP4；T1 外部引导使用 GPT-6.3 Astra High。README 报告实验控制任务、布局与 seed。RoboDojo T1 每局至多 5 次交互；T2 Text-Only 与 T2-Full 同读冻结 T1 库，均无新增交互。BEHAVIOR-1K 使用 R1 Pro public_test，每套 15,000 步、131k 预算。不同样本与指标分别展示。</p></div></div>
+    <p class="evaluation-caveat" data-en="All results below are attributed to the cbe33cf README, not independent reruns by this webpage. The older 2026-12-25 ten-episode RoboDojo cohort is archived separately. T2 averages absent from the new six-case BEHAVIOR table are left unpublished.">下列结果均引自 cbe33cf README，并非网页独立复跑。2026-12-25 的 RoboDojo 旧版 10 局口径单独归档；新版 BEHAVIOR 六套表未公布的 T2 均值保持空缺。</p>
+      <div class="benchmark-tabs" role="tablist" aria-label="千问模型基准切换" data-en-label="Qwen model benchmark selection">
+        <button type="button" role="tab" id="benchmark-tab-robodojo" aria-controls="robodojo" aria-selected="true" tabindex="0">RoboDojo</button>
+        <button type="button" role="tab" id="benchmark-tab-behavior" aria-controls="behavior" aria-selected="false" tabindex="-1">BEHAVIOR-1K</button>
+        <button type="button" role="tab" id="benchmark-tab-libero" aria-controls="libero-pro" aria-selected="false" tabindex="-1">LIBERO-Pro</button>
+        <button type="button" role="tab" id="benchmark-tab-rde" aria-controls="rde" aria-selected="false" tabindex="-1">Robot Daily Exam <span class="tab-sub">RDE</span></button>
       </div>
-      <svg id="pi1-emb-svg" role="img"></svg>
-    </div></div>
-    <div class="bench-selector" role="group" aria-label="选择基准明细" data-en-label="Choose benchmark detail">
-    <button type="button" data-panel="abc" aria-pressed="true" aria-controls="abc">ABC <span class="tab-sub">Ora 100</span></button>
-    <button type="button" data-panel="robodojo" aria-pressed="false" aria-controls="robodojo">RoboDojo <span class="tab-sub" data-en="33 Cats">33 类全量</span></button>
-    <button type="button" data-panel="libero" aria-pressed="false" aria-controls="libero">LIBERO-Pro <span class="tab-sub" data-en="48 + 4-Arm">48+四臂</span></button>
-    <button type="button" data-panel="rde" aria-pressed="false" aria-controls="rde">Robot Daily Exam <span class="tab-sub" data-en="3 Seeds · 18d">3 组 18 天</span></button>
-    <button type="button" data-panel="behavior" aria-pressed="false" aria-controls="behavior">BEHAVIOR-1K <span class="tab-sub" data-en="5 Cats · R1">5 类 R1 Pro</span></button>
-    <button type="button" data-panel="gpt" aria-pressed="false" aria-controls="gpt">GPT / Codex <span class="tab-sub">MCP</span></button>
-  </div>
+     <div class="flashrobo-benchmarks">
+  <article class="benchmark" id="robodojo" role="tabpanel" aria-labelledby="benchmark-tab-robodojo"><h3 class="benchmark-title" data-en="T1-passed five tasks · paired four arms">T1 成功的 5 类任务 · 四臂配对</h3>
+    <p class="run-name">FlashRobo-27B-NVFP4 × ARX X5 <span data-en="128k budget · ARX X5 · five L0 task types paired across four arms">128k 预算 · ARX X5 · 5 类 L0 任务的四臂配对</span></p>
 
-  <article class="benchmark" id="abc" aria-label="ABC">
-    <p class="run-name">Ora 9B × YAM <span data-en="100 paired scenes">100 组配对明细</span></p>
-    <div class="results-top">
-      <div class="scoreline">
-        <div><span data-en="Baseline">基础模型</span><strong id="abc-base"></strong></div>
-        <div><span>+ Harness</span><strong id="abc-full"></strong></div>
-      </div>
-      <p id="summary-abc"></p>
-    </div>
-    <div class="matrix-key">
-      <span><i class="both"></i><span data-en="Both">均成功</span> <b id="both-count"></b></span>
-      <span><i class="gain"></i><span data-en="New">新增</span> <b id="gain-count"></b></span>
-      <span><i class="miss"></i><span data-en="Failed">均失败</span> <b id="miss-count"></b></span>
-      <span><i class="intervened"></i><span data-en="Input">有输入</span> <b id="input-count"></b></span>
-    </div>
-    <div class="matrix" id="matrix" role="group" aria-label="100 组配对" data-en-label="100 pairs"></div>
-    <div class="inspect-pair" aria-live="polite">
-      <div><b id="pair-title"></b><span id="pair-detail"></span></div>
-      <div class="pair-actions">
-        <button type="button" id="pair-clock" data-en="Click timing">看用时</button>
-        <button type="button" id="next-gain" data-en="Next gain">下一组提升</button>
-      </div>
-    </div>
-    <div class="bench-meta">
-      <p class="meta-note" data-en="Click any tile to inspect the seed and inputs. Dots mark episodes with external input.">点击任意方格查看种子与输入，圆点表示有外部输入。</p>
-    </div>
-    <details class="disclosure">
-      <summary data-en="Operator inputs and drawer search">外部输入与抽屉找物</summary>
-      <div class="note-body">
-        <p id="input-summary"></p>
-        <p id="drawer-summary"></p>
-      </div>
-    </details>
+    <div class="qwen-comparison" data-benchmark="robodojo" aria-label="RoboDojo 五套胜局四配置对照" data-en-label="RoboDojo five winning cases across four configurations"></div>
+    <div class="qwen-extra-cases"><h4 data-en="Other progress and limits">其他进展与边界</h4><p data-en="The README separately records long-horizon progress on toy stacking, charger insertion, towers, toolbox and numbered buttons. These are separate from the paired five-task result. Illustrative simulation clips elsewhere on this page may use earlier cohorts.">README 另记载玩具堆叠、插充电器、建塔、工具箱和数字按钮等长程推进；这些进展不计入上述五类配对结果。本站其他位置的仿真片段可能来自较早批次。</p></div>
+    <details class="evaluation-archive"><summary data-en="Historical cohort · 2026-12-25, separate RoboDojo scope">历史归档 · 2026-12-25 RoboDojo 独立口径</summary><p data-en="The earlier Harness v3 cohort reported T0 2/10 (20%), T1 8/10 (80%), T2-Full 6/8 (75%) and Text-Only 1/4 (25%). These are not included in the current 33-task or five-case charts.">旧版 Harness v3 批次报告 T0 2/10（20%）、T1 8/10（80%）、T2-Full 6/8（75%）、Text-Only 1/4（25%）；不混入当前全 33 类或 5 套胜局图表。</p></details>
+
   </article>
 
-  <article class="benchmark" id="robodojo" aria-label="RoboDojo" hidden>
-    <p class="run-name">FlashRobo-27B-NVFP4 (xhigh · 128k · Cycle 10.33g) <span data-en="All 33 canonical categories + 20/20 audited 4-arm wins">全 33 类规范任务全量覆盖 + 5 套四臂满贯 20/20 过审</span></p>
-    <div class="results-top">
-      <div class="scoreline">
-        <div><span data-en="T0 Baseline (33)">T0 裸基线 (33类)</span><strong>3.0<small>% (1/33)</small></strong></div>
-        <div><span data-en="T1 Guided (≤5)">T1 外部引导</span><strong>15.2<small>% (5/33)</small></strong></div>
-        <div><span data-en="T2-Full (0-int)">T2 0交互转化</span><strong>100<small>% (5/5)</small></strong></div>
-        <div><span data-en="T2 Text-Only">T2 纯文本对照</span><strong>20<small>% (1/5)</small></strong></div>
-      </div>
-      <p data-en="Evaluated across all 33 distinct canonical RoboDojo categories (128k token budget, zero GT leakage, 100% external gpt-6.3-astra high via read-only stdio MCP, 464/464 unit tests). Bare T0 solves only 1/33 (general_pickup, mean 21.6 moves). Interact-Harness lifts T1 to 5/33 (5× baseline, mean 76.3 moves = 3.53× action density) and converts 5/5 (100%) wins to strictly 0-input T2-Full—beating matched frozen-DB T2 Text-Only (0/4 on all four complex categories) while compressing total tokens 4.1–16.2× and generated tokens 10.0–44.1×.">覆盖 RoboDojo 全部 <strong>33 个独立规范任务类别</strong>（128k 词元上限、零 GT 泄露、100% 外部 <code>gpt-6.3-astra high</code> 只读 MCP 引导，464/464 单测通过）。裸 <code>T0</code> 仅过 <code>1/33</code>（均值 21.6 动）；接入 Interact-Harness 后 <code>T1</code> 跃升至 <strong><code>5/33</code>（5× 基线，均值 76.3 动 = 3.53× 物理推进密度）</strong>，全部 5 项胜局在同冻结库下达成 <strong>5/5 (100%) 严格 0 交互 <code>T2-Full</code> 转化</strong>（4 项复杂任务 <code>T2 Text-Only</code> 全为 <code>0/4</code>），总词元压缩 <strong>4.1–16.2×</strong>、生成词元压至 <strong>10.0–44.1×</strong>、耗时提速 <strong>7.7–21.4×</strong>。</p>
-    </div>
-    <div class="matrix-key">
-      <span><i class="both"></i><span data-en="4-Arm 0-int Grand Slam">四臂 0 交互满贯</span> <b>5</b></span>
-      <span><i class="gain"></i><span data-en="High-macro near-win (10.33g)">高宏近胜边界 (30–60 宏)</span> <b>5</b></span>
-      <span><i class="miss"></i><span data-en="Remaining canonical categories">其余规范类别 (全量已测)</span> <b>23</b></span>
-    </div>
-    <div class="matrix dojo-matrix" id="dojo-matrix" role="group" aria-label="RoboDojo 配对矩阵" data-en-label="RoboDojo pair matrix"></div>
-    <div class="race-card" id="dojo-races"></div>
-    <div class="inspect-pair" aria-live="polite">
-      <div><b id="dojo-title"></b><span id="dojo-detail"></span></div>
-      <div class="pair-actions">
-        <button type="button" id="dojo-next" data-en="Next highlight">下一项亮点</button>
-      </div>
-    </div>
-    <p class="meta-note" data-en="Click any tile to inspect audited T0 / T1 / T2-Full / T2-TextOnly metrics (20/20 winning arms passed flashrobo.report.inspect with raw frames; T2 strictly verified interactions == 0).">点击任意方格查看经 <code>flashrobo.report.inspect()</code> 全原始帧过审的实盘明细（5 套胜局共 <strong>20/20 臂</strong>全部零 issue，<code>T2</code> 代码级锁死 <code>interactions == 0</code>）。<a href="./qwen%20harness/docs/ROBODOJO_33CAT_AUDITED_SUMMARY.md" target="_blank" rel="noopener">33 类完整归档</a></p>
-  </article>
+  <article class="benchmark" id="behavior" role="tabpanel" aria-labelledby="benchmark-tab-behavior" hidden><h3 class="benchmark-title">BEHAVIOR-1K <span data-en="· native BDDL Q">· 原生 BDDL Q</span></h3>
+    <p class="run-name">FlashRobo-27B-NVFP4 × R1 Pro <span data-en="public_test · five categories / six cases · 15,000 steps each · 131k budget · native BDDL Q">public_test · 五大类／6 套 · 每套 15,000 步 · 131k 预算 · 原生 BDDL Q</span></p>
+    <div class="qwen-comparison" data-benchmark="behavior" aria-label="BEHAVIOR-1K 六套任务四配置对照" data-en-label="BEHAVIOR-1K six selected cases across four configurations"></div>
+    <div class="qwen-extra-cases"><h4 data-en="Observed limits">已观察到的边界</h4><p data-en="Trash L5 and L12 have T1 Q=0.333 but T2-Full Q=0.000; shoes L7 retains T1 Q=0.100 under T2-Full while Text-Only is Q=0.000. Books L9, desk L8 and art supplies L7 remain at measured Q=0.000 in every arm. These six cases are not the full BEHAVIOR-1K benchmark.">捡垃圾 L5、L12 的 T1 均为 Q=0.333，但 T2-Full 均为 Q=0.000；鞋架 L7 的 T2-Full 保留 T1 的 Q=0.100，纯文本为 Q=0.000。装箱书籍 L9、清理桌面 L8、整理画具 L7 的四臂均实测 Q=0.000。这 6 套不代表 BEHAVIOR-1K 全基准成绩。</p></div>
 
-  <article class="benchmark" id="libero" aria-label="LIBERO-Pro" hidden>
-    <p class="run-name">FlashRobo-27B-NVFP4 × Franka Panda (BF16-KV · Round 7) <span data-en="Scale-48 T0 baseline + Pilot-16 4-arm OOD audit (96/96 report.inspect pass)">Scale-48 T0 基线 + Pilot-16 四臂 OOD 扰动全量过审（96/96 零问题）</span></p>
-    <div class="results-top">
-      <div class="scoreline">
-        <div><span data-en="T0 Baseline (48/16)">T0 裸基线</span><strong>18.8<small>% (9/48 · 3/16)</small></strong></div>
-        <div><span data-en="T1 Guided (≤5 int)">T1 外部引导</span><strong>18.8<small data-en="% (2.1× faster)">% (2.1× 快)</small></strong></div>
-        <div><span data-en="T2-Full (0-int)">T2-Full 0交互</span><strong>25.0<small>% (4/16)</small></strong></div>
-        <div><span data-en="T2 Text-Only">T2 纯文本对照</span><strong>6.2<small>% (1/16)</small></strong></div>
-      </div>
-      <p data-en="Evaluated on LIBERO-Pro across all 4 unseen OOD perturbations (object / swap / lan / task) × 4 suites (libero_spatial, libero_object, libero_goal, libero_10) with symmetric public object photo cards and 100% external read-only gpt-6.3-astra high MCP. Scale-48 bare T0 scores 9/48 (18.8%; Pilot-16 3/16, avg 100.1k tok, 2377s). Interact-Harness cuts T1 runtime 2.1× (60.8k / 1149s) and lifts strictly 0-input T2-Full to 4/16 (25.0%, +33% relative over T0 and 4.0× frozen-DB T2 Text-Only 1/16)—including 2/4 (50%) on language OOD (vs T0 0%) and 3/4 (75%) on libero_object, with 5.7–18.4× speedups (down to 7.6k tok / 124s) and 96/96 zero-issue flashrobo.report.inspect() audit pass.">在 LIBERO-Pro 全部 <strong>4 类未见 OOD 扰动（<code>object / swap / lan / task</code>）× 4 大套件</strong>上使用对称公开物体照片卡与 100% 外部 <code>gpt-6.3-astra high</code> 只读 MCP 完成评测（全部 <strong>96/96 局 <code>flashrobo.report.inspect()</code> 零问题过审</strong>，<code>T2</code> 锁死 <code>interactions == 0</code>）。Scale-48 裸 <code>T0</code> 为 <code>9/48 (18.8%)</code>（Pilot-16 为 <code>3/16</code>，均耗 <code>100.1k / 2377s</code>）；接入 Interact-Harness 后 <code>T1</code> 提速 <strong><code>2.1×</code></strong>（<code>60.8k / 1149s</code>），严格 0 交互 <strong><code>T2-Full</code> 跃升至 <code>4/16 (25.0%)</code>（相对基线 <code>+33%</code>、同冻结库纯文本 <code>T2 Text-Only 1/16 = 6.2%</code> 的 <code>4.0×</code>）</strong>——其中语言扰动 <code>lan</code> 从 <code>0%</code> 升至 <strong><code>50%</code></strong>、<code>libero_object</code> 达 <strong><code>75% (3/4)</code></strong>，四项 0 交互胜局上纯文本全败（<code>0/4</code>），耗时提速 <strong><code>5.7–18.4×</code></strong>（最快 <code>7.6k tok / 124s</code>）。</p>
-    </div>
-    <div class="matrix-key">
-      <span><i class="both"></i><span data-en="0-input T2-Full win (Text-Only 0/4)">0 交互 T2-Full 胜出（纯文本全 0/4）</span> <b>4</b></span>
-      <span><i class="gain"></i><span data-en="T1 guided speedup">T1 外部引导提效</span> <b>1</b></span>
-      <span><i class="miss"></i><span data-en="OOD horizon / fixture boundary (audited)">OOD 步数与机构边界（全过审）</span> <b>11</b></span>
-    </div>
-    <div class="matrix dojo-matrix" id="libero-matrix" role="group" aria-label="LIBERO-Pro 四臂矩阵" data-en-label="LIBERO-Pro 4-arm matrix"></div>
-    <div class="race-card" id="libero-races"></div>
-    <div class="inspect-pair" aria-live="polite">
-      <div><b id="libero-title"></b><span id="libero-detail"></span></div>
-      <div class="pair-actions">
-        <button type="button" id="libero-next" data-en="Next highlight">下一项亮点</button>
-      </div>
-    </div>
-    <p class="meta-note" data-en="Click any tile to inspect audited Round 7 LIBERO-Pro metrics (96/96 runs passed flashrobo.report.inspect; official PEAR bad_tasks.json exclusions applied identically to all arms; zero task/object hardcoding).">点击任意方格查看 Round 7 全量过审指标（共 <strong>96/96 局</strong>经 <code>flashrobo.report.inspect()</code> 零问题校验；全臂统一排除官方 <code>bad_tasks.json</code> 坏例，零任务/物体硬编码）。<a href="./qwen%20harness/docs/LIBERO_PRO_AUDITED_SUMMARY.md" target="_blank" rel="noopener">96 局汇总表</a> · <a href="./qwen%20harness/docs/libero_pro_r7_audited.json" target="_blank" rel="noopener">原始 JSON</a></p>
   </article>
+    <article class="benchmark" id="libero-pro" role="tabpanel" aria-labelledby="benchmark-tab-libero" hidden><h3 class="benchmark-title" id="libero-title">LIBERO-Pro</h3><p class="run-name">FlashRobo-27B-NVFP4 × Franka Panda <span data-en="Pilot-16 · four OOD perturbation types · paired task success">Pilot-16 · 四类 OOD 扰动 · 配对任务成功率</span></p><p class="eval-conclusion" data-en="In Pilot-16, T2-Full passes 4/16 cases; T0 and T1 pass 3/16 each, and Text-Only passes 1/16. Scale-48 is a separate T0 coverage run.">Pilot-16 中，T2-Full 完成 4/16；T0 与 T1 各完成 3/16，纯文本完成 1/16。Scale-48 是另行统计的 T0 覆盖实验。</p><div class="eval-figures"><figure class="eval-figure"><figcaption><strong data-en="Pilot-16 · paired four arms">Pilot-16 · 四臂完整配对</strong><span data-en="Task success; same 16 cases">成功率 · 同一组 16 套案例</span></figcaption><div class="eval-plot"><div class="eval-axis"><span>100%</span><span>50%</span><span>0</span></div><div class="eval-columns"><div class="eval-column" style="--eval-color:#687b83;--eval-height:18.8%"><div class="eval-bar-space"><strong class="eval-value">18.8% · 3/16</strong><span class="eval-bar" aria-hidden="true"></span></div><b>T0 Baseline</b></div><div class="eval-column" style="--eval-color:#b38336;--eval-height:18.8%"><div class="eval-bar-space"><strong class="eval-value">18.8% · 3/16</strong><span class="eval-bar" aria-hidden="true"></span></div><b>T1 Guided</b></div><div class="eval-column" style="--eval-color:#8b6a94;--eval-height:6.2%"><div class="eval-bar-space"><strong class="eval-value">6.2% · 1/16</strong><span class="eval-bar" aria-hidden="true"></span></div><b>T2 Text-Only</b></div><div class="eval-column" style="--eval-color:#327e70;--eval-height:25%"><div class="eval-bar-space"><strong class="eval-value">25.0% · 4/16</strong><span class="eval-bar" aria-hidden="true"></span></div><b>T2-Full</b></div></div></div></figure></div><div class="eval-table-wrap"><table class="eval-task-table"><caption data-en="Pilot-16 · 16 audited paired tasks; 1/1 means success, 0/1 means measured failure">Pilot-16 · 16 项审计配对任务；1/1 为成功，0/1 为实测失败</caption><thead><tr><th scope="col" data-en="Task / perturbation">任务／扰动</th><th scope="col">T0 Baseline</th><th scope="col">T1 Guided</th><th scope="col">T2 Text-Only</th><th scope="col">T2-Full</th></tr></thead><tbody><tr><th scope="row"><b>libero_10__lan__0-L0</b><small data-en="language perturbation · paired seed 0">语言扰动 · 配对 seed 0</small></th><td>0/1</td><td>0/1</td><td>0/1</td><td>0/1</td></tr><tr><th scope="row"><b>libero_10__object__0-L0</b><small data-en="object perturbation · paired seed 0">物体扰动 · 配对 seed 0</small></th><td>0/1</td><td>0/1</td><td>0/1</td><td>0/1</td></tr><tr><th scope="row"><b>libero_10__swap__0-L0</b><small data-en="swap perturbation · paired seed 0">换位扰动 · 配对 seed 0</small></th><td>0/1</td><td>0/1</td><td>0/1</td><td>0/1</td></tr><tr><th scope="row"><b>libero_10__task__0-L0</b><small data-en="task perturbation · paired seed 0">任务扰动 · 配对 seed 0</small></th><td>0/1</td><td>0/1</td><td>0/1</td><td>0/1</td></tr><tr><th scope="row"><b>libero_goal__lan__0-L0</b><small data-en="language perturbation · paired seed 0">语言扰动 · 配对 seed 0</small></th><td>0/1</td><td>0/1</td><td>0/1</td><td>0/1</td></tr><tr><th scope="row"><b>libero_goal__object__0-L0</b><small data-en="object perturbation · paired seed 0">物体扰动 · 配对 seed 0</small></th><td>0/1</td><td>0/1</td><td>0/1</td><td>0/1</td></tr><tr><th scope="row"><b>libero_goal__swap__0-L0</b><small data-en="swap perturbation · paired seed 0">换位扰动 · 配对 seed 0</small></th><td>0/1</td><td>0/1</td><td>0/1</td><td>0/1</td></tr><tr><th scope="row"><b>libero_goal__task__0-L0</b><small data-en="task perturbation · paired seed 0">任务扰动 · 配对 seed 0</small></th><td>0/1</td><td>0/1</td><td>0/1</td><td>0/1</td></tr><tr><th scope="row"><b>libero_object__lan__0-L0</b><small data-en="language perturbation · paired seed 0">语言扰动 · 配对 seed 0</small></th><td>0/1</td><td>0/1</td><td>0/1</td><td>1/1</td></tr><tr><th scope="row"><b>libero_object__object__0-L0</b><small data-en="object perturbation · paired seed 0">物体扰动 · 配对 seed 0</small></th><td>0/1</td><td>0/1</td><td>0/1</td><td>0/1</td></tr><tr><th scope="row"><b>libero_object__swap__0-L0</b><small data-en="swap perturbation · paired seed 0">换位扰动 · 配对 seed 0</small></th><td>0/1</td><td>0/1</td><td>0/1</td><td>1/1</td></tr><tr><th scope="row"><b>libero_object__task__0-L0</b><small data-en="task perturbation · paired seed 0">任务扰动 · 配对 seed 0</small></th><td>1/1</td><td>1/1</td><td>0/1</td><td>1/1</td></tr><tr><th scope="row"><b>libero_spatial__lan__0-L0</b><small data-en="language perturbation · paired seed 0">语言扰动 · 配对 seed 0</small></th><td>0/1</td><td>1/1</td><td>0/1</td><td>1/1</td></tr><tr><th scope="row"><b>libero_spatial__object__0-L0</b><small data-en="object perturbation · paired seed 0">物体扰动 · 配对 seed 0</small></th><td>1/1</td><td>1/1</td><td>0/1</td><td>0/1</td></tr><tr><th scope="row"><b>libero_spatial__swap__1-L0</b><small data-en="swap perturbation · paired seed 0">换位扰动 · 配对 seed 0</small></th><td>1/1</td><td>0/1</td><td>1/1</td><td>0/1</td></tr><tr><th scope="row"><b>libero_spatial__task__0-L0</b><small data-en="task perturbation · paired seed 0">任务扰动 · 配对 seed 0</small></th><td>0/1</td><td>0/1</td><td>0/1</td><td>0/1</td></tr></tbody></table></div><div class="eval-supplement"><aside class="evaluation-scale"><b>Scale-48 · T0 Baseline</b><strong>9/48 <small>18.8%</small></strong><span data-en="Separate 48-case coverage run · not pooled with Pilot-16">独立的 48 套覆盖实验 · 不与 Pilot-16 合并</span></aside></div><p class="evaluation-source" data-en="Sources: cbe33cf README LIBERO-Pro summary and qwen harness/docs/libero_pro_r7_audited.json for the 16 paired task rows; T2 has zero new interactions. This selected Pilot-16 result is separate from the Scale-48 baseline.">来源：cbe33cf README 的 LIBERO-Pro 汇总及 qwen harness/docs/libero_pro_r7_audited.json 的 16 项逐任务记录；Pilot-16 按种子配对，T2 无新增交互。该指定 Pilot-16 结果与 Scale-48 基线分开统计。</p></article>
+  <article class="benchmark" id="rde" role="tabpanel" aria-labelledby="benchmark-tab-rde" hidden>
+    <h3 class="benchmark-title">Robot Daily Exam <small>RDE</small></h3>
+    <p class="run-name">Qwen × R1 Pro <span data-en="Independent daily-task evaluation">独立日常任务评测</span></p>
+    <p class="eval-conclusion" data-en="RDE is grouped with the Qwen model evaluations. Verified Qwen RDE scores and per-task records are needed before a chart or comparison can be shown here.">RDE 归入千问模型评测。千问版本的成绩与逐任务记录尚待核对，因此这里暂不展示数值图表或对照结论。</p>
+    <p class="evaluation-source" data-en="Qwen RDE run records and matching cohort details are needed to publish measured values.">发布实测数值前，需补充千问 RDE 的运行记录及对应批次明细。</p>
+  </article>
+     </div>
+     </section>
 
-  <article class="benchmark" id="rde" aria-label="Robot Daily Exam" hidden>
-    <p class="run-name">Codex + Interact-Harness × R1 Pro (rdev3-home-10d-nav · Days 1–3) <span data-en="3 independent paired seeds · 18 evaluated days · 18/18 camera_fallbacks == 0">3 组独立多日配对 · 18 个评测日 · 18/18 零渲染降级</span></p>
-    <div class="results-top">
-      <div class="scoreline">
-        <div><span data-en="v3 3-Day Mean">v3 三日均分</span><strong>0.636<small> vs 0.606</small></strong></div>
-        <div><span data-en="D2–3 Drops (3-Seed)">D2–3 掉落 (三组)</span><strong>−75<small>% (3 vs 12)</small></strong></div>
-        <div><span data-en="v3 D2–3 Satisfaction">v3 D2–3 满意度</span><strong>3.3×<small> (0.207 vs 0.062)</small></strong></div>
-        <div><span data-en="Peak Day 2 Jump">v1 Day 2 峰值</span><strong>0.818<small> (+80% vs D1)</small></strong></div>
-      </div>
-      <p data-en="Paired multi-day household evaluation on official rde:1204-world with deepseek/deepseek-v4.1-flash residents and identical client.py across R0 Stock Codex and R2 Interact-Harness + Codex (3 independent 3-day seeds = 18 evaluated days, 18/18 camera_fallbacks == 0). Across all 3 seeds, post-memory Days 2–3 physical drops fall 75.0% (3 vs 12; all days 11 vs 20 = −45%) backed by 173 preference cards, 42 verified skills, and 104 physical verification gates (5 hazards caught pre-submit). On latest Harness v3, R2 sweeps R0 across every metric (3-day mean reward 0.6364 vs 0.6061, completion 0.667 vs 0.600, satisfaction +66.7%; post-memory D2–3 drops −80%, sat 3.3×). On Seed v1, Day 2 jumps +80% over Day 1 to 0.8182 (8/10 done, 0 drops, −31% resident messages).">基于官方 <code>rde:1204-world</code> 物理环境、任务与评测器及 <code>deepseek/deepseek-v4.1-flash</code> 居民模型，在严格共享对称 <code>client.py</code> 条件下完成 <strong>3 组独立 3 日配对（共 18 个评测日，<code>18/18</code> 天 <code>camera_fallbacks == 0</code>）</strong>。跨日记忆生效后的 Days 2–3，三组汇总物理掉落由裸 Codex 的 <code>12</code> 次直降至 <strong><code>3</code> 次（<code>−75.0%</code></strong>，全 9 天 <code>11 vs 20 = −45%</code>），累计沉淀 <strong>173 张居民偏好卡、42 项跨日验稳技能与 104 次物理闸门核验（提前拦下 5 次破损/过载风险）</strong>。最新 <strong>Harness v3</strong> 三天全指标胜出（均分 <code>0.6364 > 0.6061</code>、D2–3 掉落 <code>−80%</code>、满意度 <strong><code>3.3×</code></strong>）；Seed v1 的 Day 2 冲至 <strong><code>0.8182</code>（较首日 <code>+80%</code>、<code>0</code> 掉落、居民消息少 <code>31%</code>）</strong>。</p>
-    </div>
-    <div class="matrix-key">
-      <span><i class="both"></i><span data-en="v3 total sweep &amp; 3-seed drop cut">v3 全指标胜出 / 三组掉落 −75%</span></span>
-      <span><i class="gain"></i><span data-en="Peak Day 2 cross-day jump">Day 2 跨日跃升峰值 (0.818)</span></span>
-      <span><i class="miss"></i><span data-en="v2 stop-loss ablation (honest disclosure)">v2 止损消融对照（诚实披露）</span></span>
-    </div>
-    <div class="b1k-board" id="rde-matrix" role="group" aria-label="Robot Daily Exam 多日配对明细" data-en-label="Robot Daily Exam multi-day paired breakdown"></div>
-    <div class="inspect-pair" aria-live="polite">
-      <div><b id="rde-title"></b><span id="rde-detail"></span></div>
-      <div class="pair-actions">
-        <button type="button" id="rde-next" data-en="Next highlight">下一项亮点</button>
-      </div>
-    </div>
-    <p class="meta-note" data-en="Transparent rendering disclosure: all 18 evaluated days use official rde:1204-world physics, tasks, and verifier with MuJoCo EGL offscreen rendering (18/18 camera_fallbacks == 0, symmetric client.py across R0 and R2). Source &amp; audited JSON: rde harness/AUDITED_RESULTS.json.">透明渲染披露：全部 18 个评测日采用官方 <code>rde:1204-world</code> 物理仿真、任务与官方评测器，配合 MuJoCo EGL 离屏渲染（<code>18/18</code> 天 <code>camera_fallbacks == 0</code>，<code>R0</code> 与 <code>R2</code> 严格共用同一 <code>client.py</code>）。<a href="./rde%20harness/RDE_AUDITED_SUMMARY.md" target="_blank" rel="noopener">18 天汇总表</a> · <a href="./rde%20harness/AUDITED_RESULTS.json" target="_blank" rel="noopener">原始 JSON</a></p>
-  </article>
 
-  <article class="benchmark" id="behavior" aria-label="BEHAVIOR-1K" hidden>
-    <p class="run-name">FlashRobo-27B-NVFP4 × R1 Pro <span data-en="5-category 15,000-step 4-arm audit (30 verified OmniGibson trials)">五大类 15,000 步严格四臂审计（OmniGibson 30 局全过审）</span></p>
-    <div class="results-top">
-      <div class="scoreline">
-        <div><span data-en="T0 Baseline (6 sets)">T0 裸基线 (6组)</span><strong>0.000</strong></div>
-        <div><span data-en="T1 Guided (Astra)">T1 外部引导</span><strong>0.128<small> (3/6 正分)</small></strong></div>
-        <div><span data-en="Shoes L7 T2-Full">鞋架 L7 0交互</span><strong>0.100<small> vs Text 0.00</small></strong></div>
-      </div>
-      <p data-en="On the official 15,000-step OmniGibson public_test split across 5 household categories (6 complete 4-arm sets = 24 paired trials + Repeat-2 expansion = 30 audited trials, 100% audit valid=True, 131k budget, external gpt-6.3-astra high read-only MCP): bare T0 scored 0.000 across all 6 sets; T1 Guided lifted mean Q to 0.128 (50% positive across picking_up_trash L5/L12 = 0.333 and putting_shoes_on_rack L7 = 0.100); on putting_shoes_on_rack L7, frozen-DB 0-input T2-Full retained 100% of T1 progress (Q = 0.100) while T2 Text-Only fell back to 0.000.">在 OmniGibson <code>public_test</code> 15,000 步官方档（131k 预算、100% 外部 <code>gpt-6.3-astra high</code> 只读 MCP）上完成 <strong>5 大类家务、6 套完整四臂（24 局配对）+ Repeat-2 扩样至 30 局 100% <code>audit valid=True</code></strong>：裸 <code>T0</code> 六组全为 <strong><code>0.000</code></strong>；<code>T1</code> 外部引导将均值拉升至 <strong><code>Q = 0.128</code></strong>（<code>3/6</code> 正分：<code>picking_up_trash L5/L12 = 0.333</code>、<code>putting_shoes_on_rack L7 = 0.100</code>）；其中 <code>putting_shoes_on_rack L7</code> 实证严格 0 交互正迁移——同冻结库 <strong><code>T2-Full = 0.100</code> 完整保留 T1 得分，而 <code>T2 Text-Only</code> 跌回 <code>0.000</code></strong>。</p>
-    </div>
-    <div class="matrix-key">
-      <span><i class="both"></i><span data-en="0-input T2-Full positive transfer">T2 0 交互正迁移 (胜纯文本)</span></span>
-      <span><i class="gain"></i><span data-en="T1 external guidance positive">T1 外部引导正分</span></span>
-      <span><i class="miss"></i><span data-en="Hard multi-room / horizon boundary">长程/多室边界（诚实计入均值）</span></span>
-    </div>
-    <div class="b1k-board" id="b1k-matrix" role="group" aria-label="BEHAVIOR-1K 子目标进度矩阵" data-en-label="BEHAVIOR-1K subgoal matrix"></div>
-    <div class="inspect-pair" aria-live="polite">
-      <div><b id="b1k-title"></b><span id="b1k-detail"></span></div>
-      <div class="pair-actions">
-        <button type="button" id="b1k-next" data-en="Next highlight">下一项亮点</button>
-      </div>
-    </div>
-    <p class="meta-note" data-en="Click any row to inspect audited 4-arm Q-scores and video evidence (39 completed trials verified via flashrobo.report &amp; audit.json with official evaluator MP4s, including all 10 T1 Guided runs). Natural Chinese probing benchmark: 19/20 accuracy, 9/9 precision.">点击任意任务条查看全过审四臂原生 Q-score 与官方评测视频实证（<strong>39/39 局</strong>含全部 10 局 <code>T1 Guided</code> 均经 <code>flashrobo.report</code> 与 <code>audit.json</code> 双重校验）。<a href="./qwen%20harness/docs/BEHAVIOR1K_30TRIAL_AUDITED_SUMMARY.md" target="_blank" rel="noopener">39 局汇总表</a> · <a href="./qwen%20harness/docs/behavior1k_30trial_audited.json" target="_blank" rel="noopener">原始 JSON</a></p>
-  </article>
-
-  <article class="benchmark" id="gpt" aria-label="GPT / Codex" hidden>
-    <p class="run-name">GPT / Codex · MCP Harness <span data-en="Standalone read-only stdio MCP external operator &amp; agent wrapper">独立只读 stdio MCP 外部引导与受控工具层</span></p>
-    <div class="results-top">
-      <div class="scoreline">
-        <div><span data-en="MCP tools">受控工具</span><strong>6<small> ops</small></strong></div>
-        <div><span data-en="Mode">会话隔离</span><strong>ephemeral</strong></div>
-        <div><span data-en="Live audits">真机引导实测</span><strong>60+<small> runs</small></strong></div>
-      </div>
-      <p data-en="External frontier agents (gpt-6.3-astra high) connect strictly over isolated read-only stdio MCP (shell and web disabled, fresh ephemeral context per episode), inspecting only public head/wrist RGB-D frames and emitting bounded pins or short natural-language cues while Python owns simulation, depth verification, and SQLite memory. Verified live across all 33 RoboDojo categories and 30 BEHAVIOR-1K trials with 100% audit logs (verified=True, mcp=True).">外部前沿引导者（<code>gpt-6.3-astra high</code>）严格经隔离只读 <code>stdio MCP</code> 接入（禁 Shell 与联网、每局全新 <code>ephemeral</code> 上下文），仅读取公开头/腕 RGB-D 画面并输出受控标点或短句，仿真、深度核验与 SQLite 记忆读写完全由 Python 运行层把关。已在 <strong>RoboDojo 全 33 类与 BEHAVIOR-1K 30 局</strong>真机跑通全量审计留痕（<code>verified=True, mcp=True</code>）。</p>
-    </div>
-    <div class="gpt-tool-grid">
-      <div class="gt-card"><code>start_episode</code><span data-en="Launch locked plan &amp; layout">锁定计划、布局与模式开局</span></div>
-      <div class="gt-card"><code>observe</code><span data-en="Return RGB-D &amp; console state">读取相机帧与当前接管状态</span></div>
-      <div class="gt-card"><code>act</code><span data-en="Execute depth-checked action">执行经深度核验的动作与地标</span></div>
-      <div class="gt-card"><code>ask</code><span data-en="Prompt up to 2× in guided mode">guided 模式最多主动提问 2 次</span></div>
-      <div class="gt-card"><code>review</code><span data-en="Distill verified recovery cards">局末基于真实证据复盘记忆</span></div>
-      <div class="gt-card"><code>cancel</code><span data-en="Clean stop without false pass">安全中止，不产生虚假成功</span></div>
-    </div>
-    <p class="meta-note" data-en="Source: GPT harness/ (ported cleanly from commit 7e006e6). Zero API keys stored in repository; formal comparison opens a fresh ephemeral Codex session per trial to prevent cross-episode context leakage.">源码目录：<code>GPT harness/</code>（从 <code>7e006e6</code> 独立移植，仓库无需配置 OpenAI API Key；正式对照每局启动全新 <code>ephemeral</code> 会话防止跨局上下文泄漏）。</p>
-  </article>
     </section>
     <div class="closing" lang="en">Interact with you. <em>Act for you.</em></div>
   </main>
@@ -636,7 +310,7 @@
           <svg class="ico" width="14" height="14"><use href="#github"/></svg>
           <span data-en="GitHub Repository">GitHub 仓库</span>
         </a>
-        <a href="#top" data-en="Top ↑">顶部 ↑</a>
+
       </div>
     </div>
   </footer>

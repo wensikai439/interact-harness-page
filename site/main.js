@@ -52,20 +52,39 @@
   if (typeof window.createBench === 'function') window.createBench(env);
   if (typeof window.createPiModules === 'function') window.createPiModules(env);
 
-  const links = [...document.querySelectorAll('.toc-nav > a[href^="#"]')];
+  const links = [...document.querySelectorAll('.toc-nav > a[href^="#"], .toc-innovation-group > a[href^="#"]')];
   const targets = links.map(el => (el.hash === '#top' ? $('#scene') || document.body : $(el.hash))).filter(Boolean);
-  const sublinks = [...document.querySelectorAll('.toc-subnav a')];
-  const subtargets = sublinks.map(link => $(link.hash));
   const innovationLink = links.find(link => link.hash === '#innovations');
+  const architectureLink = links.find(link => link.hash === '#interaction');
   const innovationSection = $('#innovations');
-  sublinks.forEach(link => link.addEventListener('click', event => {
+  const architectureSection = $('#interaction');
+  const innovationSublinks = [...document.querySelectorAll('#innovation-toc a')];
+  const architectureSublinks = [...document.querySelectorAll('#architecture-toc a')];
+  const sublinks = [...innovationSublinks, ...architectureSublinks];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const menus = [
+    {button:document.querySelector('[aria-controls="architecture-toc"]'), nav:$('#architecture-toc'), zh:'Harness 架构', en:'Harness architecture'},
+    {button:document.querySelector('[aria-controls="innovation-toc"]'), nav:$('#innovation-toc'), zh:'通用创新', en:'general innovations'}
+  ];
+  const syncMenuLabel = menu => {
+    const expanded = menu.button.getAttribute('aria-expanded') === 'true';
+    menu.button.setAttribute('aria-label', document.documentElement.lang === 'en'
+      ? `${expanded ? 'Collapse' : 'Expand'} ${menu.en} menu`
+      : `${expanded ? '收起' : '展开'}${menu.zh}目录`);
+  };
+  menus.forEach(menu => menu.button.addEventListener('click', () => {
+    const expanded = menu.button.getAttribute('aria-expanded') !== 'true';
+    menu.button.setAttribute('aria-expanded', String(expanded));
+    menu.nav.hidden = !expanded;
+    syncMenuLabel(menu);
+  }));
+  env.onLanguage(() => menus.forEach(syncMenuLabel));
+  [...sublinks, ...document.querySelectorAll('.inno-mobile-nav a')].forEach(link => link.addEventListener('click', event => {
     event.preventDefault();
-    if (window.selectInnovation) window.selectInnovation(link.hash);
     $(link.hash).scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'start' });
     history.replaceState(null, '', link.hash);
   }));
   const chapters = [...document.querySelectorAll('.chapter')];
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const reveal=new IntersectionObserver(entries=>{
     for(const e of entries)if(e.isIntersecting){
       e.target.classList.add('revealed');
@@ -94,13 +113,27 @@
     const inside = bounds.top < 200 && bounds.bottom > 200;
     let activeSub = -1;
     if (inside) {
-      activeSub = Number(innovationSection.dataset.activeInnovation ?? -1);
+      innovationSublinks.forEach((link, i) => { if ($(link.hash).getBoundingClientRect().top < 220) activeSub = i; });
+      if (activeSub < 0) activeSub = 0;
     }
-    sublinks.forEach((link, i) => {
+    innovationSublinks.forEach((link, i) => {
       if (i === activeSub) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
     innovationLink.classList.toggle('is-parent-active', inside);
+    const archBounds = architectureSection.getBoundingClientRect();
+    const insideArch = archBounds.top < 200 && archBounds.bottom > 200;
+    let activeArch = -1;
+    if (insideArch) {
+      architectureSublinks.forEach((link, i) => { if ($(link.hash).getBoundingClientRect().top < 220) activeArch = i; });
+      if (activeArch < 0) activeArch = 0;
+    }
+    architectureSublinks.forEach((link, i) => {
+      if (i === activeArch) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    architectureLink.classList.toggle('is-parent-active', insideArch);
+    document.querySelectorAll('.inno-mobile-nav a').forEach((link,i) => { if (inside && i === activeSub) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current'); });
     if (idx !== current) {
       current = idx;
       links.forEach((el, j) => {

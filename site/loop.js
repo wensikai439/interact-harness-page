@@ -4,21 +4,18 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   const trigger=$('#trigger'),pane=$('.film-pane'),reticle=$('#reticle'),crop=$('#crop');
   const rail=$('#tokens'),marks=$('#loop-marks'),speed=$('#speed'),plate=$('#mech-plate');
 
+  // R1 web-ui recordings are 1536x920; crop onto shelf & arms (aspect ~1.53:1 fits 16:10 pane)
+  const r1CamView=[.118,.36,.476,.52];
   const clips={
-    oraSteer:{dir:'omni%20harness/demo/',src:'Point',poster:'Ora',marks:[5.5,14.6,15.464,20.5],end:22.1,view:[.035,.108,.608,.73],pin:[6.55,.324,.556]},
-    oraProbe:{dir:'omni%20harness/demo/',src:'Ora',poster:'Ora',marks:[2.25,4.1,5.55,19.95],end:20.8,view:[.035,.12,.615,.735],pin:[5.55,.238,.46]},
-    oraMem:{dir:'omni%20harness/demo/',src:'Demo4',poster:'Demo4',marks:[48,61.9,64,73],end:76,view:[.063,.109,.57,.76],pin:[62.2,.493,.49]},
-    qwenSteer:{dir:'qwen%20harness/demo/',src:'Dojo-Equation-4Arm',posterDir:'qwen%20harness/docs/',poster:'Dojo-Equation-4Arm',marks:[0.4,2.8,5.6,8.8],end:10.5,view:[0,0,1,1],pin:[999,0,0]},
-    qwenProbe:{dir:'qwen%20harness/demo/',src:'R1-Trash-L5-T1',posterDir:'qwen%20harness/docs/',poster:'R1-Trash-L5-T1',marks:[0.8,5.5,11.0,17.0],end:20.0,view:[0,0,1,1],pin:[999,0,0]},
-    qwenMem:{dir:'qwen%20harness/demo/',src:'Dojo-BlocksLang-4Arm',posterDir:'qwen%20harness/docs/',poster:'Dojo-BlocksLang-4Arm',marks:[0.4,3.0,6.2,9.4],end:11.0,view:[0,0,1,1],pin:[999,0,0]},
-    gptRef:{dir:'qwen%20harness/demo/',src:'Dojo-Bowls-4Arm',posterDir:'qwen%20harness/docs/',poster:'Dojo-Bowls-4Arm',marks:[0.4,3.0,6.2,9.4],end:11.0,view:[0,0,1,1],pin:[999,0,0]}
+    qwenSteer:{dir:'qwen%20harness/demo/',src:'Qwen-Interact-Steer',posterDir:'qwen%20harness/docs/',poster:'interact-steer',marks:[3.0,8.0,15.0,21.0],end:23.5,view:[0,0,1,1],pin:[999,0,0]},
+    qwenProbe:{dir:'qwen%20harness/demo/',src:'R1-Servo',posterDir:'qwen%20harness/docs/',poster:'r1-books',marks:[1.5,15.0,30.0,45.0],end:59.46,view:r1CamView,pin:[999,0,0]},
+    qwenMem:{dir:'qwen%20harness/demo/',src:'R1-Memory',posterDir:'qwen%20harness/docs/',poster:'r1-books',marks:[1.5,10.5,22.0,40.0],end:50.0,view:r1CamView,pin:[999,0,0]},
+    gptRef:{dir:'qwen%20harness/demo/',src:'Qwen-Stack',posterDir:'qwen%20harness/docs/',poster:'stack',marks:[2.0,10.0,18.0,32.0],end:42.0,view:[0,0,1,1],pin:[999,0,0]}
   };
 
   function activeClip(i=mode,r=route){
     if(r===2)return clips.gptRef;
-    if(i===0)return r===1?clips.qwenSteer:clips.oraSteer;
-    if(i===1)return r===1?clips.qwenProbe:clips.oraProbe;
-    return r===1?clips.qwenMem:clips.oraMem;
+    return [clips.qwenSteer,clips.qwenProbe,clips.qwenMem][i];
   }
 
   // Default route = 1 (Qwen 27B)
@@ -29,15 +26,6 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   const show=(id,yes)=>{const el=$('#'+id);if(el)el.hidden=!yes};
 
   function syncAtlas(){
-    const families=[
-      {name:'Ora 9B', sub:tr('30 Hz 连续策略 · 不改权重','30 Hz policy · frozen'), thumb:'./site/media/mech/ora_steer_t0.jpg'},
-      {name:'Qwen 27B', sub:tr('多模态规划 · 不改权重','VLM planner · frozen'), thumb:'./site/media/mech/qwen_stack_cam.jpg'},
-      {name:'GPT / Codex', sub:tr('6 个受控工具 · 独立会话','6 MCP tools · ephemeral'), thumb:'./site/media/mech/qwen_r1_cam.jpg'}
-    ][route];
-    set('af-core-name',families.name);
-    set('af-core-sub',families.sub);
-    const thumb=$('#af-live-thumb');
-    if(thumb&&thumb.getAttribute('src')!==families.thumb)thumb.setAttribute('src',families.thumb);
     document.querySelectorAll('#arch-atlas .arch-node-btn').forEach(b=>{
       b.setAttribute('aria-pressed',String(Number(b.dataset.mode)===mode));
     });
@@ -49,7 +37,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       ? [tr('1 左转重看','1 Look left'),tr('2 右转重看','2 Look right')]
       : route===2
       ? [tr('1 目标 A','1 Option A'),tr('2 目标 B','2 Option B')]
-      : [tr('1 左碗','1 Left bowl'),tr('2 右碗','2 Right bowl')];
+      : [tr('1 目标 A','1 Option A'),tr('2 目标 B','2 Option B')];
     ansBtns.forEach((b,i)=>{if(labels[i])b.textContent=labels[i]});
   }
 
@@ -137,7 +125,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     }
     rtcSvg.setAttribute('aria-label', aria);
     rtcSvg.innerHTML=svgHtml;
-    rtcNote.innerHTML=noteHtml;
+    rtcNote.innerHTML=noteHtml+`<span class="rtc-mono">${mode===2?tr('场景线索／技能或控制经验；非用户偏好','Scene cues, skills or control experience; not a user preference'):habit?tr('用户明确选择：以后都这样','Explicit authorization: apply in future runs'):tr('用户明确选择：仅本次','Explicit choice: this run only')}</span>`;
   }
 
   // Bold PI-RTC circular trajectory beads with crisp rim (sized generously for 580px render width)
@@ -177,11 +165,11 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
       mode===2&&route===1?tr('分场景存放 · 连错 2 次淘汰','Scene-isolated · auto-retire'):
       mode===1&&route===1?tr('每局最多问 2 次','Max 2 asks / ep'):
       mode===0&&route===1?tr('长句自动拆小步','Auto step compiler'):
-      tr('定长记忆 · GDN','GDN O(1) state'));
+      tr('运行状态','Runtime state'));
     set('cache-name',
       route===2?tr('独立会话 · ephemeral','Ephemeral session'):
       route===1?tr('折叠窗口 · Token 轨道','Folded window · tokens'):
-      tr('注意力缓存 · KV 轨道','Attention KV · tokens'));
+      tr('折叠窗口 · Token 轨道','Folded window · tokens'));
     syncAtlas();
 
     const key=[mode,phase,habit,route,choice,document.documentElement.lang].join('|');
@@ -239,43 +227,6 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
         return;
       }
 
-      /* Ora 9B: Pure Physical-Intelligence RTC Trajectory Fork over studio gripper + lavender/rose bowls */
-      if(route===0){
-        const cut=phase>0,done=phase>=2;
-        const trunk=[[536,450],[618,450],[700,450],[782,446]];
-        const oldPts=[[864,418],[946,374],[1028,330],[1112,294],[1196,272],[1272,262]];
-        const newPts=[[864,484],[946,536],[1028,588],[1112,628],[1196,650],[1272,658]];
-        const svg=`
-          <!-- Executed trunk -->
-          <path d="M536 450 L782 446" fill="none" stroke="${GREEN}" stroke-width="7.5" stroke-linecap="round"/>
-          ${beads(trunk, GREEN, GREEN_DARK, 1, 0, 16)}
-
-          <!-- Upper branch (old plan -> lavender bowl) -->
-          <path d="M782 446 C930 375, 1085 282, 1272 262" fill="none" stroke="${cut?CORAL:INK}" stroke-width="${cut?'5.5':'6.5'}" stroke-dasharray="${cut?'16 12':'none'}" opacity="${cut?'.44':'.78'}"/>
-          ${beads(oldPts, cut?CORAL_SOFT:'#D8D4C9', cut?CORAL:INK, cut?.44:.88, 0, 15)}
-          <text x="1150" y="108" text-anchor="middle" font-family="var(--font-sans)" font-size="33" font-weight="650" fill="${cut?CORAL:INK}">${cut?tr('原动作 #82–84（已撤销）','Pruned #82–84'):tr('原计划：伸向紫碗','Initial path (lavender)')}</text>
-
-          <!-- 8 ms hairline fence + click reticle on dusty-rose bowl -->
-          ${cut?`
-            <line x1="782" y1="290" x2="782" y2="610" stroke="${CORAL}" stroke-width="4" stroke-dasharray="12 10" opacity=".88"/>
-            ${tickLabel(782, 282, 'up', tr('点选粉碗 · 8 ms 撤回','Click · 8 ms cancel'), CORAL, '', 'end')}
-            ${!done?targetRing(1272, 658, AMBER):''}
-          `:''}
-
-          <!-- Lower branch (FSQ×5 redirected curve -> dusty-rose bowl) -->
-          ${done?`
-            <path class="rtc-draw" d="M782 446 C935 538, 1085 642, 1272 658" fill="none" stroke="${GREEN}" stroke-width="7.5" stroke-linecap="round"/>
-            ${beads(newPts, GREEN, GREEN_DARK, 1, 0.06, 16)}
-            ${targetRing(1272, 658, GREEN)}
-            ${tickLabel(960, 628, 'down', tr('864 ms 平滑改向粉碗','Redirected in 864 ms'), GREEN_DARK)}
-          `:''}`;
-        const note=`
-          <span>${tr('中途点选后 <b>8 ms</b> 撤回待发动作，实测 <b>864 ms</b> 转向粉碗（等整段需 3–6 s）。','Cancels pending chunks in <b>8 ms</b> and redirects in <b>864 ms</b> (vs 3–6 s full chunk).')}</span>
-          <span class="rtc-mono">${habit?tr('以后都这样','save habit'):tr('仅本局有效','episode only')}</span>`;
-        setStage('steer','Ora 9B 8ms real-time redirect fork',svg,note);
-        return;
-      }
-
       /* GPT / Codex Steering: Exact matched path per phase (ZERO empty trailing wire!) */
       const st=phase;
       const p0=[[536,450],[720,450]];
@@ -300,9 +251,9 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
           ${tickLabel(1040, 565, 'up', 'act()', GREEN_DARK, tr('核验通过后执行','verified execute'))}
         `}`;
       const note=`
-        <span>${tr('<b>GPT / Codex</b> 仅经只读 MCP 接入；仿真、深度核验与记忆读写均留在 Python。','<b>GPT / Codex</b> connects via read-only MCP; Python owns sim & depth checks.')}</span>
-        <span class="rtc-mono">${tr('60+ 局真机过审 · 零真值','60+ live audits · 0 GT')}</span>`;
-      setStage('steer','GPT Codex stdio MCP gated execution',svg,note);
+        <span>${tr('<b>GPT / Codex</b> 仅调用 6 个本地受控工具；仿真、深度核验与人工接管均留在 Python。','<b>GPT / Codex</b> only calls 6 local MCP tools; Python owns sim & depth checks.')}</span>
+        <span class="rtc-mono">${tr('单测通过 · 真实仿真待跑','unit-tested · sim queued')}</span>`;
+      setStage('probe','GPT Codex stdio MCP gated execution',svg,note);
       return;
     }
 
@@ -362,35 +313,6 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
         return;
       }
 
-      /* Ora 9B: Two equally valid bowls (50% / 50%) -> golden temporary arch -> snaps to chosen bowl */
-      if(route===0){
-        const topPick=resolved&&choice===1, botPick=resolved&&choice===0;
-        const upPts=[[670,418],[820,362],[970,316],[1120,282],[1270,262]];
-        const dnPts=[[670,482],[820,538],[970,588],[1120,630],[1270,658]];
-        const svg=`
-          <path d="M536 450 C760 375, 1020 288, 1270 262" fill="none" stroke="${topPick?GREEN:MUTED}" stroke-width="${topPick?'7.5':'4.5'}" stroke-dasharray="${topPick?'none':'14 12'}" opacity="${botPick?'.18':topPick?'1':'.62'}"/>
-          ${beads(upPts, topPick?GREEN:'#E4E0D6', topPick?GREEN_DARK:MUTED, botPick?.18:topPick?1:.78, 0, 15)}
-          <text x="1030" y="210" text-anchor="middle" font-family="var(--font-mono)" font-size="32" font-weight="700" fill="${topPick?GREEN_DARK:MUTED}">${resolved?(topPick?'100%':'0%'):'50%'}</text>
-
-          <path d="M536 450 C760 525, 1020 622, 1270 658" fill="none" stroke="${botPick?GREEN:MUTED}" stroke-width="${botPick?'7.5':'4.5'}" stroke-dasharray="${botPick?'none':'14 12'}" opacity="${topPick?'.18':botPick?'1':'.62'}"/>
-          ${beads(dnPts, botPick?GREEN:'#E4E0D6', botPick?GREEN_DARK:MUTED, topPick?.18:botPick?1:.78, 0, 15)}
-          <text x="1030" y="756" text-anchor="middle" font-family="var(--font-mono)" font-size="32" font-weight="700" fill="${botPick?GREEN_DARK:MUTED}">${resolved?(botPick?'100%':'0%'):'50%'}</text>
-
-          ${topPick?targetRing(1270, 262, GREEN):botPick?targetRing(1270, 658, GREEN):''}
-
-          <!-- High dashed temporary question arch -->
-          <path class="${asked?'rtc-dash':''}" d="M536 450 C605 145, 880 140, 995 225" fill="none" stroke="${asked?AMBER:GREEN}" stroke-width="${asked?'5.5':'4'}" stroke-dasharray="16 12" opacity="${resolved?'.35':'1'}"/>
-          ${asked?`<circle class="rtc-pulse" cx="760" cy="186" r="16" fill="#F2CB46" stroke="#8C620A" stroke-width="3.5"/>`:''}
-          <text x="760" y="118" text-anchor="middle" font-family="var(--font-sans)" font-size="35" font-weight="650" fill="${asked?'#7A5408':resolved?GREEN_DARK:MUTED}">
-            ${asked?tr('临时小窗发问：“两只碗都合适，放哪一只？”','Temp ask: "Two valid bowls—which one?"'):resolved?tr('临时提问已清空 · 主缓存零增长','Temp fork freed · +0 main KV'):tr('两只碗先验均等（50% / 50%）','Visual tie (50% / 50%)')}
-          </text>`;
-        const note=`
-          <span>${tr('只在画面实在分不出偏好时临时问一句，答完立刻清空，主缓存不留废话。','Opens a disposable prompt only on genuine preference ties.')}</span>
-          <span class="rtc-mono">${tr('ABC 79/100 局全程零输入','ABC 79/100 zero-input')}</span>`;
-        setStage('steer','Ora 9B dual-bowl ambiguity and temporary prompt',svg,note);
-        return;
-      }
-
       /* GPT / Codex Probing */
       const goPts=[[565,555],[760,488],[965,480],[1165,512],[1362,554]];
       const svg=`
@@ -412,8 +334,8 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
           ${targetRing(1362, 554, GREEN)}
         `:beads([[565,555]], '#DCE8F0', SLATE, 1, 0, 16)}`;
       const note=`
-        <span>${tr('<b>GPT / Codex</b> 仅在受阻或歧义时经只读 MCP 介入，每局独立会话不串台。','<b>GPT / Codex</b> intervenes via read-only MCP only on blocks/ties (ephemeral).')}</span>
-        <span class="rtc-mono">${tr('独立会话 · 60+ 局真机过审','ephemeral · 60+ live audits')}</span>`;
+        <span>${tr('<b>GPT / Codex</b> 仅缺关键偏好时触发 <code>ask()</code>（每局最多 2 次），每局独立会话不串台。','<b>GPT / Codex</b> calls <code>ask()</code> only when key preferences are missing (max 2).')}</span>
+        <span class="rtc-mono">${tr('独立会话 · 真实仿真待跑','ephemeral · sim queued')}</span>`;
       setStage('probe','GPT Codex ask() budget',svg,note);
       return;
     }
@@ -470,39 +392,9 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
           ${retired?`<text x="860" y="82" text-anchor="middle" font-family="var(--font-sans)" font-size="31" font-weight="650" fill="${SLATE}">${tr('✓ 腕部随动 99.85% · 分场景存放 · 连错 2 次淘汰','✓ 99.85% wrist hold · scene-isolated · retires @ 2 fails')}</text>`:''}
         `}`;
       const note=`
-        <span>${tr('撞壁或抓空后编译为 <b>60-D 锚点 + 0-tok 状态机</b>，全部 5 项胜局 100% 零输入转化。','Compiles verified holds into <b>60-D anchors + 0-tok FSM</b> (5/5 zero-input conversion).')}</span>
-        <span class="rtc-mono">Dojo 5/5 · 44.1× gen</span>`;
+        <span>${tr('撞壁或抓空后自动记住<b>先抬后放</b>与<b>落爪微调</b>，第二轮全程零输入；腕部随动 <b>11.2% → 99.85%</b>。','Distills <b>Pose-First</b> detour and <b>grasp offsets</b> for zero-input trial 2 (wrist hold <b>11.2% → 99.85%</b>).')}</span>
+        <span class="rtc-mono">R1 310 · 0/6 → 2/6</span>`;
       setStage('memory','Direct wall stall vs Pose-First hover-then-descend over divider',svg,note);
-      return;
-    }
-
-    /* Ora 9B: Studio cubby cabinet + constant-size memory recall thread */
-    if(route===0){
-      const rec=phase>=1;
-      const pts=[[565,555],[720,518],[885,500],[1055,512],[1220,536],[1362,554]];
-      const svg=`
-        <!-- Top-left O(T) vs O(1) curve comparison -->
-        <path d="M88 238 L475 104" fill="none" stroke="${CORAL}" stroke-width="4" stroke-dasharray="12 10" opacity=".68"/>
-        <text x="495" y="114" font-family="var(--font-mono)" font-size="29" fill="${CORAL}">${tr('全历史塞满 O(T) ↑','Full context O(T) ↑')}</text>
-        <path d="M88 206 Q230 198 345 204 T475 202" fill="none" stroke="${GREEN}" stroke-width="6.5"/>
-        <text x="495" y="212" font-family="var(--font-mono)" font-size="30" font-weight="700" fill="${GREEN_DARK}">${tr('定长记忆 O(1)','Constant GDN O(1)')}</text>
-
-        <!-- Memory recall dashed thread directly to the right cubby -->
-        <path class="${rec?'rtc-dash':''}" d="M770 202 C1020 202, 1235 225, 1362 435" fill="none" stroke="${AMBER}" stroke-width="${rec?'5':'3.5'}" stroke-dasharray="14 12" opacity="${rec?'.95':'.45'}"/>
-        <text x="1150" y="176" text-anchor="middle" font-family="var(--font-sans)" font-size="34" font-weight="650" fill="#7A5408">${rec?tr('召回局部快照 #048（右柜中层）','Recalled crop #048 (right mid)'):tr('顺手记下：物品在右柜中层','Saved cue: right middle cubby')}</text>
-        ${rec?`<rect x="1290" y="425" width="142" height="236" rx="12" fill="none" stroke="${AMBER}" stroke-width="4.5" stroke-dasharray="12 10" opacity=".85"/>`:''}
-
-        <!-- Live re-grounded emerald trajectory from gripper -->
-        ${phase>=2?`
-          <path class="rtc-draw" d="M565 555 C820 482, 1085 492, 1362 554" fill="none" stroke="${GREEN}" stroke-width="7.5" stroke-linecap="round"/>
-          ${beads(pts, GREEN, GREEN_DARK, 1, 0.05, 16)}
-          ${targetRing(1362, 554, GREEN)}
-          ${tickLabel(885, 534, 'down', tr('只记位置 · 落爪仍看当前画面','Re-ground handle from live view'), GREEN_DARK)}
-        `:''}`;
-      const note=`
-        <span>${tr('<b>Ora 9B</b> 用定长状态记住东西在哪一格，不死板重放旧轨迹，伸手时仍看眼前实景。','<b>Ora 9B</b> keeps location cues in constant-memory <b>GDN O(1)</b> and re-grounds live.')}</span>
-        <span class="rtc-mono">${tr('局部快照 #048','crop #048')}</span>`;
-      setStage('probe','Ora 9B GDN O(1) drawer memory recall',svg,note);
       return;
     }
 
@@ -526,113 +418,89 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
         ${tickLabel(885, 210, 'up', tr('review() → 写入经验库','review() → SQLite'), GREEN_DARK, tr('仅记录验过的真实恢复','verified recovery only'))}
       `}`;
     const note=`
-      <span>${tr('局末 <b>review()</b> 只把物理验稳的恢复写进 SQLite，每局独立会话不串台。','<b>review()</b> commits physically verified cards into SQLite after each ephemeral run.')}</span>
-      <span class="rtc-mono">${tr('20/20 胜局全过审','20/20 winning arms pass')}</span>`;
+      <span>${tr('局末 <b>review()</b> 只把真实恢复成功的做法写进经验库，每局独立会话不串台。','<b>review()</b> writes verified recovery cards into SQLite after each ephemeral run.')}</span>
+      <span class="rtc-mono">${tr('单测通过 · 真实仿真待跑','unit-tested · sim queued')}</span>`;
     setStage('memory','GPT Codex review() evidence writeback',svg,note);
   }
 
   function narration(){
-    const pro=mode===1,transfer=mode===2,fold=transfer&&route===1,isG=route===2;
-    const endChoice=choice
-      ? tr(route===1?'右转重看':route===2?'目标 B':'右碗',route===1?'look right':route===2?'option B':'right bowl')
-      : tr(route===1?'左转重看':route===2?'目标 A':'左碗',route===1?'look left':route===2?'option A':'left bowl');
+    const pro=mode===1,fold=mode===2&&route===1,isG=route===2;
+    const endChoice=choice?tr(route===1?'右转重看':'目标 B',route===1?'look right':'option B'):tr(route===1?'左转重看':'目标 A',route===1?'look left':'option A');
     const lines=isG&&mode===0?[
-      ['Codex / Astra 以独立 ephemeral 会话启动，仅通过只读 stdio MCP 读写。','Astra launches in an ephemeral session via read-only stdio MCP only.'],
+      ['Codex 以独立 ephemeral 会话启动，仅通过 stdio MCP 读写。','Codex launches in an ephemeral session via stdio MCP only.'],
       ['Python 拦截越权操作，Shell 和网页搜索全关。','Python blocks unsafe calls; shell and web search are disabled.'],
       ['所有点选和地标须先经当前深度图核验再执行 act()。','All clicks and landmarks pass depth checks before act().'],
-      ['已在 RoboDojo 全 33 类与 B1K 30 局真机过审，右侧为叠碗四臂实录。','Verified live across 33 Dojo + 30 B1K runs; right shows 4-arm bowl stacking.']
+      ['协议与 CPU 单测已通，右侧为参考画面，真实仿真待跑。','Protocol tests pass; right video is a ref clip while sim runs are queued.']
     ]:isG&&mode===1?[
-      ['外部 Astra 仅在受阻或歧义时经只读 MCP 给出标点或短句。','External Astra only sends bounded pins/cues over read-only MCP when needed.'],
-      ['每局全新 ephemeral 会话，绝不读取真值、零跨局上下文泄漏。','Fresh ephemeral session per episode—zero GT and zero context leakage.'],
-      ['答完立即将空间坐标交给 Python 底层控制器执行。','Hands verified 3D coordinates straight to the Python controller.'],
-      ['全部 60+ 次真机外部引导均留存完整审计日志（mcp=True）。','All 60+ live external sessions carry audited logs (mcp=True).']
+      ['Codex 仅在发现缺失偏好时通过 ask() 暂停询问。','Codex only pauses with ask() when key preferences are missing.'],
+      ['每局最多问 2 次，使用独立会话防止旧上下文泄漏。','Max 2 questions/ep inside a fresh ephemeral session.'],
+      ['答完立即将选择交给控制器继续执行。','Passes the operator choice straight to the controller.'],
+      ['主上下文零污染；右侧借用示例画面占位，真实仿真待跑。','Zero context leakage; ref clip on right, live sim queued.']
     ]:isG?[
-      ['外部 Astra 以独立 ephemeral 会话接入，仅读取公开头/腕画面。','External Astra runs in an ephemeral session viewing public cameras only.'],
-      ['Python 锁定仿真、深度核验与 SQLite 写库；Shell 和联网全关。','Python owns sim, depth check, and SQLite memory; shell and web are off.'],
-      ['次轮冻结 DB 严格 0 交互复跑，5/5 胜局全转化且压至 16.0× 词元。','Next trial replays frozen DB at 0 input (5/5 wins, 16.0× fewer tokens).'],
-      ['右侧为叠碗四臂真机实录：T0 0/1 → T1 1/1 → T2-Full 8.0k 1/1。','Right: audited 4-arm stack_bowls rollout (T0 0/1 → T1 1/1 → T2-Full 8.0k 1/1).']
-    ]:mode===0&&route===1?[
-      ['操作者（外部 Astra）在画面中点选目标并附简短中英文引导。','External operator clicks targets in RGB-D view with concise cues.'],
-      ['先做活体深度核验，剔除无效深度和机械臂遮挡。','Live depth check filters invalid pixels and arm occlusion first.'],
-      ['把多步目标拆成原子指令，支持双臂交接（如 8 ÷ 2 = 4）。','Splits multi-step notes into atomic moves, including bimanual handover.'],
+      ['Codex 以独立 ephemeral 会话启动，仅通过 stdio MCP 读写。','Codex launches in an ephemeral session via stdio MCP only.'],
+      ['Python 锁定仿真、深度核验与人工接管；Shell 和联网全关。','Python owns sim, depth check, and takeover; shell and web are off.'],
+      ['局末 review() 从真实恢复记录中筛选可复用经验。','At episode end, review() picks cards from real recovery evidence.'],
+      ['协议与 CPU 单测已通，右侧为参考画面，真实仿真待跑。','Protocol tests pass; right video is a reference clip while sim runs are queued.']
+    ]:mode===0?[
+      ['操作者发来中英文多步指令或点选书架目标。','Operator sends a free-form note or clicks a shelf target.'],
+      ['先做深度核验，剔除无效深度和机械臂遮挡。','Depth check filters invalid pixels and arm occlusion first.'],
+      ['把长句拆成一步步简短指令，依次送入策略执行。','Splits long notes into short atomic steps and a pending queue.'],
       ['完成后自动推进下一步，桌臂和轮式双臂通用。','Advances automatically across both tabletop and mobile arms.']
     ]:fold?[
-      ['首轮物理起提验稳后，将视觉锚点与控制偏置写入冻结 SQLite。','Trial 1 commits lift-verified visual anchors & kinetic priors to SQLite.'],
-      ['次轮严格 0 交互读取记忆，不同任务与场景完全隔离。','Trial 2 loads memory at 0 input with strict per-scene isolation.'],
-      ['视觉锚点驱动 0-token 状态机直达落点，AutoDream 2.0 避开错动作。','Visual anchors drive 0-tok waypoint FSM with AutoDream 2.0 guardrails.'],
-      ['Dojo 语言叠块 7.7k 词元通关（生成压 44.1×），同库纯文本 0/1。','Blocks-by-language finishes in 7.7k tok (44.1× gen drop) vs Text-Only 0/1.']
-    ]:pro&&route===1?[
-      ['R1 Pro 移动底盘接近目标时遇阻或深度无效，先不打扰人。','When R1 Pro encounters occlusion or stall, stay quiet first.'],
-      ['连续卡住先微抬退避+腕视重看，仍受阻才向外部引导轻问一句。','Micro-lift & wrist re-look first; fire a bounded probe only if still stuck.'],
-      ['答完立刻清空临时提问，把目标约束交给移动双臂控制器。','Temporary prompt clears immediately; target goes to the mobile controller.'],
-      ['右侧为 B1K 捡垃圾 L5 真机实录：T0 0.000 → T1 Q = 0.333。','Right: audited B1K picking_up_trash L5 rollout (T0 0.000 → T1 Q = 0.333).']
-    ]:mode===0?[
-      ['操作者框选红果，右臂开始抓取。','Operator marks the red fruit; right arm approaches.'],
-      ['中途点选粉碗，8 ms 围栏撤销未发动作块。','Mid-motion click triggers the 8 ms fence and cancels pending chunks.'],
-      ['解码新目标，864 ms 内右臂转向粉碗。','Decode the new target; right arm redirects within 864 ms.'],
-      ['检查果实位置与夹爪开合，决定是否写入偏好。','Check placement and gripper opening; optionally persist habit.']
-    ]:pro?[
-      ['已选中红果，但两只碗都合法，画面无法判断偏好。','Fruit selected; both bowls are valid, so intent is ambiguous.'],
-      ['在独立 Tape() 旁路检查歧义，轻声问“放哪个碗？”','Check ambiguity inside isolated Tape() and ask which bowl.'],
-      ['收到回答后释放旁路，左臂开始抓取。','Free Tape() immediately and ground the next grasp.'],
-      ['核对放置位置，按需保存偏好。','Check placement and save the preference if requested.']
+      ['首轮撞壁或抓空后，把确认有效的窍门写入经验库。','Trial 1 logs verified recovery rules and grasp offsets.'],
+      ['第 2 轮全程零输入读取经验，不同房间不串台。','Trial 2 reads experience with zero input and zero room leakage.'],
+      ['直接微调落爪位置（左移 / 下探）并先抬高绕过挡板。','Directly adjusts landing offsets and lifts over obstacles.'],
+      ['腕部随动检查通过（99.85%）；旧经验连错 2 次自动淘汰。','Wrist tracking passed (99.85%); stale rules retire after 2 fails.']
     ]:[
-      ['搜索时记下相邻抽屉里的物品快照。','Save an incidental crop during search.'],
-      ['新任务匹配到先前的抽屉快照。','Next request matches the saved drawer view.'],
-      ['按当前画面重新定位把手，不重放旧轨迹。','Locate the handle live rather than replaying brittle paths.'],
-      ['回到目标抽屉，检查抓取结果。','Return to the remembered drawer and verify grasp.']
+      ['底盘接近书架时遇阻或深度无效，先不打扰人。','Blocked view or bad depth near the shelf—stay quiet first.'],
+      ['连续卡住 2 步先微抬退避+腕部重看，仍受阻再临时问一句。','Lift-back & re-look after 2 stops; ask briefly only if still stuck.'],
+      ['答完立刻清空临时提问，把方向约束交给控制器。','Temporary prompt clears immediately; direction goes to the arm.'],
+      ['中文提问评测 19/20 准确、9/9 精确，主记忆零残留。','CN probing: 19/20 acc, 9/9 prec, +0 main-context tokens.']
     ];
     const trace=isG?[
-      ['外部 Astra 仅经只读 MCP 接入，零密钥入库、零 GT 权限。','External Astra uses read-only MCP—zero keys in repo, zero GT.'],
+      ['GPT / Codex 仅见 6 个 MCP 工具，无需配置 API Key。','Only 6 pre-approved MCP tools; zero API keys in repo.'],
       ['地标和点选均经当前深度图核验，拒绝未看清的猜点。','All landmarks are depth-checked before execution.'],
       ['每局新开 ephemeral 会话，防止旧对话串入。','Fresh ephemeral session per episode prevents context leaks.'],
-      ['右侧为实测过审的叠碗四臂对比（T2-Full 8.0k 1/1 vs 纯文本 0/1）。','Right: audited 4-arm stack_bowls (T2-Full 8.0k 1/1 vs Text 0/1).']
-    ]:mode===0&&route===1?[
-      ['右侧为算式双臂交接（8 ÷ 2 = 4）四臂实录，经 report.inspect 过审。','Right: audited 4-arm bimanual handover (8 ÷ 2 = 4) rollout.'],
-      ['去掉写死的任务/颜色正则后，任意中英文指令都能走同一编译接口。','Free-form CN/EN notes share one compiler with no hardcoded regexes.'],
-      ['只把当前一步短指令送入策略，避免长句干扰低频规划器。','Feeds only the atomic step to the planner so context stays short.'],
-      ['同一套意图协议覆盖 RoboDojo (relative_ee) 与 BEHAVIOR-1K (skills)。','One semantic protocol spans relative_ee and skills.']
+      ['右侧借用 RoboDojo 示例帧占位，真实仿真待回填。','Right pane uses a RoboDojo reference clip; live Codex evals queued.']
     ]:mode===0?[
-      ['原录像中，操作者先框选红果，机械臂朝紫碗方向推进。','Recorded box marks the red fruit as the arm starts toward purple.'],
-      ['点选粉碗触发 8 ms 围栏，撤销动作块 #82–84，实测 864 ms 改向。','Click triggers 8 ms fence, pruning #82–84 for an 864 ms redirect.'],
-      ['新观测与点选送入策略，5 个 FSQ 码解出改向轨迹。','View and point enter the static policy; 5 FSQ codes emit the new chunk.'],
-      ['红果稳妥落入粉碗，检查下一局是否沿用该偏好。','Fruit lands in the pink bowl; choose whether to retain for next run.']
-    ]:pro&&route===1?[
-      ['右侧为 BEHAVIOR-1K 捡垃圾 L5 三视角实录（T0 0.00 → T1 0.333）。','Right: B1K picking_up_trash L5 3-cam rollout (T0 0.00 → T1 0.333).'],
+      ['右侧为 R1 书架仿真画面（已裁剪放大），支持随时点击转向或抓取。','Right: R1 shelf simulation cropped for clarity.'],
+      ['去掉写死的任务/颜色正则后，任意中英文指令都能走同一编译接口。','Free-form CN/EN notes share one compiler with no hardcoded regexes.'],
+      ['只把当前一步短英文送入策略，避免长句干扰低频规划器。','Feeds only the atomic step to the planner so context stays short.'],
+      ['同一套意图协议覆盖 RoboDojo (relative_ee) 与 BEHAVIOR-1K (skills)。','One semantic protocol spans relative_ee and skills.']
+    ]:pro?[
+      ['右侧为 R1 书架仿真录像，已放大到机器人视角。','Right: R1 shelf simulation clip zoomed onto the robot camera.'],
       ['连续停滞时先微抬退避+腕视重看，减少无谓提问。','Lift-back & wrist re-look run first to avoid needless questions.'],
       ['已选定'+endChoice+'，临时对话当场清空。','Selected '+endChoice+'; temporary fork cleared right away.'],
-      ['主滑动窗口新增对话词元为 0，单局外部引导严格受控。','+0 dialogue tokens in main window; external prompts strictly bounded.']
-    ]:pro?[
-      ['左碗和右碗都符合要求，单靠相机分不出偏好。','Both bowls are valid; vision alone cannot resolve preference.'],
-      ['在独立 Tape() 旁路检查歧义，问“放哪个碗？”','Isolated Tape() asks “Which bowl should I use?”'],
-      ['已选'+endChoice+'，旁路立即释放，主缓存零污染。','Selected '+endChoice+'; probe freed with 0 main-KV leakage.'],
-      ['核对腕部画面与夹爪，下一局可零输入沿用。','Verify wrist view and gripper; usable with zero input next run.']
-    ]:fold?[
-      ['右侧为语言叠块四臂满贯实录：T2-Full 0 交互 7.7k 词元通关。','Right: audited 4-arm stack_blocks_by_language (T2-Full 7.7k 1/1).'],
-      ['不同房间与任务彼此隔离，桌臂与轮式双臂共用动作经验。','Rooms and tasks stay isolated; motion rules span tabletop and mobile.'],
-      ['60-D 锚点配合 0-token 状态机，生成词元直降 44.1×。','60-D anchors + 0-tok FSM cut generated tokens by 44.1×.'],
-      ['同冻结库纯文本对照耗时 2256 s 仍 0/1，可执行记忆 160 s 通关。','Matched text-only fails at 2256 s; executable memory wins in 160 s.']
+      ['主滑动窗口新增对话词元为 0，每局提问上限 2 次。','+0 dialogue tokens in main window; max 2 questions/episode.']
     ]:[
-      ['Ora 搜索卷笔刀时看到马克笔，顺手存下局部快照。','Ora spots the marker during search and saves a local crop.'],
-      ['新任务找马克笔，召回右柜中层抽屉。','Next task recalls the middle drawer on the right.'],
-      ['用当前画面核对抽屉与把手后再接近。','Verify drawer and handle live before reaching.'],
-      ['只复用位置线索，动作由眼前画面重新生成。','Reuse location only; regenerate grasp from the live view.']
+      ['右侧为 route-310 第 2 轮实录（已放大机器人视角），全程 0 输入。','Right: route-310 trial 2 cropped onto the robot view (0 input).'],
+      ['不同房间站位彼此隔离，桌臂与轮式双臂共用动作经验。','Room poses stay isolated; motion rules span tabletop and mobile arms.'],
+      ['把验过的抓空教训写成落爪微调（±3.5 cm）和先抬后放步骤。','Verified misses write ±3.5 cm grasp offsets and lift-over steps.'],
+      ['腕部随动检查 99.85% 通过；任务入箱得分另计（Q 2/6）。','Wrist check 99.85%; task placement score tracked separately (Q 2/6).']
     ];
-    set('step-note',tr(...lines[phase]));
+    const placeholder=isG || (route===1&&pro);
+    const safeLines=isG?[
+      tr('参考画面：Qwen-Stack；对应 GPT / Codex Demo 待补。','Reference footage: Qwen-Stack; a matching GPT / Codex demo is pending.'),
+      tr('机制图说明受控工具流程，录像不对应此阶段。','The diagram describes controlled tools; the clip does not show this phase.'),
+      tr('拖动时间轴只浏览参考录像，不代表同一事件的逐帧追踪。','Scrubbing browses reference footage, not a frame-matched trace of this event.'),
+      tr('协议核验与录像内容应分别阅读。','Read protocol checks separately from the reference clip.')
+    ]:pro?[
+      tr('复用演示：R1-Servo；提问专属 Demo 待补。','Reused demo: R1-Servo; a dedicated questioning demo is pending.'),
+      tr('录像展示书架精伺服片段，不展示本机制的提问触发。','The clip shows shelf servoing, not the questioning trigger.'),
+      tr('机制图中的旁路诊断是流程示意，与录像并非同一事件。','The side-channel diagram is illustrative and does not match the clip event.'),
+      tr('时间轴浏览复用录像，不能据此验证提问成效。','The timeline browses reused footage; it does not validate questioning outcomes.')
+    ]:null;
+    set('step-note',placeholder?safeLines[phase]:tr(...lines[phase]));
     set('stage-id',String(phase+1).padStart(2,'0')+' / 04');
-    set('explanation',tr(...trace[phase]));
-    set('state-change',isG?tr('60+ 局外部 MCP 真机过审','60+ live MCP audits passed'):
-      mode===0&&route===1?tr('长句自动拆小步 · 双臂交接','Auto step split · bimanual'):
-      mode===0?(habit?tr('写入偏好 · 红果 → 粉碗','Commit rule · red fruit → pink bowl'):tr('仅本局有效 · 不写入偏好','Episode only · no preference write')):
-      pro&&route===1?(phase===1?tr('临时小窗 · 1/2 打开','Temp ask · 1/2 OPEN'):tr('主对话零残留 · +0 tok','Main context · +0 tok')):
-      pro?(phase===1?tr('临时提问 · 1/2 打开','Temp ask · 1/2 OPEN'):tr('主缓存零残留 · +0 tok','Main KV · +0 tok')):
-      fold?tr('5/5 0 交互转化 · 44.1× 生成压缩','5/5 0-int · 44.1× gen drop'):tr('抽屉快照 · 右柜中层','Saved view · middle right drawer'));
-    set('framing',isG?tr('Dojo 实录 ↗','Dojo clip ↗'):route===1?tr('真机实录 ↗','Audited clip ↗'):tr('Ora 录像 ↗','Ora scene ↗'));
+    set('explanation',placeholder?safeLines[phase]:tr(...trace[phase]));
+    set('scope-status',mode===2?tr('此处展示经验记忆，不是用户偏好。','This is experience memory, not a user preference.'):habit?tr('用户已明确选择长期生效；仅在授权范围内保存偏好。','The user explicitly chose future use; save only within that authorization.'):tr('本次输入或回答仅用于当前任务，不自动保存为长期偏好。','This input or answer applies to this run only; no automatic long-term preference.'));
+    set('state-change',placeholder?(isG?tr('参考画面 · 对应 Demo 待补','Reference footage · matching demo pending'):tr('复用演示 · 提问专属 Demo 待补','Reused demo · questioning demo pending')):mode===0?tr('长句自动拆小步 · 不靠写死规则','Auto step split · 0 hardcoded rules'):pro?(phase===1?tr('临时小窗 · 1/2 打开','Temp ask · 1/2 OPEN'):tr('主对话零残留 · +0 tok','Main context · +0 tok')):tr('零输入 Q = 2/6 · 随动 99.85%','Zero-input Q = 2/6 · 99.85% hold'));
+    set('framing',isG?tr('示例录像 ↗','Ref clip ↗'):tr('R1 录像 ↗','R1 scene ↗'));
     [...marks.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===phase));
     show('probe-lane',pro);
     syncAnswerLabels();
     show('answers',pro&&phase===1);
-    if(mode!==2||route!==0||phase===0)crop.hidden=true;
+    crop.hidden=true;
   }
 
   function paint(){
@@ -643,7 +511,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     if(phase!==next){phase=next;narration()}
     seek.value=time;
     set('loop-time',time.toFixed(2)+' s');
-    const simulated=mode===0&&route===0&&phase===1;
+    const simulated=false;
     const [pin,x,y]=simulated?[b+.3,.236,.453]:clip.pin,[l,t,w,h]=clip.view;
     reticle.classList.toggle('simulated',simulated);
     reticle.hidden=Math.abs(time-pin)>.67||pane.classList.contains('full')||failed;
@@ -678,11 +546,17 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   function step(value){wantsPlay=false;sync();jump(value)}
   function refresh(){
     phase=-1;rail.dataset.stamp='';if(plate)plate.dataset.key='';
-    const names=tr(['输入','门控','解码','核验'],['Prefill','Gate trigger','Decode','Verified']);
+    const names=(route===2||(route===1&&mode===1))?tr(['片段起点','片段中段','片段后段','片段末段'],['Clip start','Middle','Later','Final']):tr(['输入','门控','解码','核验'],['Input','Gate','Decode','Verify']);
     marks.replaceChildren(...names.map((name,i)=>{
       const b=document.createElement('button');b.textContent=name;
       b.onclick=()=>step(clip.marks[i]+(i===0?0:.12));return b;
     }));
+    set('scene-change',tr(`当前为 ${route===1?'Qwen 27B':'GPT / Codex'} · ${['引导','提问','记忆'][mode]} 的独立演示场景；切换后并非上一录像的连续镜头。`,`Current scene: ${route===1?'Qwen 27B':'GPT / Codex'} · ${['Steering','Questioning','Memory'][mode]}. Switching scenes does not continue the previous recording.`));
+    set('video-context',route===2?tr('参考画面 · Qwen-Stack · 对应 Demo 待补','Reference footage · Qwen-Stack · matching demo pending'):route===1&&mode===1?tr('复用演示 · R1-Servo · 提问专属 Demo 待补','Reused demo · R1-Servo · questioning demo pending'):tr(`当前录像：${clip.src} · ${mode===2?'对应场景':'引导演示'}`,`Current clip: ${clip.src} · ${mode===2?'corresponding scene':'steering demo'}`));
+    set('scope-reason',route===1?tr('此状态展示经验证的抓取与控制经验，并非用户偏好，因此不显示偏好范围。','This state shows verified grasp and control experience, not a user preference, so scope is hidden.'):tr('此状态展示受控协议下的经验卡，并非用户偏好，因此不显示偏好范围。','This state shows protocol-governed experience cards, not a user preference, so scope is hidden.'));
+    set('operation-hint',mode===0?tr('操作按钮会跳到干预后的引导阶段；不改变录像本身。','The action button jumps to the post-intervention steering phase; it does not edit the clip.'):mode===1?tr('操作按钮跳到提问触发阶段；占位录像不呈现该提问事件。','The action button jumps to the questioning phase; placeholder footage does not show that event.'):tr('操作按钮跳到经验复用阶段；此处不涉及偏好授权。','The action button jumps to the reuse phase; no preference authorization is implied.'));
+    set('trigger',(route===2||(route===1&&mode===1))?tr('查看参考片段','View reference segment'):mode===0?tr('查看引导后续','Show steering step'):mode===1?tr('查看提问阶段','Show question phase'):tr('查看复用阶段','Show reuse phase'));
+    video.setAttribute('aria-label',root.querySelector('#video-context').textContent);
     playButton(play,wantsPlay);paint();
   }
   function colorRail(){
@@ -709,14 +583,15 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     mode=i;
     const base=activeClip(i,route);
     clip={...base,marks:[...base.marks]};
-    choice=0;ready=failed=false;crop.hidden=true;
+    choice=0;habit=false;ready=failed=false;crop.hidden=true;
+    document.querySelectorAll('#scope button').forEach((b,idx)=>b.setAttribute('aria-pressed',String(idx===0)));
     video.pause();
     time=clip.marks[keepIdx]+(keepIdx===0?0:.12);
     seek.min=clip.marks[0];seek.max=clip.end;
-    show('scope',mode===0&&route===0);
+    show('scope-group',mode!==2);show('scope-reason',mode===2);
     show('runtime-peek',true);
     document.querySelectorAll('#modes button').forEach((b,idx)=>b.setAttribute('aria-pressed',idx===i));
-    document.querySelectorAll('#runtime-peek button').forEach((b,idx)=>b.setAttribute('aria-pressed',idx===route));
+    document.querySelectorAll('#runtime-peek button').forEach((b,idx)=>b.setAttribute('aria-pressed',idx+1===route));
     document.querySelectorAll('#answers button').forEach(b=>b.setAttribute('aria-pressed','false'));
     frameScene();colorRail();
     const wantPoster='./'+(clip.posterDir||clip.dir)+clip.poster+'.jpg';
@@ -734,15 +609,16 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   }
   function setRoute(r){
     const prevSrc='./'+clip.dir+clip.src+'.mp4';
-    route=r;
-    document.querySelectorAll('#runtime-peek button').forEach((b,idx)=>b.setAttribute('aria-pressed',idx===route));
+    route=r;habit=false;
+    document.querySelectorAll('#scope button').forEach((b,idx)=>b.setAttribute('aria-pressed',String(idx===0)));
+    document.querySelectorAll('#runtime-peek button').forEach((b,idx)=>b.setAttribute('aria-pressed',idx+1===route));
     const nextBase=activeClip(mode,route);
     const nextSrc='./'+nextBase.dir+nextBase.src+'.mp4';
     if(nextSrc!==prevSrc){
-      load(mode,true);
+      load(mode,false);
     }else{
       clip={...nextBase,marks:[...nextBase.marks]};
-      show('scope',mode===0&&route===0);
+      show('scope-group',mode!==2);show('scope-reason',mode===2);
       frameScene();colorRail();refresh();
     }
   }
@@ -759,25 +635,11 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
     failed=true;wantsPlay=false;sync();
     set('step-note',tr('当前浏览器无法播放录像，可拖动查看机制。','Video unavailable. Scrub to inspect the model.'));
   };
-  function capture(){
-    if(mode!==2||route!==0||time<62||time>76||video.readyState<2||video.seeking)return;
-    const w=video.videoWidth,h=video.videoHeight;
-    const expanded=time>=62.7&&time<63.5;
-    const [x,y,size]=expanded?[.716,.49,.15]:[.68,.64,.056];
-    crop.getContext('2d').drawImage(video,w*x,h*y,w*size,w*size,0,0,112,112);
-    crop.hidden=false;
-  }
-  video.ontimeupdate=video.onseeked=capture;
   choices('#modes',i=>{wantsPlay=!motion.matches;load(i)});
   choices('#scope',i=>{habit=!!i;refresh()});
-  choices('#runtime-peek',i=>setRoute(i));
+  choices('#runtime-peek',i=>setRoute(i+1));
   function intervene(answer){
     choice=answer;phase=-1;
-    if(mode===0&&route===0){
-      const cut=time>=12&&time<=16?time:14.6;
-      clip.marks[1]=cut;clip.marks[2]=cut+.864;
-      colorRail();
-    }
     wantsPlay=!motion.matches;
     jump(clip.marks[mode===1?2:1]+(motion.matches?.34:.035));sync();
   }
@@ -800,7 +662,7 @@ window.createLoop=function({$,tr,onLanguage,choices,motion,tooltip,playButton,cl
   };
   motion.addEventListener('change',()=>{if(motion.matches)step(time)});
   document.addEventListener('visibilitychange',sync);
-  for(const v of [$('#pi-video'),$('#drawer-film')].filter(Boolean))v.addEventListener('play',()=>{wantsPlay=false;sync()});
+  for(const v of [$('#pi-video')].filter(Boolean))v.addEventListener('play',()=>{wantsPlay=false;sync()});
   new IntersectionObserver(([e])=>{
     visible=e.isIntersecting;
     if(visible){
