@@ -20,7 +20,8 @@
 .results-strip a + a { border-left:1px solid var(--border) }
 .results-strip a:hover { background:var(--pine-soft) }
 .results-strip strong {
-  font:460 clamp(20px,2.35cqi,32px)/1.18 var(--font-serif);
+  font:750 clamp(18px,2.15cqi,29px)/1.18 var(--font-display);
+  letter-spacing:-.025em;
   color:var(--pine-text);
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
@@ -91,7 +92,7 @@
 .results-top { gap:28px; justify-content:space-between; margin:20px 0 }
 .results-top p { flex:1 1 340px }
 .scoreline { gap:30px }
-.scoreline strong { display:block; font-size:38px; font-weight:500; line-height:1.15; letter-spacing:-.05em }
+.scoreline strong { display:block; font-family:var(--font-display); font-size:34px; font-weight:750; line-height:1.15; letter-spacing:-.03em }
 .scoreline span { color:var(--muted); font-size:13.5px }
 .scoreline div+div strong { color:var(--pine-text) }
 .scoreline small { font-size:.54em }
@@ -104,7 +105,8 @@
 .matrix-row { display:grid; align-items:center; grid-template-columns:192px 1fr 148px; gap:16px; margin:10px 0 }
 .cells { display:grid; grid-template-columns:repeat(20,1fr); gap:5px }
 .cells.libero-cells { grid-template-columns:repeat(4,minmax(66px,86px)); gap:8px }
-.cells.libero-cells .cell { aspect-ratio:2.15; font:600 11.5px var(--font-mono); white-space:nowrap }
+.cells.libero-cells .cell { position:relative; aspect-ratio:2.15; font:600 11.5px var(--font-mono); white-space:nowrap }
+.cells.libero-cells .cell.input:before { position:absolute; top:5px; right:6px; width:6px; height:6px }
 .cell { padding:0; aspect-ratio:1; border-radius:4px; display:grid; place-items:center }
 .cell:hover,.cell:focus-visible { outline:2px solid var(--ink); outline-offset:1px }
 .cell.input:before { content:""; width:28%; height:28%; border-radius:50%; background:#24231f }

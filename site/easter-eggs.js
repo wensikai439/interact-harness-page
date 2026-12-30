@@ -98,12 +98,19 @@
     const hotspotsWrap = document.createElement('div');
     hotspotsWrap.className = 'egg-hotspots';
     hotspotsWrap.innerHTML = `
-      <button type="button" class="egg-zone zone-window" aria-label="看看窗外天气" data-en-label="Check window weather"></button>
-      <button type="button" class="egg-zone zone-fox" aria-label="轻拍小狐狸" data-en-label="Pat the little fox"></button>
-      <button type="button" class="egg-zone zone-apple" aria-label="点一下红苹果" data-en-label="Tap the red apple"></button>
-      <button type="button" class="egg-zone zone-robot" aria-label="和机器人打招呼" data-en-label="Say hi to the robot"></button>
+      <button type="button" class="egg-zone zone-window" aria-label="看看窗外天气" data-zh-label="看看窗外天气" data-en-label="Check window weather"></button>
+      <button type="button" class="egg-zone zone-fox" aria-label="轻拍小狐狸" data-zh-label="轻拍小狐狸" data-en-label="Pat the little fox"></button>
+      <button type="button" class="egg-zone zone-apple" aria-label="点一下红苹果" data-zh-label="点一下红苹果" data-en-label="Tap the red apple"></button>
+      <button type="button" class="egg-zone zone-robot" aria-label="和机器人打招呼" data-zh-label="和机器人打招呼" data-en-label="Say hi to the robot"></button>
     `;
     stage.appendChild(hotspotsWrap);
+    const syncHotspotLabels = () => {
+      hotspotsWrap.querySelectorAll('button[data-en-label]').forEach(btn => {
+        btn.setAttribute('aria-label', env.tr(btn.dataset.zhLabel, btn.dataset.enLabel));
+      });
+    };
+    syncHotspotLabels();
+    env.onLanguage(syncHotspotLabels);
 
     hotspotsWrap.querySelector('.zone-fox').addEventListener('click', (e) => {
       const line = foxLines[foxIdx++ % foxLines.length];

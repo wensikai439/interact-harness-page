@@ -91,9 +91,10 @@
   --plan-approach: #857459;
   --plan-sage: #365C4E;
 
-  /* Typography */
-  --font-serif: 'Fraunces', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', Georgia, serif;
-  --font-sans: 'Space Grotesk', 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
+  /* Unified geometric-humanist sans-serif matching diagram wordmarks & headings */
+  --font-display: 'Plus Jakarta Sans', 'Space Grotesk', 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
+  --font-serif: var(--font-display);
+  --font-sans: 'Plus Jakarta Sans', 'Space Grotesk', 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --toc-left: clamp(16px, 1.5vw, 28px);
@@ -191,7 +192,7 @@ img,canvas,video { display:block; max-width:100%; height:auto }
 .topbar { position:sticky; top:0; z-index:5; background:var(--header-bg); backdrop-filter:blur(22px); border-bottom:1px solid var(--border) }
 .topbar-inner,.foot-inner,.brand,.top-tools,.repo-link,.toc-nav,.foot-links,.foot-links a { display:flex; align-items:center; gap:10px }
 .topbar-inner,.foot-inner { height:var(--bar-h); padding:0 4vw; justify-content:space-between }
-.brand { font-weight:670; font-size:18px; letter-spacing:-.04em; --mark-ink:#1f3a2e; --mark-jaw:#6a9055; --mark-dot:#e5b528 }
+.brand { font-family:var(--font-display); font-weight:750; font-size:18px; letter-spacing:-.028em; --mark-ink:#1f3a2e; --mark-jaw:#6a9055; --mark-dot:#e5b528 }
 .brand-mark { display:block; flex:none }
 html[data-theme="dark"] .brand { --mark-ink:#f9f8f5; --mark-jaw:#a5c78e; --mark-dot:#f2cb46 }
 .toc-rail { position:fixed; left:var(--toc-left); top:50%; transform:translateY(-50%); z-index:4; display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:10px 0; border-left:1px solid color-mix(in srgb,var(--border-strong) 70%,transparent) }
@@ -210,10 +211,10 @@ html[data-theme="dark"] .brand { --mark-ink:#f9f8f5; --mark-jaw:#a5c78e; --mark-
 #scene.hero-cinema .hero-video.is-active { opacity:1 }
 #scene.hero-cinema::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:-1; background:linear-gradient(180deg, var(--page) 0%, color-mix(in srgb,var(--page) 74%,transparent) 8%, color-mix(in srgb,var(--page) 24%,transparent) 17%, transparent 25%, transparent 90%, color-mix(in srgb,var(--page) 58%,transparent) 96%, var(--page) 100%) }
 .headline { position:relative; z-index:2; text-align:center; padding:clamp(18px,2.8vh,40px) 20px 0; max-width:none; margin:0 auto; pointer-events:none }
-h1,.closing { font:420 clamp(32px,min(4.2vw,6.2vh),68px)/1.06 var(--font-serif); font-variation-settings:"opsz" 72,"SOFT" 20,"WONK" 0; letter-spacing:-.015em; word-spacing:.04em; text-wrap:balance; text-shadow:0 2px 24px color-mix(in srgb,var(--page) 65%,transparent) }
+h1,.closing { font:750 clamp(32px,min(4.1vw,6vh),64px)/1.08 var(--font-display); letter-spacing:-.03em; word-spacing:.01em; text-wrap:balance; text-shadow:0 2px 24px color-mix(in srgb,var(--page) 65%,transparent) }
 @media(min-width:760px) { .headline h1 { white-space:nowrap } }
-h1 em,.closing em { color:var(--pine-text); font-weight:400; letter-spacing:-.005em; word-spacing:.06em; padding-left:.08em; white-space:nowrap }
-em { color:var(--pine-text); font-weight:400 }
+h1 em,.closing em { font-style:normal; color:var(--pine-text); font-weight:750; letter-spacing:-.025em; padding-left:.06em; white-space:nowrap }
+em { color:var(--pine-text); font-weight:600; font-style:normal }
 .headline p { margin:8px auto 0; font-size:clamp(14px,1.12vw,17px); text-wrap:balance; color:color-mix(in srgb,var(--ink) 74%,var(--muted)); text-shadow:0 1px 14px color-mix(in srgb,var(--page) 80%,transparent) }
 .camera,.dock,.tabs,.dock-status,.hero-episodes { display:flex; align-items:center; gap:6px }
 .camera { position:absolute; right:22px; top:18px; z-index:3; padding:4px; gap:2px; background:color-mix(in srgb,var(--surface) 74%,transparent); border:1px solid color-mix(in srgb,var(--border-strong) 45%,#ffffff66); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-radius:40px; opacity:.82; color:var(--ink) }
