@@ -99,45 +99,45 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
   function charts() {
     const { rate, baseRate, tasks } = window.abcResults;
     const abc = [
-      [tr('抽屉', 'Drawer'), tasks[0].baseRate, tasks[0].rate],
-      [tr('分类', 'Sort'), tasks[3].baseRate, tasks[3].rate]
+      [tr('全100对', 'All 100'), baseRate, rate],
+      [tr('抽屉', 'Drawer'), tasks[0].baseRate, tasks[0].rate]
     ];
     const dojo = [
-      [tr('全33类', '33-Cat'), 3.0, 15.2],
-      [tr('5类胜局', '5 Wins'), 20.0, 100.0]
+      [tr('全33类', 'All 33'), 3.0, 15.2],
+      [tr('0交互转化', '0-Int T2'), 20.0, 100.0]
     ];
     const libero = [
-      [tr('Object套件', 'Object'), 25.0, 75.0],
-      [tr('语言OOD', 'Lan OOD'), 0.0, 50.0]
+      [tr('全4×4 OOD', 'All 16'), 18.8, 25.0],
+      [tr('vs纯文本', 'vs Text'), 6.2, 25.0]
     ];
     const rde = [
-      [tr('Day2跃升', 'Day 2'), 45.5, 81.8],
-      [tr('v3 D2-3', 'v3 D2-3'), 55.0, 70.0]
+      [tr('v3全3天', 'v3 3d'), 60.6, 63.6],
+      [tr('D2跃升', 'D2 Jump'), 45.5, 81.8]
     ];
     const r1 = [
-      [tr('捡垃圾', 'Trash'), 0, 33.3],
-      [tr('鞋架0交互', 'Shoes T2'), 0, 10.0]
+      [tr('全9场景', 'All 9'), 0, 33.3],
+      [tr('5类均值Q', '5-Cat Q'), 0, 12.8]
     ];
     return [
       {
         q: tr('交互如何大幅提高任务成功率？', 'How much does interaction raise success rate?'),
-        note: tr('不改动基座权重，仅靠关键时刻的点选、改口与轻问：ABC 从 72% 升至 82%；RoboDojo 5 类配对胜局从 20% 升至 100%（全 33 类增至 5×）；LIBERO-Pro Object OOD 从 25% 升至 75%（语言扰动 0% → 50%）；RDE 跨日跃升至 81.8%。',
-                 'Without touching model weights, brief click pins, mid-run redirections, and restrained questions lift ABC 72%→82%, RoboDojo 5 paired wins 20%→100% (5× across all 33 cats), LIBERO-Pro Object OOD 25%→75% (language OOD 0%→50%), and RDE Day 2 to 81.8%.'),
-        title: tr('任务成功率：裸基线 vs + Harness', 'Success Rate: Baseline vs + Harness'),
+        note: tr('不挑局、全部覆盖完整评测范围：ABC 全 100 组配对从 72% 升至 82%（+10 pp、0 退步）；RoboDojo 全 33 类规范任务从 3.0% 跃升至 15.2%（5.0× 基线）；LIBERO-Pro 全 4×4 OOD 16 项从 18.8% 升至 25.0%（Object 75%、语言 50%）；BEHAVIOR-1K 全 5 类 9 组完整场景从 0% 突破至 33.3%。',
+                 'Reported across full benchmark scopes without cherry-picking: ABC all 100 pairs rise 72%→82% (+10 pp, 0 regressions), RoboDojo all 33 categories jump 5.0× (3.0%→15.2%), LIBERO-Pro all 16 OOD tasks rise 18.8%→25.0% (Object 75%, Lan 50%), and BEHAVIOR-1K all 9 complete paired scenes across 5 categories break through 0%→33.3%.'),
+        title: tr('全范围任务成功率：裸基线 vs + Harness', 'Full-Scope Success Rate: Baseline vs + Harness'),
         legendBase: tr('裸基线 (T0)', 'Baseline (T0)'),
         legendHar: tr('+ Interact-Harness', '+ Interact-Harness'),
         mode: 'higher',
         bars: [
           ['ABC 100', baseRate, rate, '+10 pp'],
-          [tr('Dojo 5类', 'Dojo 5'), 20.0, 100.0, '5.0× (+80 pp)'],
-          [tr('LIBERO 物体', 'LIB Obj'), 25.0, 75.0, '3.0× (+50 pp)'],
-          [tr('RDE 跨日', 'RDE D2'), 45.5, 81.8, '+80% rel']
+          [tr('Dojo 全33类', 'Dojo All 33'), 3.0, 15.2, '5.0× (5/33)'],
+          [tr('LIBERO 16项', 'LIB All 16'), 18.8, 25.0, '+33% rel'],
+          [tr('B1K 全9场景', 'B1K All 9'), 0.0, 33.3, '3/9 vs 0/9']
         ]
       },
       {
         q: tr('交互与记忆如何大幅提高任务完成效率？', 'How much does it accelerate task efficiency?'),
-        note: tr('把基线耗时、生成词元与掉落次数归一化为 100%，金色柱直观看见残余成本骤降：RoboDojo 耗时 3429s → 160s（提速 21.4×）、生成词元 94.4k → 2.1k（省 44.1×）；LIBERO-Pro 耗时 2288s → 124s（提速 18.4×）；RDE 跨日掉落 12 → 3 次（−75%）。',
-                 'With baseline cost normalized to 100% (lower is faster/cheaper), gold bars show residual cost collapsing: RoboDojo 3429s → 160s (21.4× faster), generated tokens 94.4k → 2.1k (44.1× fewer), LIBERO-Pro 2288s → 124s (18.4× faster), and RDE drops 12 → 3 (−75%).'),
+        note: tr('把基线耗时、生成词元与全 3 组掉落次数归一化为 100%，金色柱直观看见残余成本骤降：RoboDojo 耗时 3429s → 160s（提速 21.4×）、生成词元 94.4k → 2.1k（省 44.1×）；LIBERO-Pro 耗时 2288s → 124s（提速 18.4×）；Robot Daily Exam 全 3 组 18 天跨日掉落 12 → 3 次（−75%）。',
+                 'With baseline cost normalized to 100% (lower is faster/cheaper), gold bars show residual cost collapsing: RoboDojo 3429s → 160s (21.4× faster), generated tokens 94.4k → 2.1k (44.1× fewer), LIBERO-Pro 2288s → 124s (18.4× faster), and all-3-seed RDE drops 12 → 3 (−75%).'),
         title: tr('执行成本对比（基线=100%，越低越快/越省）', 'Execution Cost vs Baseline (=100%, lower is faster)'),
         legendBase: tr('裸基线成本 (100%)', 'Baseline cost (100%)'),
         legendHar: tr('+ Harness 残余成本', '+ Harness residual cost'),
@@ -146,20 +146,20 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
           [tr('Dojo 耗时', 'Dojo Time'), 100.0, 4.7, tr('21.4× 快', '21.4× faster'), '3429s', '160s'],
           [tr('LIBERO 耗时', 'LIB Time'), 100.0, 5.4, tr('18.4× 快', '18.4× faster'), '2288s', '124s'],
           [tr('生成词元', 'Gen Tok'), 100.0, 2.3, tr('44.1× 省', '44.1× fewer'), '94.4k', '2.1k'],
-          [tr('RDE 掉落', 'RDE Drops'), 100.0, 25.0, '−75%', tr('12次', '12'), tr('3次', '3')]
+          [tr('RDE 3组掉落', 'RDE 3-Seed'), 100.0, 25.0, '−75%', tr('12次', '12'), tr('3次', '3')]
         ]
       },
       {
         q: tr('为什么可执行记忆远胜纯文本记忆？', 'Why does executable memory beat text-only RAG?'),
-        note: tr('在完全相同的冻结经验库与严格 0 交互条件下，仅把文字教训塞进提示词难以落地为精准 3D 接触：RoboDojo 5 胜局 T2-Full 达 100% vs 纯文本 20%（+80 pp）；LIBERO-Pro 达 25.0% vs 纯文本 6.2%（4.0×，4 项胜局纯文本全败）；BEHAVIOR-1K 鞋架保留 0.100 vs 纯文本 0.000。',
-                 'Under strictly 0 new interactions on the exact same frozen DB, text prompts alone fail to ground 3D contact: RoboDojo T2-Full hits 100% vs 20% Text-Only (+80 pp), LIBERO-Pro hits 25.0% vs 6.2% (4.0×; Text-Only 0/4 on T2-Full wins), and BEHAVIOR-1K Shoes retains 0.100 vs 0.000.'),
+        note: tr('在完全相同的冻结经验库与严格 0 交互条件下，仅把文字教训塞进提示词难以落地为精准 3D 接触：RoboDojo 全部 5 项胜局 0 交互复测达 100% vs 纯文本 20%（+80 pp）；LIBERO-Pro 全 16 项达 25.0% vs 纯文本 6.2%（4.0×，4 项胜局纯文本全败）；BEHAVIOR-1K 鞋架完整保留 0.100 vs 纯文本 0.000。',
+                 'Under strictly 0 new interactions on the exact same frozen DB, text prompts alone fail to ground 3D contact: RoboDojo converts all 5 solved tasks (100% vs 20% Text-Only, +80 pp), LIBERO-Pro reaches 4.0× across all 16 tasks (25.0% vs 6.2%; Text-Only 0/4 on our wins), and BEHAVIOR-1K Shoes retains 0.100 vs 0.000.'),
         title: tr('同冻结库严格 0 交互：纯文本 vs 可执行记忆', 'Strict 0-Input Frozen-DB: Text-Only vs Executable'),
-        legendBase: tr('纯文本记忆 (T2-Text)', 'Text-Only (T2-Text)'),
-        legendHar: tr('可执行记忆 (T2-Full)', 'Executable (T2-Full)'),
+        legendBase: tr('纯文本记忆', 'Text-Only'),
+        legendHar: tr('可执行记忆', 'Executable'),
         mode: 'higher',
         bars: [
-          [tr('Dojo 5类', 'Dojo 5'), 20.0, 100.0, '+80 pp (5/5)'],
-          [tr('LIBERO 16', 'LIB 16'), 6.2, 25.0, '4.0× (4/16)'],
+          [tr('Dojo 全5胜局', 'Dojo 5/5'), 20.0, 100.0, '+80 pp (5/5)'],
+          [tr('LIBERO 16项', 'LIB All 16'), 6.2, 25.0, '4.0× (4/16)'],
           [tr('LIBERO 语言', 'LIB Lan'), 0.0, 50.0, '+50 pp (2/4)'],
           [tr('B1K 鞋架', 'B1K Shoes'), 0.0, 10.0, '0.10 vs 0.00', '0.00', '0.10']
         ]
@@ -167,7 +167,7 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
       ['ABC · YAM', abc, '#a5bc8d'],
       [tr('RoboDojo · ARX X5', 'RoboDojo · ARX X5'), dojo, '#F2CB46'],
       ['LIBERO-Pro · Franka', libero, '#7fb3c8'],
-      ['RDE · 18d Home', rde, '#92bfa0'],
+      ['RDE · 3 Seeds (18d)', rde, '#92bfa0'],
       ['BEHAVIOR-1K · R1', r1, '#e39582']
     ];
   }

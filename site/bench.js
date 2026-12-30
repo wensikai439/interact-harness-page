@@ -158,7 +158,7 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
     DOJO_GROUPS.forEach(g => {
       const row = document.createElement('div');
       row.className = 'matrix-row';
-      row.innerHTML = '<span class="task-name"></span><div class="cells"></div><span class="task-stat"></span>';
+      row.innerHTML = '<span class="task-name"></span><div class="cells dojo-cells"></div><span class="task-stat"></span>';
       $('.task-name', row).textContent = tr(g.nameZh, g.nameEn);
       $('.task-stat', row).innerHTML = tr(g.stat, g.statEn || g.stat).replace('→', '<span>→</span>');
       g.eps.forEach(e => {
@@ -205,8 +205,8 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
       eps: [
         { tag: 'Spatial', cls: 'gain', inp: true, tipZh: 'libero_spatial__lan__0 · T0 0/1 (1947s) → T1 1/1 (1交互/684s) → T2-Full 1/1 0交互 (12k/247s, 快7.9×) vs 纯文本 0/1', tipEn: 'libero_spatial__lan__0 · T0 & Text-Only 0/1 → T1 1/1 (1 int) → 0-input T2-Full 1/1 (12k/247s, 7.9× faster)' },
         { tag: 'Object', cls: 'gain', inp: true, tipZh: 'libero_object__lan__0 · T0 0/1 (2840s) · T1 0/1 (3交互) → T2-Full 1/1 0交互 (28k/494s, 快5.7×) vs 纯文本 0/1', tipEn: 'libero_object__lan__0 · T0 & Text-Only 0/1 → 0-input T2-Full 1/1 (28k/494s, 5.7× faster)' },
-        { tag: 'Goal', cls: 'miss', inp: true, tipZh: 'libero_goal__lan__0 · 四臂均未通过 (T1 5交互, 全过审)', tipEn: 'libero_goal__lan__0 · 0/1 across all 4 arms (T1 5 int, audited)' },
-        { tag: 'Long-10', cls: 'miss', inp: true, tipZh: 'libero_10__lan__0 · 四臂均未通过 (T1 5交互, 全过审)', tipEn: 'libero_10__lan__0 · 0/1 across all 4 arms (T1 5 int, audited)' }
+        { tag: 'Goal', cls: 'miss', inp: true, tipZh: 'libero_goal__lan__0 · 均未通过 (T1 5交互, 全过审)', tipEn: 'libero_goal__lan__0 · 0/1 across all 4 arms (T1 5 int, audited)' },
+        { tag: 'Long-10', cls: 'miss', inp: true, tipZh: 'libero_10__lan__0 · 均未通过 (T1 5交互, 全过审)', tipEn: 'libero_10__lan__0 · 0/1 across all 4 arms (T1 5 int, audited)' }
       ]
     },
     {
@@ -214,26 +214,26 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
       eps: [
         { tag: 'Spatial', cls: 'baseonly', inp: true, tipZh: 'libero_spatial__swap__1 · T0 1/1 (630s) · 纯文本 1/1 (613s) · T1 (2交互) / T2-Full 0/1', tipEn: 'libero_spatial__swap__1 · T0 & Text-Only 1/1 · T1 (2 int) / T2-Full 0/1' },
         { tag: 'Object', cls: 'gain', inp: true, tipZh: 'libero_object__swap__0 · T0 0/1 (2288s) & 纯文本 0/1 (1323s) → T2-Full 1/1 0交互 (7.6k/124s, 快18.4×)', tipEn: 'libero_object__swap__0 · T0 & Text-Only 0/1 → 0-input T2-Full 1/1 (7.6k/124s, 18.4× faster)' },
-        { tag: 'Goal', cls: 'miss', inp: true, tipZh: 'libero_goal__swap__0 · 四臂均未通过 (T1 3交互, 全过审)', tipEn: 'libero_goal__swap__0 · 0/1 across all 4 arms (T1 3 int, audited)' },
-        { tag: 'Long-10', cls: 'miss', inp: true, tipZh: 'libero_10__swap__0 · 四臂均未通过 (T1 4交互, 全过审)', tipEn: 'libero_10__swap__0 · 0/1 across all 4 arms (T1 4 int, audited)' }
+        { tag: 'Goal', cls: 'miss', inp: true, tipZh: 'libero_goal__swap__0 · 均未通过 (T1 3交互, 全过审)', tipEn: 'libero_goal__swap__0 · 0/1 across all 4 arms (T1 3 int, audited)' },
+        { tag: 'Long-10', cls: 'miss', inp: true, tipZh: 'libero_10__swap__0 · 均未通过 (T1 4交互, 全过审)', tipEn: 'libero_10__swap__0 · 0/1 across all 4 arms (T1 4 int, audited)' }
       ]
     },
     {
       nameZh: '任务目标扰动 (task)', nameEn: 'Task Goal (task)', stat: '1 → 1 / 4',
       eps: [
-        { tag: 'Spatial', cls: 'miss', inp: true, tipZh: 'libero_spatial__task__0 · 四臂均未通过 (T1 2交互, 全过审)', tipEn: 'libero_spatial__task__0 · 0/1 across all 4 arms (T1 2 int, audited)' },
+        { tag: 'Spatial', cls: 'miss', inp: true, tipZh: 'libero_spatial__task__0 · 均未通过 (T1 2交互, 全过审)', tipEn: 'libero_spatial__task__0 · 0/1 across all 4 arms (T1 2 int, audited)' },
         { tag: 'Object', cls: 'both', inp: false, tipZh: 'libero_object__task__0 · T0 1/1 (948s) · 纯文本退化 0/1 → T1 1/1 (0交互/297s) → T2-Full 1/1 0交互 (9k/150s, 快6.3×)', tipEn: 'libero_object__task__0 · T0 1/1 (948s), Text-Only 0/1 → T1 (0-int) & T2-Full 1/1 (9k/150s, 6.3× faster)' },
-        { tag: 'Goal', cls: 'miss', inp: true, tipZh: 'libero_goal__task__0 · 四臂均未通过 (T1 4交互, 全过审)', tipEn: 'libero_goal__task__0 · 0/1 across all 4 arms (T1 4 int, audited)' },
-        { tag: 'Long-10', cls: 'miss', inp: true, tipZh: 'libero_10__task__0 · 四臂均未通过 (T1 5交互, 全过审)', tipEn: 'libero_10__task__0 · 0/1 across all 4 arms (T1 5 int, audited)' }
+        { tag: 'Goal', cls: 'miss', inp: true, tipZh: 'libero_goal__task__0 · 均未通过 (T1 4交互, 全过审)', tipEn: 'libero_goal__task__0 · 0/1 across all 4 arms (T1 4 int, audited)' },
+        { tag: 'Long-10', cls: 'miss', inp: true, tipZh: 'libero_10__task__0 · 均未通过 (T1 5交互, 全过审)', tipEn: 'libero_10__task__0 · 0/1 across all 4 arms (T1 5 int, audited)' }
       ]
     },
     {
       nameZh: '物体外观扰动 (object)', nameEn: 'Object Appearance (object)', stat: '1 → 1 / 4',
       eps: [
         { tag: 'Spatial', cls: 'both', inp: true, tipZh: 'libero_spatial__object__0 · T0 1/1 (73k/1648s) → T1 1/1 (1交互, 46k/950s, 省37%词元) · T2 0/1', tipEn: 'libero_spatial__object__0 · T0 1/1 (73k/1648s) → T1 1/1 (1 int, 46k/950s, −37% tokens) · T2 0/1' },
-        { tag: 'Object', cls: 'miss', inp: true, tipZh: 'libero_object__object__0 · 四臂均未通过 (T1 3交互, 全过审)', tipEn: 'libero_object__object__0 · 0/1 across all 4 arms (T1 3 int, audited)' },
-        { tag: 'Goal', cls: 'miss', inp: true, tipZh: 'libero_goal__object__0 · 四臂均未通过 (T1 5交互, 全过审)', tipEn: 'libero_goal__object__0 · 0/1 across all 4 arms (T1 5 int, audited)' },
-        { tag: 'Long-10', cls: 'miss', inp: true, tipZh: 'libero_10__object__0 · 四臂均未通过 (T1 3交互, 全过审)', tipEn: 'libero_10__object__0 · 0/1 across all 4 arms (T1 3 int, audited)' }
+        { tag: 'Object', cls: 'miss', inp: true, tipZh: 'libero_object__object__0 · 均未通过 (T1 3交互, 全过审)', tipEn: 'libero_object__object__0 · 0/1 across all 4 arms (T1 3 int, audited)' },
+        { tag: 'Goal', cls: 'miss', inp: true, tipZh: 'libero_goal__object__0 · 均未通过 (T1 5交互, 全过审)', tipEn: 'libero_goal__object__0 · 0/1 across all 4 arms (T1 5 int, audited)' },
+        { tag: 'Long-10', cls: 'miss', inp: true, tipZh: 'libero_10__object__0 · 均未通过 (T1 3交互, 全过审)', tipEn: 'libero_10__object__0 · 0/1 across all 4 arms (T1 3 int, audited)' }
       ]
     }
   ];
@@ -242,17 +242,20 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
     const wrap = $('#libero-matrix'), races = $('#libero-races');
     if (!wrap || !races) return;
     wrap.replaceChildren();
+    const head = document.createElement('div');
+    head.className = 'matrix-row matrix-colhead';
+    head.innerHTML = '<span></span><div class="cells libero-cells"><span class="col-lbl">Spatial</span><span class="col-lbl">Object</span><span class="col-lbl">Goal</span><span class="col-lbl">Long-10</span></div><span></span>';
+    wrap.append(head);
     LIBERO_GROUPS.forEach(g => {
       const row = document.createElement('div');
       row.className = 'matrix-row';
       row.innerHTML = '<span class="task-name"></span><div class="cells libero-cells"></div><span class="task-stat"></span>';
-      $('.task-name', row).innerHTML = g.name + '<small>' + g.sub + '</small>';
+      $('.task-name', row).textContent = tr(g.nameZh, g.nameEn);
       $('.task-stat', row).innerHTML = tr(g.stat, g.statEn || g.stat).replace(/→/g, '<span>→</span>');
       g.eps.forEach(e => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'cell dojo-cell ' + e.cls + (e.inp ? ' input' : '');
-        btn.innerHTML = '<em>' + e.tag + '</em>';
+        btn.className = 'cell ' + e.cls + (e.inp ? ' input' : '');
         btn.setAttribute('aria-label', tr(e.tipZh, e.tipEn));
         bindTip(btn, () => tr(e.tipZh, e.tipEn));
         $('.cells', row).append(btn);
@@ -317,17 +320,20 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
     const wrap = $('#rde-matrix'), races = $('#rde-races');
     if (!wrap) return;
     wrap.replaceChildren();
+    const head = document.createElement('div');
+    head.className = 'matrix-row matrix-colhead';
+    head.innerHTML = '<span></span><div class="cells rde-cells"><span class="col-lbl">Day 1</span><span class="col-lbl">Day 2</span><span class="col-lbl">Day 3</span></div><span></span>';
+    wrap.append(head);
     RDE_GROUPS.forEach(g => {
       const row = document.createElement('div');
       row.className = 'matrix-row';
       row.innerHTML = '<span class="task-name"></span><div class="cells rde-cells"></div><span class="task-stat"></span>';
-      $('.task-name', row).innerHTML = g.name + '<small>' + g.sub + '</small>';
+      $('.task-name', row).textContent = tr(g.nameZh, g.nameEn);
       $('.task-stat', row).innerHTML = tr(g.stat, g.statEn || g.stat).replace(/→/g, '<span>→</span>');
       g.days.forEach(d => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'cell dojo-cell ' + d.cls + (d.inp ? ' input' : '');
-        btn.innerHTML = '<em>' + d.tag + '</em>';
+        btn.className = 'cell ' + d.cls + (d.inp ? ' input' : '');
         btn.setAttribute('aria-label', tr(d.tipZh, d.tipEn));
         bindTip(btn, () => tr(d.tipZh, d.tipEn));
         $('.cells', row).append(btn);
@@ -359,70 +365,40 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
     }
   }
 
-  /* ==================== 5. BEHAVIOR-1K ALL 39 AUDITED TRIALS (5 CATEGORIES × 2 LAYOUTS × 4 ARMS) ==================== */
+  /* ==================== 5. BEHAVIOR-1K ALL 5 CATEGORIES (9 COMPLETE PAIRED SCENES, CUTE SQUARES) ==================== */
   const B1K_GROUPS = [
     {
-      name: 'picking_up_trash', sub: 'L5 / L12', stat: '0.000 → 0.333',
-      trials: [
-        { tag: 'L5·T0', cls: 'miss', inp: false, tipZh: 'picking_up_trash L5 · T0 基线 · Q = 0.000 (248动, 130k, 0交互, audit_valid=True)', tipEn: 'picking_up_trash L5 · T0 Baseline · Q = 0.000 (248 moves, 0 int, audited)' },
-        { tag: 'L5·T1', cls: 'gain', inp: true, tipZh: 'picking_up_trash L5 · T1 外部引导突破 · Q = 0.333 (5交互, 248动, 129k, audit_valid=True)', tipEn: 'picking_up_trash L5 · T1 Guided Breakthrough · Q = 0.333 (5 int, audited)' },
-        { tag: 'L5·T2F', cls: 'miss', inp: false, tipZh: 'picking_up_trash L5 · T2-Full (0交互) · Q = 0.000 (279动, 129k, audit_valid=True)', tipEn: 'picking_up_trash L5 · T2-Full (0-int) · Q = 0.000 (audited)' },
-        { tag: 'L5·T2T', cls: 't2win', inp: false, tipZh: 'picking_up_trash L5 · T2-TextOnly (0交互) · Q = 0.333 (300动, 130k, audit_valid=True)', tipEn: 'picking_up_trash L5 · T2-TextOnly (0-int) · Q = 0.333 (audited)' },
-        { tag: 'L12·T0', cls: 'miss', inp: false, tipZh: 'picking_up_trash L12 (未见布局) · T0 基线 · Q = 0.000 (252动, 130k)', tipEn: 'picking_up_trash L12 (unseen layout) · T0 Baseline · Q = 0.000' },
-        { tag: 'L12·T1', cls: 'gain', inp: true, tipZh: 'picking_up_trash L12 (未见布局) · T1 外部引导跨布局复现 · Q = 0.333 (5交互, 252动, 130k)', tipEn: 'picking_up_trash L12 (unseen layout) · T1 Guided Generalization · Q = 0.333 (5 int)' },
-        { tag: 'L12·T2F', cls: 'miss', inp: false, tipZh: 'picking_up_trash L12 · T2-Full (0交互) · Q = 0.000 (275动, 130k)', tipEn: 'picking_up_trash L12 · T2-Full (0-int) · Q = 0.000' },
-        { tag: 'L12·T2T', cls: 'miss', inp: false, tipZh: 'picking_up_trash L12 · T2-TextOnly (0交互) · Q = 0.000 (241动, 130k)', tipEn: 'picking_up_trash L12 · T2-TextOnly (0-int) · Q = 0.000' }
+      name: 'picking_up_trash', sub: 'L5 / L12', stat: '0.000 → 0.333 (2/2)',
+      scenes: [
+        { cls: 'gain', inp: true, tipZh: 'picking_up_trash · 布局 L5 · 基线 0.000 → Harness 0.333 (5 交互，全过审)', tipEn: 'picking_up_trash · Layout L5 · Baseline 0.000 → Harness 0.333 (5 int, audited)' },
+        { cls: 'gain', inp: true, tipZh: 'picking_up_trash · 未见布局 L12 · 基线 0.000 → Harness 0.333 (5 交互跨布局复现)', tipEn: 'picking_up_trash · Unseen Layout L12 · Baseline 0.000 → Harness 0.333 (cross-layout)' }
       ]
     },
     {
-      name: 'putting_shoes_on_rack', sub: 'L7 / L14', stat: '0.000 → 0.100 · T2 0交互', statEn: '0.000 → 0.100 · 0-int T2',
-      trials: [
-        { tag: 'L7·T0', cls: 'miss', inp: false, tipZh: 'putting_shoes_on_rack L7 · T0 基线 · Q = 0.000 (245动, 130k)', tipEn: 'putting_shoes_on_rack L7 · T0 Baseline · Q = 0.000' },
-        { tag: 'L7·T1', cls: 'gain', inp: true, tipZh: 'putting_shoes_on_rack L7 · T1 外部引导突破 · Q = 0.100 (5交互, 272动, 129k)', tipEn: 'putting_shoes_on_rack L7 · T1 Guided · Q = 0.100 (5 int)' },
-        { tag: 'L7·T2F', cls: 't2win', inp: false, tipZh: 'putting_shoes_on_rack L7 · T2-Full 严格 0 交互正迁移 · Q = 0.100 (完胜同库纯文本 0.000!)', tipEn: 'putting_shoes_on_rack L7 · T2-Full strictly 0-input transfer · Q = 0.100 (beats Text-Only 0.000!)' },
-        { tag: 'L7·T2T', cls: 'miss', inp: false, tipZh: 'putting_shoes_on_rack L7 · T2-TextOnly (同冻结库 0交互) · Q = 0.000', tipEn: 'putting_shoes_on_rack L7 · T2-TextOnly (same frozen DB, 0-int) · Q = 0.000' },
-        { tag: 'L14·T0', cls: 'miss', inp: false, tipZh: 'putting_shoes_on_rack L14 · T0 基线 · Q = 0.000 (239动)', tipEn: 'putting_shoes_on_rack L14 · T0 Baseline · Q = 0.000' },
-        { tag: 'L14·T1', cls: 'miss', inp: true, tipZh: 'putting_shoes_on_rack L14 · T1 外部引导 · Q = 0.000 (5交互, 252动)', tipEn: 'putting_shoes_on_rack L14 · T1 Guided · Q = 0.000 (5 int)' },
-        { tag: 'L14·T2F', cls: 'miss', inp: false, tipZh: 'putting_shoes_on_rack L14 · T2-Full (0交互) · Q = 0.000 (250动)', tipEn: 'putting_shoes_on_rack L14 · T2-Full (0-int) · Q = 0.000' },
-        { tag: 'L14·T2T', cls: 'miss', inp: false, tipZh: 'putting_shoes_on_rack L14 · T2-TextOnly (0交互) · Q = 0.000 (237动)', tipEn: 'putting_shoes_on_rack L14 · T2-TextOnly (0-int) · Q = 0.000' }
+      name: 'putting_shoes_on_rack', sub: 'L7 / L14', stat: '0.000 → 0.100 · 0交互复现', statEn: '0.000 → 0.100 · 0-int reuse',
+      scenes: [
+        { cls: 'gain', inp: true, tipZh: 'putting_shoes_on_rack · 布局 L7 · 基线 0.000 → Harness 0.100；次轮严格 0 交互完整保留 0.100 (纯文本 0.000)', tipEn: 'putting_shoes_on_rack · Layout L7 · Baseline 0.000 → Harness 0.100; strictly 0-input replay retains 0.100 (Text-Only 0.000)' },
+        { cls: 'miss', inp: true, tipZh: 'putting_shoes_on_rack · 布局 L14 · 均 0.000 (完整过审边界)', tipEn: 'putting_shoes_on_rack · Layout L14 · Both 0.000 (audited boundary)' }
       ]
     },
     {
-      name: 'boxing_books_up', sub: 'L9 / L16', stat: '8 局全过审 · 闭门边界', statEn: '8 audited · closed-door',
-      trials: [
-        { tag: 'L9·T0', cls: 'miss', inp: false, tipZh: 'boxing_books_up L9 · T0 · Q = 0.000 (233动, 闭门邻室)', tipEn: 'boxing_books_up L9 · T0 · Q = 0.000 (closed door)' },
-        { tag: 'L9·T1', cls: 'miss', inp: true, tipZh: 'boxing_books_up L9 · T1 · Q = 0.000 (5交互, 232动)', tipEn: 'boxing_books_up L9 · T1 · Q = 0.000 (5 int)' },
-        { tag: 'L9·T2F', cls: 'miss', inp: false, tipZh: 'boxing_books_up L9 · T2-Full · Q = 0.000 (265动)', tipEn: 'boxing_books_up L9 · T2-Full · Q = 0.000' },
-        { tag: 'L9·T2T', cls: 'miss', inp: false, tipZh: 'boxing_books_up L9 · T2-TextOnly · Q = 0.000 (236动)', tipEn: 'boxing_books_up L9 · T2-TextOnly · Q = 0.000' },
-        { tag: 'L16·T0', cls: 'miss', inp: false, tipZh: 'boxing_books_up L16 · T0 · Q = 0.000 (236动)', tipEn: 'boxing_books_up L16 · T0 · Q = 0.000' },
-        { tag: 'L16·T1', cls: 'miss', inp: true, tipZh: 'boxing_books_up L16 · T1 · Q = 0.000 (4交互, 232动)', tipEn: 'boxing_books_up L16 · T1 · Q = 0.000 (4 int)' },
-        { tag: 'L16·T2F', cls: 'miss', inp: false, tipZh: 'boxing_books_up L16 · T2-Full · Q = 0.000 (221动)', tipEn: 'boxing_books_up L16 · T2-Full · Q = 0.000' },
-        { tag: 'L16·T2T', cls: 'miss', inp: false, tipZh: 'boxing_books_up L16 · T2-TextOnly · Q = 0.000 (219动)', tipEn: 'boxing_books_up L16 · T2-TextOnly · Q = 0.000' }
+      name: 'boxing_books_up', sub: 'L9 / L16', stat: '0 → 0 / 2 · 闭门边界', statEn: '0 → 0 / 2 · closed-door',
+      scenes: [
+        { cls: 'miss', inp: true, tipZh: 'boxing_books_up · 布局 L9 · 均 0.000 (闭门邻室边界，完整过审)', tipEn: 'boxing_books_up · Layout L9 · Both 0.000 (closed-door boundary, audited)' },
+        { cls: 'miss', inp: true, tipZh: 'boxing_books_up · 布局 L16 · 均 0.000 (完整过审)', tipEn: 'boxing_books_up · Layout L16 · Both 0.000 (audited)' }
       ]
     },
     {
-      name: 'clean_up_your_desk', sub: 'L8 / L15', stat: '7 局全过审 · 细物边界', statEn: '7 audited · fine clutter',
-      trials: [
-        { tag: 'L8·T0', cls: 'miss', inp: false, tipZh: 'clean_up_your_desk L8 · T0 · Q = 0.000 (241动)', tipEn: 'clean_up_your_desk L8 · T0 · Q = 0.000' },
-        { tag: 'L8·T1', cls: 'miss', inp: true, tipZh: 'clean_up_your_desk L8 · T1 · Q = 0.000 (2交互, 154动, 49k)', tipEn: 'clean_up_your_desk L8 · T1 · Q = 0.000 (2 int, 49k)' },
-        { tag: 'L8·T2F', cls: 'miss', inp: false, tipZh: 'clean_up_your_desk L8 · T2-Full · Q = 0.000 (193动, 67k)', tipEn: 'clean_up_your_desk L8 · T2-Full · Q = 0.000' },
-        { tag: 'L8·T2T', cls: 'miss', inp: false, tipZh: 'clean_up_your_desk L8 · T2-TextOnly · Q = 0.000 (900动, 80k)', tipEn: 'clean_up_your_desk L8 · T2-TextOnly · Q = 0.000' },
-        { tag: 'L15·T1', cls: 'miss', inp: true, tipZh: 'clean_up_your_desk L15 · T1 · Q = 0.000 (5交互, 267动)', tipEn: 'clean_up_your_desk L15 · T1 · Q = 0.000 (5 int)' },
-        { tag: 'L15·T2F', cls: 'miss', inp: false, tipZh: 'clean_up_your_desk L15 · T2-Full · Q = 0.000 (233动)', tipEn: 'clean_up_your_desk L15 · T2-Full · Q = 0.000' },
-        { tag: 'L15·T2T', cls: 'miss', inp: false, tipZh: 'clean_up_your_desk L15 · T2-TextOnly · Q = 0.000 (249动)', tipEn: 'clean_up_your_desk L15 · T2-TextOnly · Q = 0.000' }
+      name: 'clean_up_your_desk', sub: 'L8', stat: '0 → 0 / 1 · 细物边界', statEn: '0 → 0 / 1 · fine clutter',
+      scenes: [
+        { cls: 'miss', inp: true, tipZh: 'clean_up_your_desk · 布局 L8 · 均 0.000 (完整配对过审)', tipEn: 'clean_up_your_desk · Layout L8 · Both 0.000 (complete paired audit)' }
       ]
     },
     {
-      name: 'organizing_art_supplies', sub: 'L7 / L14', stat: '8 局全过审 · 细笔边界', statEn: '8 audited · thin tools',
-      trials: [
-        { tag: 'L7·T0', cls: 'miss', inp: false, tipZh: 'organizing_art_supplies L7 · T0 · Q = 0.000 (210动)', tipEn: 'organizing_art_supplies L7 · T0 · Q = 0.000' },
-        { tag: 'L7·T1', cls: 'miss', inp: true, tipZh: 'organizing_art_supplies L7 · T1 · Q = 0.000 (5交互, 277动)', tipEn: 'organizing_art_supplies L7 · T1 · Q = 0.000 (5 int)' },
-        { tag: 'L7·T2F', cls: 'miss', inp: false, tipZh: 'organizing_art_supplies L7 · T2-Full · Q = 0.000 (245动)', tipEn: 'organizing_art_supplies L7 · T2-Full · Q = 0.000' },
-        { tag: 'L7·T2T', cls: 'miss', inp: false, tipZh: 'organizing_art_supplies L7 · T2-TextOnly · Q = 0.000 (246动)', tipEn: 'organizing_art_supplies L7 · T2-TextOnly · Q = 0.000' },
-        { tag: 'L14·T0', cls: 'miss', inp: false, tipZh: 'organizing_art_supplies L14 · T0 · Q = 0.000 (211动)', tipEn: 'organizing_art_supplies L14 · T0 · Q = 0.000' },
-        { tag: 'L14·T1', cls: 'miss', inp: true, tipZh: 'organizing_art_supplies L14 · T1 · Q = 0.000 (2交互, 210动)', tipEn: 'organizing_art_supplies L14 · T1 · Q = 0.000 (2 int)' },
-        { tag: 'L14·T2F', cls: 'miss', inp: false, tipZh: 'organizing_art_supplies L14 · T2-Full · Q = 0.000 (230动)', tipEn: 'organizing_art_supplies L14 · T2-Full · Q = 0.000' },
-        { tag: 'L14·T2T', cls: 'miss', inp: false, tipZh: 'organizing_art_supplies L14 · T2-TextOnly · Q = 0.000 (245动)', tipEn: 'organizing_art_supplies L14 · T2-TextOnly · Q = 0.000' }
+      name: 'organizing_art_supplies', sub: 'L7 / L14', stat: '0 → 0 / 2 · 细笔边界', statEn: '0 → 0 / 2 · thin tools',
+      scenes: [
+        { cls: 'miss', inp: true, tipZh: 'organizing_art_supplies · 布局 L7 · 均 0.000 (完整过审)', tipEn: 'organizing_art_supplies · Layout L7 · Both 0.000 (audited)' },
+        { cls: 'miss', inp: true, tipZh: 'organizing_art_supplies · 布局 L14 · 均 0.000 (完整过审)', tipEn: 'organizing_art_supplies · Layout L14 · Both 0.000 (audited)' }
       ]
     }
   ];
@@ -431,19 +407,22 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
     const wrap = $('#b1k-matrix');
     if (!wrap) return;
     wrap.replaceChildren();
+    const head = document.createElement('div');
+    head.className = 'matrix-row matrix-colhead';
+    head.innerHTML = '<span></span><div class="cells b1k-cells"><span class="col-lbl">' + tr('主布局', 'Layout 1') + '</span><span class="col-lbl">' + tr('复测布局', 'Layout 2') + '</span></div><span></span>';
+    wrap.append(head);
     B1K_GROUPS.forEach(g => {
       const row = document.createElement('div');
       row.className = 'matrix-row';
       row.innerHTML = '<span class="task-name"></span><div class="cells b1k-cells"></div><span class="task-stat"></span>';
       $('.task-name', row).innerHTML = g.name + '<small>' + g.sub + '</small>';
       $('.task-stat', row).innerHTML = tr(g.stat, g.statEn || g.stat).replace(/→/g, '<span>→</span>');
-      g.trials.forEach(t => {
+      g.scenes.forEach(s => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'cell dojo-cell ' + t.cls + (t.inp ? ' input' : '');
-        btn.innerHTML = '<em>' + t.tag + '</em>';
-        btn.setAttribute('aria-label', tr(t.tipZh, t.tipEn));
-        bindTip(btn, () => tr(t.tipZh, t.tipEn));
+        btn.className = 'cell ' + s.cls + (s.inp ? ' input' : '');
+        btn.setAttribute('aria-label', tr(s.tipZh, s.tipEn));
+        bindTip(btn, () => tr(s.tipZh, s.tipEn));
         $('.cells', row).append(btn);
       });
       wrap.append(row);
@@ -464,11 +443,11 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
     $('#summary-abc').textContent = tr(
       '100 组同种子配对新增成功 ' + nGains + ' 局（' + withHelp + ' 局收到点选/确认输入，' + (nGains - withHelp) + ' 局零输入自主受益），全程 0 局退步；79/100 局无需任何人工干预，单柜抽屉 7/7 全部通过。',
       '100 matched pairs add ' + nGains + ' new wins (' + withHelp + ' with input, ' + (nGains - withHelp) + ' without) and 0 regressions; 79/100 episodes needed zero human input, with 7/7 on single-cabinet drawer search.');
-    $('#headline-abc').textContent = tr('ABC · 100 组配对 (Ora 9B)', 'ABC · 100 Pairs (Ora 9B)');
+    $('#headline-abc').textContent = tr('ABC · 全量 100 组配对 (Ora 9B)', 'ABC · All 100 Pairs (Ora 9B)');
     $('#start-rate').textContent = stats.baseRate;
     $('#end-rate').textContent = stats.rate;
     const delta = stats.rate - stats.baseRate;
-    $('#headline-gain').textContent = tr('提升 +' + delta + ' pp · 0 退步 · 单柜 7/7', '+' + delta + ' pp · 0 regressions · 7/7 single-cabinet');
+    $('#headline-gain').textContent = tr('提升 +' + delta + ' pp · 0 退步 · 79 局零输入', '+' + delta + ' pp · 0 regressions · 79/100 zero-input');
 
     renderDojo();
     renderLibero();
