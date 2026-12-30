@@ -241,11 +241,12 @@
     /* =========================================================
        EGG #5: Theme Toggle Greeting (Night Pendant / Day 2 Morning)
     ========================================================= */
-    let seenInitTheme = false;
+    let lastTheme = document.documentElement.dataset.theme || 'light';
     document.addEventListener('themechange', () => {
-      if (!seenInitTheme) { seenInitTheme = true; return; }
-      const dark = document.documentElement.dataset.theme === 'dark';
-      if (dark) {
+      const curr = document.documentElement.dataset.theme || 'light';
+      if (curr === lastTheme) return;
+      lastTheme = curr;
+      if (curr === 'dark') {
         unlockEgg('theme', '点亮夜间吊灯', 'Night Lamp Greeting',
           '🌙 入夜啦，厨房的黄铜吊灯也为你点亮了',
           '🌙 Night mode on — the kitchen brass lamp is glowing');
@@ -253,7 +254,6 @@
         showToast(env.tr('☀️ 早安！第 2 天，机器人已记住你家的所有小习惯', '☀️ Morning! Day 2 — robot remembers all your home quirks'), 3000);
       }
     });
-    setTimeout(() => { seenInitTheme = true; }, 400);
 
     env.onLanguage(() => {
       if (!notebook.hidden) renderNotebook();

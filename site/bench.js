@@ -88,54 +88,65 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
     matrix.append(line);
   }
 
-  /* ==================== 2. ROBODOJO ALL 33 CANONICAL CATEGORIES (33 REAL TILES) ==================== */
+  /* ==================== 2. ROBODOJO ALL 33 CANONICAL CATEGORIES BY TASK FAMILY ==================== */
+  /* Unified color semantics: green (both) = T0 & Harness both pass; gold (gain) = T0 fail -> T1/T2 pass; stone (miss) = both unsolved; dot = T1 guided input */
   const DOJO_GROUPS = [
     {
-      nameZh: '四臂 0 交互胜局 (5 类)', nameEn: '4-Arm 0-Input Wins (5)', stat: 'T0 1/5 → T1 5/5 · T2 5/5',
+      nameZh: '堆叠与逻辑搭建', nameEn: 'Stacking & Logic', stat: '0 → 4 / 7',
       eps: [
-        { tag: 'stack_blocks_by_language', cls: 'both', tipZh: 'stack_blocks_by_language · T0 0/1 (124.4k/3429s) → T1 1/1 (27.5k) → T2-Full 1/1 0交互 (7.7k/160s, 快21.4×) vs 纯文本 0/1', tipEn: 'stack_blocks_by_language · T0 0/1 → T1 1/1 → 0-input T2-Full 1/1 (7.7k/160s, 21.4× faster) vs Text-Only 0/1' },
-        { tag: 'stack_bowls', cls: 'both', tipZh: 'stack_bowls · T0 0/1 (127.6k/3018s) → T1 1/1 (33.2k) → T2-Full 1/1 0交互 (8.0k/165s, 快18.3×) vs 纯文本 0/1', tipEn: 'stack_bowls · T0 0/1 → T1 1/1 → 0-input T2-Full 1/1 (8.0k/165s, 18.3× faster) vs Text-Only 0/1' },
-        { tag: 'stack_blocks', cls: 'both', tipZh: 'stack_blocks · T0 0/1 (123.7k/3065s) → T1 1/1 (71.9k) → T2-Full 1/1 0交互 (9.4k/163s, 快18.8×) vs 纯文本 0/1', tipEn: 'stack_blocks · T0 0/1 → T1 1/1 → 0-input T2-Full 1/1 (9.4k/163s, 18.8× faster) vs Text-Only 0/1' },
-        { tag: 'solve_equation', cls: 'both', tipZh: 'solve_equation (8÷2=4) · T0 0/1 (3477s) → T1 1/1 (31.6k) → T2-Full 1/1 0交互 (29.5k/437s, 快8.0×) vs 纯文本 0/1', tipEn: 'solve_equation · T0 0/1 → T1 1/1 → 0-input T2-Full 1/1 (29.5k/437s, 8.0× faster) vs Text-Only 0/1' },
-        { tag: 'general_pickup', cls: 'both', tipZh: 'general_pickup · T0 1/1 (47.0k/1011s) → T1 1/1 (18.4k, 0交互) → T2-Full 1/1 (9.5k/131s, 快7.7×)', tipEn: 'general_pickup · T0 1/1 (47k) → T1 1/1 (18.4k, 0-int) → T2-Full 1/1 (9.5k/131s, 7.7× faster)' }
+        { tag: 'stack_blocks_by_language', cls: 'gain', inp: true, tipZh: 'stack_blocks_by_language · T0 0/1 (3429s) → T1 1/1 (4交互) → T2-Full 1/1 0交互 (7.7k/160s, 快21.4×) vs 纯文本 0/1', tipEn: 'stack_blocks_by_language · T0 0/1 → T1 1/1 (4 int) → 0-input T2-Full 1/1 (7.7k/160s, 21.4× faster) vs Text-Only 0/1' },
+        { tag: 'stack_blocks', cls: 'gain', inp: true, tipZh: 'stack_blocks · T0 0/1 (3065s) → T1 1/1 (5交互) → T2-Full 1/1 0交互 (9.4k/163s, 快18.8×) vs 纯文本 0/1', tipEn: 'stack_blocks · T0 0/1 → T1 1/1 (5 int) → 0-input T2-Full 1/1 (9.4k/163s, 18.8× faster) vs Text-Only 0/1' },
+        { tag: 'stack_bowls', cls: 'gain', inp: true, tipZh: 'stack_bowls · T0 0/1 (3018s) → T1 1/1 (5交互) → T2-Full 1/1 0交互 (8.0k/165s, 快18.3×) vs 纯文本 0/1', tipEn: 'stack_bowls · T0 0/1 → T1 1/1 (5 int) → 0-input T2-Full 1/1 (8.0k/165s, 18.3× faster) vs Text-Only 0/1' },
+        { tag: 'solve_equation', cls: 'gain', inp: true, tipZh: 'solve_equation (8÷2=4) · T0 0/1 (3477s) → T1 1/1 (4交互) → T2-Full 1/1 0交互 (29.5k/437s, 快8.0×) vs 纯文本 0/1', tipEn: 'solve_equation · T0 0/1 → T1 1/1 (4 int) → 0-input T2-Full 1/1 (29.5k/437s, 8.0× faster) vs Text-Only 0/1' },
+        { tag: 'play_stacking_toy', cls: 'miss', inp: true, tipZh: 'play_stacking_toy · 均未通关 (T0 228步 → T1 793步 / 60宏 / 10次起提)', tipEn: 'play_stacking_toy · Both unsolved (T0 228st → T1 793st / 60 macros / 10 lifts)' },
+        { tag: 'build_tower', cls: 'miss', inp: true, tipZh: 'build_tower · 均未通关 (T0 285步 → T1 705步 / 50宏 / 7次起提)', tipEn: 'build_tower · Both unsolved (T0 285st → T1 705st / 50 macros / 7 lifts)' },
+        { tag: 'arrange_largest_number', cls: 'miss', inp: true, tipZh: 'arrange_largest_number · 均未通关 (T0 117步 → T1 593步 / 50宏 / 7次起提)', tipEn: 'arrange_largest_number · Both unsolved (T0 117st → T1 593st / 50 macros / 7 lifts)' }
       ]
     },
     {
-      nameZh: '高宏长程推进 (8 类 · ≥32 宏)', nameEn: 'High-Macro Progress (8 · ≥32 macros)', stat: '单局 32–60 宏 · 3–10 次起提', statEn: '32–60 macros · 3–10 lifts',
+      nameZh: '抓取分类与收纳', nameEn: 'Pickup, Sorting & Packing', stat: '1 → 1 / 8',
       eps: [
-        { tag: 'play_stacking_toy', cls: 'gain', tipZh: 'play_stacking_toy · T0 228步 → T1 793步 / 60宏 / 10次物理起提', tipEn: 'play_stacking_toy · T0 228st → T1 793st / 60 macros / 10 verified lifts' },
-        { tag: 'build_tower', cls: 'gain', tipZh: 'build_tower · T0 285步 → T1 705步 / 50宏 / 7次物理起提', tipEn: 'build_tower · T0 285st → T1 705st / 50 macros / 7 verified lifts' },
-        { tag: 'arrange_largest_number', cls: 'gain', tipZh: 'arrange_largest_number · T0 117步 → T1 593步 / 50宏 / 7次物理起提', tipEn: 'arrange_largest_number · T0 117st → T1 593st / 50 macros / 7 verified lifts' },
-        { tag: 'plug_in_charger', cls: 'gain', tipZh: 'plug_in_charger · T0 246步 → T1 400步 / 45宏 / 8次物理起提 (仅52.1k)', tipEn: 'plug_in_charger · T0 246st → T1 400st / 45 macros / 8 lifts (52.1k tok)' },
-        { tag: 'store_tools_in_toolbox', cls: 'gain', tipZh: 'store_tools_in_toolbox · T0 224步 → T1 754步 / 44宏 / 5次物理起提', tipEn: 'store_tools_in_toolbox · T0 224st → T1 754st / 44 macros / 5 lifts' },
-        { tag: 'hang_mugs', cls: 'gain', tipZh: 'hang_mugs · T0 182步 → T1 653步 / 41宏 / 3次物理起提', tipEn: 'hang_mugs · T0 182st → T1 653st / 41 macros / 3 lifts' },
-        { tag: 'pack_objects_into_box', cls: 'gain', tipZh: 'pack_objects_into_box · T0 217步 → T1 708步 / 40宏 / 4次物理起提', tipEn: 'pack_objects_into_box · T0 217st → T1 708st / 40 macros / 4 lifts' },
-        { tag: 'press_by_number', cls: 'gain', tipZh: 'press_by_number · T0 200步 → T1 294步 / 32宏 (81.8k)', tipEn: 'press_by_number · T0 200st → T1 294st / 32 macros (81.8k tok)' }
+        { tag: 'general_pickup', cls: 'both', inp: false, tipZh: 'general_pickup · T0 1/1 (47.0k/1011s) → T1 1/1 (0交互, 18.4k) → T2-Full 1/1 (9.5k/131s, 快7.7×)', tipEn: 'general_pickup · T0 1/1 (47k) → T1 1/1 (0-int, 18.4k) → T2-Full 1/1 (9.5k/131s, 7.7× faster)' },
+        { tag: 'store_tools_in_toolbox', cls: 'miss', inp: true, tipZh: 'store_tools_in_toolbox · 均未通关 (T1 754步 / 44宏 / 5次起提)', tipEn: 'store_tools_in_toolbox · Both unsolved (T1 754st / 44 macros / 5 lifts)' },
+        { tag: 'pack_objects_into_box', cls: 'miss', inp: true, tipZh: 'pack_objects_into_box · 均未通关 (T1 708步 / 40宏 / 4次起提)', tipEn: 'pack_objects_into_box · Both unsolved (T1 708st / 40 macros / 4 lifts)' },
+        { tag: 'sort_nesting_dolls_by_size', cls: 'miss', inp: true, tipZh: 'sort_nesting_dolls_by_size · 均未通关 (T1 516步 / 30宏 / 3次起提)', tipEn: 'sort_nesting_dolls_by_size · Both unsolved (T1 516st / 30 macros / 3 lifts)' },
+        { tag: 'classify_objects', cls: 'miss', inp: true, tipZh: 'classify_objects · 均未通关 (T1 624步 / 29宏 / 4次起提)', tipEn: 'classify_objects · Both unsolved (T1 624st / 29 macros / 4 lifts)' },
+        { tag: 'organize_table', cls: 'miss', inp: true, tipZh: 'organize_table · 均未通关 (T1 612步 / 25宏 / 4次起提)', tipEn: 'organize_table · Both unsolved (T1 612st / 25 macros / 4 lifts)' },
+        { tag: 'put_bottles_into_dustbin', cls: 'miss', inp: true, tipZh: 'put_bottles_into_dustbin · 均未通关 (T1 624步 / 24宏)', tipEn: 'put_bottles_into_dustbin · Both unsolved (T1 624st / 24 macros)' },
+        { tag: 'classify_objects_by_language', cls: 'miss', inp: true, tipZh: 'classify_objects_by_language · 均未通关 (T1 588步 / 17宏 / 2次起提)', tipEn: 'classify_objects_by_language · Both unsolved (T1 588st / 17 macros / 2 lifts)' }
       ]
     },
     {
-      nameZh: '其余规范类别全量实测 (20 类)', nameEn: 'Remaining Canonical Categories (20)', stat: '全 33 类无跳过 · 动作密度 3.53×', statEn: 'All 33 audited · 3.53× action density',
+      nameZh: '精细插装与工具', nameEn: 'Insertion & Tool Use', stat: '0 → 0 / 7',
       eps: [
-        { tag: 'sort_nesting_dolls_by_size', cls: 'miss', tipZh: 'sort_nesting_dolls_by_size · T0 144步 → T1 516步 / 30宏 / 3次起提', tipEn: 'sort_nesting_dolls_by_size · T1 516st / 30 macros / 3 lifts' },
-        { tag: 'classify_objects', cls: 'miss', tipZh: 'classify_objects · T0 78步 → T1 624步 / 29宏 / 4次起提', tipEn: 'classify_objects · T1 624st / 29 macros / 4 lifts' },
-        { tag: 'cover_blocks', cls: 'miss', tipZh: 'cover_blocks · T0 50步 → T1 515步 / 29宏 / 6次起提', tipEn: 'cover_blocks · T1 515st / 29 macros / 6 lifts' },
-        { tag: 'fasten_screws', cls: 'miss', tipZh: 'fasten_screws · T0 110步 → T1 572步 / 26宏 / 3次起提', tipEn: 'fasten_screws · T1 572st / 26 macros / 3 lifts' },
-        { tag: 'organize_table', cls: 'miss', tipZh: 'organize_table · T0 167步 → T1 612步 / 25宏 / 4次起提', tipEn: 'organize_table · T1 612st / 25 macros / 4 lifts' },
-        { tag: 'put_bottles_into_dustbin', cls: 'miss', tipZh: 'put_bottles_into_dustbin · T0 186步 → T1 624步 / 24宏', tipEn: 'put_bottles_into_dustbin · T1 624st / 24 macros' },
-        { tag: 'insert_tubes', cls: 'miss', tipZh: 'insert_tubes · T0 163步 → T1 500步 / 19宏 / 2次起提', tipEn: 'insert_tubes · T1 500st / 19 macros / 2 lifts' },
-        { tag: 'swap_T', cls: 'miss', tipZh: 'swap_T · T0 185步 → T1 400步 / 19宏 / 2次起提', tipEn: 'swap_T · T1 400st / 19 macros / 2 lifts' },
-        { tag: 'classify_objects_by_language', cls: 'miss', tipZh: 'classify_objects_by_language · T0 207步 → T1 588步 / 17宏 / 2次起提', tipEn: 'classify_objects_by_language · T1 588st / 17 macros / 2 lifts' },
-        { tag: 'pick_from_conveyor_by_image', cls: 'miss', tipZh: 'pick_from_conveyor_by_image · T0 149步 → T1 643步 / 13宏', tipEn: 'pick_from_conveyor_by_image · T1 643st / 13 macros' },
-        { tag: 'play_Xylophone', cls: 'miss', tipZh: 'play_Xylophone · T0 278步 → T1 500步 / 13宏 / 1次起提', tipEn: 'play_Xylophone · T1 500st / 13 macros / 1 lift' },
-        { tag: 'pour_balls_into_vase', cls: 'miss', tipZh: 'pour_balls_into_vase · T0 177步 → T1 591步 / 12宏 / 2次起提', tipEn: 'pour_balls_into_vase · T1 591st / 12 macros / 2 lifts' },
-        { tag: 'insert_key', cls: 'miss', tipZh: 'insert_key · T0 95步 → T1 300步 / 12宏 / 2次起提', tipEn: 'insert_key · T1 300st / 12 macros / 2 lifts' },
-        { tag: 'match_and_pick_from_conveyor', cls: 'miss', tipZh: 'match_and_pick_from_conveyor · T0 130步 → T1 471步 / 10宏 / 1次起提', tipEn: 'match_and_pick_from_conveyor · T1 471st / 10 macros / 1 lift' },
-        { tag: 'pour_by_language', cls: 'miss', tipZh: 'pour_by_language · T0 182步 → T1 538步 / 9宏', tipEn: 'pour_by_language · T1 538st / 9 macros' },
-        { tag: 'pour_liquid_into_cup', cls: 'miss', tipZh: 'pour_liquid_into_cup · T0 209步 → T1 400步 / 8宏', tipEn: 'pour_liquid_into_cup · T1 400st / 8 macros' },
-        { tag: 'sweep_blocks', cls: 'miss', tipZh: 'sweep_blocks · T0 234步 → T1 498步 / 7宏 / 2次起提', tipEn: 'sweep_blocks · T1 498st / 7 macros / 2 lifts' },
-        { tag: 'fill_pen_holder', cls: 'miss', tipZh: 'fill_pen_holder · T0 193步 → T1 565步 / 4宏', tipEn: 'fill_pen_holder · T1 565st / 4 macros' },
-        { tag: 'align_blocks', cls: 'miss', tipZh: 'align_blocks · T0 156步 → T1 200步 / 1宏', tipEn: 'align_blocks · T1 200st / 1 macro' },
-        { tag: 'push_T', cls: 'miss', tipZh: 'push_T · T0 97步 → T1 458步 (128k)', tipEn: 'push_T · T0 97st → T1 458st' }
+        { tag: 'plug_in_charger', cls: 'miss', inp: true, tipZh: 'plug_in_charger · 均未通关 (T1 400步 / 45宏 / 8次起提)', tipEn: 'plug_in_charger · Both unsolved (T1 400st / 45 macros / 8 lifts)' },
+        { tag: 'hang_mugs', cls: 'miss', inp: true, tipZh: 'hang_mugs · 均未通关 (T1 653步 / 41宏 / 3次起提)', tipEn: 'hang_mugs · Both unsolved (T1 653st / 41 macros / 3 lifts)' },
+        { tag: 'cover_blocks', cls: 'miss', inp: true, tipZh: 'cover_blocks · 均未通关 (T1 515步 / 29宏 / 6次起提)', tipEn: 'cover_blocks · Both unsolved (T1 515st / 29 macros / 6 lifts)' },
+        { tag: 'fasten_screws', cls: 'miss', inp: true, tipZh: 'fasten_screws · 均未通关 (T1 572步 / 26宏 / 3次起提)', tipEn: 'fasten_screws · Both unsolved (T1 572st / 26 macros / 3 lifts)' },
+        { tag: 'insert_tubes', cls: 'miss', inp: true, tipZh: 'insert_tubes · 均未通关 (T1 500步 / 19宏 / 2次起提)', tipEn: 'insert_tubes · Both unsolved (T1 500st / 19 macros / 2 lifts)' },
+        { tag: 'insert_key', cls: 'miss', inp: true, tipZh: 'insert_key · 均未通关 (T1 300步 / 12宏 / 2次起提)', tipEn: 'insert_key · Both unsolved (T1 300st / 12 macros / 2 lifts)' },
+        { tag: 'fill_pen_holder', cls: 'miss', inp: true, tipZh: 'fill_pen_holder · 均未通关 (T1 565步 / 4宏)', tipEn: 'fill_pen_holder · Both unsolved (T1 565st / 4 macros)' }
+      ]
+    },
+    {
+      nameZh: '倾倒、传送带与拨推', nameEn: 'Pouring, Conveyor & Push', stat: '0 → 0 / 7',
+      eps: [
+        { tag: 'pick_from_conveyor_by_image', cls: 'miss', inp: true, tipZh: 'pick_from_conveyor_by_image · 均未通关 (T1 643步 / 13宏)', tipEn: 'pick_from_conveyor_by_image · Both unsolved (T1 643st / 13 macros)' },
+        { tag: 'pour_balls_into_vase', cls: 'miss', inp: true, tipZh: 'pour_balls_into_vase · 均未通关 (T1 591步 / 12宏 / 2次起提)', tipEn: 'pour_balls_into_vase · Both unsolved (T1 591st / 12 macros / 2 lifts)' },
+        { tag: 'match_and_pick_from_conveyor', cls: 'miss', inp: true, tipZh: 'match_and_pick_from_conveyor · 均未通关 (T1 471步 / 10宏 / 1次起提)', tipEn: 'match_and_pick_from_conveyor · Both unsolved (T1 471st / 10 macros / 1 lift)' },
+        { tag: 'pour_by_language', cls: 'miss', inp: true, tipZh: 'pour_by_language · 均未通关 (T1 538步 / 9宏)', tipEn: 'pour_by_language · Both unsolved (T1 538st / 9 macros)' },
+        { tag: 'pour_liquid_into_cup', cls: 'miss', inp: true, tipZh: 'pour_liquid_into_cup · 均未通关 (T1 400步 / 8宏)', tipEn: 'pour_liquid_into_cup · Both unsolved (T1 400st / 8 macros)' },
+        { tag: 'sweep_blocks', cls: 'miss', inp: true, tipZh: 'sweep_blocks · 均未通关 (T1 498步 / 7宏 / 2次起提)', tipEn: 'sweep_blocks · Both unsolved (T1 498st / 7 macros / 2 lifts)' },
+        { tag: 'push_T', cls: 'miss', inp: true, tipZh: 'push_T · 均未通关 (T0 97步 → T1 458步)', tipEn: 'push_T · Both unsolved (T0 97st → T1 458st)' }
+      ]
+    },
+    {
+      nameZh: '按压、敲击与换位', nameEn: 'Press, Strike & Swap', stat: '0 → 0 / 4',
+      eps: [
+        { tag: 'press_by_number', cls: 'miss', inp: true, tipZh: 'press_by_number · 均未通关 (T1 294步 / 32宏)', tipEn: 'press_by_number · Both unsolved (T1 294st / 32 macros)' },
+        { tag: 'swap_T', cls: 'miss', inp: true, tipZh: 'swap_T · 均未通关 (T1 400步 / 19宏 / 2次起提)', tipEn: 'swap_T · Both unsolved (T1 400st / 19 macros / 2 lifts)' },
+        { tag: 'play_Xylophone', cls: 'miss', inp: true, tipZh: 'play_Xylophone · 均未通关 (T1 500步 / 13宏 / 1次起提)', tipEn: 'play_Xylophone · Both unsolved (T1 500st / 13 macros / 1 lift)' },
+        { tag: 'align_blocks', cls: 'miss', inp: true, tipZh: 'align_blocks · 均未通关 (T1 200步 / 1宏)', tipEn: 'align_blocks · Both unsolved (T1 200st / 1 macro)' }
       ]
     }
   ];
@@ -153,7 +164,7 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
       g.eps.forEach(e => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'cell ' + e.cls + (e.cls === 'gain' ? ' input' : '');
+        btn.className = 'cell ' + e.cls + (e.inp ? ' input' : '');
         btn.setAttribute('aria-label', tr(e.tipZh, e.tipEn));
         bindTip(btn, () => tr(e.tipZh, e.tipEn));
         $('.cells', row).append(btn);
@@ -186,42 +197,43 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
       </div>`;
   }
 
-  /* ==================== 3. LIBERO-PRO 16 PAIRED OOD TASKS (16 REAL TILES) ==================== */
+  /* ==================== 3. LIBERO-PRO 16 PAIRED OOD TASKS (UNIFIED OUTCOME COLORS) ==================== */
+  /* Fixed column order per row: Spatial · Object · Goal · Long-10. green=T0&Harness both pass, gold=T0 fail->Harness pass, coral=T0/Text only, stone=all fail */
   const LIBERO_GROUPS = [
     {
-      nameZh: '语言改写扰动 (lan)', nameEn: 'Language Rewrite OOD (lan)', stat: 'T0 0/4 → T2-Full 2/4 (50%)',
+      nameZh: '语言改写扰动 (lan)', nameEn: 'Language Rewrite (lan)', stat: '0 → 2 / 4',
       eps: [
-        { tag: 'Spatial', cls: 'both', tipZh: 'libero_spatial__lan__0 · T0 0/1 (1947s) → T1 1/1 (1交互/684s) → T2-Full 1/1 0交互 (12k/247s, 快7.9×) vs 纯文本 0/1', tipEn: 'libero_spatial__lan__0 · T0 & Text-Only 0/1 → T1 1/1 → 0-input T2-Full 1/1 (12k/247s, 7.9× faster)' },
-        { tag: 'Object', cls: 'both', tipZh: 'libero_object__lan__0 · T0 0/1 (2840s) → T2-Full 1/1 0交互 (28k/494s, 快5.7×) vs 纯文本 0/1', tipEn: 'libero_object__lan__0 · T0 & Text-Only 0/1 → 0-input T2-Full 1/1 (28k/494s, 5.7× faster)' },
-        { tag: 'Goal', cls: 'miss', tipZh: 'libero_goal__lan__0 · 四臂 0/1 (全过审)', tipEn: 'libero_goal__lan__0 · 0/1 across arms (audited)' },
-        { tag: 'Long-10', cls: 'miss', tipZh: 'libero_10__lan__0 · 四臂 0/1 (全过审)', tipEn: 'libero_10__lan__0 · 0/1 across arms (audited)' }
+        { tag: 'Spatial', cls: 'gain', inp: true, tipZh: 'libero_spatial__lan__0 · T0 0/1 (1947s) → T1 1/1 (1交互/684s) → T2-Full 1/1 0交互 (12k/247s, 快7.9×) vs 纯文本 0/1', tipEn: 'libero_spatial__lan__0 · T0 & Text-Only 0/1 → T1 1/1 (1 int) → 0-input T2-Full 1/1 (12k/247s, 7.9× faster)' },
+        { tag: 'Object', cls: 'gain', inp: true, tipZh: 'libero_object__lan__0 · T0 0/1 (2840s) · T1 0/1 (3交互) → T2-Full 1/1 0交互 (28k/494s, 快5.7×) vs 纯文本 0/1', tipEn: 'libero_object__lan__0 · T0 & Text-Only 0/1 → 0-input T2-Full 1/1 (28k/494s, 5.7× faster)' },
+        { tag: 'Goal', cls: 'miss', inp: true, tipZh: 'libero_goal__lan__0 · 四臂均未通过 (T1 5交互, 全过审)', tipEn: 'libero_goal__lan__0 · 0/1 across all 4 arms (T1 5 int, audited)' },
+        { tag: 'Long-10', cls: 'miss', inp: true, tipZh: 'libero_10__lan__0 · 四臂均未通过 (T1 5交互, 全过审)', tipEn: 'libero_10__lan__0 · 0/1 across all 4 arms (T1 5 int, audited)' }
       ]
     },
     {
-      nameZh: '位置换位扰动 (swap)', nameEn: 'Position Swap OOD (swap)', stat: 'object__swap 0交互提速 18.4×', statEn: 'object__swap 18.4× faster',
+      nameZh: '位置换位扰动 (swap)', nameEn: 'Position Swap (swap)', stat: '1 → 1 / 4',
       eps: [
-        { tag: 'Object', cls: 'both', tipZh: 'libero_object__swap__0 · T0 0/1 (2288s) & 纯文本 0/1 (1323s) → T2-Full 1/1 0交互 (7.6k/124s, 快18.4×)', tipEn: 'libero_object__swap__0 · T0 & Text-Only 0/1 → 0-input T2-Full 1/1 (7.6k/124s, 18.4× faster)' },
-        { tag: 'Spatial', cls: 'miss', tipZh: 'libero_spatial__swap__1 · T0 1/1 (630s) · 纯文本 1/1 (613s) · T1/T2-Full 0/1', tipEn: 'libero_spatial__swap__1 · T0 & Text-Only 1/1 · T1/T2-Full 0/1' },
-        { tag: 'Goal', cls: 'miss', tipZh: 'libero_goal__swap__0 · 四臂 0/1 (全过审)', tipEn: 'libero_goal__swap__0 · 0/1 across arms (audited)' },
-        { tag: 'Long-10', cls: 'miss', tipZh: 'libero_10__swap__0 · 四臂 0/1 (全过审)', tipEn: 'libero_10__swap__0 · 0/1 across arms (audited)' }
+        { tag: 'Spatial', cls: 'baseonly', inp: true, tipZh: 'libero_spatial__swap__1 · T0 1/1 (630s) · 纯文本 1/1 (613s) · T1 (2交互) / T2-Full 0/1', tipEn: 'libero_spatial__swap__1 · T0 & Text-Only 1/1 · T1 (2 int) / T2-Full 0/1' },
+        { tag: 'Object', cls: 'gain', inp: true, tipZh: 'libero_object__swap__0 · T0 0/1 (2288s) & 纯文本 0/1 (1323s) → T2-Full 1/1 0交互 (7.6k/124s, 快18.4×)', tipEn: 'libero_object__swap__0 · T0 & Text-Only 0/1 → 0-input T2-Full 1/1 (7.6k/124s, 18.4× faster)' },
+        { tag: 'Goal', cls: 'miss', inp: true, tipZh: 'libero_goal__swap__0 · 四臂均未通过 (T1 3交互, 全过审)', tipEn: 'libero_goal__swap__0 · 0/1 across all 4 arms (T1 3 int, audited)' },
+        { tag: 'Long-10', cls: 'miss', inp: true, tipZh: 'libero_10__swap__0 · 四臂均未通过 (T1 4交互, 全过审)', tipEn: 'libero_10__swap__0 · 0/1 across all 4 arms (T1 4 int, audited)' }
       ]
     },
     {
-      nameZh: '任务扰动 (task)', nameEn: 'Task OOD (task)', stat: 'object__task 0交互提速 6.3×', statEn: 'object__task 6.3× faster',
+      nameZh: '任务目标扰动 (task)', nameEn: 'Task Goal (task)', stat: '1 → 1 / 4',
       eps: [
-        { tag: 'Object', cls: 'both', tipZh: 'libero_object__task__0 · T0 1/1 (948s) · 纯文本退化 0/1 → T1 1/1 (297s) → T2-Full 1/1 0交互 (9k/150s, 快6.3×)', tipEn: 'libero_object__task__0 · T0 1/1 (948s), Text-Only 0/1 → 0-input T2-Full 1/1 (9k/150s, 6.3× faster)' },
-        { tag: 'Spatial', cls: 'miss', tipZh: 'libero_spatial__task__0 · 四臂 0/1 (全过审)', tipEn: 'libero_spatial__task__0 · 0/1 across arms (audited)' },
-        { tag: 'Goal', cls: 'miss', tipZh: 'libero_goal__task__0 · 四臂 0/1 (全过审)', tipEn: 'libero_goal__task__0 · 0/1 across arms (audited)' },
-        { tag: 'Long-10', cls: 'miss', tipZh: 'libero_10__task__0 · 四臂 0/1 (全过审)', tipEn: 'libero_10__task__0 · 0/1 across arms (audited)' }
+        { tag: 'Spatial', cls: 'miss', inp: true, tipZh: 'libero_spatial__task__0 · 四臂均未通过 (T1 2交互, 全过审)', tipEn: 'libero_spatial__task__0 · 0/1 across all 4 arms (T1 2 int, audited)' },
+        { tag: 'Object', cls: 'both', inp: false, tipZh: 'libero_object__task__0 · T0 1/1 (948s) · 纯文本退化 0/1 → T1 1/1 (0交互/297s) → T2-Full 1/1 0交互 (9k/150s, 快6.3×)', tipEn: 'libero_object__task__0 · T0 1/1 (948s), Text-Only 0/1 → T1 (0-int) & T2-Full 1/1 (9k/150s, 6.3× faster)' },
+        { tag: 'Goal', cls: 'miss', inp: true, tipZh: 'libero_goal__task__0 · 四臂均未通过 (T1 4交互, 全过审)', tipEn: 'libero_goal__task__0 · 0/1 across all 4 arms (T1 4 int, audited)' },
+        { tag: 'Long-10', cls: 'miss', inp: true, tipZh: 'libero_10__task__0 · 四臂均未通过 (T1 5交互, 全过审)', tipEn: 'libero_10__task__0 · 0/1 across all 4 arms (T1 5 int, audited)' }
       ]
     },
     {
-      nameZh: '物体外观扰动 (object)', nameEn: 'Object Appearance OOD (object)', stat: 'T1 引导省 37% 词元', statEn: 'T1 cuts 37% tokens',
+      nameZh: '物体外观扰动 (object)', nameEn: 'Object Appearance (object)', stat: '1 → 1 / 4',
       eps: [
-        { tag: 'Spatial', cls: 'gain', tipZh: 'libero_spatial__object__0 · T0 1/1 (73k/1648s) → T1 1/1 (1交互, 46k/950s, 省37%词元)', tipEn: 'libero_spatial__object__0 · T0 1/1 (73k/1648s) → T1 1/1 (46k/950s, −37% tokens)' },
-        { tag: 'Object', cls: 'miss', tipZh: 'libero_object__object__0 · 四臂 0/1 (全过审)', tipEn: 'libero_object__object__0 · 0/1 across arms (audited)' },
-        { tag: 'Goal', cls: 'miss', tipZh: 'libero_goal__object__0 · 四臂 0/1 (全过审)', tipEn: 'libero_goal__object__0 · 0/1 across arms (audited)' },
-        { tag: 'Long-10', cls: 'miss', tipZh: 'libero_10__object__0 · 四臂 0/1 (全过审)', tipEn: 'libero_10__object__0 · 0/1 across arms (audited)' }
+        { tag: 'Spatial', cls: 'both', inp: true, tipZh: 'libero_spatial__object__0 · T0 1/1 (73k/1648s) → T1 1/1 (1交互, 46k/950s, 省37%词元) · T2 0/1', tipEn: 'libero_spatial__object__0 · T0 1/1 (73k/1648s) → T1 1/1 (1 int, 46k/950s, −37% tokens) · T2 0/1' },
+        { tag: 'Object', cls: 'miss', inp: true, tipZh: 'libero_object__object__0 · 四臂均未通过 (T1 3交互, 全过审)', tipEn: 'libero_object__object__0 · 0/1 across all 4 arms (T1 3 int, audited)' },
+        { tag: 'Goal', cls: 'miss', inp: true, tipZh: 'libero_goal__object__0 · 四臂均未通过 (T1 5交互, 全过审)', tipEn: 'libero_goal__object__0 · 0/1 across all 4 arms (T1 5 int, audited)' },
+        { tag: 'Long-10', cls: 'miss', inp: true, tipZh: 'libero_10__object__0 · 四臂均未通过 (T1 3交互, 全过审)', tipEn: 'libero_10__object__0 · 0/1 across all 4 arms (T1 3 int, audited)' }
       ]
     }
   ];
@@ -234,12 +246,12 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
       const row = document.createElement('div');
       row.className = 'matrix-row';
       row.innerHTML = '<span class="task-name"></span><div class="cells libero-cells"></div><span class="task-stat"></span>';
-      $('.task-name', row).textContent = tr(g.nameZh, g.nameEn);
+      $('.task-name', row).innerHTML = g.name + '<small>' + g.sub + '</small>';
       $('.task-stat', row).innerHTML = tr(g.stat, g.statEn || g.stat).replace(/→/g, '<span>→</span>');
       g.eps.forEach(e => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'cell dojo-cell ' + e.cls + (e.cls === 'gain' ? ' input' : '');
+        btn.className = 'cell dojo-cell ' + e.cls + (e.inp ? ' input' : '');
         btn.innerHTML = '<em>' + e.tag + '</em>';
         btn.setAttribute('aria-label', tr(e.tipZh, e.tipEn));
         bindTip(btn, () => tr(e.tipZh, e.tipEn));
@@ -273,88 +285,145 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
       </div>`;
   }
 
-  /* ==================== 4. ROBOT DAILY EXAM (RDE) ==================== */
-  const RDE_RUNS = [
+  /* ==================== 4. ROBOT DAILY EXAM (3 SEEDS × 3 PAIRED DAYS = 18 EVALUATED DAYS) ==================== */
+  const RDE_GROUPS = [
     {
-      nameZh: 'Day 2 跨日记忆峰值（Seed v1 · 首日 0.45 → 次日 0.82）', nameEn: 'Peak Cross-Day Memory Jump (Day 1 0.45 → Day 2 0.82)',
-      tagZh: '8/10 规则通过 · 0 掉落 · 居民满意度 3.0× · 消息 −31%', tagEn: '8/10 rules · 0 drops · 3.0× satisfaction · −31% resident msgs',
-      done: 8, total: 10, kind: 'both', score: '0.45 → 0.82 (+80%)',
-      tipZh: '首日沉淀居民偏好（咖啡杯型与书桌直立规则），Day 2 零掉落跃升至 0.8182（较首日 +80%、居民催促消息由 36 条降至 25 条）。',
-      tipEn: 'Day 1 resident preferences reused on Day 2: 0.8182 reward (+80% vs Day 1), 0 drops, 31% fewer resident messages.'
+      nameZh: 'Seed v1 (paired)', nameEn: 'Seed v1 (paired)', stat: 'D2 0.45 → 0.82 (+80%)',
+      days: [
+        { tag: 'D1 · 0.45', cls: 'baseonly', inp: false, tipZh: 'Seed v1 Day 1 (冷启动积累 42 偏好卡) · R0 0.636 (1 掉落, sat 0.425) vs R2 0.455 (2 掉落, sat 0.295) · 0 降级', tipEn: 'Seed v1 Day 1 (cold start, 42 pref cards stored) · R0 0.636 (1 drop) vs R2 0.455 (2 drops) · 0 fallbacks' },
+        { tag: 'D2 · 0.82', cls: 'gain', inp: true, tipZh: 'Seed v1 Day 2 (跨日记忆跃升!) · R0 0.636 (5 掉落, sat 0.225) → R2 0.818 (8/10, 0 掉落, sat 0.670 = 3.0×, 消息 −31%)', tipEn: 'Seed v1 Day 2 (cross-day jump!) · R0 0.636 (5 drops, sat 0.225) → R2 0.818 (0 drops, sat 0.670 = 3.0×, −31% msgs)' },
+        { tag: 'D3 · 0.64', cls: 'baseonly', inp: true, tipZh: 'Seed v1 Day 3 · R0 0.818 (0 掉落) vs R2 0.636 (0 掉落) · D2–3 累计 0 掉落', tipEn: 'Seed v1 Day 3 · R0 0.818 (0 drops) vs R2 0.636 (0 drops) · 0 drops across D2–3' }
+      ]
     },
     {
-      nameZh: 'Harness v3 · 连续三天全指标胜出', nameEn: 'Harness v3 · Full 3-Day Metric Sweep',
-      tagZh: 'D1–3 均分 0.636 > 裸基线 0.606 · D2–3 掉落 −80% · 满意度 3.3×', tagEn: '3-day mean 0.636 > 0.606 · D2–3 drops −80% · 3.3× satisfaction',
-      done: 7, total: 10, kind: 'both', score: '0.06 → 0.21 (3.3×)',
-      tipZh: '三天稳定全胜：D2–3 完成率 +27.3%、物理掉落仅 1 次对比基线 5 次（−80%）、满意度 0.207 vs 0.062（3.3×）。',
-      tipEn: 'Sweeps Days 1–3: D2–3 completion +27.3%, drops 1 vs 5 (−80%), satisfaction 0.207 vs 0.062 (3.3×).'
+      nameZh: 'Seed v2 (memory)', nameEn: 'Seed v2 (memory)', stat: 'D1 掉落 5 → 0', statEn: 'D1 drops 5 → 0',
+      days: [
+        { tag: 'D1 · 0.64', cls: 'gain', inp: false, tipZh: 'Seed v2 Day 1 · R0 0.636 (5 掉落, sat 0.355) → R2 0.636 (7/10, 0 掉落, sat 0.630 = +77%) · 19 技能/57 偏好卡', tipEn: 'Seed v2 Day 1 · R0 0.636 (5 drops, sat 0.355) → R2 0.636 (0 drops, sat 0.630 = +77%)' },
+        { tag: 'D2 · 0.45', cls: 'baseonly', inp: true, tipZh: 'Seed v2 Day 2 · R0 0.636 (2 掉落, sat 0.400) vs R2 0.455 (2 掉落, sat 0.545 胜出)', tipEn: 'Seed v2 Day 2 · R0 0.636 (2 drops, sat 0.400) vs R2 0.455 (2 drops, sat 0.545 higher)' },
+        { tag: 'D3 · 0.55', cls: 'baseonly', inp: true, tipZh: 'Seed v2 Day 3 · R0 0.818 (0 掉落) vs R2 0.545 (0 掉落, 触发 2 次连错熔断保护)', tipEn: 'Seed v2 Day 3 · R0 0.818 (0 drops) vs R2 0.545 (0 drops, 2 quarantine fuses triggered)' }
+      ]
     },
     {
-      nameZh: '三组 18 天全量配对（18/18 零渲染降级）', nameEn: '3-Seed 18-Day Pooled Audit (18/18 Zero Fallback)',
-      tagZh: '后记忆 D2–3 物理掉落 3 vs 12 (−75%) · 173 偏好卡 · 42 技能 · 104 闸门', tagEn: 'D2–3 drops 3 vs 12 (−75%) · 173 pref cards · 42 skills · 104 gates',
-      done: 8, total: 10, kind: 'gain', score: '12 → 3 (−75%)',
-      tipZh: '18 个评测日 camera_fallbacks 全为 0；后记忆 D2–3 总掉落直降 75%，物理闸门提前拦下 5 次破损/过载风险。',
-      tipEn: '18/18 days camera_fallbacks == 0; D2–3 drops fall 75% (3 vs 12) with 5 hazards caught pre-submit.'
+      nameZh: 'Seed v3 (Harness v3)', nameEn: 'Seed v3 (Harness v3)', stat: 'D2–3 掉落 5 → 1 (−80%)', statEn: 'D2–3 drops 5 → 1 (−80%)',
+      days: [
+        { tag: 'D1 · 0.64', cls: 'both', inp: false, tipZh: 'Seed v3 Day 1 · R0 0.636 (7/10) vs R2 0.636 (7/10) 完成分持平 · 沉淀 74 偏好卡', tipEn: 'Seed v3 Day 1 · R0 0.636 (7/10) vs R2 0.636 (7/10) tied · 74 pref cards stored' },
+        { tag: 'D2 · 0.64', cls: 'gain', inp: true, tipZh: 'Seed v3 Day 2 · R0 0.545 (2 掉落, sat 0.085) → R2 0.636 (0 掉落, sat 0.205 = 2.4×)', tipEn: 'Seed v3 Day 2 · R0 0.545 (2 drops, sat 0.085) → R2 0.636 (0 drops, sat 0.205 = 2.4×)' },
+        { tag: 'D3 · 0.64', cls: 'gain', inp: true, tipZh: 'Seed v3 Day 3 · R0 0.636 (3 掉落, sat 0.040) → R2 0.636 (1 掉落, sat 0.210 = 5.3×) · v3 连续三天均分胜出', tipEn: 'Seed v3 Day 3 · R0 0.636 (3 drops, sat 0.040) → R2 0.636 (1 drop, sat 0.210 = 5.3×)' }
+      ]
     }
   ];
 
   function renderRde() {
-    const wrap = $('#rde-matrix');
+    const wrap = $('#rde-matrix'), races = $('#rde-races');
     if (!wrap) return;
     wrap.replaceChildren();
-    RDE_RUNS.forEach(r => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'b1k-row';
-      const segs = Array.from({ length: r.total }, (_, s) => `<i class="b1k-seg ${s < r.done ? 'filled ' + r.kind : 'empty'}"></i>`).join('');
-      btn.innerHTML = `
-        <div class="b1k-left">
-          <b>${tr(r.nameZh, r.nameEn)}</b>
-          <small>${tr(r.tagZh, r.tagEn)}</small>
-        </div>
-        <div class="b1k-segs" aria-hidden="true">${segs}</div>
-        <span class="b1k-score">${r.score}</span>`;
-      bindTip(btn, () => tr(r.tipZh, r.tipEn));
-      wrap.append(btn);
+    RDE_GROUPS.forEach(g => {
+      const row = document.createElement('div');
+      row.className = 'matrix-row';
+      row.innerHTML = '<span class="task-name"></span><div class="cells rde-cells"></div><span class="task-stat"></span>';
+      $('.task-name', row).innerHTML = g.name + '<small>' + g.sub + '</small>';
+      $('.task-stat', row).innerHTML = tr(g.stat, g.statEn || g.stat).replace(/→/g, '<span>→</span>');
+      g.days.forEach(d => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cell dojo-cell ' + d.cls + (d.inp ? ' input' : '');
+        btn.innerHTML = '<em>' + d.tag + '</em>';
+        btn.setAttribute('aria-label', tr(d.tipZh, d.tipEn));
+        bindTip(btn, () => tr(d.tipZh, d.tipEn));
+        $('.cells', row).append(btn);
+      });
+      wrap.append(row);
     });
+    if (races) {
+      const items = [
+        { lblZh: '三组 D2–3 跨日物理掉落（越低越安全）', lblEn: '3-Seed D2–3 Physical Drops (lower is safer)', baseW: 100, harW: 25, baseTxt: '12次', baseTxtEn: '12', harTxt: '3次', harTxtEn: '3', tagZh: '−75% 掉落', tagEn: '−75% drops' },
+        { lblZh: 'Seed v1 跨日得分跃升（Day 1 → Day 2）', lblEn: 'Seed v1 Cross-Day Reward (Day 1 → Day 2)', baseW: 45.5, harW: 81.8, baseTxt: '0.455', baseTxtEn: '0.455', harTxt: '0.818', harTxtEn: '0.818', tagZh: '+80% 跃升', tagEn: '+80% jump' },
+        { lblZh: 'Harness v3 跨日居民满意度（D2–3 均值）', lblEn: 'Harness v3 Resident Satisfaction (D2–3 Mean)', baseW: 24, harW: 80, baseTxt: '0.062', baseTxtEn: '0.062', harTxt: '0.207', harTxtEn: '0.207', tagZh: '3.3× 满意度', tagEn: '3.3× sat' }
+      ];
+      races.innerHTML = `
+        <div class="race-head">
+          <b>${tr('Robot Daily Exam 跨日核心指标对照（18/18 零渲染降级）', 'Robot Daily Exam Core Cross-Day Metrics (18/18 Zero Fallback)')}</b>
+          <span>${tr('上灰条：裸 Codex / Day 1 · 下金条：+ Interact-Harness 跨日生效', 'Top grey: Stock Codex / Day 1 · Bottom gold: + Interact-Harness')}</span>
+        </div>
+        <div class="race-rows">
+          ${items.map(r => `
+            <div class="race-item">
+              <div class="race-meta"><span>${tr(r.lblZh, r.lblEn)}</span><b><span class="race-speed-pill">${tr(r.tagZh, r.tagEn)}</span></b></div>
+              <div class="race-bars">
+                <div class="race-bar-line"><span class="race-bar-lbl">${tr('基线对照', 'Baseline')}</span><div class="race-track"><i class="race-bar-fill base" style="width:${r.baseW}%"></i></div><span class="race-bar-val">${tr(r.baseTxt, r.baseTxtEn)}</span></div>
+                <div class="race-bar-line"><span class="race-bar-lbl is-har">+ Harness</span><div class="race-track"><i class="race-bar-fill har" style="width:${r.harW}%"></i></div><span class="race-bar-val is-har">${tr(r.harTxt, r.harTxtEn)}</span></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+    }
   }
 
-  /* ==================== 5. BEHAVIOR-1K 5 CATEGORIES ==================== */
-  const B1K_RUNS = [
+  /* ==================== 5. BEHAVIOR-1K ALL 39 AUDITED TRIALS (5 CATEGORIES × 2 LAYOUTS × 4 ARMS) ==================== */
+  const B1K_GROUPS = [
     {
-      nameZh: 'picking_up_trash L5 · 客厅移动捡垃圾突破', nameEn: 'picking_up_trash L5 · Living-Room Guided Breakthrough',
-      tagZh: '15,000 步官方档 · T0 0.000 → T1 0.333', tagEn: '15k-step official split · T0 0.000 → T1 0.333',
-      done: 1, total: 3, kind: 'gain', score: '0 → 0.333',
-      tipZh: '裸 T0 全程 0.000；外部只读 MCP 点选引导抓罐投放垃圾桶达 Q = 0.333。',
-      tipEn: 'Bare T0 scores 0.000; read-only MCP click guidance reaches Q = 0.333.'
+      name: 'picking_up_trash', sub: 'L5 / L12', stat: '0.000 → 0.333',
+      trials: [
+        { tag: 'L5·T0', cls: 'miss', inp: false, tipZh: 'picking_up_trash L5 · T0 基线 · Q = 0.000 (248动, 130k, 0交互, audit_valid=True)', tipEn: 'picking_up_trash L5 · T0 Baseline · Q = 0.000 (248 moves, 0 int, audited)' },
+        { tag: 'L5·T1', cls: 'gain', inp: true, tipZh: 'picking_up_trash L5 · T1 外部引导突破 · Q = 0.333 (5交互, 248动, 129k, audit_valid=True)', tipEn: 'picking_up_trash L5 · T1 Guided Breakthrough · Q = 0.333 (5 int, audited)' },
+        { tag: 'L5·T2F', cls: 'miss', inp: false, tipZh: 'picking_up_trash L5 · T2-Full (0交互) · Q = 0.000 (279动, 129k, audit_valid=True)', tipEn: 'picking_up_trash L5 · T2-Full (0-int) · Q = 0.000 (audited)' },
+        { tag: 'L5·T2T', cls: 't2win', inp: false, tipZh: 'picking_up_trash L5 · T2-TextOnly (0交互) · Q = 0.333 (300动, 130k, audit_valid=True)', tipEn: 'picking_up_trash L5 · T2-TextOnly (0-int) · Q = 0.333 (audited)' },
+        { tag: 'L12·T0', cls: 'miss', inp: false, tipZh: 'picking_up_trash L12 (未见布局) · T0 基线 · Q = 0.000 (252动, 130k)', tipEn: 'picking_up_trash L12 (unseen layout) · T0 Baseline · Q = 0.000' },
+        { tag: 'L12·T1', cls: 'gain', inp: true, tipZh: 'picking_up_trash L12 (未见布局) · T1 外部引导跨布局复现 · Q = 0.333 (5交互, 252动, 130k)', tipEn: 'picking_up_trash L12 (unseen layout) · T1 Guided Generalization · Q = 0.333 (5 int)' },
+        { tag: 'L12·T2F', cls: 'miss', inp: false, tipZh: 'picking_up_trash L12 · T2-Full (0交互) · Q = 0.000 (275动, 130k)', tipEn: 'picking_up_trash L12 · T2-Full (0-int) · Q = 0.000' },
+        { tag: 'L12·T2T', cls: 'miss', inp: false, tipZh: 'picking_up_trash L12 · T2-TextOnly (0交互) · Q = 0.000 (241动, 130k)', tipEn: 'picking_up_trash L12 · T2-TextOnly (0-int) · Q = 0.000' }
+      ]
     },
     {
-      nameZh: 'picking_up_trash L12 · 未见布局跨场景复现', nameEn: 'picking_up_trash L12 · Unseen Layout Generalization',
-      tagZh: '15,000 步官方档 · T0 0.000 → T1 0.333', tagEn: '15k-step official split · T0 0.000 → T1 0.333',
-      done: 1, total: 3, kind: 'gain', score: '0 → 0.333',
-      tipZh: '未见布局 L12 同步由 0.000 跃升至 0.333，验证移动引导与防卡死机制跨布局泛化。',
-      tipEn: 'Unseen layout L12 also rises from 0.000 to 0.333, verifying cross-layout generalization.'
+      name: 'putting_shoes_on_rack', sub: 'L7 / L14', stat: '0.000 → 0.100 · T2 0交互', statEn: '0.000 → 0.100 · 0-int T2',
+      trials: [
+        { tag: 'L7·T0', cls: 'miss', inp: false, tipZh: 'putting_shoes_on_rack L7 · T0 基线 · Q = 0.000 (245动, 130k)', tipEn: 'putting_shoes_on_rack L7 · T0 Baseline · Q = 0.000' },
+        { tag: 'L7·T1', cls: 'gain', inp: true, tipZh: 'putting_shoes_on_rack L7 · T1 外部引导突破 · Q = 0.100 (5交互, 272动, 129k)', tipEn: 'putting_shoes_on_rack L7 · T1 Guided · Q = 0.100 (5 int)' },
+        { tag: 'L7·T2F', cls: 't2win', inp: false, tipZh: 'putting_shoes_on_rack L7 · T2-Full 严格 0 交互正迁移 · Q = 0.100 (完胜同库纯文本 0.000!)', tipEn: 'putting_shoes_on_rack L7 · T2-Full strictly 0-input transfer · Q = 0.100 (beats Text-Only 0.000!)' },
+        { tag: 'L7·T2T', cls: 'miss', inp: false, tipZh: 'putting_shoes_on_rack L7 · T2-TextOnly (同冻结库 0交互) · Q = 0.000', tipEn: 'putting_shoes_on_rack L7 · T2-TextOnly (same frozen DB, 0-int) · Q = 0.000' },
+        { tag: 'L14·T0', cls: 'miss', inp: false, tipZh: 'putting_shoes_on_rack L14 · T0 基线 · Q = 0.000 (239动)', tipEn: 'putting_shoes_on_rack L14 · T0 Baseline · Q = 0.000' },
+        { tag: 'L14·T1', cls: 'miss', inp: true, tipZh: 'putting_shoes_on_rack L14 · T1 外部引导 · Q = 0.000 (5交互, 252动)', tipEn: 'putting_shoes_on_rack L14 · T1 Guided · Q = 0.000 (5 int)' },
+        { tag: 'L14·T2F', cls: 'miss', inp: false, tipZh: 'putting_shoes_on_rack L14 · T2-Full (0交互) · Q = 0.000 (250动)', tipEn: 'putting_shoes_on_rack L14 · T2-Full (0-int) · Q = 0.000' },
+        { tag: 'L14·T2T', cls: 'miss', inp: false, tipZh: 'putting_shoes_on_rack L14 · T2-TextOnly (0交互) · Q = 0.000 (237动)', tipEn: 'putting_shoes_on_rack L14 · T2-TextOnly (0-int) · Q = 0.000' }
+      ]
     },
     {
-      nameZh: 'putting_shoes_on_rack L7 · 严格 0 交互正迁移', nameEn: 'putting_shoes_on_rack L7 · Strictly 0-Input Transfer',
-      tagZh: '同冻结库 0 交互 · T2-Full 0.100 胜纯文本 0.000', tagEn: 'Frozen-DB 0-input · T2-Full 0.100 vs Text-Only 0.000',
-      done: 1, total: 10, kind: 'both', score: '0.10 vs 0.00',
-      tipZh: '严格 0 交互加载冻结库：T2-Full 完整保留 T1 进度 (0.100)，裸 T0 与纯文本 T2 均跌回 0.000。',
-      tipEn: 'Zero-input T2-Full retains 100% of T1 progress (0.100) while T0 and Text-Only score 0.000.'
+      name: 'boxing_books_up', sub: 'L9 / L16', stat: '8 局全过审 · 闭门边界', statEn: '8 audited · closed-door',
+      trials: [
+        { tag: 'L9·T0', cls: 'miss', inp: false, tipZh: 'boxing_books_up L9 · T0 · Q = 0.000 (233动, 闭门邻室)', tipEn: 'boxing_books_up L9 · T0 · Q = 0.000 (closed door)' },
+        { tag: 'L9·T1', cls: 'miss', inp: true, tipZh: 'boxing_books_up L9 · T1 · Q = 0.000 (5交互, 232动)', tipEn: 'boxing_books_up L9 · T1 · Q = 0.000 (5 int)' },
+        { tag: 'L9·T2F', cls: 'miss', inp: false, tipZh: 'boxing_books_up L9 · T2-Full · Q = 0.000 (265动)', tipEn: 'boxing_books_up L9 · T2-Full · Q = 0.000' },
+        { tag: 'L9·T2T', cls: 'miss', inp: false, tipZh: 'boxing_books_up L9 · T2-TextOnly · Q = 0.000 (236动)', tipEn: 'boxing_books_up L9 · T2-TextOnly · Q = 0.000' },
+        { tag: 'L16·T0', cls: 'miss', inp: false, tipZh: 'boxing_books_up L16 · T0 · Q = 0.000 (236动)', tipEn: 'boxing_books_up L16 · T0 · Q = 0.000' },
+        { tag: 'L16·T1', cls: 'miss', inp: true, tipZh: 'boxing_books_up L16 · T1 · Q = 0.000 (4交互, 232动)', tipEn: 'boxing_books_up L16 · T1 · Q = 0.000 (4 int)' },
+        { tag: 'L16·T2F', cls: 'miss', inp: false, tipZh: 'boxing_books_up L16 · T2-Full · Q = 0.000 (221动)', tipEn: 'boxing_books_up L16 · T2-Full · Q = 0.000' },
+        { tag: 'L16·T2T', cls: 'miss', inp: false, tipZh: 'boxing_books_up L16 · T2-TextOnly · Q = 0.000 (219动)', tipEn: 'boxing_books_up L16 · T2-TextOnly · Q = 0.000' }
+      ]
     },
     {
-      nameZh: 'boxing_books_up_for_storage (L9 / L16)', nameEn: 'boxing_books_up_for_storage (L9 / L16)',
-      tagZh: '多室闭门导航边界 · 全量过审计入 6 组均值', tagEn: 'Multi-room closed-door limit · included in 6-set mean',
-      done: 0, total: 6, kind: 'miss', score: '0.000',
-      tipZh: '书本位于闭门邻室，受限于多室开门与长距导航，完整计入 6 组均值。',
-      tipEn: 'Books sit behind closed doors; included honestly in the 6-set mean.'
+      name: 'clean_up_your_desk', sub: 'L8 / L15', stat: '7 局全过审 · 细物边界', statEn: '7 audited · fine clutter',
+      trials: [
+        { tag: 'L8·T0', cls: 'miss', inp: false, tipZh: 'clean_up_your_desk L8 · T0 · Q = 0.000 (241动)', tipEn: 'clean_up_your_desk L8 · T0 · Q = 0.000' },
+        { tag: 'L8·T1', cls: 'miss', inp: true, tipZh: 'clean_up_your_desk L8 · T1 · Q = 0.000 (2交互, 154动, 49k)', tipEn: 'clean_up_your_desk L8 · T1 · Q = 0.000 (2 int, 49k)' },
+        { tag: 'L8·T2F', cls: 'miss', inp: false, tipZh: 'clean_up_your_desk L8 · T2-Full · Q = 0.000 (193动, 67k)', tipEn: 'clean_up_your_desk L8 · T2-Full · Q = 0.000' },
+        { tag: 'L8·T2T', cls: 'miss', inp: false, tipZh: 'clean_up_your_desk L8 · T2-TextOnly · Q = 0.000 (900动, 80k)', tipEn: 'clean_up_your_desk L8 · T2-TextOnly · Q = 0.000' },
+        { tag: 'L15·T1', cls: 'miss', inp: true, tipZh: 'clean_up_your_desk L15 · T1 · Q = 0.000 (5交互, 267动)', tipEn: 'clean_up_your_desk L15 · T1 · Q = 0.000 (5 int)' },
+        { tag: 'L15·T2F', cls: 'miss', inp: false, tipZh: 'clean_up_your_desk L15 · T2-Full · Q = 0.000 (233动)', tipEn: 'clean_up_your_desk L15 · T2-Full · Q = 0.000' },
+        { tag: 'L15·T2T', cls: 'miss', inp: false, tipZh: 'clean_up_your_desk L15 · T2-TextOnly · Q = 0.000 (249动)', tipEn: 'clean_up_your_desk L15 · T2-TextOnly · Q = 0.000' }
+      ]
     },
     {
-      nameZh: 'clean_up_your_desk L8 & organizing_art_supplies L7', nameEn: 'clean_up_your_desk L8 & organizing_art_supplies L7',
-      tagZh: '细物夹取边界 · 8 局全过审计入 6 组均值 (0.000 → 0.128)', tagEn: 'Fine-object limit · 8 audited trials in 6-set mean',
-      done: 0, total: 6, kind: 'miss', score: '0.000',
-      tipZh: '细小文具受 R1 Pro 夹爪精度与 131k 预算约束，8 局全过审计入 5 类总评。',
-      tipEn: 'Small stationery hits gripper precision & budget limits; 8 audited trials included in mean.'
+      name: 'organizing_art_supplies', sub: 'L7 / L14', stat: '8 局全过审 · 细笔边界', statEn: '8 audited · thin tools',
+      trials: [
+        { tag: 'L7·T0', cls: 'miss', inp: false, tipZh: 'organizing_art_supplies L7 · T0 · Q = 0.000 (210动)', tipEn: 'organizing_art_supplies L7 · T0 · Q = 0.000' },
+        { tag: 'L7·T1', cls: 'miss', inp: true, tipZh: 'organizing_art_supplies L7 · T1 · Q = 0.000 (5交互, 277动)', tipEn: 'organizing_art_supplies L7 · T1 · Q = 0.000 (5 int)' },
+        { tag: 'L7·T2F', cls: 'miss', inp: false, tipZh: 'organizing_art_supplies L7 · T2-Full · Q = 0.000 (245动)', tipEn: 'organizing_art_supplies L7 · T2-Full · Q = 0.000' },
+        { tag: 'L7·T2T', cls: 'miss', inp: false, tipZh: 'organizing_art_supplies L7 · T2-TextOnly · Q = 0.000 (246动)', tipEn: 'organizing_art_supplies L7 · T2-TextOnly · Q = 0.000' },
+        { tag: 'L14·T0', cls: 'miss', inp: false, tipZh: 'organizing_art_supplies L14 · T0 · Q = 0.000 (211动)', tipEn: 'organizing_art_supplies L14 · T0 · Q = 0.000' },
+        { tag: 'L14·T1', cls: 'miss', inp: true, tipZh: 'organizing_art_supplies L14 · T1 · Q = 0.000 (2交互, 210动)', tipEn: 'organizing_art_supplies L14 · T1 · Q = 0.000 (2 int)' },
+        { tag: 'L14·T2F', cls: 'miss', inp: false, tipZh: 'organizing_art_supplies L14 · T2-Full · Q = 0.000 (230动)', tipEn: 'organizing_art_supplies L14 · T2-Full · Q = 0.000' },
+        { tag: 'L14·T2T', cls: 'miss', inp: false, tipZh: 'organizing_art_supplies L14 · T2-TextOnly · Q = 0.000 (245动)', tipEn: 'organizing_art_supplies L14 · T2-TextOnly · Q = 0.000' }
+      ]
     }
   ];
 
@@ -362,20 +431,22 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
     const wrap = $('#b1k-matrix');
     if (!wrap) return;
     wrap.replaceChildren();
-    B1K_RUNS.forEach(r => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'b1k-row';
-      const segs = Array.from({ length: r.total }, (_, s) => `<i class="b1k-seg ${s < r.done ? 'filled ' + r.kind : 'empty'}"></i>`).join('');
-      btn.innerHTML = `
-        <div class="b1k-left">
-          <b>${tr(r.nameZh, r.nameEn)}</b>
-          <small>${tr(r.tagZh, r.tagEn)}</small>
-        </div>
-        <div class="b1k-segs" aria-hidden="true">${segs}</div>
-        <span class="b1k-score">${r.score}</span>`;
-      bindTip(btn, () => tr(r.tipZh, r.tipEn));
-      wrap.append(btn);
+    B1K_GROUPS.forEach(g => {
+      const row = document.createElement('div');
+      row.className = 'matrix-row';
+      row.innerHTML = '<span class="task-name"></span><div class="cells b1k-cells"></div><span class="task-stat"></span>';
+      $('.task-name', row).innerHTML = g.name + '<small>' + g.sub + '</small>';
+      $('.task-stat', row).innerHTML = tr(g.stat, g.statEn || g.stat).replace(/→/g, '<span>→</span>');
+      g.trials.forEach(t => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cell dojo-cell ' + t.cls + (t.inp ? ' input' : '');
+        btn.innerHTML = '<em>' + t.tag + '</em>';
+        btn.setAttribute('aria-label', tr(t.tipZh, t.tipEn));
+        bindTip(btn, () => tr(t.tipZh, t.tipEn));
+        $('.cells', row).append(btn);
+      });
+      wrap.append(row);
     });
   }
 

@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="./site/layout.css?v=20261230ed">
   <link rel="stylesheet" href="./site/research.css?v=20261230ed">
-  <link rel="stylesheet" href="./site/pi-theme.css?v=20261230ed">
+  <link rel="stylesheet" href="./site/pi-theme.css?v=20261230mx2">
   <link rel="stylesheet" href="./site/motion.css?v=20261230ed">
   <link rel="stylesheet" href="./site/figures.css?v=20261230ed">
   <link rel="stylesheet" href="./site/type-scale.css?v=20261230ed">
@@ -20,12 +20,12 @@
   <script src="./site/pairs.js?v=20261230v2" defer></script>
   <script src="./site/results.js?v=20261230v2" defer></script>
   <script src="./site/hero-cinema.js?v=20261223hd" defer></script>
-  <script src="./site/easter-eggs.js?v=20261230font" defer></script>
+  <script src="./site/easter-eggs.js?v=20261230mx2" defer></script>
   <script src="./site/loop.js?v=20261230v2" defer></script>
   <script src="./site/architecture-cards.js?v=20261230v2" defer></script>
   <script src="./site/innovations.js?v=20261230v2" defer></script>
   <script src="./site/study.js?v=20261230v2" defer></script>
-  <script src="./site/bench.js?v=20261230polish" defer></script>
+  <script src="./site/bench.js?v=20261230mx2" defer></script>
   <script src="./site/pi-modules.js?v=20261230polish" defer></script>
   <script src="./site/main.js?v=20261230v2" defer></script>
 </head>
@@ -353,16 +353,17 @@
           <p data-en="Across all 33 canonical RoboDojo categories (128k budget, zero GT leakage, external read-only gpt-6.3-astra high MCP), bare T0 solves only 1/33 (mean 21.6 moves). Interact-Harness lifts T1 5× to 5/33 (mean 76.3 moves = 3.53× physical progress density), converts 5/5 (100%) winning categories to strictly 0-input T2-Full (vs 20% Text-Only; 0/4 on complex tasks), and cuts wall-clock time 8.0–21.4× with 10–44.1× fewer generated tokens.">覆盖 RoboDojo 全部 <strong>33 类独立规范任务</strong>（128k 预算、零 GT 泄露、外部只读 <code>gpt-6.3-astra high</code> MCP）。裸 <code>T0</code> 仅通过 <code>1/33</code>（均值 21.6 动）；接入 Interact-Harness 后 <code>T1</code> 跃升至 <strong>5× 基线（5/33，均值 76.3 动 = 3.53× 推进密度）</strong>，5 类配对胜局在次轮严格 0 交互下实现 <strong>5/5 (100%) 全转化</strong>（同冻结库纯文本仅 <code>20%</code>，4 项复杂任务全败），净耗时压缩 <strong>8.0–21.4×</strong>、生成词元压减 <strong>10–44.1×</strong>。</p>
         </div>
         <div class="matrix-key">
-          <span><i class="both"></i><span data-en="4-Arm 0-int win">四臂 0 交互满贯</span> <b>5</b></span>
-          <span><i class="gain"></i><span data-en="High-macro progress (≥32 macros)">高宏长程推进 (≥32 宏)</span> <b>8</b></span>
-          <span><i class="miss"></i><span data-en="Remaining canonical categories (all audited)">其余规范类别 (全量实测)</span> <b>20</b></span>
+          <span><i class="both"></i><span data-en="T0 &amp; Harness both pass">T0 与 Harness 均通过</span> <b>1</b></span>
+          <span><i class="gain"></i><span data-en="Harness new win (T0 ✗ → T1 &amp; 0-int T2 ✓)">Harness 新增通关 (T0 ✗ → T1/T2 ✓)</span> <b>4</b></span>
+          <span><i class="miss"></i><span data-en="Both unsolved (all 33 audited)">均未通关 (全量实测)</span> <b>28</b></span>
+          <span><i class="intervened"></i><span data-en="T1 guided input">T1 有交互介入</span> <b>32</b></span>
         </div>
         <div class="matrix" id="dojo-matrix" role="group" aria-label="RoboDojo 全 33 类矩阵" data-en-label="RoboDojo 33-category matrix"></div>
         <div class="race-card" id="dojo-races"></div>
       </article>
 
       <article class="benchmark" id="libero" aria-label="LIBERO-Pro" hidden>
-        <p class="run-name">FlashRobo-27B-NVFP4 × Franka Panda <span data-en="4 OOD perturbations × 4 suites (16 paired tasks) · hover any tile for exact run stats">四类 OOD 扰动 × 四大套件（16 项配对任务）· 悬停方格查看明细</span></p>
+        <p class="run-name">FlashRobo-27B-NVFP4 × Franka Panda <span data-en="4 OOD perturbations × 4 suites (16 paired tasks) · hover any tile for exact 4-arm stats">四类 OOD 扰动 × 四大套件（16 项配对任务）· 悬停方格查看四臂实测</span></p>
         <div class="results-top">
           <div class="scoreline">
             <div><span data-en="Object OOD Suite">Object 套件</span><strong>75<small>% (25%→75%)</small></strong></div>
@@ -373,16 +374,18 @@
           <p data-en="Evaluated across all 4 unseen LIBERO-Pro OOD perturbations (language / swap / task / object) × 4 suites with symmetric public object photo cards and external read-only gpt-6.3-astra high MCP. T1 cuts average runtime 2.1×; strictly 0-input T2-Full lifts libero_object from 25% to 75% and language OOD from 0% to 50%, achieving 4.0× frozen-DB Text-Only (25.0% vs 6.2%; Text-Only 0/4 on T2-Full wins) with 5.7–18.4× speedups.">在 LIBERO-Pro 全部 <strong>4 类未见 OOD 扰动（<code>lan / swap / task / object</code>）× 4 大套件</strong>上采用对称公开物体照片卡与外部只读 MCP 完成配对评测。<code>T1</code> 均耗时压减 <strong>2.1×</strong>；严格 0 交互 <strong><code>T2-Full</code> 将 <code>libero_object</code> 推至 75%（基线 25%）、语言扰动从 0% 拉升至 50%</strong>，总体达同冻结库纯文本的 <strong>4.0×（25.0% vs 6.2%</strong>，4 项胜局纯文本全败），耗时提速 <strong>5.7–18.4×</strong>。</p>
         </div>
         <div class="matrix-key">
-          <span><i class="both"></i><span data-en="0-input T2-Full win">0 交互 T2-Full 胜出</span> <b>4</b></span>
-          <span><i class="gain"></i><span data-en="T1 guided speedup">T1 外部引导提效</span> <b>1</b></span>
-          <span><i class="miss"></i><span data-en="OOD horizon / fixture boundary">OOD 步数与机构边界</span> <b>11</b></span>
+          <span><i class="both"></i><span data-en="T0 &amp; Harness both pass (faster)">T0 已通过 · Harness 保持并提速</span> <b>2</b></span>
+          <span><i class="gain"></i><span data-en="Harness new win (T0 ✗ → 0-int T2 ✓)">Harness 新增通关 (T0 ✗ → T2 ✓)</span> <b>3</b></span>
+          <span><i class="baseonly"></i><span data-en="Baseline / Text-Only pass">仅基线 / 纯文本通过</span> <b>1</b></span>
+          <span><i class="miss"></i><span data-en="All 4 arms unsolved">四臂均未通过</span> <b>10</b></span>
+          <span><i class="intervened"></i><span data-en="T1 guided input">T1 有交互介入</span> <b>15</b></span>
         </div>
         <div class="matrix" id="libero-matrix" role="group" aria-label="LIBERO-Pro 16 项四臂矩阵" data-en-label="LIBERO-Pro 16-task 4-arm matrix"></div>
         <div class="race-card" id="libero-races"></div>
       </article>
 
       <article class="benchmark" id="rde" aria-label="Robot Daily Exam" hidden>
-        <p class="run-name">Codex + Interact-Harness × R1 Pro <span data-en="3 paired multi-day seeds · 18 evaluated days · 18/18 zero render fallback">3 组独立多日配对 · 18 个评测日 · 18/18 零渲染降级</span></p>
+        <p class="run-name">Codex + Interact-Harness × R1 Pro <span data-en="3 paired seeds × 3 days (18 evaluated days · 18/18 zero render fallback) · hover any day tile">3 组独立种子 × 3 配对日（18 个评测日 · 18/18 零降级）· 悬停查看单日明细</span></p>
         <div class="results-top">
           <div class="scoreline">
             <div><span data-en="Day 2 Peak Jump">Day 2 跃升</span><strong>0.818<small> (+80% vs D1)</small></strong></div>
@@ -393,14 +396,17 @@
           <p data-en="Multi-day household benchmark on official rde:1204-world with deepseek-v4.1-flash residents and symmetric client.py across 18 evaluated days (18/18 camera_fallbacks == 0). Reusing Day 1 resident preferences lifts Day 2 reward +80% to 0.8182 with 0 drops and 31% fewer resident reminders; across all 3 seeds, post-memory Days 2–3 physical drops fall 75% (3 vs 12) backed by 173 preference cards, 42 verified skills, and 104 physical verification gates; upgraded v3 sweeps every metric with 3.3× satisfaction.">基于官方 <code>rde:1204-world</code> 与 <code>deepseek-v4.1-flash</code> 居民模型完成 <strong>3 组多日配对（18 个评测日，<code>18/18</code> 零渲染降级）</strong>。首日沉淀居民偏好后，Day 2 得分跃升 <strong>+80% 至 0.8182（0 掉落、居民催促消息少 31%）</strong>；三组汇总跨日记忆生效后的 Days 2–3 物理掉落由 <code>12</code> 次直降至 <strong><code>3</code> 次（−75%）</strong>，累计沉淀 173 张偏好卡、42 项验稳技能与 104 次物理闸门；v3 连续三天全指标胜出，满意度达裸基线 <strong>3.3×</strong>。</p>
         </div>
         <div class="matrix-key">
-          <span><i class="both"></i><span data-en="Day 2 jump &amp; v3 sweep">Day 2 跨日跃升 / v3 三天全胜</span></span>
-          <span><i class="gain"></i><span data-en="3-seed post-memory drop reduction">三组跨日掉落 −75%</span></span>
+          <span><i class="gain"></i><span data-en="Harness wins (higher reward or fewer drops &amp; higher sat)">Harness 胜出 (高分 / 零掉落 / 满意度领先)</span> <b>4</b></span>
+          <span><i class="both"></i><span data-en="Reward tied">完成分持平</span> <b>1</b></span>
+          <span><i class="baseonly"></i><span data-en="Stock Codex higher reward">裸基线完成分占优</span> <b>4</b></span>
+          <span><i class="intervened"></i><span data-en="Cross-day memory active (D2–D3)">跨日记忆生效日 (D2–D3)</span> <b>6</b></span>
         </div>
-        <div class="b1k-board" id="rde-matrix" role="group" aria-label="Robot Daily Exam 多日配对明细" data-en-label="Robot Daily Exam multi-day paired breakdown"></div>
+        <div class="matrix" id="rde-matrix" role="group" aria-label="Robot Daily Exam 3 组 9 配对日矩阵" data-en-label="Robot Daily Exam 3-seed 9-paired-day matrix"></div>
+        <div class="race-card" id="rde-races"></div>
       </article>
 
       <article class="benchmark" id="behavior" aria-label="BEHAVIOR-1K" hidden>
-        <p class="run-name">FlashRobo-27B-NVFP4 × R1 Pro <span data-en="5 household categories · 15,000-step official split · 39 audited trials">五大类家务 · 15,000 步官方档 · 39 局全过审</span></p>
+        <p class="run-name">FlashRobo-27B-NVFP4 × R1 Pro <span data-en="5 household categories × 2 layouts × 4 arms (all 39 audited 15k-step trials) · hover any trial tile">五大类家务 × 双布局 × 四臂（全部 39 局全量矩阵）· 悬停任意方格查看单局明细</span></p>
         <div class="results-top">
           <div class="scoreline">
             <div><span data-en="Trash L5 / L12 (T1)">捡垃圾双布局</span><strong>0.333<small> vs 0.000</small></strong></div>
@@ -410,11 +416,13 @@
           <p data-en="Official 15,000-step OmniGibson public_test evaluation across 5 mobile bimanual household categories (39 audited trials, 131k budget, external read-only gpt-6.3-astra high MCP): bare T0 scores 0.000 across all 6 sets; T1 external guidance breaks through to Q = 0.333 across both picking_up_trash L5 and unseen layout L12 (6-set mean Q = 0.128); on putting_shoes_on_rack L7, strictly 0-input T2-Full retains Q = 0.100 while both bare T0 and frozen-DB Text-Only fall back to 0.000.">在 OmniGibson <code>public_test</code> 15,000 步官方档（131k 预算、外部只读 <code>gpt-6.3-astra high</code> MCP）上完成 <strong>5 大类家务、39 局全量审计</strong>：裸 <code>T0</code> 六组全为 <code>0.000</code>；<code>T1</code> 外部引导在 <code>picking_up_trash L5</code> 与未见布局 <code>L12</code> 双双突破至 <strong><code>Q = 0.333</code></strong>（6 组均值 <strong><code>0.128</code></strong>）；<code>putting_shoes_on_rack L7</code> 实证同冻结库严格 0 交互 <strong><code>T2-Full = 0.100</code> 完整保留进度，而纯文本与 T0 均跌回 <code>0.000</code></strong>。</p>
         </div>
         <div class="matrix-key">
-          <span><i class="both"></i><span data-en="0-input T2-Full transfer">0 交互正迁移 (胜纯文本)</span></span>
-          <span><i class="gain"></i><span data-en="T1 cross-layout breakthrough">T1 跨布局突破</span></span>
-          <span><i class="miss"></i><span data-en="Multi-room / precision boundary">长程与细物边界</span></span>
+          <span><i class="both"></i><span data-en="T0 baseline positive (Q &gt; 0)">T0 基线正分</span> <b>0</b></span>
+          <span><i class="gain"></i><span data-en="T1 guided breakthrough (Q &gt; 0)">T1 交互新增突破 (Q &gt; 0)</span> <b>3</b></span>
+          <span><i class="t2win"></i><span data-en="T2 0-input positive transfer (Q &gt; 0)">T2 0交互记忆正迁移 (Q &gt; 0)</span> <b>2</b></span>
+          <span><i class="miss"></i><span data-en="Q = 0.000 (audited boundary)">Q = 0.000 (全量过审)</span> <b>34</b></span>
+          <span><i class="intervened"></i><span data-en="T1 guided input">T1 有交互介入</span> <b>10</b></span>
         </div>
-        <div class="b1k-board" id="b1k-matrix" role="group" aria-label="BEHAVIOR-1K 子目标进度矩阵" data-en-label="BEHAVIOR-1K subgoal matrix"></div>
+        <div class="matrix" id="b1k-matrix" role="group" aria-label="BEHAVIOR-1K 全 39 局四臂矩阵" data-en-label="BEHAVIOR-1K all-39-trial 4-arm matrix"></div>
       </article>
 
       <article class="benchmark" id="gpt" aria-label="GPT / Codex" hidden>
