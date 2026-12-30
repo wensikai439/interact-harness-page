@@ -97,8 +97,8 @@
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --toc-left: clamp(16px, 1.5vw, 28px);
-  --toc-width: 138px;
-  --toc-content-gap: clamp(52px, 4vw, 68px);
+  --toc-width: 152px;
+  --toc-content-gap: clamp(36px, 3vw, 54px);
   --bar-h: 62px;
   --wide-max: 1320px;
   --read-max: 920px;
