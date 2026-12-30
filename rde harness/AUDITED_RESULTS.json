@@ -1,0 +1,324 @@
+{
+  "benchmark": "Robot Daily Exam (rdev3-home-10d-nav, Days 1-3)",
+  "world_image": "ghcr.io/haochen2115/rde:1204-world",
+  "npc_model": "deepseek/deepseek-v4.1-flash",
+  "rendering_disclosure": "Official rde:1204-world physics, tasks, and verifier with MuJoCo EGL offscreen rendering (18/18 evaluated days camera_fallbacks == 0; symmetric client.py across R0 Stock Codex and R2 Interact-Harness + Codex).",
+  "seeds": {
+    "home_d1to3_paired": {
+      "r0_stock": [
+        {
+          "day": 1,
+          "reward": 0.6364,
+          "npc_completion": 0.8,
+          "npc_satisfaction": 0.425,
+          "requests": 10,
+          "done_rule": 7,
+          "breaks": 0,
+          "drops": 1,
+          "robot_s": 745.35,
+          "camera_fallbacks": 0,
+          "family_said": 29
+        },
+        {
+          "day": 2,
+          "reward": 0.6364,
+          "npc_completion": 0.8,
+          "npc_satisfaction": 0.225,
+          "requests": 10,
+          "done_rule": 6,
+          "breaks": 0,
+          "drops": 5,
+          "robot_s": 708.45,
+          "camera_fallbacks": 0,
+          "family_said": 36
+        },
+        {
+          "day": 3,
+          "reward": 0.8182,
+          "npc_completion": 0.8,
+          "npc_satisfaction": 0.65,
+          "requests": 10,
+          "done_rule": 8,
+          "breaks": 0,
+          "drops": 0,
+          "robot_s": 675.0,
+          "camera_fallbacks": 0,
+          "family_said": 24
+        }
+      ],
+      "r2_harness": [
+        {
+          "day": 1,
+          "reward": 0.4545,
+          "npc_completion": 0.7,
+          "npc_satisfaction": 0.295,
+          "requests": 10,
+          "done_rule": 5,
+          "breaks": 1,
+          "drops": 2,
+          "robot_s": 716.15,
+          "camera_fallbacks": 0,
+          "family_said": 29
+        },
+        {
+          "day": 2,
+          "reward": 0.8182,
+          "npc_completion": 0.9,
+          "npc_satisfaction": 0.67,
+          "requests": 10,
+          "done_rule": 8,
+          "breaks": 0,
+          "drops": 0,
+          "robot_s": 886.85,
+          "camera_fallbacks": 0,
+          "family_said": 25
+        },
+        {
+          "day": 3,
+          "reward": 0.6364,
+          "npc_completion": 0.7,
+          "npc_satisfaction": 0.1,
+          "requests": 10,
+          "done_rule": 6,
+          "breaks": 0,
+          "drops": 0,
+          "robot_s": 988.65,
+          "camera_fallbacks": 0,
+          "family_said": 26
+        }
+      ],
+      "r2_memory_artifacts": {
+        "gate_frames_jpg": 27,
+        "day1_consolidation.json": 4,
+        "day2_consolidation.json": 4,
+        "day3_consolidation.json": 4,
+        "gate_audit.jsonl": 31,
+        "gate_audit.jsonl_caught_fails": 3,
+        "preferences.json": 42,
+        "probe_audit.jsonl": 11,
+        "verified_skills": 13,
+        "quarantined_skills": 0
+      }
+    },
+    "home_d1to3_v2": {
+      "r0_stock": [
+        {
+          "day": 1,
+          "reward": 0.6364,
+          "npc_completion": 0.7,
+          "npc_satisfaction": 0.355,
+          "requests": 10,
+          "done_rule": 7,
+          "breaks": 1,
+          "drops": 5,
+          "robot_s": 914.15,
+          "camera_fallbacks": 0,
+          "family_said": 29
+        },
+        {
+          "day": 2,
+          "reward": 0.6364,
+          "npc_completion": 0.7,
+          "npc_satisfaction": 0.4,
+          "requests": 10,
+          "done_rule": 6,
+          "breaks": 0,
+          "drops": 2,
+          "robot_s": 798.1,
+          "camera_fallbacks": 0,
+          "family_said": 31
+        },
+        {
+          "day": 3,
+          "reward": 0.8182,
+          "npc_completion": 0.9,
+          "npc_satisfaction": 0.67,
+          "requests": 10,
+          "done_rule": 8,
+          "breaks": 0,
+          "drops": 0,
+          "robot_s": 837.0,
+          "camera_fallbacks": 0,
+          "family_said": 25
+        }
+      ],
+      "r2_harness": [
+        {
+          "day": 1,
+          "reward": 0.6364,
+          "npc_completion": 0.9,
+          "npc_satisfaction": 0.63,
+          "requests": 10,
+          "done_rule": 7,
+          "breaks": 0,
+          "drops": 0,
+          "robot_s": 629.65,
+          "camera_fallbacks": 0,
+          "family_said": 32
+        },
+        {
+          "day": 2,
+          "reward": 0.4545,
+          "npc_completion": 0.6,
+          "npc_satisfaction": 0.545,
+          "requests": 10,
+          "done_rule": 4,
+          "breaks": 1,
+          "drops": 2,
+          "robot_s": 614.5,
+          "camera_fallbacks": 0,
+          "family_said": 25
+        },
+        {
+          "day": 3,
+          "reward": 0.5455,
+          "npc_completion": 0.6,
+          "npc_satisfaction": 0.385,
+          "requests": 10,
+          "done_rule": 5,
+          "breaks": 0,
+          "drops": 0,
+          "robot_s": 679.1,
+          "camera_fallbacks": 0,
+          "family_said": 29
+        }
+      ],
+      "r2_memory_artifacts": {
+        "gate_frames_jpg": 30,
+        "day1_consolidation.json": 4,
+        "day2_consolidation.json": 4,
+        "day3_consolidation.json": 4,
+        "gate_audit.jsonl": 40,
+        "gate_audit.jsonl_caught_fails": 1,
+        "preferences.json": 57,
+        "probe_audit.jsonl": 17,
+        "verified_skills": 19,
+        "quarantined_skills": 2
+      }
+    },
+    "home_d1to3_v3": {
+      "r0_stock": [
+        {
+          "day": 1,
+          "reward": 0.6364,
+          "npc_completion": 0.7,
+          "npc_satisfaction": 0.29,
+          "requests": 10,
+          "done_rule": 7,
+          "breaks": 0,
+          "drops": 2,
+          "robot_s": 747.9,
+          "camera_fallbacks": 0,
+          "family_said": 29
+        },
+        {
+          "day": 2,
+          "reward": 0.5455,
+          "npc_completion": 0.5,
+          "npc_satisfaction": 0.085,
+          "requests": 10,
+          "done_rule": 5,
+          "breaks": 0,
+          "drops": 2,
+          "robot_s": 1025.6,
+          "camera_fallbacks": 0,
+          "family_said": 26
+        },
+        {
+          "day": 3,
+          "reward": 0.6364,
+          "npc_completion": 0.6,
+          "npc_satisfaction": 0.04,
+          "requests": 10,
+          "done_rule": 6,
+          "breaks": 0,
+          "drops": 3,
+          "robot_s": 924.3,
+          "camera_fallbacks": 0,
+          "family_said": 32
+        }
+      ],
+      "r2_harness": [
+        {
+          "day": 1,
+          "reward": 0.6364,
+          "npc_completion": 0.6,
+          "npc_satisfaction": 0.275,
+          "requests": 10,
+          "done_rule": 7,
+          "breaks": 0,
+          "drops": 6,
+          "robot_s": 811.7,
+          "camera_fallbacks": 0,
+          "family_said": 36
+        },
+        {
+          "day": 2,
+          "reward": 0.6364,
+          "npc_completion": 0.7,
+          "npc_satisfaction": 0.205,
+          "requests": 10,
+          "done_rule": 6,
+          "breaks": 1,
+          "drops": 0,
+          "robot_s": 925.15,
+          "camera_fallbacks": 0,
+          "family_said": 28
+        },
+        {
+          "day": 3,
+          "reward": 0.6364,
+          "npc_completion": 0.7,
+          "npc_satisfaction": 0.21,
+          "requests": 10,
+          "done_rule": 6,
+          "breaks": 0,
+          "drops": 1,
+          "robot_s": 1158.8,
+          "camera_fallbacks": 0,
+          "family_said": 31
+        }
+      ],
+      "r2_memory_artifacts": {
+        "gate_frames_jpg": 27,
+        "day1_consolidation.json": 4,
+        "day2_consolidation.json": 4,
+        "day3_consolidation.json": 4,
+        "gate_audit.jsonl": 33,
+        "gate_audit.jsonl_caught_fails": 1,
+        "preferences.json": 74,
+        "probe_audit.jsonl": 20,
+        "verified_skills": 10,
+        "quarantined_skills": 0
+      }
+    }
+  },
+  "pooled_3seed": {
+    "r0_stock": {
+      "evaluated_days": 9,
+      "mean_reward": 0.6667,
+      "done_rule_total": "60/90",
+      "mean_npc_completion": 0.722,
+      "mean_npc_satisfaction": 0.349,
+      "total_drops_all_days": 20,
+      "total_drops_days_2_to_3": 12,
+      "total_breaks": 1,
+      "total_camera_fallbacks": 0,
+      "total_family_messages": 261,
+      "family_messages_days_2_to_3": 174
+    },
+    "r2_harness": {
+      "evaluated_days": 9,
+      "mean_reward": 0.6061,
+      "done_rule_total": "54/90",
+      "mean_npc_completion": 0.711,
+      "mean_npc_satisfaction": 0.368,
+      "total_drops_all_days": 11,
+      "total_drops_days_2_to_3": 3,
+      "total_breaks": 3,
+      "total_camera_fallbacks": 0,
+      "total_family_messages": 261,
+      "family_messages_days_2_to_3": 164
+    }
+  }
+}
