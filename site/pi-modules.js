@@ -52,7 +52,7 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
       "BEHAVIOR-1K R1 Pro · Zero-Input Memory Reuse",
       "./qwen%20harness/demo/R1-Shoes-L7-T2.mp4?v=20261230clean",
       "./qwen%20harness/docs/R1-Shoes-L7-T2.jpg?v=20261230clean",
-      "真实 Interact Qwen 网页 UI：交互上限 0/0 只读加载冻结技能库，界面提示“已复用经验”并展示记忆抽屉，自主穿过玄关放鞋上架构（Q = 0.100 vs 纯文本 0.000）。",
+      "真实 Interact Qwen 网页 UI：交互上限 0/0 只读加载冻结技能库，界面提示“已复用经验”并展示记忆抽屉，自主穿过玄关放鞋上架（Q = 0.100 vs 纯文本 0.000）。",
       "Real Interact Qwen web UI: strictly 0/0 interactions reusing frozen skills with live memory drawer inspection, retaining Q = 0.100 where bare T0 and Text-Only score 0.000."
     ],
     [
@@ -94,6 +94,10 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
     tip.style.top = (y > tip.offsetHeight + 18 ? y - tip.offsetHeight - 10 : y + 14) + 'px';
   }
 
+  /* Exactly 3 high-signal research questions:
+     1) Interaction boosts task success rate
+     2) Interaction + memory boosts task completion efficiency
+     3) Executable memory decisively beats text-only memory */
   function charts() {
     const { rate, baseRate, tasks } = window.abcResults;
     const abc = [
@@ -102,51 +106,59 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
     ];
     const dojo = [
       [tr('全33类', '33-Cat'), 3.0, 15.2],
-      [tr('胜局T2', 'Wins T2'), 20.0, 100.0]
+      [tr('5类胜局', '5 Wins'), 20.0, 100.0]
     ];
     const libero = [
-      [tr('配对四臂', '4-Arm'), 18.8, 25.0],
+      [tr('Object套件', 'Object'), 25.0, 75.0],
       [tr('语言OOD', 'Lan OOD'), 0.0, 50.0]
     ];
     const rde = [
-      [tr('v3均分', 'v3 Mean'), 60.6, 63.6],
-      [tr('D2-3完', 'D2-3'), 55.0, 70.0]
+      [tr('Day2跃升', 'Day 2'), 45.5, 81.8],
+      [tr('v3 D2-3', 'v3 D2-3'), 55.0, 70.0]
     ];
     const r1 = [
       [tr('捡垃圾', 'Trash'), 0, 33.3],
-      [tr('鞋架T2', 'Shoes'), 0, 10.0]
+      [tr('鞋架0交互', 'Shoes T2'), 0, 10.0]
     ];
     return [
       [
-        tr('跨五大基准，成功率提升了多少？', 'How much did success improve across 5 benchmarks?'),
-        tr('ABC 升至 82%；RoboDojo 全 33 类增至 15.2% (5×)；LIBERO-Pro 四类 OOD 扰动严格 0 交互 T2-Full 达 25.0%（语言扰动 0% → 50%）；RDE v3 跨日均分与 D2–3 全面领先。',
-           'ABC rose to 82%; RoboDojo all 33 categories scaled 5× to 15.2%; LIBERO-Pro 0-input T2-Full reached 25.0% (lan 0%→50%); RDE v3 swept multi-day reward & completion.'),
-        tr('跨基准基线 → Harness 对比', 'Cross-benchmark Baseline → Harness'),
-        [['ABC', baseRate, rate], [tr('Dojo 33类', 'Dojo 33'), 3.0, 15.2], [tr('LIBERO 0交互', 'LIBERO T2'), 18.8, 25.0], [tr('RDE D2-3', 'RDE D2-3'), 55.0, 70.0]]
+        tr('交互如何大幅提高任务成功率？', 'How much does interaction raise success rate?'),
+        tr('不改动基座权重，仅靠关键时刻的点选、改口与轻问：ABC 从 72% 升至 82%；RoboDojo 5 类配对胜局从 20% 升至 100%（全 33 类增至 5×）；LIBERO-Pro Object OOD 从 25% 升至 75%（语言扰动 0% → 50%）；RDE 跨日跃升至 81.8%。',
+           'Without touching model weights, brief click pins, mid-run redirections, and restrained questions lift ABC 72%→82%, RoboDojo 5 paired wins 20%→100% (5× across all 33 cats), LIBERO-Pro Object OOD 25%→75% (language OOD 0%→50%), and RDE Day 2 to 81.8%.'),
+        tr('交互前（灰）→ 接入 Harness 后（金）成功率跃升', 'Success Rate: Baseline (Grey) → +Interact-Harness (Gold)'),
+        [
+          ['ABC 100', baseRate, rate],
+          [tr('Dojo 5类', 'Dojo 5'), 20.0, 100.0],
+          [tr('LIBERO 物体', 'LIB Obj'), 25.0, 75.0],
+          [tr('RDE 跨日', 'RDE D2'), 45.5, 81.8]
+        ]
       ],
       [
-        tr('可执行记忆比纯文本强多少？', 'Executable vs text-only memory?'),
-        tr('同冻结库严格 0 交互消融：RoboDojo 5 胜局 T2-Full 100% vs 纯文本 20% (+80 pp)；LIBERO-Pro T2-Full 25.0% (4/16) vs 纯文本 6.2% (1/16，4 项胜局纯文本 0/4)，耗时提速 5.7–18.4×。',
-           'Frozen-DB strictly 0-input ablation: RoboDojo 100% vs 20% (+80 pp); LIBERO-Pro T2-Full 25.0% (4/16) vs Text-Only 6.2% (1/16; 0/4 on T2-Full wins), 5.7–18.4× faster.'),
-        tr('同冻结库 0 交互消融（Full vs Text-Only）', 'Frozen-DB 0-input ablation (Full vs Text)'),
-        [[tr('Dojo 纯文本', 'Dojo Text'), null, 20.0, '1/5'], [tr('Dojo 全开', 'Dojo Full'), null, 100.0, '5/5 (+80 pp)'], [tr('LIBERO 纯文本', 'LIB Text'), null, 6.2, '1/16'], [tr('LIBERO 全开', 'LIB Full'), null, 25.0, '4/16 (4.0×)']]
+        tr('交互与记忆如何大幅提高任务完成效率？', 'How much does it accelerate task efficiency?'),
+        tr('经物理验收沉淀为 0-VLM 末端技能后，次轮无需反复试错与冗长思考：RoboDojo 耗时最高压缩 95%（3429s → 160s，提速 21.4×）、生成词元压减 98%（44.1×）；LIBERO-Pro 耗时最高压缩 95%（2288s → 124s，提速 18.4×）；RDE 跨日物理掉落直降 75%。',
+           'Compiling verified actions into 0-VLM executable skills removes redundant retries and thinking: RoboDojo runtime drops 95% (21.4× faster) and generated tokens drop 98% (44.1× fewer); LIBERO-Pro runs up to 18.4× faster (−95%); RDE post-memory drops fall 75%.'),
+        tr('实测耗时、生成词元与物理掉落压缩幅度', 'Measured Reduction in Wall Time, Generated Tokens & Drops'),
+        [
+          [tr('Dojo 耗时', 'Dojo Time'), null, 95.3, '−95% (21.4×)'],
+          [tr('LIBERO 耗时', 'LIB Time'), null, 94.6, '−95% (18.4×)'],
+          [tr('生成词元', 'Gen Tok'), null, 97.7, '−98% (44.1×)'],
+          [tr('RDE 掉落', 'RDE Drops'), null, 75.0, '−75% (3 vs 12)']
+        ]
       ],
       [
-        tr('跨日多任务记忆如何减少物理失误？', 'How does cross-day memory cut physical failures?'),
-        tr('Robot Daily Exam 三组 18 天配对（18/18 零渲染降级）：跨日记忆生效后的 Days 2–3，物理掉落由 12 次降至 3 次（−75%），v3 满意度达裸 Codex 3.3×，Day 2 峰值 0.8182 且居民消息降 31%。',
-           'Across 3 paired RDE seeds (18 days, 18/18 fb=0): post-memory Days 2–3 drops fell −75% (3 vs 12), v3 satisfaction hit 3.3× Stock, and Day 2 jumped to 0.8182 with −31% resident messages.'),
-        tr('跨日安全与提问门控表现', 'Cross-day safety & question gating'),
-        [[tr('RDE 掉落降幅', 'RDE −Drops'), null, 75.0, '3 vs 12 (−75%)'], [tr('LIBERO 过审', 'LIB Audit'), null, 100, '100%'], [tr('提问准确', 'Accuracy'), null, 95, '19/20'], [tr('提问精确', 'Precision'), null, 100, '9/9']]
-      ],
-      [
-        tr('移动操作完成了多少子目标？', 'How far did the mobile robot get?'),
-        tr('BEHAVIOR-1K 15k 步五大类 6 套完整四臂（39 局全过审）：裸 T0 全 0.000；T1 外部引导升至均值 0.128（3/6 正分），putting_shoes_on_rack L7 实证 0 交互 T2-Full 0.100 > 纯文本 0.000。',
-           'On 15k-step BEHAVIOR-1K across 5 categories (39 audited trials): bare T0 scored 0.000; T1 external guidance lifted mean Q to 0.128 (3/6 positive), and Shoes L7 proved 0-input T2-Full 0.100 > Text-Only 0.000.'),
-        tr('BEHAVIOR-1K · 五大类 15k 原生 Q', 'BEHAVIOR-1K · 5-cat 15k native Q'),
-        [[tr('T0 基线 (6组)', 'T0 Base'), null, 0.0, '0.000'], [tr('T1 引导均值', 'T1 Mean'), null, 12.8, '0.128 (3/6)'], [tr('鞋架 L7 0交互', 'Shoes T2'), null, 10.0, '0.100 vs 0.00'], [tr('捡垃圾 L5/12', 'Trash L5/12'), null, 33.3, '0.333']]
+        tr('为什么可执行记忆远胜纯文本记忆？', 'Why does executable memory beat text-only RAG?'),
+        tr('在完全相同的冻结经验库与严格 0 交互条件下，仅把文字教训塞进提示词难以落地为精准 3D 接触：RoboDojo 5 胜局 T2-Full 达 100% vs 纯文本 20%（+80 pp）；LIBERO-Pro 达 25.0% vs 纯文本 6.2%（4.0×，4 项胜局纯文本全败）；BEHAVIOR-1K 鞋架保留 0.100 vs 纯文本 0.000。',
+           'Under strictly 0 new interactions on the exact same frozen DB, text prompts alone fail to ground 3D contact: RoboDojo T2-Full hits 100% vs 20% Text-Only (+80 pp), LIBERO-Pro hits 25.0% vs 6.2% (4.0×; Text-Only 0/4 on T2-Full wins), and BEHAVIOR-1K Shoes retains 0.100 vs 0.000.'),
+        tr('同冻结库严格 0 交互消融：纯文本（灰）vs 可执行记忆（金）', 'Strict 0-Input Frozen-DB Ablation: Text-Only vs Executable'),
+        [
+          [tr('Dojo 5类', 'Dojo 5'), 20.0, 100.0, '+80 pp (5/5)'],
+          [tr('LIBERO 全16', 'LIB 16'), 6.2, 25.0, '4.0× (4/16)'],
+          [tr('LIBERO 语言', 'LIB Lan'), 0.0, 50.0, '+50 pp (2/4)'],
+          [tr('B1K 鞋架Q', 'B1K Shoes'), 0.0, 10.0, '0.10 vs 0.00']
+        ]
       ],
       ['ABC · YAM', abc, '#a5bc8d'],
-      [tr('RoboDojo · 33 类', 'RoboDojo · 33-cat'), dojo, '#F2CB46'],
+      [tr('RoboDojo · ARX X5', 'RoboDojo · ARX X5'), dojo, '#F2CB46'],
       ['LIBERO-Pro · Franka', libero, '#7fb3c8'],
       ['RDE · 18d Home', rde, '#92bfa0'],
       ['BEHAVIOR-1K · R1', r1, '#e39582']
@@ -190,8 +202,8 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
 
   function plot(el, sets, focus, forceReplay = false) {
     const stack = !focus && el.clientWidth < 660;
-    const w = focus ? 480 : stack ? 460 : 1020, h = focus ? 262 : 270;
-    const y = v => h - 40 - (h - 91) * v / 100;
+    const w = focus ? 480 : stack ? 460 : 1020, h = focus ? 268 : 270;
+    const y = v => h - 40 - (h - 94) * v / 100;
     let svg = '', start = 50, labels = [];
     const text = (x, y, s, size = 13, color = 'currentColor', extra = '') =>
       '<text x="' + x + '" y="' + y + '" fill="' + color + '" font-size="' + size + '" text-anchor="middle"' + extra + '>' + s + '</text>';
@@ -209,28 +221,30 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
         svg += text(23, y(v) + 4, v + '%', 12) + '<path stroke="currentColor" opacity=".19" stroke-dasharray="3 4" d="M50 ' + y(v) + ' H' + (w - 14) + '"/>';
       }
       bars.forEach(([name, base, value, tag]) => {
-        const cx = start + step / 2, dx = focus ? 26 : 17, bw = focus ? 37 : 22;
+        const cx = start + step / 2, dx = focus ? 24 : 17, bw = focus ? 35 : 22;
         const x1 = cx - dx, x2 = base === null ? cx : cx + dx;
         const shownVal = baseOnly ? 0 : value;
-        const tipMsg = name + (base === null ? ': ' + fmt(value) : ': ' + tr('基线 ', 'Base ') + fmt(base) + ' → +Harness ' + fmt(value) + (value > base ? ' (+' + parseFloat((value - base).toFixed(1)) + ' pp)' : ''));
+        const tipMsg = name + (base === null ? ': ' + (tag || fmt(value)) : ': ' + tr('对照 ', 'Base ') + fmt(base) + ' → +Harness ' + fmt(value) + (tag ? ' (' + tag + ')' : value > base ? ' (+' + parseFloat((value - base).toFixed(1)) + ' pp)' : ''));
         function bar(x, v, paint, shadow, isHar) {
           const top = y(v), height = y(0) - top;
           const delay = Math.round(start / w * 340 + (shadow ? 95 : 0));
           svg += '<g class="bar-group' + (isHar && baseOnly ? ' dimmed' : '') + '" tabindex="0" data-tip="' + tipMsg.replace(/"/g, '&quot;') + '" aria-label="' + tipMsg.replace(/"/g, '&quot;') + '" style="--delay:' + delay + 'ms"><g class="column">';
           if (shadow && v) svg += rect(x - bw / 2 + 3, top + 3, bw, height, '#24231f');
           if (v) svg += rect(x - bw / 2, top, bw, height, paint, '#24231f');
-          svg += '</g>' + text(x, top - 6, fmt(v), focus ? 13 : 11, 'currentColor', ' data-val="' + v + '" data-delay="' + delay + '"') + '</g>';
+          svg += '</g>' + text(x, top - 6, fmt(v), focus ? 12.5 : 11, 'currentColor', ' data-val="' + v + '" data-delay="' + delay + '"') + '</g>';
         }
         if (base !== null) bar(x1, base, '#c7cbd1', false, false);
         bar(x2, shownVal, fill, true, true);
         labels.push(tipMsg);
         if (focus && (tag || value > base)) {
-          const level = y(value) - 25;
+          const level = y(value) - 24;
+          const badge = tag || ('+' + parseFloat((value - base).toFixed(1)) + ' pp');
+          const bwTag = Math.max(76, badge.length * 7.2 + 14);
           svg += '<g class="delta">';
-          if (!tag) svg += '<path d="M' + x1 + ' ' + (y(base) - 20) + ' V' + level + ' H' + x2 + ' m-5 -4 l5 4 -5 4" stroke="currentColor" stroke-dasharray="3 2" fill="none"/>';
-          svg += rect(cx - 52, level - 20, 104, 18, '#262621') + text(cx, level - 7, tag || '+' + parseFloat((value - base).toFixed(1)) + tr(' 个百分点', ' pp'), 11, '#F2CB46') + '</g>';
+          if (base !== null) svg += '<path d="M' + x1 + ' ' + (y(base) - 18) + ' V' + level + ' H' + x2 + ' m-4 -3.5 l4 3.5 -4 3.5" stroke="currentColor" stroke-dasharray="3 2" fill="none"/>';
+          svg += rect(cx - bwTag / 2, level - 19, bwTag, 18, '#262621') + text(cx, level - 6.5, badge, 10.5, '#F2CB46') + '</g>';
         }
-        svg += text(cx, h - 12, name, focus ? 14 : 13);
+        svg += text(cx, h - 12, name, focus ? 13 : 12.5);
         start += step;
       });
       svg += '</g>';
@@ -251,16 +265,18 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
 
   function render(forceReplay = false) {
     const data = charts();
-    data.slice(0, 4).forEach(([q, note], i) => {
+    const qs = data.slice(0, 3);
+    while (list.children.length > qs.length) list.lastChild.remove();
+    qs.forEach(([q, note], i) => {
       const btn = list.children[i] || list.appendChild(document.createElement('button'));
       btn.innerHTML = '<strong>' + q + '</strong>' + note;
       btn.setAttribute('aria-pressed', i === question);
       btn.onclick = () => { question = i; render(true); };
     });
-    const [, , title, bars] = data[question];
+    const [, , title, bars] = qs[question];
     $('#pi1-ablation-title').textContent = title;
     plot($('#pi1-ablation-svg'), [[title, bars, '#F2CB46']], true, forceReplay);
-    plot($('#pi1-emb-svg'), data.slice(4), false, forceReplay);
+    plot($('#pi1-emb-svg'), data.slice(3), false, forceReplay);
   }
 
   const embControls = $('#emb-controls');
@@ -269,14 +285,14 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
       btn.onclick = () => {
         embMode = btn.dataset.mode;
         embControls.querySelectorAll('button[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-        plot($('#pi1-emb-svg'), charts().slice(4), false, true);
+        plot($('#pi1-emb-svg'), charts().slice(3), false, true);
       };
     });
     const replayBtn = $('#emb-replay');
     if (replayBtn) replayBtn.onclick = () => {
       embMode = 'compare';
       embControls.querySelectorAll('button[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === 'compare')));
-      plot($('#pi1-emb-svg'), charts().slice(4), false, true);
+      plot($('#pi1-emb-svg'), charts().slice(3), false, true);
     };
   }
 

@@ -12,39 +12,39 @@ window.createLoop = function ({ $, tr, onLanguage, motion, playButton }) {
   const STAGES = [
     {
       duration: 9500,
-      art: './site/media/arch_v6_guidance.png',
-      artAltZh: '机器人经腕部深度扫描与人手点选准星锁定绿色目标方块',
-      artAltEn: 'Robot combining wrist RGB-D scan and human click crosshair to lock the target block',
-      artCapZh: '01 · 空间点选引导：点击画面即完成深度核验并直达末端执行',
-      artCapEn: '01 · Spatial click guidance: depth-verified click pins steer execution directly',
+      art: './site/media/mech_stage1_steer.png?v=20261230v2',
+      artAltZh: '空间点选与在途改向机制图：点击画面目标、8 ms 撤回旧轨迹并经深度核验直达末端执行',
+      artAltEn: 'Spatial click steering diagram: live crosshair pin, 8 ms queue cancel, RGB-D depth check, and mid-run redirect',
+      artCapZh: '01 · 点选与在途改口：8 ms 撤销待发队列，RGB-D 深度核验后直达末端执行',
+      artCapEn: '01 · Click steering & mid-run redirect: 8 ms queue cancel, RGB-D depth check, immediate execution',
       src: './qwen%20harness/demo/R1-Trash-L5-T1.mp4?v=20261230clean',
       poster: './qwen%20harness/docs/R1-Trash-L5-T1.jpg?v=20261230clean',
-      vidCapZh: 'R1 Pro 真实 UI · 头部点选地板蓝罐并引导投放至垃圾桶',
-      vidCapEn: 'Real R1 Pro UI · Clicking the floor can to guide grasping and bin disposal'
+      vidCapZh: 'R1 Pro 真实 UI · 头部点选地板蓝罐并引导底盘抓取投放',
+      vidCapEn: 'Real R1 Pro UI · Clicking the floor can to guide mobile grasping and bin disposal'
     },
     {
       duration: 10500,
-      art: './site/media/inno_probe.webp',
-      artAltZh: '机器人面对歧义目标发起克制短问，点选确认后直接执行',
-      artAltEn: 'Robot asking a brief clarifying question under ambiguity, then executing after selection',
-      artCapZh: '02 · 不确定时提问：遇阻先自救，确有歧义再开独立旁路轻问',
-      artCapEn: '02 · Restrained questioning: self-recover first, ask once in an isolated side channel',
+      art: './site/media/mech_stage2_probe.png?v=20261230v2',
+      artAltZh: '遇阻自救与独立旁路提问机制图：先微抬腕视重看，仍存歧义时开启临时旁路提问并在答完后清空',
+      artAltEn: 'Self-rescue and isolated side-channel probe diagram: lift-back re-look first, ask once in a disposable side channel, discard after answer',
+      artCapZh: '02 · 自救与克制轻问：先微抬重看，确有歧义才开临时旁路短问、答完即释放（+0 词元残留）',
+      artCapEn: '02 · Self-rescue & restrained probe: lift-back first, ask once in an isolated channel, discard immediately (+0 tok)',
       src: './omni%20harness/demo/Point.mp4?v=20261230clean',
       poster: './qwen%20harness/docs/Point-UI.jpg?v=20261230clean',
-      vidCapZh: '真实 UI · 机器人主动追问水果颜色偏好，人点选目标即执行',
-      vidCapEn: 'Real UI · Robot asks for the fruit preference; user answers with a single click'
+      vidCapZh: '真实 UI · 机器人主动追问水果颜色偏好，人点选目标即刻执行',
+      vidCapEn: 'Real UI · Robot asks for the preferred fruit color; user answers with a single click'
     },
     {
       duration: 9500,
-      art: './site/media/arch_v6_memory.png',
-      artAltZh: '已验稳的视觉锚点与越障绕行经验驱动机械爪零输入完成任务',
-      artAltEn: 'Verified visual anchors and arched detour skills guiding zero-input execution',
-      artCapZh: '03 · 物理验收与记忆：起提验稳后沉淀可执行技能，次轮零交互复用',
-      artCapEn: '03 · Verified executable memory: lift-checked skills replay with zero new input',
+      art: './site/media/mech_stage3_memory.png?v=20261230v2',
+      artAltZh: '物理验收与零输入技能复用机制图：起提核验入库视觉锚点与绕障技能，次轮零人工输入重锚定越障执行',
+      artAltEn: 'Physical verification and zero-input reuse diagram: lift-checked visual anchors and obstacle detour skills replayed with 0 human input',
+      artCapZh: '03 · 物理验收与双层记忆：仅起提验稳轨迹入库技能，次轮零交互按实时画面重锚定越障',
+      artCapEn: '03 · Physical verification & executable memory: lift-checked skills re-anchor from live RGB-D with zero input',
       src: './qwen%20harness/demo/R1-Shoes-L7-T2.mp4?v=20261230clean',
       poster: './qwen%20harness/docs/R1-Shoes-L7-T2.jpg?v=20261230clean',
-      vidCapZh: 'R1 Pro 真实 UI · 零交互读取冻结记忆库完成玄关鞋架整理',
-      vidCapEn: 'Real R1 Pro UI · Strictly zero-input reuse of frozen skills in hallway shoe sorting'
+      vidCapZh: 'R1 Pro 真实 UI · 严格 0 交互读取冻结记忆库完成玄关鞋架整理',
+      vidCapEn: 'Real R1 Pro UI · Strictly 0-input reuse of frozen skills in hallway shoe sorting'
     }
   ];
 

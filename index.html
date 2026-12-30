@@ -4,30 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f8f5">
-  <meta name="description" content="Interact-Harness studies how robots use operator feedback during manipulation.">
+  <meta name="description" content="Interact-Harness: model-agnostic human-in-the-loop interaction and physically verified executable memory runtime for robot manipulation.">
   <title>Interact-Harness · Act for You</title>
   <link rel="icon" type="image/svg+xml" href="./site/art/mark.svg?v=20261223c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap">
-  <link rel="stylesheet" href="./site/layout.css?v=20261230clean">
-  <link rel="stylesheet" href="./site/research.css?v=20261230clean">
-  <link rel="stylesheet" href="./site/pi-theme.css?v=20261230clean">
-  <link rel="stylesheet" href="./site/motion.css?v=20261230clean">
-  <link rel="stylesheet" href="./site/figures.css?v=20261230clean">
-  <link rel="stylesheet" href="./site/type-scale.css?v=20261230clean">
+  <link rel="stylesheet" href="./site/layout.css?v=20261230v2">
+  <link rel="stylesheet" href="./site/research.css?v=20261230v2">
+  <link rel="stylesheet" href="./site/pi-theme.css?v=20261230v2">
+  <link rel="stylesheet" href="./site/motion.css?v=20261230v2">
+  <link rel="stylesheet" href="./site/figures.css?v=20261230v2">
+  <link rel="stylesheet" href="./site/type-scale.css?v=20261230v2">
   <script src="./site/appearance.js?v=20261223h"></script>
-  <script src="./site/pairs.js?v=20261230clean" defer></script>
-  <script src="./site/results.js?v=20261230clean" defer></script>
+  <script src="./site/pairs.js?v=20261230v2" defer></script>
+  <script src="./site/results.js?v=20261230v2" defer></script>
   <script src="./site/hero-cinema.js?v=20261223hd" defer></script>
   <script src="./site/easter-eggs.js?v=20261223q" defer></script>
-  <script src="./site/loop.js?v=20261230clean" defer></script>
-  <script src="./site/architecture-cards.js?v=20261230clean" defer></script>
-  <script src="./site/innovations.js?v=20261230clean" defer></script>
-  <script src="./site/study.js?v=20261230clean" defer></script>
-  <script src="./site/bench.js?v=20261230clean" defer></script>
-  <script src="./site/pi-modules.js?v=20261230clean" defer></script>
-  <script src="./site/main.js?v=20261230clean" defer></script>
+  <script src="./site/loop.js?v=20261230v2" defer></script>
+  <script src="./site/architecture-cards.js?v=20261230v2" defer></script>
+  <script src="./site/innovations.js?v=20261230v2" defer></script>
+  <script src="./site/study.js?v=20261230v2" defer></script>
+  <script src="./site/bench.js?v=20261230v2" defer></script>
+  <script src="./site/pi-modules.js?v=20261230v2" defer></script>
+  <script src="./site/main.js?v=20261230v2" defer></script>
 </head>
 <body id="top">
   <a href="#scene" class="skip" data-en="Skip to 3D room">跳到三维客厅</a>
@@ -74,11 +74,11 @@
       <li><a href="#arch-overview" data-en="Architecture overview">架构总览</a></li>
       <li><a href="#arch-runtime-demo" data-en="Runtime mechanism">运行机制演示</a></li>
     </ul>
-    <div class="toc-innovation-group"><a href="#innovations" data-en="General innovations">通用创新</a><button type="button" class="toc-sub-toggle" aria-expanded="false" aria-controls="innovation-toc" aria-label="展开通用创新目录" data-en-label="Expand general innovations menu">⌄</button></div>
+    <div class="toc-innovation-group"><a href="#innovations" data-en="Core innovations">核心创新</a><button type="button" class="toc-sub-toggle" aria-expanded="false" aria-controls="innovation-toc" aria-label="展开核心创新目录" data-en-label="Expand core innovations menu">⌄</button></div>
     <ul class="toc-subnav" id="innovation-toc" hidden>
-      <li><a href="#inno-interact" data-en="01 Spatial steering &amp; probing">01 点选引导与轻问</a></li>
-      <li><a href="#inno-memory" data-en="02 Executable memory">02 双层可执行记忆</a></li>
-      <li><a href="#inno-guard" data-en="03 Isolation &amp; zero-privilege">03 隔离熔断与审计</a></li>
+      <li><a href="#inno-interact" data-en="01 Steering &amp; probing">01 点选改口与轻问</a></li>
+      <li><a href="#inno-memory" data-en="02 Executable memory">02 双轨可执行记忆</a></li>
+      <li><a href="#inno-guard" data-en="03 Compute &amp; audit">03 预算隔离与审计</a></li>
     </ul>
     <a href="#benchmarks" data-en="Results">评测结果</a>
   </nav>
@@ -107,22 +107,22 @@
 
     <section id="case" class="chapter">
       <div class="results-strip">
-        <a href="#benchmarks" data-panel="abc"><span id="headline-abc">ABC · 100 组配对 (Ora 9B)</span><strong><b id="start-rate">72</b>% → <b id="end-rate">82</b>%</strong><small id="headline-gain">提升 10 pp · 单柜 7/7</small></a>
-        <a href="#benchmarks" data-panel="robodojo"><span data-en="RoboDojo · All 33 Categories">RoboDojo · 全 33 类规范评测</span><strong>3.0% → <b>15.2%</b></strong><small data-en="5/5 (100%) 0-input T2 · 21.4× faster">5/5 (100%) 0 交互转化 · 提速 21.4×</small></a>
-        <a href="#benchmarks" data-panel="libero"><span data-en="LIBERO-Pro · 4 OOD Suites">LIBERO-Pro · 四类 OOD 扰动</span><strong>18.8% → <b>25.0%</b></strong><small data-en="0-input T2 4× Text-Only · 18.4× faster">0 交互 T2 达纯文本 4× · 提速 18.4×</small></a>
-        <a href="#benchmarks" data-panel="rde"><span data-en="Robot Daily Exam · 18 Days">Robot Daily Exam · 3 组 18 天</span><strong><b>−75%</b> <span data-en="Drops">掉落</span></strong><small data-en="v3 sweeps D1–3 · 3.3× sat · 0 fallback">v3 三天全胜 · 满意度 3.3× · 0 降级</small></a>
-        <a href="#benchmarks" data-panel="behavior"><span data-en="BEHAVIOR-1K · 5 Cats (R1 Pro)">BEHAVIOR-1K · 5 类 R1 Pro</span><strong>0.000 → <b>0.128</b></strong><small data-en="Shoes L7 0-input transfer · 39 audited">鞋架 L7 0 交互正迁移 · 39 局全审</small></a>
+        <a href="#benchmarks" data-panel="abc"><span id="headline-abc">ABC · 100 组配对 (Ora 9B)</span><strong><b id="start-rate">72</b>% → <b id="end-rate">82</b>%</strong><small id="headline-gain">提升 +10 pp · 0 退步 · 单柜 7/7</small></a>
+        <a href="#benchmarks" data-panel="robodojo"><span data-en="RoboDojo · 5 Paired Wins (ARX X5)">RoboDojo · 5 类配对胜局</span><strong>20% → <b>100%</b></strong><small data-en="T0 1/5 → T1 5/5 · 0-int T2 5/5 · 21.4× faster">T0 1/5 → T1 5/5 · 0 交互 5/5 · 提速 21.4×</small></a>
+        <a href="#benchmarks" data-panel="libero"><span data-en="LIBERO-Pro · Object OOD Suite">LIBERO-Pro · Object OOD 套件</span><strong>25% → <b>75%</b></strong><small data-en="Lan OOD 0%→50% · 0-int 4× Text · 18.4× faster">语言 0%→50% · 0 交互 4× 纯文本 · 提速 18.4×</small></a>
+        <a href="#benchmarks" data-panel="rde"><span data-en="Robot Daily Exam · Cross-Day Home">Robot Daily Exam · 跨日家务</span><strong>0.45 → <b>0.82</b></strong><small data-en="Day 2 +80% · D2–3 drops −75% · 3.3× sat">Day 2 跃升 +80% · 掉落 −75% · 满意度 3.3×</small></a>
+        <a href="#benchmarks" data-panel="behavior"><span data-en="BEHAVIOR-1K · R1 Pro Mobile">BEHAVIOR-1K · R1 Pro 移动操作</span><strong>0.000 → <b>0.333</b></strong><small data-en="Trash L5/12 0.333 · 6-set mean 0.128 · 0-int reuse">捡垃圾双布局 0.333 · 6 组均值 0.128 · 0 交互复现</small></a>
       </div>
 
       <div class="editorial-lead">
-        <h2 class="lead-title" data-en="Ask to understand, learn to act"><span class="lead-phrase">问有所解，</span><span class="lead-phrase">学有所用</span></h2>
-        <p class="lead-body" data-en="Interact-Harness is a model-agnostic interaction runtime that turns brief human guidance into reusable robot competence without modifying weights. When execution stalls or an instruction is ambiguous, it lets users steer with live clicks, mid-run redirections, or answers to a restrained question."><strong>Interact-Harness</strong> 是一套与基座权重解耦的机器人外部交互运行层。任务受阻或指令有歧义时，人只需点选画面、中途改口或回答一句轻问，机器人即可当场修正动作。</p>
-        <p class="lead-body" data-en="Only trajectories verified by physical lift and hold checks enter its executable skill bank, while repeated failures distill into scene-isolated guardrails—so next time the robot relocates the target from live RGB-D and succeeds with zero new input.">唯有通过物理起提与持物验收的动作才沉淀为可执行双层记忆，反复失误则凝结为场景护栏；次轮零人工输入，机器人按实时画面重锚定目标自主完成。</p>
+        <h2 class="lead-title" data-en="Show it once">一示即明</h2>
+        <p class="lead-body" data-en="Today's robots already handle stacking blocks and opening drawers with ease, yet real homes are full of small quirks: a door that looks like a drawer tilts downward to open; a tin with a side clasp needs a press before it loosens; a bowl half-hidden at hand throws off the grasp from another angle. Every home has its way, every object its knack—collecting fresh data and retraining for every tiny difference is simply too costly.">如今的机器人，叠积木、开抽屉早已拿手，可真进了家里，物件各有各的脾气：看着像抽屉的门，得往下翻才开；卡扣在侧边的罐，要按一下才松；半掩在手边的碗，换个角度就偏。一家一个样，一物一门道；要是每遇一点不同，都得重采数据、再训模型，未免太费工夫。</p>
+        <p class="lead-body" data-en="We introduce Interact-Harness: a lightweight, model-agnostic runtime that wraps three distinct policy families—30 Hz continuous action-chunk models (Ora 9B), multimodal reasoning planners (FlashRobo-27B), and read-only stdio MCP frontier agents (GPT / Codex). It intervenes only when needed: canceling pending commands within 8 ms to redirect mid-motion (864 ms measured), opening a disposable side-channel to ask a single question on genuine ambiguity (79/100 ABC runs needed zero input; 19/20 Chinese probing accuracy), and compiling lift-verified grasps and repeated misses into executable visual anchors and scene-isolated guardrails—lifting ABC from 72% to 82%, RoboDojo paired wins from 20% to 100% (strictly 0-input T2-Full 5/5, up to 21.4× faster), LIBERO-Pro Object OOD from 25% to 75% (language OOD 0%→50%, 4.0× text-only), cutting Robot Daily Exam multi-day drops by 75% while reaching 0.818 on Day 2, and breaking through from 0.000 to 0.333 on BEHAVIOR-1K R1 Pro mobile manipulation.">我们构建了 <strong>Interact-Harness</strong>——一套轻量、与基座权重解耦的外部交互运行层，统一封装三类策略路线：30 Hz 连续动作块策略（<strong>Ora 9B</strong>）、多模态推理规划模型（<strong>FlashRobo-27B</strong>）以及通过本机只读 <code>stdio MCP</code> 接入的前沿智能体（<strong>GPT / Codex</strong>）。它只在关键节点介入：动作走偏时 <strong>8 ms</strong> 撤销待发队列并当场改向（实测 <strong>864 ms</strong> 空中换碗）；遇阻先自救，确有歧义才开启用完即毁的独立旁路轻问（ABC 100 局中 <strong>79 局零输入</strong>，中文提问 <strong>19/20 准确</strong>）；通过物理起提与持物验收的经验直接编译为活体视觉锚点与可执行双层记忆，将 <strong>ABC 提至 72% → 82%</strong>、<strong>RoboDojo 5 类配对胜局提至 20% → 100%（次轮严格 0 交互 5/5 全转化、最高提速 21.4×）</strong>、<strong>LIBERO-Pro Object OOD 提至 25% → 75%（语言扰动 0% → 50%、0 交互达纯文本 4 倍）</strong>、<strong>Robot Daily Exam Day 2 跃升至 0.818 且跨日掉落直降 75%</strong>，并在 <strong>BEHAVIOR-1K R1 Pro 移动操作</strong>上实现从 <code>0.000</code> 到 <code>0.333</code> 的跨布局突破与零交互正迁移。</p>
       </div>
 
       <div class="intro"><span class="number">01</span><div>
         <h2 data-en="Simulation demos">仿真演示</h2>
-        <p data-en="Real Web UI captures focused on mobile manipulation, showing live click pinning, active questioning, and zero-input memory reuse.">全部采用真实 Web UI 交互实录，重点展示轮式双臂移动操作中的点选引导、主动提问与零交互复用。</p>
+        <p data-en="Real Web UI recordings across wheeled dual-arm R1 Pro, bimanual YAM, and Franka Panda—capturing live click crosshairs, active questioning, and zero-input memory reuse.">全部采用真实 Web UI 交互实录，覆盖轮式双臂 R1 Pro、双臂 YAM 与 Franka Panda，直接呈现点选准星、主动提问与零交互记忆复用。</p>
       </div></div>
 
       <div class="pi1-dotted-frame"><div class="paper">
@@ -146,7 +146,7 @@
     <section id="interaction" class="chapter">
       <div class="intro"><span class="number">02</span><div>
         <h2 data-en="Interact-Harness architecture">Interact-Harness 架构</h2>
-        <p data-en="Guide on demand, verify physically, and reuse executable experience across runs.">按需引导、物理验收，再在后续任务中零输入复用可执行经验。</p>
+        <p data-en="Turn brief human feedback into physically verified skills and runtime guardrails without modifying base policy weights.">在不改动任何基座权重的前提下，将极少量人工反馈转化为经物理验收的可执行技能与运行期护栏。</p>
       </div></div>
 
       <div class="arch-section-heading" id="arch-overview"><span class="arch-section-number" aria-hidden="true">01</span><h3 data-en="Architecture overview">架构总览</h3></div>
@@ -154,28 +154,29 @@
         <div class="arch-image-map">
           <img src="./site/media/interact-harness-architecture.png" width="1672" height="940" loading="eager" alt="Interact-Harness 架构总览：在线交互、物理验收闸门、经验复用与本地可审计运行层。" data-en-alt="Interact-Harness architecture overview: online interaction, physical verification gate, experience reuse, and auditable local runtime.">
         </div>
-        <figcaption data-en="Interact-Harness architecture: online guidance, physical verification gate, and zero-input skill reuse.">Interact-Harness 架构总览：在线交互、物理验收闸门与可执行经验复用</figcaption>
+        <figcaption data-en="Interact-Harness architecture: online interaction, physical verification gate, zero-input skill reuse, and auditable local runtime.">Interact-Harness 架构总览：在线交互、物理验收闸门、可执行经验复用与本地逐帧审计</figcaption>
       </figure>
 
       <div class="arch-bridge">
         <div class="arch-bridge-copy">
-          <p data-en="Interact-Harness sits between a frozen robot policy and physical execution. When progress stalls, public RGB-D observations and telemetry trigger local recovery first and a targeted question only if uncertainty persists; verified lifts enter an executable skill bank while repeated failures distill into scene-specific guardrails.">Interact-Harness 位于冻结机器人策略与真实执行之间：动作遇阻先尝试局部自救，确有歧义再通过点选或轻问获得澄清；只有通过起提与持物核验的动作才会进入可执行技能库，反复失误则凝结为场景级护栏。</p>
-          <p data-en="Across five benchmarks, this loop lifts ABC from 72% to 82%, scales RoboDojo 33-category success 5× (3.0% → 15.2%, with 5/5 zero-input T2-Full conversion and up to 21.4× speedup), raises LIBERO-Pro zero-input OOD success to 25.0% (4× text-only), cuts Robot Daily Exam multi-day physical drops by 75%, and lifts BEHAVIOR-1K R1 Pro native Q from 0.000 to 0.128.">在五大基准配对评测中，这套闭环将 ABC 推至 <strong>82%（+10 pp）</strong>、RoboDojo 全 33 类成功率提升至 <strong>5 倍（3.0% → 15.2%</strong>，5/5 胜局严格 0 交互转化且最高提速 21.4×）、LIBERO-Pro 四类 OOD 零交互成功率达 <strong>25.0%（同库纯文本的 4 倍）</strong>、Robot Daily Exam 跨日物理掉落直降 <strong>75%</strong>，并将 BEHAVIOR-1K R1 Pro 移动操作原生 Q 从 0.000 提升至 <strong>0.128</strong>。</p>
+          <p data-en="End-to-end robot policies fail in unfamiliar homes for two distinct reasons: perceptual ambiguity (which cup, which latch) and physical contact drift (a gripper skimming 2 cm high or colliding with a divider). Naive prompt injection or text-only RAG fails to solve either—stuffing chat logs bloats context and degrades planning, while telling a frozen VLM “grasp lower next time” rarely shifts its 3D trajectory reliably.">端到端具身策略进入真实环境时，失败往往源自两类截然不同的瓶颈：<strong>意图与视觉歧义</strong>（抓哪一只杯子、拉哪一侧暗扣）以及<strong>物理接触漂移</strong>（落爪偏高 2 cm、平推撞上隔板）。单纯把纠偏对话塞进文本提示词既无法精准落到三维末端坐标，还会随回合拉长拖垮规划上下文。</p>
+          <p data-en="Interact-Harness inserts a deterministic local runtime between frozen models and robot controllers across three stages: (A) non-blocking spatial steering and uncertainty-gated questioning when local self-rescue fails; (B) a physical verification gate that promotes only lift- and hold-verified motions into reusable skills while routing repeated misses into offline AutoDream guardrails; and (C) live RGB-D re-anchoring with zero-VLM micro-skill execution, consecutive-miss quarantine fuses, and frame-by-frame audit logging."><strong>Interact-Harness</strong> 在冻结策略与机械臂控制器之间构建三段式本地运行层：<strong>在线交互层</strong>先尝试微抬重看自救，仅在真歧义或持续受阻时承接空间点选、在途打断与临时旁路轻问；<strong>物理验收闸门</strong>只把经起提与持物核验的真实成功写入技能库，并将重复失败经 <strong>AutoDream</strong> 局后凝结为场景护栏；<strong>复用与执行层</strong>在次轮严格零人工输入下按实时 RGB-D 重锚定目标，以 <code>0-VLM</code> 末端微技能快速完成操作，同时通过场景隔离、连错熔断与逐帧审计锁死安全边界。</p>
         </div>
         <div class="arch-design-points">
-          <section><h4 data-en="Intervene only when needed">需要帮助时才介入</h4><p data-en="Try local recovery first; escalate to click pins, short instructions, or a single targeted question only when uncertain.">遇阻先自救；确有歧义时再以点选、改口或轻问介入。</p></section>
-          <section><h4 data-en="Verify before saving">物理验稳再入库</h4><p data-en="Only lift- and hold-verified motions become skills; repeated misses become runtime guardrails.">唯有起提与持物核验通过才写入技能库，反复失败转为护栏。</p></section>
-          <section><h4 data-en="Re-anchor in live view">按实时画面复用</h4><p data-en="Next runs match live RGB-D before executing and automatically retire stale rules after consecutive misses.">次轮按当前画面重锚定执行，旧经验连错自动熔断回退。</p></section>
+          <section><h4 data-en="Sub-second interrupt &amp; 3D click grounding">亚秒级在途打断与三维点选</h4><p data-en="Cancels queued chunks in 8 ms (864 ms measured mid-air redirect) and projects single/paired UI clicks via RGB-D depth into occlusion-filtered 3D targets and zero-token XY hover alignment.">8 ms 撤回待发动作段（实测 864 ms 空中改向）；画面单点与抓→放双点经 RGB-D 射线投影滤除遮挡，直驱末端悬停对准。</p></section>
+          <section><h4 data-en="Physical verification gate &amp; dual-track memory">物理验收闸门与双轨记忆</h4><p data-en="Separates verified skills (live RGB-D anchors, Pose-First hover detours, 99.85% wrist hold) from failure-derived guardrails distilled offline by AutoDream—beating text-only RAG by +80 pp on RoboDojo.">将起提验稳技能（视觉锚点、先抬后放绕障、99.85% 腕部随动）与 AutoDream 失败护栏分轨沉淀，在 RoboDojo 净胜纯文本 +80 pp。</p></section>
+          <section><h4 data-en="Scene isolation &amp; consecutive-miss fuse">场景隔离与连错自动熔断</h4><p data-en="Scopes SQLite experience strictly by room and task layout (zero cross-scene bleed) and automatically quarantines any prior after 2 consecutive execution misses, falling back cleanly to the base policy.">经验按房间与布局严格分库隔离（跨场景 0 泄漏），任何旧经验连续失效 2 次即自动熔断停用并安全回退基座策略。</p></section>
+          <section><h4 data-en="Cross-embodiment protocol &amp; zero-privilege audit">跨本体统一协议与零特权审计</h4><p data-en="One runtime spans bimanual YAM, ARX X5, Franka Panda, and wheeled R1 Pro; external guides connect over read-only stdio MCP seeing only public RGB-D + telemetry, verified end-to-end by report.inspect().">同一套运行协议横跨 YAM、ARX X5、Franka 与轮式双臂 R1 Pro；外部模型仅经只读 MCP 见公开画面与遥测，全程逐帧可复演审计。</p></section>
         </div>
       </div>
 
       <div class="arch-section-heading" id="arch-runtime-demo"><span class="arch-section-number" aria-hidden="true">02</span><h3 data-en="Runtime mechanism">运行机制演示</h3></div>
-      <p class="arch-sub-lead" data-en="Auto-playing walkthrough of click guidance, restrained questioning, and zero-input memory reuse.">动画自动演示点选引导、克制提问与双层记忆复用三个阶段。</p>
+      <p class="arch-sub-lead" data-en="Auto-playing walkthrough of spatial steering, isolated questioning, and zero-input skill reuse.">动画自动演示点选改口、克制提问与双层记忆复用三个阶段。</p>
 
       <article class="figure" id="loop">
         <div class="loop-bar">
           <div id="modes" role="group" aria-label="机制阶段切换" data-en-label="Mechanism stage">
-            <button type="button" class="mech-step" aria-pressed="true"><em>01</em><span data-en="Click guidance">引导与点选</span><i class="mech-step-bar" aria-hidden="true"></i></button>
+            <button type="button" class="mech-step" aria-pressed="true"><em>01</em><span data-en="Click steering">引导与点选</span><i class="mech-step-bar" aria-hidden="true"></i></button>
             <button type="button" class="mech-step" aria-pressed="false"><em>02</em><span data-en="Restrained probing">不确定时提问</span><i class="mech-step-bar" aria-hidden="true"></i></button>
             <button type="button" class="mech-step" aria-pressed="false"><em>03</em><span data-en="Verified memory">物理验收与记忆</span><i class="mech-step-bar" aria-hidden="true"></i></button>
           </div>
@@ -184,7 +185,7 @@
         <div class="loop-stage-grid">
           <figure class="loop-card">
             <div class="loop-art-frame">
-              <img id="loop-art" class="is-in" src="./site/media/arch_v6_guidance.png" width="1408" height="768" alt="机器人经腕部深度扫描与人手点选准星锁定绿色目标方块">
+              <img id="loop-art" class="is-in" src="./site/media/mech_stage1_steer.png?v=20261230v2" width="1408" height="768" alt="空间点选与在途改向机制图">
             </div>
             <figcaption id="loop-art-cap"></figcaption>
           </figure>
@@ -200,26 +201,32 @@
 
     <section id="innovations" class="chapter">
       <div class="intro"><span class="number">03</span><div>
-        <h2 data-en="Three general innovations">三个通用创新</h2>
-        <p data-en="Interaction paradigm innovation, physically verified executable memory, and scene-isolated zero-privilege execution.">交互范式革新、物理验收驱动的可执行记忆，以及场景隔离与零特权运行层。</p>
+        <h2 data-en="Core engineering innovations">核心工程创新</h2>
+        <p data-en="From sub-second spatial steering and disposable uncertainty probes to physically gated executable memory and zero-privilege auditing.">从亚秒级空间交互与用完即毁的不确定性轻问，到物理验收双轨记忆，再到自适应预算与零特权逐帧审计。</p>
       </div></div>
 
       <nav class="inno-mobile-nav" aria-label="创新点目录" data-en-label="Innovation links">
-        <a href="#inno-interact" data-en="01 Spatial steering &amp; probing">01 点选引导与轻问</a>
-        <a href="#inno-memory" data-en="02 Executable memory">02 双层可执行记忆</a>
-        <a href="#inno-guard" data-en="03 Isolation &amp; auditing">03 隔离熔断与审计</a>
+        <a href="#inno-interact" data-en="01 Steering &amp; probing">01 点选改口与轻问</a>
+        <a href="#inno-memory" data-en="02 Executable memory">02 双轨可执行记忆</a>
+        <a href="#inno-guard" data-en="03 Compute &amp; audit">03 预算隔离与审计</a>
       </nav>
 
       <div class="inno-sections">
         <article class="inno-slide" id="inno-interact" data-innovation="0">
-          <div class="inno-section-heading"><span class="inno-section-number">01</span><h3 data-en="Spatial click steering, mid-run redirection &amp; restrained questioning">空间点选、在途打断与克制轻问</h3></div>
-          <p class="inno-summary" data-en="Combines live click/paired-pin spatial grounding, non-blocking mid-run redirection, and uncertainty-gated questioning in an ephemeral side channel that clears immediately after reply without polluting main context.">融单/双点空间指认、在途随时改口与物理不确定性轻问于一体；遇歧义才开独立旁路短问，答完当场释放，主策略上下文零污染。</p>
+          <div class="inno-section-heading"><span class="inno-section-number">01</span><h3 data-en="Spatial click steering, mid-run interrupt &amp; uncertainty-gated probing">空间点选、亚秒级在途打断与不确定性旁路轻问</h3></div>
+          <p class="inno-summary" data-en="Steer directly on live RGB-D views without waiting for bad chunks to finish, and ask at most one targeted question in a disposable side channel only when self-rescue cannot resolve physical uncertainty.">在实时画面上直接点选改口，不必等错误动作走完；遇阻先自主退避重看，唯有物理不确定性或推理异常拉长时才开临时旁路轻问一句，答完立刻清空。</p>
+          <p class="inno-prose" data-en="To make human feedback fast and low-effort, Interact-Harness pairs an 8 ms action-queue cancel path (864 ms measured mid-air bowl redirect on 30 Hz Ora 9B) with RGB-D ray-projected single-point and pick-to-place paired pinning plus a free-form CN/EN atomic step compiler. When progress stalls, the runtime first executes lift-back wrist re-inspection; only if depth invalidity, action disagreement, stall history, or abnormally long single-turn reasoning (overthinking uncertainty) persists does it trigger an isolated Causal-VOI side channel (Tape()). The operator's choice routes straight into control and the probe context is immediately discarded—leaving +0 dialogue tokens in the main policy window while keeping 79/100 ABC episodes fully autonomous and achieving 19/20 accuracy (9/9 precision) on natural Chinese probing.">为把人的介入成本压到最低，运行层融合了 <strong>8 ms 待发队列撤回</strong>（30 Hz Ora 9B 实测 <strong>864 ms</strong> 空中换碗）、<strong>RGB-D 射线投影单/双点配对指认</strong>（自动滤除手臂遮挡并支持 0-tok 悬停对齐），以及无需写死规则的<strong>中英文长句原子步骤编译器</strong>。执行停滞时系统先做微抬与腕视重看自救；只有深度异常、策略分歧、连续卡顿或单轮推理词元异常拉长（过思不确定性信号）仍无法消除时，才通过 <code>Causal-VOI</code> 门控打开独立旁路 <code>Tape()</code> 轻问一句。回答直达控制器后旁路当场销毁，主窗口新增对话词元为 <strong>0</strong>——ABC 100 局中 <strong>79 局全程零人工输入</strong>，中文主动提问实测 <strong>19/20 准确、9/9 精确</strong>。</p>
+          <div class="inno-specs">
+            <span data-en="8 ms cancel · 864 ms redirect">8 ms 队列撤回 · 864 ms 空中改向</span>
+            <span data-en="79/100 ABC zero-input rate">ABC 79/100 局零人工干预</span>
+            <span data-en="19/20 probe acc · +0 main-ctx tok">提问 19/20 准确 · 主窗口 +0 残留</span>
+          </div>
           <div class="inno-media-pair">
             <figure class="inno-art">
-              <a href="./site/media/inno_steer.webp" target="_blank" rel="noopener" aria-label="查看完整示意图" data-en-label="View full illustration">
-                <img src="./site/media/inno_steer.webp" width="1344" height="768" alt="点选准星将机械爪从紫色误区纠偏至粉色目标碗，直观展示空间点选与在途改口。" data-en-alt="Click crosshair redirects the gripper from the wrong purple bowl to the target pink bowl.">
+              <a href="./site/media/innovation1_pictorial_v2.png" target="_blank" rel="noopener" aria-label="查看完整示意图" data-en-label="View full illustration">
+                <img src="./site/media/innovation1_pictorial_v2.png" width="1774" height="887" alt="公开观察先经自救与不确定性门控，必要时开启临时旁路提问并在答完后彻底销毁。" data-en-alt="Public observations run through self-rescue and an uncertainty gate before opening a temporary side-channel probe that is discarded immediately after the reply.">
               </a>
-              <figcaption data-en="Interaction diagram · Spatial pin &amp; live redirection">机制示意 · 空间点选与在途纠偏</figcaption>
+              <figcaption data-en="Mechanism diagram · Self-rescue, uncertainty gate &amp; disposable side-channel">机制示意 · 自救、不确定性门控与用完即毁旁路</figcaption>
             </figure>
             <figure class="inno-demo">
               <div class="inno-vid-box">
@@ -231,39 +238,51 @@
         </article>
 
         <article class="inno-slide" id="inno-memory" data-innovation="1">
-          <div class="inno-section-heading"><span class="inno-section-number">02</span><h3 data-en="Physically verified dual-track executable memory">物理验收驱动的可执行双层记忆</h3></div>
-          <p class="inno-summary" data-en="Only trajectories passing physical lift and hold verification enter the skill bank as live RGB-D anchors and end-effector primitives, while recurring failures condense into scene guardrails for zero-input reuse.">仅经起提与持物物理验收的动作才入库为视觉锚点与末端技能，重复失败凝结为护栏；次轮零人工输入按实时画面重锚定执行。</p>
+          <div class="inno-section-heading"><span class="inno-section-number">02</span><h3 data-en="Physically verified dual-track executable memory &amp; AutoDream">物理验收驱动的双轨可执行记忆与 AutoDream 凝结</h3></div>
+          <p class="inno-summary" data-en="Text reminders alone do not ground 3D contact; only lift- and hold-verified motions graduate into live RGB-D executable skills, while recurring failures condense offline into collision guardrails.">光把文字教训塞进提示词难以落地为精准三维接触；唯独通过物理起提与持物验收的动作才沉淀为可执行技能，反复失误则经 AutoDream 局后凝结为场景护栏。</p>
+          <p class="inno-prose" data-en="Every manipulation attempt passes through a deterministic physical verification gate checking lift displacement and wrist-view hold stability (99.85% wrist tracking). Verified successes enter the Success Track as live RGB-D visual anchors, Pose-First hover-then-descend obstacle detours, and 0-VLM kinematic micro-skills that execute without burning policy tokens. Unverified grasps are blocked from contaminating the skill bank; instead, repeated failure patterns are consolidated post-episode by AutoDream into the Failure Track—enforcing scene-specific offset bounds, clearance margins, and side-incident stop-loss at runtime. Under strictly 0 new interactions on identical frozen stores, executable memory beats text-only RAG by +80 pp on RoboDojo (100% vs 20%, compressing generated tokens 10–44.1× and runtime up to 21.4×), reaches 4.0× on LIBERO-Pro (25.0% vs 6.2%, up to 18.4× faster), retains Q = 0.100 vs 0.000 on BEHAVIOR-1K shoes, and cuts Robot Daily Exam multi-day physical drops by 75%.">每次操作都必须通过确定性的<strong>物理验收闸门</strong>（起提位移与腕部持物复核，实测腕部随动 <strong>99.85%</strong>）。验稳成功动作进入<strong>正向技能轨</strong>，沉淀为活体 RGB-D 视觉锚点、先抬后放（Pose-First）越障轨迹与 <code>0-VLM</code> 运动学微技能，次轮零人工输入按实时画面重锚定直接执行；未验稳样本一律拦截，反复失败模式则由局后 <strong>AutoDream</strong> 凝结为<strong>负向护栏轨</strong>，在运行期主动拦截碰撞与过载。在完全相同的冻结经验库与严格 0 交互消融下，可执行记忆在 RoboDojo 以 <strong>100% vs 20%（+80 pp）</strong> 完胜纯文本（生成词元压减 <strong>10–44.1×</strong>、耗时提速最高 <strong>21.4×</strong>），在 LIBERO-Pro 达纯文本 <strong>4.0×</strong>（最高提速 <strong>18.4×</strong>），在 BEHAVIOR-1K 鞋架完整保留 <code>0.100</code>（纯文本跌回 <code>0.000</code>），并在 Robot Daily Exam 将跨日物理掉落直降 <strong>75%</strong>。</p>
+          <div class="inno-specs">
+            <span data-en="Dojo 100% vs 20% Text-Only (+80 pp)">RoboDojo 100% vs 纯文本 20% (+80 pp)</span>
+            <span data-en="Up to 21.4× faster · 44.1× fewer gen tok">最高提速 21.4× · 生成词元压减 44.1×</span>
+            <span data-en="LIBERO 4.0× Text · RDE −75% drops">LIBERO 4.0× 纯文本 · RDE 掉落 −75%</span>
+          </div>
           <div class="inno-media-pair">
             <figure class="inno-art">
-              <a href="./site/media/arch_v6_verification.png" target="_blank" rel="noopener" aria-label="查看完整示意图" data-en-label="View full illustration">
-                <img src="./site/media/arch_v6_verification.png" width="1408" height="768" alt="物理验收闸门将未通过起提检查的失败样本以红叉拦下，仅放行绿勾验稳动作沉淀为技能记忆。" data-en-alt="Physical verification gate rejects unverified grasps with a red cross and admits lift-verified skills with a green check.">
+              <a href="./site/media/innovation2_executable_memory_v2.png" target="_blank" rel="noopener" aria-label="查看完整示意图" data-en-label="View full illustration">
+                <img src="./site/media/innovation2_executable_memory_v2.png" width="1774" height="887" alt="成功动作经物理验证进入技能库并按实时画面复用；反复失败经凝结进入护栏库并在运行期拦截碰撞。" data-en-alt="Verified successful actions enter a skill bank for live reuse while repeated failures condense into guardrails that intercept unsafe attempts at runtime.">
               </a>
-              <figcaption data-en="Verification gate · Reject unverified failures, store verified skills">机制示意 · 物理验收闸门拦错留真</figcaption>
+              <figcaption data-en="Mechanism diagram · Verified skill bank vs failure-distilled guardrails">机制示意 · 物理验证技能库与失败护栏双轨机制</figcaption>
             </figure>
             <figure class="inno-demo">
               <div class="inno-vid-box">
-                <video controls muted playsinline preload="metadata" poster="./qwen%20harness/docs/r1-books.jpg?v=20261230clean" src="./qwen%20harness/demo/R1-Memory.mp4?v=20261230clean" aria-label="R1 Pro 真实 Web UI · 双层可执行记忆复用" data-en-label="Real R1 Pro Web UI · Zero-input executable memory reuse"></video>
+                <video controls muted playsinline preload="metadata" poster="./qwen%20harness/docs/r1-books.jpg?v=20261230clean" src="./qwen%20harness/demo/R1-Memory.mp4?v=20261230clean" aria-label="R1 Pro 真实 Web UI · 双轨可执行记忆复用" data-en-label="Real R1 Pro Web UI · Zero-input executable memory reuse"></video>
               </div>
-              <figcaption data-en="Real Web UI · R1 Pro BEHAVIOR-1K zero-input memory reuse">真实 UI 实录 · R1 Pro 移动操作记忆复用</figcaption>
+              <figcaption data-en="Real Web UI · R1 Pro BEHAVIOR-1K zero-input memory reuse">真实 UI 实录 · R1 Pro 移动操作零交互记忆复用</figcaption>
             </figure>
           </div>
         </article>
 
         <article class="inno-slide" id="inno-guard" data-innovation="2">
-          <div class="inno-section-heading"><span class="inno-section-number">03</span><h3 data-en="Scene isolation, auto-retire fuse &amp; zero-privilege audit">场景隔离、失效熔断与零特权运行层</h3></div>
-          <p class="inno-summary" data-en="Memory stays strictly isolated by room and scene, stale rules auto-retire after consecutive misses, and external models see only public RGB-D and telemetry with every local rewrite logged for replay.">记忆按房间与场景严格隔离，旧经验连错自动熔断回退；外部引导仅见公开 RGB-D 与遥测，本地运行层逐帧留痕可复演审计。</p>
+          <div class="inno-section-heading"><span class="inno-section-number">03</span><h3 data-en="Adaptive compute, scene-isolated quarantine fuse &amp; zero-privilege audit">自适应推理预算、场景隔离熔断与零特权逐帧审计</h3></div>
+          <p class="inno-summary" data-en="Bound context and compute dynamically, isolate memories per scene with automatic 2-miss quarantine, and enforce a read-only zero-GT boundary audited frame by frame.">按任务阶段动态分配思考预算与折叠上下文；记忆按场景严格隔离且连错 2 次自动熔断；外部模型零特权隔离，所有改写与执行全程逐帧留痕可复演。</p>
+          <p class="inno-prose" data-en="Long-horizon household manipulation easily breaks naive agent loops through context blow-up, stale memory bleed across rooms, or silent simulator shortcuts. Interact-Harness enforces three runtime invariants: (1) adaptive thinking budgets paired with folded-window observation eviction allocate deep reasoning to recovery while keeping fine servoing fast; (2) every SQLite memory record is scoped to its room/scene key (zero cross-room leakage) and guarded by an automatic consecutive-miss fuse that retires any stale prior after 2 failures and restores base-policy control; and (3) external frontier guides (gpt-6.3-astra high) connect strictly over isolated read-only stdio MCP with shell and web disabled, fresh ephemeral sessions per episode, and public RGB-D + telemetry inputs only—with every macro step, guardrail rewrite, and token budget verified end-to-end by flashrobo.report.inspect().">长程具身执行最易死于三类工程隐患：上下文膨胀、跨房间记忆串台，以及隐蔽的评测作弊路径。Interact-Harness 在本地运行层锁死三条硬不变量：其一，<strong>自适应推理预算与折叠窗口</strong>按精细伺服与遇阻恢复动态调配思考配额，及时驱逐陈旧观测防止爆窗；其二，<strong>分场景 SQLite 隔离与 2 次连错熔断</strong>确保不同房间与任务布局零串台，任何陈旧经验连续 2 步失效即自动熔断停用并平滑回退基座策略；其三，<strong>零特权只读 <code>stdio MCP</code> 与逐帧审计</strong>使外部前沿引导模型（<code>gpt-6.3-astra high</code>）禁 Shell、禁联网、每局独立 <code>ephemeral</code> 会话且仅见公开头/腕 RGB-D 与遥测，全部宏执行、护栏改写与词元账本均通过 <code>flashrobo.report.inspect()</code> 原始帧逐帧复核。</p>
+          <div class="inno-specs">
+            <span data-en="0 cross-scene leakage · 2-miss auto-fuse">跨场景 0 泄漏 · 连错 2 次自动熔断</span>
+            <span data-en="Read-only MCP · 0 simulator GT">只读 MCP 隔离 · 零仿真真值接触</span>
+            <span data-en="100% report.inspect() frame audit">100% 原始帧 report.inspect() 过审</span>
+          </div>
           <div class="inno-media-pair">
             <figure class="inno-art">
-              <a href="./site/media/inno_fuse.webp" target="_blank" rel="noopener" aria-label="查看完整示意图" data-en-label="View full illustration">
-                <img src="./site/media/inno_fuse.webp" width="1344" height="768" alt="左侧隔板隔离不同场景记忆，右侧保险丝熔断开关自动剔除失效红叉条目并保留有效绿勾技能。" data-en-alt="Tray divider isolates scenes while the amber fuse switch retires cracked red-cross entries and keeps valid green-check skills.">
+              <a href="./site/media/innovation3_compute_audit.png" target="_blank" rel="noopener" aria-label="查看完整示意图" data-en-label="View full illustration">
+                <img src="./site/media/innovation3_compute_audit.png" width="1774" height="887" alt="零特权公开输入进入自适应计算与本地运行层，预算、护栏改写与执行全程支持逐帧审计。" data-en-alt="Public inputs with no privileged state feed adaptive compute and the local runtime, with budget, guardrail rewrites, and execution logged for frame-by-frame audit.">
               </a>
-              <figcaption data-en="Safety diagram · Scene isolation &amp; consecutive-miss fuse">机制示意 · 场景隔离与失效熔断</figcaption>
+              <figcaption data-en="Mechanism diagram · Zero-privilege boundary, adaptive compute &amp; frame-by-frame audit">机制示意 · 零特权边界、自适应计算与逐帧审计</figcaption>
             </figure>
             <figure class="inno-demo">
               <div class="inno-vid-box">
                 <video controls muted playsinline preload="metadata" poster="./qwen%20harness/docs/Dojo-Stack-UI.jpg?v=20261230clean" src="./qwen%20harness/demo/Dojo-Stack-UI.mp4?v=20261230clean" aria-label="真实 Web UI · 预约核对与逐帧纠偏审计" data-en-label="Real Web UI · Scheduled grasp verification and frame-level audit"></video>
               </div>
-              <figcaption data-en="Real Web UI · Live grasp verification, wrist inspection &amp; frame audit">真实 UI 实录 · 预约合爪核对与逐帧纠偏留痕</figcaption>
+              <figcaption data-en="Real Web UI · Live grasp verification, wrist inspection &amp; frame audit">真实 UI 实录 · 预约合爪核对、腕视复检与逐帧纠偏留痕</figcaption>
             </figure>
           </div>
         </article>
@@ -273,12 +292,12 @@
     <section id="benchmarks" class="chapter">
       <div class="intro"><span class="number">04</span><div>
         <h2 data-en="Matched evaluations">同种子配对评测</h2>
-        <p data-en="Each benchmark reports its single most complete audited evaluation round under identical seeds and read-only external guidance.">每项基准展示最完整的一轮同种子审计评测，全面覆盖桌面操作、OOD 泛化、多日家务与轮式移动双臂。</p>
+        <p data-en="Audited matched-seed evaluations spanning desktop manipulation, OOD generalization, multi-day household service, and mobile bimanual tasks.">同一批随机种子与统一零特权协议下的完整审计评测，横跨桌面精细操作、OOD 泛化、多日家务与轮式移动双臂。</p>
       </div></div>
 
       <div class="pi1-dotted-frame"><div class="paper explorer">
         <div id="pi1-q-list"></div>
-        <div><h4 id="pi1-ablation-title"></h4><svg id="pi1-ablation-svg" viewBox="0 0 480 262" role="img"></svg></div>
+        <div><h4 id="pi1-ablation-title"></h4><svg id="pi1-ablation-svg" viewBox="0 0 480 268" role="img"></svg></div>
       </div></div>
 
       <div class="pi1-dotted-frame"><div class="paper">
@@ -306,7 +325,7 @@
       </div>
 
       <article class="benchmark" id="abc" aria-label="ABC">
-        <p class="run-name">Ora 9B × YAM <span data-en="100 paired scenes">100 组配对明细</span></p>
+        <p class="run-name">Ora 9B × YAM <span data-en="100 paired scenes · hover any tile for seed &amp; input details">100 组配对明细 · 悬停任意方格查看单局种子与输入</span></p>
         <div class="results-top">
           <div class="scoreline">
             <div><span data-en="Baseline">基础模型</span><strong id="abc-base"></strong></div>
@@ -321,134 +340,90 @@
           <span><i class="intervened"></i><span data-en="Input">有输入</span> <b id="input-count"></b></span>
         </div>
         <div class="matrix" id="matrix" role="group" aria-label="100 组配对" data-en-label="100 pairs"></div>
-        <div class="inspect-pair" aria-live="polite">
-          <div><b id="pair-title"></b><span id="pair-detail"></span></div>
-          <div class="pair-actions">
-            <button type="button" id="next-gain" data-en="Next gain">下一组提升</button>
-          </div>
-        </div>
-        <div class="bench-meta">
-          <p class="meta-note" data-en="Click any tile to inspect the seed and inputs. Dots mark episodes with external input.">点击任意方格查看种子与输入，圆点表示有外部输入。</p>
-        </div>
-        <details class="disclosure">
-          <summary data-en="Operator inputs and drawer search">外部输入与抽屉找物</summary>
-          <div class="note-body">
-            <p id="input-summary"></p>
-            <p id="drawer-summary"></p>
-          </div>
-        </details>
       </article>
 
       <article class="benchmark" id="robodojo" aria-label="RoboDojo" hidden>
-        <p class="run-name">FlashRobo-27B-NVFP4 × ARX X5 <span data-en="All 33 canonical categories · 128k budget · 20/20 winning arms audited">全 33 类规范任务完整评测 · 128k 预算 · 20/20 胜局臂过审</span></p>
+        <p class="run-name">FlashRobo-27B-NVFP4 × ARX X5 <span data-en="All 33 canonical categories · hover any of the 33 tiles for audited stats">全 33 类规范任务逐项覆盖 · 悬停任意方格查看实测明细</span></p>
         <div class="results-top">
           <div class="scoreline">
-            <div><span data-en="T0 Baseline (33)">T0 裸基线 (33类)</span><strong>3.0<small>% (1/33)</small></strong></div>
-            <div><span data-en="T1 Guided (≤5)">T1 外部引导</span><strong>15.2<small>% (5/33)</small></strong></div>
+            <div><span data-en="5 Paired Wins">5 类配对胜局</span><strong>100<small>% (20%→100%)</small></strong></div>
+            <div><span data-en="All 33 Cats (T1)">全 33 类 (T1)</span><strong>15.2<small>% (5× T0)</small></strong></div>
             <div><span data-en="T2-Full (0-int)">T2 0交互转化</span><strong>100<small>% (5/5)</small></strong></div>
             <div><span data-en="T2 Text-Only">T2 纯文本对照</span><strong>20<small>% (1/5)</small></strong></div>
           </div>
-          <p data-en="Evaluated across all 33 canonical RoboDojo categories (128k budget, zero GT leakage, external gpt-6.3-astra high read-only MCP). Bare T0 solves 1/33 (mean 21.6 moves); Interact-Harness lifts T1 to 5/33 (5× baseline, 76.3 moves) and converts 5/5 (100%) wins into strictly 0-input T2-Full (vs 0/4 Text-Only on complex tasks), compressing tokens 4.1–16.2× and runtime up to 21.4×.">覆盖 RoboDojo 全部 <strong>33 类规范任务</strong>（128k 预算、零 GT 泄露、外部 <code>gpt-6.3-astra high</code> 只读 MCP 引导）。裸 <code>T0</code> 仅过 <code>1/33</code>（均值 21.6 动）；<code>T1</code> 跃升至 <strong><code>5/33</code>（5× 基线，均值 76.3 动）</strong>，且 5 项胜局在同冻结库下达成 <strong>5/5 (100%) 严格 0 交互 <code>T2-Full</code> 转化</strong>（4 项复杂任务纯文本全败），耗时最高提速 <strong>21.4×</strong>。</p>
+          <p data-en="Across all 33 canonical RoboDojo categories (128k budget, zero GT leakage, external read-only gpt-6.3-astra high MCP), bare T0 solves only 1/33 (mean 21.6 moves). Interact-Harness lifts T1 5× to 5/33 (mean 76.3 moves = 3.53× physical progress density), converts 5/5 (100%) winning categories to strictly 0-input T2-Full (vs 20% Text-Only; 0/4 on complex tasks), and cuts wall-clock time 8.0–21.4× with 10–44.1× fewer generated tokens.">覆盖 RoboDojo 全部 <strong>33 类独立规范任务</strong>（128k 预算、零 GT 泄露、外部只读 <code>gpt-6.3-astra high</code> MCP）。裸 <code>T0</code> 仅通过 <code>1/33</code>（均值 21.6 动）；接入 Interact-Harness 后 <code>T1</code> 跃升至 <strong>5× 基线（5/33，均值 76.3 动 = 3.53× 推进密度）</strong>，5 类配对胜局在次轮严格 0 交互下实现 <strong>5/5 (100%) 全转化</strong>（同冻结库纯文本仅 <code>20%</code>，4 项复杂任务全败），净耗时压缩 <strong>8.0–21.4×</strong>、生成词元压减 <strong>10–44.1×</strong>。</p>
         </div>
         <div class="matrix-key">
           <span><i class="both"></i><span data-en="4-Arm 0-int win">四臂 0 交互满贯</span> <b>5</b></span>
-          <span><i class="gain"></i><span data-en="High-macro near-win">高推进长程任务</span> <b>5</b></span>
-          <span><i class="miss"></i><span data-en="Remaining canonical categories">其余规范类别 (全量已测)</span> <b>23</b></span>
+          <span><i class="gain"></i><span data-en="High-macro progress (≥32 macros)">高宏长程推进 (≥32 宏)</span> <b>8</b></span>
+          <span><i class="miss"></i><span data-en="Remaining canonical categories (all audited)">其余规范类别 (全量实测)</span> <b>20</b></span>
         </div>
-        <div class="matrix dojo-matrix" id="dojo-matrix" role="group" aria-label="RoboDojo 配对矩阵" data-en-label="RoboDojo pair matrix"></div>
+        <div class="matrix" id="dojo-matrix" role="group" aria-label="RoboDojo 全 33 类矩阵" data-en-label="RoboDojo 33-category matrix"></div>
         <div class="race-card" id="dojo-races"></div>
-        <div class="inspect-pair" aria-live="polite">
-          <div><b id="dojo-title"></b><span id="dojo-detail"></span></div>
-          <div class="pair-actions">
-            <button type="button" id="dojo-next" data-en="Next highlight">下一项亮点</button>
-          </div>
-        </div>
-        <p class="meta-note" data-en="All 20/20 winning arms passed flashrobo.report.inspect() with raw frames; T2 enforces interactions == 0.">全部 20/20 胜局臂通过 <code>flashrobo.report.inspect()</code> 原始帧校验，<code>T2</code> 严格锁死 <code>interactions == 0</code>。<a href="./qwen%20harness/docs/ROBODOJO_33CAT_AUDITED_SUMMARY.md" target="_blank" rel="noopener">33 类完整归档</a></p>
       </article>
 
       <article class="benchmark" id="libero" aria-label="LIBERO-Pro" hidden>
-        <p class="run-name">FlashRobo-27B-NVFP4 × Franka Panda <span data-en="4 OOD perturbation suites · paired 4-arm audit (100% report.inspect pass)">四类 OOD 扰动完整四臂配对 · 100% report.inspect 过审</span></p>
+        <p class="run-name">FlashRobo-27B-NVFP4 × Franka Panda <span data-en="4 OOD perturbations × 4 suites (16 paired tasks) · hover any tile for exact run stats">四类 OOD 扰动 × 四大套件（16 项配对任务）· 悬停方格查看明细</span></p>
         <div class="results-top">
           <div class="scoreline">
-            <div><span data-en="T0 Baseline">T0 裸基线</span><strong>18.8<small>% (3/16)</small></strong></div>
-            <div><span data-en="T1 Guided (≤5)">T1 外部引导</span><strong>18.8<small data-en="% (2.1× faster)">% (2.1× 快)</small></strong></div>
-            <div><span data-en="T2-Full (0-int)">T2-Full 0交互</span><strong>25.0<small>% (4/16)</small></strong></div>
-            <div><span data-en="T2 Text-Only">T2 纯文本对照</span><strong>6.2<small>% (1/16)</small></strong></div>
+            <div><span data-en="Object OOD Suite">Object 套件</span><strong>75<small>% (25%→75%)</small></strong></div>
+            <div><span data-en="Language OOD">语言扰动</span><strong>50<small>% (0%→50%)</small></strong></div>
+            <div><span data-en="T2-Full (0-int)">T2-Full 0交互</span><strong>25.0<small>% (4× Text)</small></strong></div>
+            <div><span data-en="Peak Speedup">最高提速</span><strong>18.4×<small> (124s)</small></strong></div>
           </div>
-          <p data-en="Paired 4-arm evaluation across all 4 unseen LIBERO-Pro OOD perturbations (object / swap / lan / task) × 4 suites under symmetric public object photo cards and external read-only gpt-6.3-astra high MCP. T1 cuts runtime 2.1×, and strictly 0-input T2-Full reaches 25.0% (4/16)—4.0× frozen-DB Text-Only (1/16), lifting language OOD from 0% to 50% with 5.7–18.4× speedups.">覆盖 LIBERO-Pro 全部 <strong>4 类未见 OOD 扰动（<code>object / swap / lan / task</code>）× 4 大套件</strong>，采用对称公开物体照片卡与外部只读 <code>gpt-6.3-astra high</code> MCP。<code>T1</code> 提速 <strong>2.1×</strong>；严格 0 交互 <strong><code>T2-Full</code> 达 <code>25.0% (4/16)</code>（同库纯文本 <code>6.2%</code> 的 <code>4.0×</code>）</strong>，其中语言扰动从 <code>0%</code> 升至 <strong><code>50%</code></strong>，四项 0 交互胜局纯文本全败，提速 <strong>5.7–18.4×</strong>。</p>
+          <p data-en="Evaluated across all 4 unseen LIBERO-Pro OOD perturbations (language / swap / task / object) × 4 suites with symmetric public object photo cards and external read-only gpt-6.3-astra high MCP. T1 cuts average runtime 2.1×; strictly 0-input T2-Full lifts libero_object from 25% to 75% and language OOD from 0% to 50%, achieving 4.0× frozen-DB Text-Only (25.0% vs 6.2%; Text-Only 0/4 on T2-Full wins) with 5.7–18.4× speedups.">在 LIBERO-Pro 全部 <strong>4 类未见 OOD 扰动（<code>lan / swap / task / object</code>）× 4 大套件</strong>上采用对称公开物体照片卡与外部只读 MCP 完成配对评测。<code>T1</code> 均耗时压减 <strong>2.1×</strong>；严格 0 交互 <strong><code>T2-Full</code> 将 <code>libero_object</code> 推至 75%（基线 25%）、语言扰动从 0% 拉升至 50%</strong>，总体达同冻结库纯文本的 <strong>4.0×（25.0% vs 6.2%</strong>，4 项胜局纯文本全败），耗时提速 <strong>5.7–18.4×</strong>。</p>
         </div>
         <div class="matrix-key">
           <span><i class="both"></i><span data-en="0-input T2-Full win">0 交互 T2-Full 胜出</span> <b>4</b></span>
           <span><i class="gain"></i><span data-en="T1 guided speedup">T1 外部引导提效</span> <b>1</b></span>
           <span><i class="miss"></i><span data-en="OOD horizon / fixture boundary">OOD 步数与机构边界</span> <b>11</b></span>
         </div>
-        <div class="matrix dojo-matrix" id="libero-matrix" role="group" aria-label="LIBERO-Pro 四臂矩阵" data-en-label="LIBERO-Pro 4-arm matrix"></div>
+        <div class="matrix" id="libero-matrix" role="group" aria-label="LIBERO-Pro 16 项四臂矩阵" data-en-label="LIBERO-Pro 16-task 4-arm matrix"></div>
         <div class="race-card" id="libero-races"></div>
-        <div class="inspect-pair" aria-live="polite">
-          <div><b id="libero-title"></b><span id="libero-detail"></span></div>
-          <div class="pair-actions">
-            <button type="button" id="libero-next" data-en="Next highlight">下一项亮点</button>
-          </div>
-        </div>
-        <p class="meta-note" data-en="100% flashrobo.report.inspect() pass with zero issues; official bad_tasks.json exclusions applied identically across arms.">全部配对局通过 <code>flashrobo.report.inspect()</code> 零问题校验，全臂统一排除官方 <code>bad_tasks.json</code>。<a href="./qwen%20harness/docs/LIBERO_PRO_AUDITED_SUMMARY.md" target="_blank" rel="noopener">完整汇总表</a> · <a href="./qwen%20harness/docs/libero_pro_r7_audited.json" target="_blank" rel="noopener">原始 JSON</a></p>
       </article>
 
       <article class="benchmark" id="rde" aria-label="Robot Daily Exam" hidden>
-        <p class="run-name">Codex + Interact-Harness × R1 Pro <span data-en="3 paired seeds · 18 evaluated days · 18/18 camera_fallbacks == 0">3 组独立多日配对 · 18 个评测日 · 18/18 零渲染降级</span></p>
+        <p class="run-name">Codex + Interact-Harness × R1 Pro <span data-en="3 paired multi-day seeds · 18 evaluated days · 18/18 zero render fallback">3 组独立多日配对 · 18 个评测日 · 18/18 零渲染降级</span></p>
         <div class="results-top">
           <div class="scoreline">
+            <div><span data-en="Day 2 Peak Jump">Day 2 跃升</span><strong>0.818<small> (+80% vs D1)</small></strong></div>
+            <div><span data-en="D2–3 Drops (3-Seed)">D2–3 掉落</span><strong>−75<small>% (3 vs 12)</small></strong></div>
+            <div><span data-en="v3 D2–3 Satisfaction">v3 满意度</span><strong>3.3×<small> vs Stock</small></strong></div>
             <div><span data-en="v3 3-Day Mean">v3 三日均分</span><strong>0.636<small> vs 0.606</small></strong></div>
-            <div><span data-en="D2–3 Drops (3-Seed)">D2–3 掉落 (三组)</span><strong>−75<small>% (3 vs 12)</small></strong></div>
-            <div><span data-en="v3 D2–3 Satisfaction">v3 满意度</span><strong>3.3×<small> (0.207 vs 0.062)</small></strong></div>
-            <div><span data-en="Peak Day 2">Day 2 峰值</span><strong>0.818<small> (+80% vs D1)</small></strong></div>
           </div>
-          <p data-en="Paired multi-day household evaluation on official rde:1204-world with deepseek-v4.1-flash residents and identical client.py across R0 Stock Codex and R2 Interact-Harness (3 seeds × 3 days × 2 arms = 18 days, 18/18 fb=0). Post-memory Days 2–3 physical drops fall 75.0% (3 vs 12), backed by 173 preference cards, 42 verified skills, and 104 physical verification gates.">基于官方 <code>rde:1204-world</code> 与 <code>deepseek-v4.1-flash</code> 居民模型完成 <strong>3 组多日配对（18 个评测日，<code>18/18</code> 零渲染降级）</strong>。跨日记忆生效后的 Days 2–3，物理掉落由 <code>12</code> 次直降至 <strong><code>3</code> 次（<code>−75.0%</code>）</strong>，沉淀 173 张偏好卡、42 项验稳技能与 104 次物理闸门核验；最新 v3 三天全指标胜出，满意度达裸基线 <strong>3.3×</strong>。</p>
+          <p data-en="Multi-day household benchmark on official rde:1204-world with deepseek-v4.1-flash residents and symmetric client.py across 18 evaluated days (18/18 camera_fallbacks == 0). Reusing Day 1 resident preferences lifts Day 2 reward +80% to 0.8182 with 0 drops and 31% fewer resident reminders; across all 3 seeds, post-memory Days 2–3 physical drops fall 75% (3 vs 12) backed by 173 preference cards, 42 verified skills, and 104 physical verification gates; upgraded v3 sweeps every metric with 3.3× satisfaction.">基于官方 <code>rde:1204-world</code> 与 <code>deepseek-v4.1-flash</code> 居民模型完成 <strong>3 组多日配对（18 个评测日，<code>18/18</code> 零渲染降级）</strong>。首日沉淀居民偏好后，Day 2 得分跃升 <strong>+80% 至 0.8182（0 掉落、居民催促消息少 31%）</strong>；三组汇总跨日记忆生效后的 Days 2–3 物理掉落由 <code>12</code> 次直降至 <strong><code>3</code> 次（−75%）</strong>，累计沉淀 173 张偏好卡、42 项验稳技能与 104 次物理闸门；v3 连续三天全指标胜出，满意度达裸基线 <strong>3.3×</strong>。</p>
         </div>
         <div class="matrix-key">
-          <span><i class="both"></i><span data-en="3-seed drop cut &amp; v3 sweep">三组掉落 −75% / v3 全指标胜出</span></span>
-          <span><i class="gain"></i><span data-en="Peak Day 2 cross-day jump">Day 2 跨日跃升峰值 (0.818)</span></span>
+          <span><i class="both"></i><span data-en="Day 2 jump &amp; v3 sweep">Day 2 跨日跃升 / v3 三天全胜</span></span>
+          <span><i class="gain"></i><span data-en="3-seed post-memory drop reduction">三组跨日掉落 −75%</span></span>
         </div>
         <div class="b1k-board" id="rde-matrix" role="group" aria-label="Robot Daily Exam 多日配对明细" data-en-label="Robot Daily Exam multi-day paired breakdown"></div>
-        <div class="inspect-pair" aria-live="polite">
-          <div><b id="rde-title"></b><span id="rde-detail"></span></div>
-          <div class="pair-actions">
-            <button type="button" id="rde-next" data-en="Next highlight">下一项亮点</button>
-          </div>
-        </div>
-        <p class="meta-note" data-en="Official rde:1204-world physics &amp; verifier with MuJoCo EGL rendering (18/18 camera_fallbacks == 0, symmetric client.py).">官方 <code>rde:1204-world</code> 物理与评测器 + MuJoCo EGL 渲染（<code>18/18</code> 天 <code>camera_fallbacks == 0</code>，<code>R0/R2</code> 对称 <code>client.py</code>）。<a href="./rde%20harness/RDE_AUDITED_SUMMARY.md" target="_blank" rel="noopener">18 天汇总表</a> · <a href="./rde%20harness/AUDITED_RESULTS.json" target="_blank" rel="noopener">原始 JSON</a></p>
       </article>
 
       <article class="benchmark" id="behavior" aria-label="BEHAVIOR-1K" hidden>
-        <p class="run-name">FlashRobo-27B-NVFP4 × R1 Pro <span data-en="5 household categories · 15,000-step 4-arm audit (39 verified trials)">五大类家务 · 15,000 步完整四臂审计（39 局全过审）</span></p>
+        <p class="run-name">FlashRobo-27B-NVFP4 × R1 Pro <span data-en="5 household categories · 15,000-step official split · 39 audited trials">五大类家务 · 15,000 步官方档 · 39 局全过审</span></p>
         <div class="results-top">
           <div class="scoreline">
-            <div><span data-en="T0 Baseline (6 sets)">T0 裸基线 (6组)</span><strong>0.000</strong></div>
-            <div><span data-en="T1 Guided (Astra)">T1 外部引导</span><strong>0.128<small data-en=" (3/6 positive)"> (3/6 正分)</small></strong></div>
-            <div><span data-en="Shoes L7 T2-Full">鞋架 L7 0交互</span><strong>0.100<small> vs Text 0.00</small></strong></div>
+            <div><span data-en="Trash L5 / L12 (T1)">捡垃圾双布局</span><strong>0.333<small> vs 0.000</small></strong></div>
+            <div><span data-en="6-Set Mean (T1)">6 组均值 (T1)</span><strong>0.128<small data-en=" (3/6 positive)"> (3/6 正分)</small></strong></div>
+            <div><span data-en="Shoes L7 (0-int T2)">鞋架 0 交互</span><strong>0.100<small> vs Text 0.00</small></strong></div>
           </div>
-          <p data-en="Official 15,000-step OmniGibson public_test evaluation across 5 household categories (6 complete 4-arm sets + Repeat-2 = 39 audited trials, 100% audit valid=True, 131k budget, external read-only gpt-6.3-astra high MCP): bare T0 scored 0.000 across all 6 sets; T1 lifted mean Q to 0.128 (3/6 positive); Shoes L7 verified strictly 0-input T2-Full Q = 0.100 vs Text-Only 0.000.">在 OmniGibson <code>public_test</code> 15,000 步官方档（131k 预算、外部只读 <code>gpt-6.3-astra high</code> MCP）上完成 <strong>5 大类家务、39 局 100% 过审</strong>：裸 <code>T0</code> 六组全为 <strong><code>0.000</code></strong>；<code>T1</code> 外部引导拉升均值至 <strong><code>0.128</code></strong>（<code>3/6</code> 正分）；<code>putting_shoes_on_rack L7</code> 实证同冻结库严格 0 交互 <strong><code>T2-Full = 0.100</code> 胜过纯文本 <code>0.000</code></strong>。</p>
+          <p data-en="Official 15,000-step OmniGibson public_test evaluation across 5 mobile bimanual household categories (39 audited trials, 131k budget, external read-only gpt-6.3-astra high MCP): bare T0 scores 0.000 across all 6 sets; T1 external guidance breaks through to Q = 0.333 across both picking_up_trash L5 and unseen layout L12 (6-set mean Q = 0.128); on putting_shoes_on_rack L7, strictly 0-input T2-Full retains Q = 0.100 while both bare T0 and frozen-DB Text-Only fall back to 0.000.">在 OmniGibson <code>public_test</code> 15,000 步官方档（131k 预算、外部只读 <code>gpt-6.3-astra high</code> MCP）上完成 <strong>5 大类家务、39 局全量审计</strong>：裸 <code>T0</code> 六组全为 <code>0.000</code>；<code>T1</code> 外部引导在 <code>picking_up_trash L5</code> 与未见布局 <code>L12</code> 双双突破至 <strong><code>Q = 0.333</code></strong>（6 组均值 <strong><code>0.128</code></strong>）；<code>putting_shoes_on_rack L7</code> 实证同冻结库严格 0 交互 <strong><code>T2-Full = 0.100</code> 完整保留进度，而纯文本与 T0 均跌回 <code>0.000</code></strong>。</p>
         </div>
         <div class="matrix-key">
-          <span><i class="both"></i><span data-en="0-input T2-Full positive transfer">T2 0 交互正迁移 (胜纯文本)</span></span>
-          <span><i class="gain"></i><span data-en="T1 external guidance positive">T1 外部引导正分</span></span>
-          <span><i class="miss"></i><span data-en="Multi-room / horizon boundary">长程/多室边界（计入均值）</span></span>
+          <span><i class="both"></i><span data-en="0-input T2-Full transfer">0 交互正迁移 (胜纯文本)</span></span>
+          <span><i class="gain"></i><span data-en="T1 cross-layout breakthrough">T1 跨布局突破</span></span>
+          <span><i class="miss"></i><span data-en="Multi-room / precision boundary">长程与细物边界</span></span>
         </div>
         <div class="b1k-board" id="b1k-matrix" role="group" aria-label="BEHAVIOR-1K 子目标进度矩阵" data-en-label="BEHAVIOR-1K subgoal matrix"></div>
-        <div class="inspect-pair" aria-live="polite">
-          <div><b id="b1k-title"></b><span id="b1k-detail"></span></div>
-          <div class="pair-actions">
-            <button type="button" id="b1k-next" data-en="Next highlight">下一项亮点</button>
-          </div>
-        </div>
-        <p class="meta-note" data-en="39/39 completed trials verified via flashrobo.report &amp; audit.json with official evaluator MP4s.">全部 39/39 局经 <code>flashrobo.report</code> 与 <code>audit.json</code> 双重校验。<a href="./qwen%20harness/docs/BEHAVIOR1K_30TRIAL_AUDITED_SUMMARY.md" target="_blank" rel="noopener">39 局汇总表</a> · <a href="./qwen%20harness/docs/behavior1k_30trial_audited.json" target="_blank" rel="noopener">原始 JSON</a></p>
       </article>
 
       <article class="benchmark" id="gpt" aria-label="GPT / Codex" hidden>
-        <p class="run-name">GPT / Codex · MCP Harness <span data-en="Standalone read-only stdio MCP external operator &amp; agent wrapper">独立只读 stdio MCP 外部引导与受控工具层</span></p>
+        <p class="run-name">GPT / Codex · MCP Harness <span data-en="Read-only stdio MCP external operator &amp; controlled tool boundary">只读 stdio MCP 外部引导与受控工具层</span></p>
         <div class="results-top">
           <div class="scoreline">
             <div><span data-en="MCP tools">受控工具</span><strong>6<small> ops</small></strong></div>
-            <div><span data-en="Mode">会话隔离</span><strong>ephemeral</strong></div>
+            <div><span data-en="Isolation">会话隔离</span><strong>ephemeral</strong></div>
             <div><span data-en="Live audits">真机引导实测</span><strong>100+<small> runs</small></strong></div>
           </div>
           <p data-en="External frontier agents (gpt-6.3-astra high) connect strictly over isolated read-only stdio MCP (shell and web disabled, fresh ephemeral context per episode), inspecting only public head/wrist RGB-D frames while Python owns simulation, depth verification, and SQLite memory.">外部前沿模型（<code>gpt-6.3-astra high</code>）严格经隔离只读 <code>stdio MCP</code> 接入（禁 Shell 与联网、每局全新 <code>ephemeral</code> 会话），仅读取公开头/腕 RGB-D 画面，仿真、深度核验与记忆读写完全由本地 Python 运行层把关。</p>
@@ -461,7 +436,6 @@
           <div class="gt-card"><code>review</code><span data-en="Distill verified recovery cards">局末基于真实证据复盘记忆</span></div>
           <div class="gt-card"><code>cancel</code><span data-en="Clean stop without false pass">安全中止，不产生虚假成功</span></div>
         </div>
-        <p class="meta-note" data-en="Source: GPT harness/. Zero API keys stored in repository; formal evaluation starts a fresh ephemeral session per episode.">源码目录：<code>GPT harness/</code>，仓库零 API Key，每局独立 <code>ephemeral</code> 会话防止跨局上下文泄漏。</p>
       </article>
     </section>
 

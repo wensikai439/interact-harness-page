@@ -2,11 +2,12 @@
    Section 02 (Architecture & Runtime Animation) + Section 03 (Innovations)
    ========================================================================== */
 
-/* Shared tooltip for interactive charts */
+/* Shared tooltip for interactive charts & matrices */
 #fig-tip {
-  position:fixed; max-width:min(280px,90vw);
-  background:#27271f; color:#fffbee; pointer-events:none;
-  font:12px/1.55 var(--font-mono); padding:8px 11px; border-radius:6px; z-index:12;
+  position:fixed; max-width:min(340px,92vw);
+  background:#23231c; color:#fffbee; pointer-events:none;
+  font:12px/1.55 var(--font-mono); padding:8px 12px; border-radius:7px;
+  box-shadow:0 8px 24px rgba(0,0,0,.22); z-index:20;
 }
 
 /* Subsection headings: clean left-aligned editorial baseline flush with content grid */
@@ -24,9 +25,9 @@
 #innovations .inno-section-heading h3 {
   margin:0; text-align:left; font-weight:650; color:var(--ink);
 }
-#interaction #arch-runtime-demo { margin-top:clamp(42px,4.5vw,64px); }
+#interaction #arch-runtime-demo { margin-top:clamp(44px,4.5vw,66px); }
 #interaction .arch-sub-lead {
-  margin:0 0 18px; max-width:68ch; font:400 15.5px/1.6 var(--font-sans); color:var(--muted);
+  margin:0 0 18px; max-width:72ch; font:400 15.5px/1.6 var(--font-sans); color:var(--muted);
 }
 
 /* Architecture overview figure */
@@ -38,19 +39,23 @@
 #interaction .arch-overview-figure img { display:block; width:100%; height:auto; object-fit:contain; }
 #interaction .arch-overview-figure figcaption { padding:10px 2px 0; font-size:13px; color:var(--muted); }
 
-/* Single-column editorial bridge (right-side evidence card removed) */
+/* Single-column engineering bridge */
 #interaction .arch-bridge {
-  max-width:820px; margin:0 auto 30px;
+  max-width:860px; margin:0 auto 30px;
 }
 #interaction .arch-bridge-copy p {
-  margin:0; font:400 clamp(16px,1.2vw,17.5px)/1.72 var(--font-sans); color:var(--ink-body);
+  margin:0; font:400 clamp(16px,1.18vw,17.5px)/1.74 var(--font-sans); color:var(--ink-body);
 }
-#interaction .arch-bridge-copy p + p { margin-top:14px; }
+#interaction .arch-bridge-copy p + p { margin-top:15px; }
 #interaction .arch-bridge-copy strong { color:var(--ink); font-weight:650; }
+#interaction .arch-bridge-copy code {
+  font:600 13px var(--font-mono); color:var(--pine-text);
+  background:var(--pine-soft); padding:1px 5px; border-radius:4px;
+}
 
-/* 3-column horizontal design principles */
+/* 2x2 engineering pillar grid covering full harness system */
 #interaction .arch-design-points {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;
   margin-top:26px; padding-top:22px; border-top:1px solid var(--border);
 }
 #interaction .arch-design-points section {
@@ -62,13 +67,12 @@
 #interaction .arch-design-points p {
   margin:0; font:400 14.5px/1.62 var(--font-sans); color:var(--ink-body);
 }
-@media(max-width:840px) {
+@media(max-width:760px) {
   #interaction .arch-design-points { grid-template-columns:1fr; gap:12px; }
 }
 
 /* ==========================================================================
    02 Runtime Mechanism Auto-Playing Showcase (#loop)
-   Clean 3-stage auto-animation, zero button clutter, zero SVG guide lines
    ========================================================================== */
 #loop.figure {
   background:radial-gradient(#ddd9cf 0.8px,transparent 1px) 0 0/12px 12px,var(--surface);
@@ -78,7 +82,6 @@
 html[data-theme="dark"] #loop.figure {
   background:radial-gradient(#34322d 0.8px,transparent 1px) 0 0/12px 12px,var(--surface);
 }
-
 #loop .loop-bar {
   display:flex; align-items:center; justify-content:space-between; gap:12px;
   padding-bottom:14px; margin-bottom:18px; border-bottom:1px solid var(--border);
@@ -116,7 +119,7 @@ html[data-theme="dark"] #loop.figure {
 #loop #loop-play:hover { background:var(--pine-soft); border-color:var(--pine); }
 
 #loop .loop-stage-grid {
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+  display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,1.06fr);
   gap:clamp(14px,2vw,24px); align-items:stretch;
 }
 #loop .loop-card {
@@ -125,14 +128,14 @@ html[data-theme="dark"] #loop.figure {
 }
 #loop .loop-art-frame {
   flex:1 1 auto; display:grid; place-items:center;
-  background:#faf9f5; padding:10px;
+  background:#ffffff; padding:10px;
 }
-html[data-theme="dark"] #loop .loop-art-frame { background:#f3f1ea; }
+html[data-theme="dark"] #loop .loop-art-frame { background:#f8f7f3; }
 #loop #loop-art {
   width:100%; aspect-ratio:16/9; object-fit:contain; display:block;
 }
-#loop #loop-art.is-in { animation:loopFadeIn .38s var(--ease) both; }
-@keyframes loopFadeIn { from { opacity:0; transform:translateY(5px) scale(.99) } to { opacity:1; transform:none } }
+#loop #loop-art.is-in { animation:loopFadeIn .36s var(--ease) both; }
+@keyframes loopFadeIn { from { opacity:0; transform:translateY(4px) } to { opacity:1; transform:none } }
 
 #loop .loop-vid-frame {
   flex:1 1 auto; background:#141513; display:grid; place-items:center;
@@ -157,8 +160,7 @@ html[data-theme="dark"] #loop .loop-art-frame { background:#f3f1ea; }
 }
 
 /* ==========================================================================
-   Section 03: Three General Innovations (#innovations)
-   Consistent left-aligned research headers + style-unified 3D clay + real UI
+   Section 03: Engineering Innovations (#innovations)
    ========================================================================== */
 #innovations .inno-mobile-nav { display:none; }
 @media(max-width:850px) {
@@ -172,19 +174,36 @@ html[data-theme="dark"] #loop .loop-art-frame { background:#f3f1ea; }
   }
 }
 
-#innovations .inno-sections { display:grid; gap:clamp(36px,4.5vw,56px); min-width:0; }
+#innovations .inno-sections { display:grid; gap:clamp(40px,4.8vw,60px); min-width:0; }
 #innovations .inno-slide {
   display:block; min-width:0; scroll-margin-top:100px;
-  padding-bottom:clamp(36px,4.5vw,56px); border-bottom:1px solid var(--border);
+  padding-bottom:clamp(40px,4.8vw,60px); border-bottom:1px solid var(--border);
 }
 #innovations .inno-slide:last-child { padding-bottom:0; border-bottom:0; }
 #innovations .inno-summary {
-  max-width:78ch; margin:0 0 22px; text-align:left;
-  font:400 clamp(15.5px,1.15vw,17px)/1.65 var(--font-sans); color:var(--ink-body);
+  max-width:82ch; margin:0 0 12px; text-align:left;
+  font:550 clamp(16.5px,1.25vw,18.5px)/1.58 var(--font-sans); color:var(--ink);
+}
+#innovations .inno-prose {
+  max-width:82ch; margin:0 0 14px; text-align:left;
+  font:400 clamp(15px,1.12vw,16.5px)/1.72 var(--font-sans); color:var(--ink-body);
+}
+#innovations .inno-prose strong { color:var(--ink); font-weight:640; }
+#innovations .inno-prose code {
+  font:600 12.5px var(--font-mono); color:var(--pine-text);
+  background:var(--pine-soft); padding:1px 5px; border-radius:4px;
+}
+#innovations .inno-specs {
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px;
+}
+#innovations .inno-specs span {
+  font:550 12.5px/1.35 var(--font-mono); color:var(--pine-text);
+  background:var(--pine-soft); border:1px solid color-mix(in srgb,var(--pine) 24%,transparent);
+  padding:5px 10px; border-radius:7px;
 }
 
 #innovations .inno-media-pair {
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
   gap:clamp(16px,2.4vw,28px); align-items:stretch;
 }
 #innovations .inno-media-pair figure {
@@ -192,9 +211,9 @@ html[data-theme="dark"] #loop .loop-art-frame { background:#f3f1ea; }
   border:1px solid var(--border); border-radius:12px; background:var(--surface); overflow:hidden;
 }
 #innovations .inno-art a {
-  flex:1 1 auto; display:grid; place-items:center; background:#faf9f5; padding:12px;
+  flex:1 1 auto; display:grid; place-items:center; background:#ffffff; padding:12px;
 }
-html[data-theme="dark"] #innovations .inno-art a { background:#f3f1ea; }
+html[data-theme="dark"] #innovations .inno-art a { background:#f8f7f3; }
 #innovations .inno-art img {
   display:block; width:100%; aspect-ratio:16/9; object-fit:contain;
 }
