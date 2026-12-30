@@ -14,8 +14,8 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
   [
     "LIBERO-Pro 语言扰动三臂闭环（libero_spatial__lan__0）",
     "LIBERO-Pro language OOD 3-arm loop (libero_spatial__lan__0)",
-    "./qwen%20harness/demo/Libero-SpatialLan-3Arm.mp4?v=20261230v3",
-    "./qwen%20harness/docs/Libero-SpatialLan-3Arm.jpg?v=20261230v3",
+    "./qwen%20harness/demo/Libero-SpatialLan-3Arm.mp4?v=20261230v4",
+    "./qwen%20harness/docs/Libero-SpatialLan-3Arm.jpg?v=20261230v4",
     "观看重点：Round 7 100% 过审实录——T0（85.3k / 1947s）与同库纯文本 T2（73k / 1563s）全败；Stage 1 外部只读 MCP 1 次双点配对即以 35.4k / 685s 翻盘，Stage 2 T2-Full 严格 0 交互仅 12.1k / 247s（快 7.9×）直接通关。",
     "Watch for: 100% audited Round 7 rollout—T0 (85.3k / 1947s) and frozen-DB Text-Only (73k / 1563s) fail; Stage 1 solves via 1 read-only MCP paired pin (35.4k / 685s), and Stage 2 0-input T2-Full repeats 1/1 in 12.1k / 247s (7.9× faster)."
   ],
