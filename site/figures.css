@@ -53,22 +53,55 @@
   background:var(--pine-soft); padding:1px 5px; border-radius:4px;
 }
 
-/* 2x2 engineering pillar grid covering full harness system */
+/* 2x2 warm-atelier engineering pillar frame matching the dotted-paper & diagram palette */
 #interaction .arch-design-points {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;
-  margin-top:26px; padding-top:22px; border-top:1px solid var(--border);
+  margin-top:28px; padding:16px;
+  background:radial-gradient(circle,#b79c6252 1px,transparent 1.2px) center/13px 13px,var(--linen);
+  border:1px solid var(--border); border-radius:16px;
 }
 #interaction .arch-design-points section {
-  padding:16px 18px; border:1px solid var(--border); border-radius:12px; background:var(--surface);
+  --pillar-accent:#e5b528; --pillar-tint:rgba(242,203,70,.12);
+  padding:16px 18px 17px;
+  border:1px solid var(--border-strong); border-top:3px solid var(--pillar-accent);
+  border-radius:12px;
+  background:linear-gradient(180deg,var(--pillar-tint) 0%,var(--surface) 44%);
+  box-shadow:0 2px 10px rgba(24,23,21,.035);
+  transition:transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s;
+}
+#interaction .arch-design-points section:hover {
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(24,23,21,.07);
+}
+#interaction .arch-design-points section.pillar-amber { --pillar-accent:#e2ab2c; --pillar-tint:rgba(242,203,70,.13); }
+#interaction .arch-design-points section.pillar-sage  { --pillar-accent:#4e8064; --pillar-tint:rgba(125,169,130,.13); }
+#interaction .arch-design-points section.pillar-sky   { --pillar-accent:#528aa6; --pillar-tint:rgba(127,179,200,.14); }
+#interaction .arch-design-points section.pillar-sand  { --pillar-accent:#c78655; --pillar-tint:rgba(216,163,115,.14); }
+html[data-theme="dark"] #interaction .arch-design-points {
+  background:radial-gradient(circle,#68605055 1px,transparent 1.2px) center/13px 13px,var(--linen);
+}
+#interaction .pillar-head {
+  display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;
+}
+#interaction .pillar-num {
+  font:700 11.5px var(--font-mono); letter-spacing:.04em;
+  color:var(--ink); background:var(--pillar-tint);
+  border:1px solid color-mix(in srgb,var(--pillar-accent) 45%,transparent);
+  padding:2px 8px; border-radius:999px;
+}
+#interaction .pillar-kpi {
+  font:650 11.5px var(--font-mono); color:var(--pine-text);
+  background:var(--surface); border:1px solid var(--border);
+  padding:2px 8px; border-radius:6px; white-space:nowrap;
 }
 #interaction .arch-design-points h4 {
-  margin:0 0 7px; font:650 15.5px/1.4 var(--font-sans); color:var(--ink);
+  margin:0 0 7px; font:700 16px/1.38 var(--font-display); color:var(--ink);
 }
 #interaction .arch-design-points p {
   margin:0; font:400 14.5px/1.62 var(--font-sans); color:var(--ink-body);
 }
 @media(max-width:760px) {
-  #interaction .arch-design-points { grid-template-columns:1fr; gap:12px; }
+  #interaction .arch-design-points { grid-template-columns:1fr; gap:12px; padding:12px; }
 }
 
 /* ==========================================================================
@@ -231,16 +264,20 @@ html[data-theme="dark"] #innovations .inno-art a { background:#f8f7f3; }
   #innovations .inno-media-pair { grid-template-columns:1fr; gap:18px; }
 }
 
-/* GPT / Codex 6-tool grid in Section 04 */
+/* GPT / Codex 6-tool grid in Section 04 — matched warm-atelier style */
 .gpt-tool-grid {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:22px 0 8px;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;
+  margin:22px 0 8px; padding:14px;
+  background:radial-gradient(circle,#b79c6252 1px,transparent 1.2px) center/13px 13px,var(--linen);
+  border:1px solid var(--border); border-radius:14px;
 }
 .gt-card {
-  border:1px solid var(--border); border-radius:9px; background:var(--surface);
-  padding:12px 14px; display:flex; flex-direction:column; gap:4px;
+  border:1px solid var(--border-strong); border-left:3px solid var(--pine);
+  border-radius:10px; background:var(--surface);
+  padding:12px 14px; display:flex; flex-direction:column; gap:5px;
 }
-.gt-card code { font:650 12.5px var(--font-mono); color:var(--pine-text); }
-.gt-card span { font:400 12.5px/1.45 var(--font-sans); color:var(--ink-body); }
+.gt-card code { font:700 12.5px var(--font-mono); color:var(--pine-text); }
+.gt-card span { font:400 13px/1.48 var(--font-sans); color:var(--ink-body); }
 @media(max-width:720px) {
-  .gpt-tool-grid { grid-template-columns:1fr 1fr; }
+  .gpt-tool-grid { grid-template-columns:1fr 1fr; padding:10px; }
 }

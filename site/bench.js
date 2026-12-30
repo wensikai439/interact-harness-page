@@ -162,24 +162,24 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
     });
 
     const raceItems = [
-      { lblZh: 'stack_blocks_by_language · T0 vs T2-Full (0 交互)', lblEn: 'stack_blocks_by_language · T0 vs T2-Full (0-int)', base: 3429.3, har: 160.3, pct: '−95% (21.4×)' },
-      { lblZh: 'stack_blocks · T0 vs T2-Full (0 交互)', lblEn: 'stack_blocks · T0 vs T2-Full (0-int)', base: 3064.9, har: 163.3, pct: '−95% (18.8×)' },
-      { lblZh: 'stack_bowls · T0 vs T2-Full (0 交互)', lblEn: 'stack_bowls · T0 vs T2-Full (0-int)', base: 3018.2, har: 165.3, pct: '−95% (18.3×)' },
-      { lblZh: 'solve_equation · T0 vs T2-Full (0 交互)', lblEn: 'solve_equation · T0 vs T2-Full (0-int)', base: 3477.3, har: 436.6, pct: '−87% (8.0×)' }
+      { lblZh: 'stack_blocks_by_language', lblEn: 'stack_blocks_by_language', base: 3429.3, har: 160.3, pctZh: '21.4× 快 (−95%)', pctEn: '21.4× faster (−95%)' },
+      { lblZh: 'stack_blocks', lblEn: 'stack_blocks', base: 3064.9, har: 163.3, pctZh: '18.8× 快 (−95%)', pctEn: '18.8× faster (−95%)' },
+      { lblZh: 'stack_bowls', lblEn: 'stack_bowls', base: 3018.2, har: 165.3, pctZh: '18.3× 快 (−95%)', pctEn: '18.3× faster (−95%)' },
+      { lblZh: 'solve_equation', lblEn: 'solve_equation', base: 3477.3, har: 436.6, pctZh: '8.0× 快 (−87%)', pctEn: '8.0× faster (−87%)' }
     ];
     const maxS = 3600;
     races.innerHTML = `
       <div class="race-head">
-        <b>${tr('实测净耗时压缩对照（active_s）', 'Measured Active Duration Speedup (active_s)')}</b>
-        <span>${tr('灰条：T0 裸基线 · 金条：T2-Full 严格 0 交互可执行记忆', 'Grey: Bare T0 · Gold: Strictly 0-Input T2-Full')}</span>
+        <b>${tr('实测净耗时压缩对照（越短越快 · active_s）', 'Measured Wall-Time Speedup (shorter is faster · active_s)')}</b>
+        <span>${tr('上灰条：裸 T0 基线 · 下金条：T2-Full 严格 0 交互可执行记忆', 'Top grey: Bare T0 · Bottom gold: Strictly 0-Input T2-Full')}</span>
       </div>
       <div class="race-rows">
         ${raceItems.map(r => `
           <div class="race-item">
-            <div class="race-meta"><span>${tr(r.lblZh, r.lblEn)}</span><b>${r.base}s → ${r.har}s <em>${r.pct}</em></b></div>
+            <div class="race-meta"><span>${tr(r.lblZh, r.lblEn)}</span><b><span class="race-speed-pill">${tr(r.pctZh, r.pctEn)}</span></b></div>
             <div class="race-bars">
-              <div class="race-track"><i class="race-bar-fill base" style="width:${(r.base / maxS * 100).toFixed(1)}%"></i></div>
-              <div class="race-track"><i class="race-bar-fill har" style="width:${(r.har / maxS * 100).toFixed(1)}%"></i></div>
+              <div class="race-bar-line"><span class="race-bar-lbl">${tr('T0 基线', 'T0 Base')}</span><div class="race-track"><i class="race-bar-fill base" style="width:${(r.base / maxS * 100).toFixed(1)}%"></i></div><span class="race-bar-val">${r.base.toFixed(0)}s</span></div>
+              <div class="race-bar-line"><span class="race-bar-lbl is-har">${tr('T2 0交互', 'T2 0-int')}</span><div class="race-track"><i class="race-bar-fill har" style="width:${(r.har / maxS * 100).toFixed(1)}%"></i></div><span class="race-bar-val is-har">${r.har.toFixed(0)}s</span></div>
             </div>
           </div>
         `).join('')}
@@ -249,24 +249,24 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
     });
 
     const raceItems = [
-      { lblZh: 'libero_object__swap__0 · T0 vs T2-Full (0 交互)', lblEn: 'libero_object__swap__0 · T0 vs T2-Full (0-int)', base: 2287.9, har: 124.4, pct: '−95% (18.4×)' },
-      { lblZh: 'libero_spatial__lan__0 · T0 vs T2-Full (0 交互)', lblEn: 'libero_spatial__lan__0 · T0 vs T2-Full (0-int)', base: 1947.4, har: 246.9, pct: '−87% (7.9×)' },
-      { lblZh: 'libero_object__task__0 · T0 vs T2-Full (0 交互)', lblEn: 'libero_object__task__0 · T0 vs T2-Full (0-int)', base: 948.4, har: 150.0, pct: '−84% (6.3×)' },
-      { lblZh: 'libero_object__lan__0 · T0 vs T2-Full (0 交互)', lblEn: 'libero_object__lan__0 · T0 vs T2-Full (0-int)', base: 2839.8, har: 494.0, pct: '−83% (5.7×)' }
+      { lblZh: 'libero_object__swap__0', lblEn: 'libero_object__swap__0', base: 2287.9, har: 124.4, pctZh: '18.4× 快 (−95%)', pctEn: '18.4× faster (−95%)' },
+      { lblZh: 'libero_spatial__lan__0', lblEn: 'libero_spatial__lan__0', base: 1947.4, har: 246.9, pctZh: '7.9× 快 (−87%)', pctEn: '7.9× faster (−87%)' },
+      { lblZh: 'libero_object__task__0', lblEn: 'libero_object__task__0', base: 948.4, har: 150.0, pctZh: '6.3× 快 (−84%)', pctEn: '6.3× faster (−84%)' },
+      { lblZh: 'libero_object__lan__0', lblEn: 'libero_object__lan__0', base: 2839.8, har: 494.0, pctZh: '5.7× 快 (−83%)', pctEn: '5.7× faster (−83%)' }
     ];
     const maxS = 3000;
     races.innerHTML = `
       <div class="race-head">
-        <b>${tr('LIBERO-Pro 四项 0 交互胜局净耗时压缩（active_s）', 'LIBERO-Pro 0-Input Win Speedup (active_s)')}</b>
-        <span>${tr('灰条：T0 裸基线 · 金条：T2-Full 严格 0 交互可执行记忆（纯文本 0/4 全败）', 'Grey: Bare T0 · Gold: Strictly 0-Input T2-Full (Text-Only 0/4)')}</span>
+        <b>${tr('LIBERO-Pro 四项 0 交互胜局净耗时压缩（越短越快 · active_s）', 'LIBERO-Pro 0-Input Win Speedup (shorter is faster · active_s)')}</b>
+        <span>${tr('上灰条：裸 T0 基线 · 下金条：T2-Full 严格 0 交互（纯文本 0/4 全败）', 'Top grey: Bare T0 · Bottom gold: Strictly 0-Input T2-Full (Text-Only 0/4)')}</span>
       </div>
       <div class="race-rows">
         ${raceItems.map(r => `
           <div class="race-item">
-            <div class="race-meta"><span>${tr(r.lblZh, r.lblEn)}</span><b>${r.base}s → ${r.har}s <em>${r.pct}</em></b></div>
+            <div class="race-meta"><span>${tr(r.lblZh, r.lblEn)}</span><b><span class="race-speed-pill">${tr(r.pctZh, r.pctEn)}</span></b></div>
             <div class="race-bars">
-              <div class="race-track"><i class="race-bar-fill base" style="width:${(r.base / maxS * 100).toFixed(1)}%"></i></div>
-              <div class="race-track"><i class="race-bar-fill har" style="width:${(r.har / maxS * 100).toFixed(1)}%"></i></div>
+              <div class="race-bar-line"><span class="race-bar-lbl">${tr('T0 基线', 'T0 Base')}</span><div class="race-track"><i class="race-bar-fill base" style="width:${(r.base / maxS * 100).toFixed(1)}%"></i></div><span class="race-bar-val">${r.base.toFixed(0)}s</span></div>
+              <div class="race-bar-line"><span class="race-bar-lbl is-har">${tr('T2 0交互', 'T2 0-int')}</span><div class="race-track"><i class="race-bar-fill har" style="width:${(r.har / maxS * 100).toFixed(1)}%"></i></div><span class="race-bar-val is-har">${r.har.toFixed(0)}s</span></div>
             </div>
           </div>
         `).join('')}
@@ -278,21 +278,21 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
     {
       nameZh: 'Day 2 跨日记忆峰值（Seed v1 · 首日 0.45 → 次日 0.82）', nameEn: 'Peak Cross-Day Memory Jump (Day 1 0.45 → Day 2 0.82)',
       tagZh: '8/10 规则通过 · 0 掉落 · 居民满意度 3.0× · 消息 −31%', tagEn: '8/10 rules · 0 drops · 3.0× satisfaction · −31% resident msgs',
-      done: 8, total: 10, kind: 'both', score: '0.818 (+80%)',
+      done: 8, total: 10, kind: 'both', score: '0.45 → 0.82 (+80%)',
       tipZh: '首日沉淀居民偏好（咖啡杯型与书桌直立规则），Day 2 零掉落跃升至 0.8182（较首日 +80%、居民催促消息由 36 条降至 25 条）。',
       tipEn: 'Day 1 resident preferences reused on Day 2: 0.8182 reward (+80% vs Day 1), 0 drops, 31% fewer resident messages.'
     },
     {
       nameZh: 'Harness v3 · 连续三天全指标胜出', nameEn: 'Harness v3 · Full 3-Day Metric Sweep',
       tagZh: 'D1–3 均分 0.636 > 裸基线 0.606 · D2–3 掉落 −80% · 满意度 3.3×', tagEn: '3-day mean 0.636 > 0.606 · D2–3 drops −80% · 3.3× satisfaction',
-      done: 7, total: 10, kind: 'both', score: '3.3× sat',
+      done: 7, total: 10, kind: 'both', score: '0.06 → 0.21 (3.3×)',
       tipZh: '三天稳定全胜：D2–3 完成率 +27.3%、物理掉落仅 1 次对比基线 5 次（−80%）、满意度 0.207 vs 0.062（3.3×）。',
       tipEn: 'Sweeps Days 1–3: D2–3 completion +27.3%, drops 1 vs 5 (−80%), satisfaction 0.207 vs 0.062 (3.3×).'
     },
     {
       nameZh: '三组 18 天全量配对（18/18 零渲染降级）', nameEn: '3-Seed 18-Day Pooled Audit (18/18 Zero Fallback)',
       tagZh: '后记忆 D2–3 物理掉落 3 vs 12 (−75%) · 173 偏好卡 · 42 技能 · 104 闸门', tagEn: 'D2–3 drops 3 vs 12 (−75%) · 173 pref cards · 42 skills · 104 gates',
-      done: 8, total: 10, kind: 'gain', score: '−75% drops',
+      done: 8, total: 10, kind: 'gain', score: '12 → 3 (−75%)',
       tipZh: '18 个评测日 camera_fallbacks 全为 0；后记忆 D2–3 总掉落直降 75%，物理闸门提前拦下 5 次破损/过载风险。',
       tipEn: '18/18 days camera_fallbacks == 0; D2–3 drops fall 75% (3 vs 12) with 5 hazards caught pre-submit.'
     }
