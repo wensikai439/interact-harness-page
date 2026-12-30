@@ -41,7 +41,7 @@
 .b1k-row { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto; align-items:center; gap:16px; width:100%; text-align:left; padding:13px 15px; border-radius:11px; border:1px solid var(--border); background:var(--surface); transition:border-color .18s, background .18s, transform .18s }
 .b1k-row:hover { border-color:var(--ink); transform:translateY(-1px) }
 .b1k-row[aria-pressed=true] { border-color:var(--ink); background:color-mix(in srgb,var(--linen) 55%,var(--surface)); box-shadow:0 4px 16px rgba(34,24,10,.07) }
-.b1k-left b { display:block; font-size:14.5px; color:var(--ink) }
+.b1k-left b { display:block; font-size:14.5px; color:var(--ink); overflow-wrap:anywhere }
 .b1k-left small { display:block; font:500 11.5px var(--font-mono); color:var(--muted); margin-top:2px }
 .b1k-segs { display:grid; grid-auto-flow:column; gap:5px }
 .b1k-seg { height:16px; border-radius:4px; transform-origin:left; background:var(--linen-deep); border:1px solid var(--border) }
@@ -64,7 +64,7 @@
 .both { background:#90ac86 }
 .gain { background:#F2CB46 }
 .miss { background:var(--linen-deep) }
-.intervened,.cell.input:before { background:var(--ink) }
+.cell.input:before { background:var(--ink) }
 .matrix-row { display:grid; align-items:center; grid-template-columns:144px 1fr 106px; gap:16px; margin:9px 0 }
 .cells { display:grid; grid-template-columns:repeat(20,1fr); gap:4px }
 .cell { padding:0; aspect-ratio:1; border-radius:4px; display:grid; place-items:center }
@@ -72,7 +72,7 @@
 .cell.input:before { content:""; width:28%; height:28%; border-radius:50%; background:#24231f }
 .task-stat { font-size:14px; text-align:right }
 .inspect-pair { background:var(--linen); padding:18px; border-radius:12px; gap:12px }
-#pair-detail,#dojo-detail,#b1k-detail { display:block; font-size:14px; margin-top:4px; color:var(--ink-body) }
+#dojo-detail,#b1k-detail { display:block; font-size:14px; margin-top:4px; color:var(--ink-body) }
 .scores { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:15px; text-align:left }
 .scores td,.scores th { border-bottom:1px solid var(--border); padding:14px 6px }
 .scores tfoot { font-weight:bold }

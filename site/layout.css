@@ -293,4 +293,16 @@ html[data-theme="dark"] .dock-tag[data-kind="day2"] { background:rgba(110,178,14
 .toc-rail a.is-parent-active { color:var(--pine-text); font-weight:620 }
 .toc-rail a.is-parent-active::before { height:16px }
 .toc-rail a:focus-visible { outline:2px solid var(--pine-text); outline-offset:2px }
-#innovations > article[id] { scroll-margin-top:100px }
+#innovations > article[id], #arch-overview, #arch-runtime-demo, #loop { scroll-margin-top:100px }
+
+.toc-rail .toc-innovation-group { display:flex; align-items:center; min-width:0 }
+.toc-rail .toc-innovation-group > a { flex:1; min-width:0 }
+.toc-rail .toc-sub-toggle { flex:none; width:28px; height:28px; padding:0; border:0; background:transparent; color:var(--pine-text); cursor:pointer; font-size:17px; transition:transform .16s }
+.toc-rail .toc-sub-toggle[aria-expanded="true"] { transform:rotate(180deg) }
+.toc-rail .toc-sub-toggle:focus-visible, .toc-rail .toc-subnav a:focus-visible { outline:2px solid var(--pine-text); outline-offset:2px }
+.toc-rail .toc-subnav[hidden] { display:none }
+.toc-rail .toc-subnav a[aria-current] { color:var(--pine-text); font-weight:700; background:var(--pine-soft); border-radius:6px }
+@media(prefers-reduced-motion:reduce) { .toc-rail .toc-sub-toggle { transition:none } }
+
+.toc-rail .toc-innovation-group { width:100% }
+.toc-rail .toc-innovation-group > a { white-space:normal; overflow-wrap:anywhere; font-size:14px }
