@@ -12,60 +12,60 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
   }
   const films=[
   [
-    "LIBERO-Pro 语言扰动三臂闭环（libero_spatial__lan__0）",
-    "LIBERO-Pro language OOD 3-arm loop (libero_spatial__lan__0)",
-    "./qwen%20harness/demo/Libero-SpatialLan-3Arm.mp4?v=20261230v4",
-    "./qwen%20harness/docs/Libero-SpatialLan-3Arm.jpg?v=20261230v4",
-    "观看重点：Round 7 100% 过审实录——T0（85.3k / 1947s）与同库纯文本 T2（73k / 1563s）全败；Stage 1 外部只读 MCP 1 次双点配对即以 35.4k / 685s 翻盘，Stage 2 T2-Full 严格 0 交互仅 12.1k / 247s（快 7.9×）直接通关。",
-    "Watch for: 100% audited Round 7 rollout—T0 (85.3k / 1947s) and frozen-DB Text-Only (73k / 1563s) fail; Stage 1 solves via 1 read-only MCP paired pin (35.4k / 685s), and Stage 2 0-input T2-Full repeats 1/1 in 12.1k / 247s (7.9× faster)."
+    "R1 Pro 移动操作视觉问答与靠近（真实网页 UI）",
+    "R1 Pro mobile visual Q&A & approach (Real Web UI)",
+    "./omni%20harness/demo/R1-Keys.mp4?v=20261230v5",
+    "./qwen%20harness/docs/R1-Keys.jpg?v=20261230v5",
+    "观看重点：Galaxea R1 Pro 轮式双臂真实 Interact Omni 网页控制台录屏——用户提问“杯子是什么颜色？”，系统基于头部实时画面应答“杯子是蓝色的”，再响应“靠近蓝杯子，不要抓”驱动移动底盘精准靠台。",
+    "Watch for: Real Interact Omni web UI capture on wheeled Galaxea R1 Pro—user asks cup color, robot answers from live head view, then steers its swerve base to approach the blue cup without grasping."
   ],
   [
-    "LIBERO-Pro 换位扰动 0 交互提速 18.4×（libero_object__swap__0）",
-    "LIBERO-Pro swap OOD 18.4× 0-input speedup (libero_object__swap__0)",
-    "./qwen%20harness/demo/Libero-ObjSwap-T0vsT2.mp4?v=20261230v3",
-    "./qwen%20harness/docs/Libero-ObjSwap-T0vsT2.jpg?v=20261230v3",
-    "观看重点：Franka 单臂跨形态 0 交互验证——T0（96.2k / 2288s）、T1 与同库纯文本 T2（62k / 1323s）全败；T2-Full 经 AutoDream 提炼验稳技能后严格 0 交互仅 7.6k 词元（生成压 19.3×）、124s（快 18.4×）一把入篮。",
-    "Watch for: Cross-embodiment 0-input validation on Franka Panda—T0 (96.2k / 2288s), T1, and Text-Only (62k) all fail; 0-input T2-Full distills verified skills to solve in 7.6k tokens (19.3× fewer generated) and 124s (18.4× faster)."
+    "R1 Pro 咖啡台底盘平移与随时改口（真实网页 UI）",
+    "R1 Pro wheeled base & mid-run interrupt (Real Web UI)",
+    "./omni%20harness/demo/R1-Live.mp4?v=20261230v5",
+    "./qwen%20harness/docs/R1-Live.jpg?v=20261230v5",
+    "观看重点：Galaxea R1 Pro 轮式移动操作真实网页 UI 录屏——第三视角 / 头部 / 左腕 / 右腕四路自由切换，底盘向右平移对准咖啡台，支持打字即暂停与中途无损改口。",
+    "Watch for: Live Interact Omni web UI on wheeled Galaxea R1 Pro—seamless 4-camera switching, lateral base translation along the coffee counter, and instant type-to-pause mid-run redirection."
   ],
   [
-    "语言叠块四臂满贯（stack_blocks_by_language L0）",
-    "Language block stacking 4-arm win (stack_blocks_by_language L0)",
-    "./qwen%20harness/demo/Dojo-BlocksLang-4Arm.mp4?v=20261229v2",
-    "./qwen%20harness/docs/Dojo-BlocksLang-4Arm.jpg?v=20261229v2",
-    "观看重点：同种子四臂同框对比——T0（124.4k / 3429s）与纯文本 T2（127.6k / 2256s）均失败；T1 外部引导 4 次通关，次轮 T2-Full 严格 0 交互仅 7.7k 词元（生成压 44.1×）、160.3s（快 21.4×）一次过关。",
-    "Watch for: Same-seed 4-arm comparison—T0 (124.4k / 3429s) and Text-Only T2 (127.6k / 2256s) fail; T1 solves with 4 guided inputs, and 0-input T2-Full finishes in 7.7k tokens (44.1× fewer generated) and 160.3s (21.4× faster)."
+    "R1 Pro 底盘停稳与双臂接手多视角（真实网页 UI）",
+    "R1 Pro base docking to bimanual handoff (Real Web UI)",
+    "./qwen%20harness/demo/R1-Base-Handoff.mp4?v=20261230v5",
+    "./qwen%20harness/docs/R1-Base-Handoff.jpg?v=20261230v5",
+    "观看重点：Galaxea R1 Pro 独立 MuJoCo 移动操作多视角同步回放——轮式底盘沿台面停稳后，头部与右腕双视口精准协同完成蓝杯抓取，全程按真实控制记录重放。",
+    "Watch for: Synchronized third-person, head, and right-wrist replay of Galaxea R1 Pro docking its wheeled base along the counter and smoothly handing off to bimanual cup grasping."
   ],
   [
-    "算式双臂交接四臂满贯（solve_equation L0：8 ÷ 2 = 4）",
-    "Bimanual handover equation 4-arm win (solve_equation L0)",
-    "./qwen%20harness/demo/Dojo-Equation-4Arm.mp4?v=20261229v2",
-    "./qwen%20harness/docs/Dojo-Equation-4Arm.jpg?v=20261229v2",
-    "观看重点：跨左右工作区的双臂中转与落位——T0 与同冻结库纯文本 T2 全败；T1 外部引导 4 次通关（31.6k），次轮 T2-Full 严格 0 交互 29.5k（生成压 10.0×、提速 8.0×）一次复现 1/1。",
-    "Watch for: Cross-workspace bimanual handover (8 ÷ 2 = 4)—T0 and frozen-DB Text-Only both fail; T1 solves with 4 read-only MCP cues (31.6k), and 0-input T2-Full repeats 1/1 in 29.5k tokens (10.0× fewer generated, 8.0× faster)."
+    "BEHAVIOR-1K 客厅捡垃圾标点引导（真实 Interact Qwen UI）",
+    "BEHAVIOR-1K R1 Pro guided trash disposal (Real Interact Qwen UI)",
+    "./qwen%20harness/demo/R1-Trash-L5-T1.mp4?v=20261230v5",
+    "./qwen%20harness/docs/R1-Trash-L5-T1.jpg?v=20261230v5",
+    "观看重点：OmniGibson 15,000 步官方档 R1 Pro 真实 Interact Qwen 网页 UI 回放——点击地面蓝罐生成红色准星与裁切缩略图，驱动底盘巡检抓取并切至左腕特写复核，最终投放达 Q = 0.333（裸 T0 为 0.000）并打开记忆抽屉验收写入。",
+    "Watch for: Official 15k-step BEHAVIOR-1K R1 Pro rollout in real Interact Qwen UI—live click marker on the floor soda can, mobile navigation, left-wrist grasp check, and memory drawer verification reaching Q = 0.333 (vs bare T0 0.000)."
   ],
   [
-    "薄壁叠碗四臂满贯（stack_bowls L0）",
-    "Thin-rim bowl stacking 4-arm win (stack_bowls L0)",
-    "./qwen%20harness/demo/Dojo-Bowls-4Arm.mp4?v=20261229v2",
-    "./qwen%20harness/docs/Dojo-Bowls-4Arm.jpg?v=20261229v2",
-    "观看重点：三只薄壁圆碗连续套叠——T0（127.6k）与纯文本 T2（126.7k）均失败；T1 外部引导 32.6k 通关，次轮 T2-Full 严格 0 交互仅 8.0k（省 16.0×、生成压 39.8×）、165.3s（快 18.3×）稳稳叠完。",
-    "Watch for: Three thin-rim bowls nested cleanly—T0 (127.6k) and Text-Only (126.7k) fail; T1 wins in 32.6k, and 0-input T2-Full completes in 8.0k tokens (16.0× fewer total, 39.8× fewer generated) and 165.3s (18.3× faster)."
+    "BEHAVIOR-1K 玄关鞋架 0 交互正迁移（真实 Interact Qwen UI）",
+    "BEHAVIOR-1K R1 Pro 0-input shoe rack (Real Interact Qwen UI)",
+    "./qwen%20harness/demo/R1-Shoes-L7-T2.mp4?v=20261230v5",
+    "./qwen%20harness/docs/R1-Shoes-L7-T2.jpg?v=20261230v5",
+    "观看重点：严格 0 交互（交互上限 0/0）只读加载冻结技能库——真实网页 UI 呈现“已复用经验”提示，Galaxea R1 Pro 自主穿过玄关走廊抓取球鞋并放上鞋架，完整保留 Q = 0.100（同库纯文本与裸 T0 均跌回 0.000）。",
+    "Watch for: Strictly 0-input T2-Full in real Interact Qwen UI—reuses frozen Stage 1 skills to navigate the entryway and place the sneaker on the rack, retaining Q = 0.100 while T0 and Text-Only drop to 0.000."
   ],
   [
-    "鞋架整理 0 交互正迁移（putting_shoes_on_rack L7）",
-    "Shoe rack 0-input positive transfer (putting_shoes_on_rack L7)",
-    "./qwen%20harness/demo/R1-Shoes-L7-T2.mp4?v=20261229v2",
-    "./qwen%20harness/docs/R1-Shoes-L7-T2.jpg?v=20261229v2",
-    "观看重点：OmniGibson 15,000 步官方档 R1 Pro 轮式双臂实录——同冻结库严格 0 交互下 T2-Full 完整保留 T1 得分（Q = 0.100），而裸 T0 与同库纯文本 T2-TextOnly 均跌回 0.000。",
-    "Watch for: Official 15,000-step OmniGibson R1 Pro rollout—on the same frozen DB at strictly 0 input, T2-Full preserves 100% of T1 progress (Q = 0.100), whereas bare T0 and Text-Only T2 both drop to 0.000."
+    "LIBERO-Pro 单次点选引导与 0 交互复现（真实 Interact Qwen UI）",
+    "LIBERO-Pro single-pin guidance & 0-input reuse (Real Interact Qwen UI)",
+    "./qwen%20harness/demo/Libero-SpatialLan-3Arm.mp4?v=20261230v5",
+    "./qwen%20harness/docs/Libero-SpatialLan-3Arm.jpg?v=20261230v5",
+    "观看重点：100% 过审 LIBERO-Pro 语言扰动实录（真实 Interact Qwen 网页 UI）——Stage 1 暂停点选黑碗右沿与条纹盘落点后打开“记忆”抽屉查看入库的动作与动力学记忆；Stage 2 切至“双路”视口严格 0 交互仅 12.1k / 247s（快 7.9×）通关。",
+    "Watch for: 100% audited LIBERO-Pro rollout in real Interact Qwen UI—Stage 1 single paired pin + live memory drawer showing verified skills, followed by Stage 2 strictly 0-input dual-view replay in 12.1k / 247s (7.9× faster)."
   ],
   [
-    "捡垃圾外部只读引导突破（picking_up_trash L5）",
-    "Guided trash disposal breakthrough (picking_up_trash L5)",
-    "./qwen%20harness/demo/R1-Trash-L5-T1.mp4?v=20261229v2",
-    "./qwen%20harness/docs/R1-Trash-L5-T1.jpg?v=20261229v2",
-    "观看重点：OmniGibson 15,000 步官方档实录——裸 T0 全程 0.000；经隔离只读 MCP 外部引导（零 GT），R1 Pro 跨区定位、抓取并精准入桶达 Q = 0.333（未见布局 L12 亦复现 0.333）。",
-    "Watch for: Official 15,000-step OmniGibson rollout—bare T0 scores 0.000; read-only MCP guidance (zero GT) leads R1 Pro to navigate, grasp, and dispose cleanly to reach Q = 0.333 (reproduced on unseen layout L12)."
+    "RoboDojo 双臂叠块在线交互与核对（真实网页 UI）",
+    "RoboDojo live web UI interaction & verification (Real Web UI)",
+    "./qwen%20harness/demo/Dojo-Stack-UI.mp4?v=20261230v5",
+    "./qwen%20harness/docs/Dojo-Stack-UI.jpg?v=20261230v5",
+    "观看重点：FlashRobo 27B +Harness 在 ARX X5 双臂桌面叠块中的真实浏览器交互录屏——鼠标实时切换头部/左腕视口、触发预约合爪核对与空抓检查，并将实测位移误差反馈到对话栏。",
+    "Watch for: Real browser capture of FlashRobo 27B +Harness on ARX X5 block stacking—live camera switching to left wrist, scheduled grasp-close checkpoints, empty-grasp check, and measured displacement feedback."
   ]
 ];
   bind('#films',(i,reload)=>{
