@@ -443,11 +443,11 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
     $('#summary-abc').textContent = tr(
       '100 组同种子配对新增成功 ' + nGains + ' 局（' + withHelp + ' 局收到点选/确认输入，' + (nGains - withHelp) + ' 局零输入自主受益），全程 0 局退步；79/100 局无需任何人工干预，单柜抽屉 7/7 全部通过。',
       '100 matched pairs add ' + nGains + ' new wins (' + withHelp + ' with input, ' + (nGains - withHelp) + ' without) and 0 regressions; 79/100 episodes needed zero human input, with 7/7 on single-cabinet drawer search.');
-    $('#headline-abc').textContent = tr('ABC · 全量 100 组配对 (Ora 9B)', 'ABC · All 100 Pairs (Ora 9B)');
+    $('#headline-abc').textContent = tr('ABC · 全 100 组配对', 'ABC · All 100 Pairs');
     $('#start-rate').textContent = stats.baseRate;
     $('#end-rate').textContent = stats.rate;
     const delta = stats.rate - stats.baseRate;
-    $('#headline-gain').textContent = tr('提升 +' + delta + ' pp · 0 退步 · 79 局零输入', '+' + delta + ' pp · 0 regressions · 79/100 zero-input');
+    $('#headline-gain').textContent = tr('+' + delta + ' pp · 0 退步 · 79 零输入', '+' + delta + ' pp · 0 reg · 79 zero-int');
 
     renderDojo();
     renderLibero();

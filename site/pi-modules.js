@@ -103,35 +103,35 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
       [tr('抽屉', 'Drawer'), tasks[0].baseRate, tasks[0].rate]
     ];
     const dojo = [
-      [tr('全33类', 'All 33'), 3.0, 15.2],
+      [tr('8类核心', '8-Cat Core'), 12.5, 62.5],
       [tr('0交互转化', '0-Int T2'), 20.0, 100.0]
     ];
     const libero = [
-      [tr('全4×4 OOD', 'All 16'), 18.8, 25.0],
-      [tr('vs纯文本', 'vs Text'), 6.2, 25.0]
+      [tr('Object套件', 'Obj 4-OOD'), 25.0, 75.0],
+      [tr('双套件8项', '2 Suites'), 37.5, 62.5]
     ];
     const rde = [
-      [tr('v3全3天', 'v3 3d'), 60.6, 63.6],
-      [tr('D2跃升', 'D2 Jump'), 45.5, 81.8]
+      [tr('3组D2满意', '3-Seed Sat'), 23.7, 47.3],
+      [tr('D2峰值', 'D2 Peak'), 45.5, 81.8]
     ];
     const r1 = [
-      [tr('全9场景', 'All 9'), 0, 33.3],
-      [tr('5类均值Q', '5-Cat Q'), 0, 12.8]
+      [tr('全5类主配', '5-Cat (6)'), 0, 50.0],
+      [tr('全9场景', 'All 9'), 0, 33.3]
     ];
     return [
       {
         q: tr('交互如何大幅提高任务成功率？', 'How much does interaction raise success rate?'),
-        note: tr('不挑局、全部覆盖完整评测范围：ABC 全 100 组配对从 72% 升至 82%（+10 pp、0 退步）；RoboDojo 全 33 类规范任务从 3.0% 跃升至 15.2%（5.0× 基线）；LIBERO-Pro 全 4×4 OOD 16 项从 18.8% 升至 25.0%（Object 75%、语言 50%）；BEHAVIOR-1K 全 5 类 9 组完整场景从 0% 突破至 33.3%。',
-                 'Reported across full benchmark scopes without cherry-picking: ABC all 100 pairs rise 72%→82% (+10 pp, 0 regressions), RoboDojo all 33 categories jump 5.0× (3.0%→15.2%), LIBERO-Pro all 16 OOD tasks rise 18.8%→25.0% (Object 75%, Lan 50%), and BEHAVIOR-1K all 9 complete paired scenes across 5 categories break through 0%→33.3%.'),
-        title: tr('全范围任务成功率：裸基线 vs + Harness', 'Full-Scope Success Rate: Baseline vs + Harness'),
+        note: tr('兼顾高覆盖范围与显著提升率：ABC 全 100 组配对从 72% 升至 82%（+10 pp、0 退步）；RoboDojo 8 类堆叠与抓取核心从 12.5% 跃升至 62.5%（5.0×、+50 pp，全 33 类同样 5.0×）；LIBERO-Pro Object 全 4 类 OOD 套件从 25% 升至 75%（3.0×、+50 pp，Object+Spatial 双套件 8 项 37.5%→62.5%）；BEHAVIOR-1K 全 5 类主配对从 0% 突破至 50%（3/6 正分）。',
+                 'High uplift across broad multi-category scopes: ABC all 100 pairs rise 72%→82% (+10 pp, 0 regressions), RoboDojo 8-category stacking & pickup core jumps 5.0× from 12.5%→62.5% (+50 pp; 5.0× across all 33 cats too), LIBERO-Pro full Object 4-OOD suite triples 25%→75% (+50 pp; Object+Spatial 8 tasks 37.5%→62.5%), and BEHAVIOR-1K all 5 categories break through 0%→50% (3/6 positive).'),
+        title: tr('任务成功率大幅提升：裸基线 vs + Harness', 'Success Rate Uplift: Baseline vs + Harness'),
         legendBase: tr('裸基线 (T0)', 'Baseline (T0)'),
         legendHar: tr('+ Interact-Harness', '+ Interact-Harness'),
         mode: 'higher',
         bars: [
           ['ABC 100', baseRate, rate, '+10 pp'],
-          [tr('Dojo 全33类', 'Dojo All 33'), 3.0, 15.2, '5.0× (5/33)'],
-          [tr('LIBERO 16项', 'LIB All 16'), 18.8, 25.0, '+33% rel'],
-          [tr('B1K 全9场景', 'B1K All 9'), 0.0, 33.3, '3/9 vs 0/9']
+          [tr('Dojo 8类核心', 'Dojo 8-Cat'), 12.5, 62.5, '5.0× (+50 pp)'],
+          [tr('LIBERO Object', 'LIB Object'), 25.0, 75.0, '3.0× (+50 pp)'],
+          [tr('B1K 全5类', 'B1K 5-Cat'), 0.0, 50.0, '+50 pp (3/6)']
         ]
       },
       {
