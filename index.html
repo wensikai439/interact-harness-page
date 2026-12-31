@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="./site/layout.css?v=20261231t1">
-  <link rel="stylesheet" href="./site/research.css?v=20261231t1">
+  <link rel="stylesheet" href="./site/research.css?v=20261231t3">
   <link rel="stylesheet" href="./site/pi-theme.css?v=20261231t2">
-  <link rel="stylesheet" href="./site/motion.css?v=20261231t1">
+  <link rel="stylesheet" href="./site/motion.css?v=20261231t4">
   <link rel="stylesheet" href="./site/figures.css?v=20261231t2">
   <link rel="stylesheet" href="./site/type-scale.css?v=20261231t1">
   <script src="./site/appearance.js?v=20261223h"></script>
@@ -26,7 +26,7 @@
   <script src="./site/innovations.js?v=20261230v2" defer></script>
   <script src="./site/study.js?v=20261231t1" defer></script>
   <script src="./site/bench.js?v=20261231t1" defer></script>
-  <script src="./site/pi-modules.js?v=20261231t2" defer></script>
+  <script src="./site/pi-modules.js?v=20261231t3" defer></script>
   <script src="./site/main.js?v=20261231t1" defer></script>
 </head>
 <body id="top">
@@ -124,22 +124,7 @@
         <p data-en="Real Web UI rollouts across R1 Pro, YAM, and Franka—live click pins, probes, and zero-input reuse.">真实 Web UI 实录，覆盖 R1 Pro、YAM 与 Franka：点选准星、主动提问与零交互复用。</p>
       </div>
 
-      <div class="paper">
-        <div class="spotlight">
-          <div class="film-player">
-            <video id="pi-video" controls controlslist="nodownload" playsinline preload="metadata" poster="./qwen%20harness/docs/R1-Trash-L5-T1.jpg?v=20261230clean" src="./qwen%20harness/demo/R1-Trash-L5-T1.mp4?v=20261230clean"></video>
-            <div class="caption"><b id="film-name"></b><span id="film-note"></span></div>
-          </div>
-          <div id="films" role="group" aria-label="选择仿真演示" data-en-label="Choose a simulation demo">
-            <button type="button" aria-pressed="true"><img src="./qwen%20harness/docs/R1-Trash-L5-T1.jpg?v=20261230clean" alt="" loading="lazy"><span><b data-en="R1 Pro Trash · Click Pin">移动捡垃圾 · 点选引导</b><span class="film-desc" data-en="Pin floor can; drive base, grasp, dispose.">点选蓝罐，底盘靠拢抓取入桶。</span><small>R1 Pro · BEHAVIOR-1K</small></span></button>
-            <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/R1-Servo-UI.jpg?v=20261230clean" alt="" loading="lazy"><span><b data-en="R1 Pro Shelf · Chained Pins">书架巡航 · 连续点选</b><span class="film-desc" data-en="Pin floor, turn 90°, pin book.">点地板、转 90°、左手抓书。</span><small>R1 Pro · BEHAVIOR-1K</small></span></button>
-            <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/Point-UI.jpg?v=20261230clean" alt="" loading="lazy"><span><b data-en="Fruit Sorting · Ask &amp; Click">水果分装 · 提问点选</b><span class="film-desc" data-en="Robot asks color; click picks target.">主动问颜色，点选即执行。</span><small>YAM · ABC</small></span></button>
-            <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/R1-Keys.jpg?v=20261230clean" alt="" loading="lazy"><span><b data-en="R1 Pro Coffee · Visual Q&amp;A">移动操作 · 视觉问答</b><span class="film-desc" data-en="Answer color and steer base close.">答杯色，平移底盘靠台。</span><small>R1 Pro · Mobile</small></span></button>
-            <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/R1-Shoes-L7-T2.jpg?v=20261230clean" alt="" loading="lazy"><span><b data-en="R1 Pro Shoes · 0-Input Reuse">玄关鞋架 · 0 交互复用</b><span class="film-desc" data-en="0/0 input loading frozen skill bank.">0/0 交互读冻结库放鞋上架。</span><small>R1 Pro · BEHAVIOR-1K</small></span></button>
-            <button type="button" aria-pressed="false"><img src="./qwen%20harness/docs/Libero-SpatialLan-3Arm.jpg?v=20261230clean" alt="" loading="lazy"><span><b data-en="LIBERO-Pro · Paired Pin">LIBERO-Pro · 双点复现</b><span class="film-desc" data-en="One paired click; 7.9× faster replay.">单次双点入库，次轮快 7.9×。</span><small>Franka · LIBERO-Pro</small></span></button>
-          </div>
-        </div>
-      </div>
+      <div class="demo-grid" id="demo-grid" aria-label="仿真演示实录" data-en-label="Simulation demo rollouts"></div>
     </section>
 
     <section id="interaction" class="chapter">
@@ -441,6 +426,19 @@
     </section>
   </main>
 
+  <div id="demo-modal" class="demo-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="demo-modal-title">
+    <div class="demo-modal-panel">
+      <div class="demo-modal-head">
+        <div>
+          <span class="demo-modal-meta" id="demo-modal-meta"></span>
+          <h3 id="demo-modal-title"></h3>
+        </div>
+        <button type="button" class="demo-modal-close" id="demo-modal-close" aria-label="关闭视频" data-en-label="Close video">×</button>
+      </div>
+      <video id="demo-modal-video" controls controlslist="nodownload" playsinline preload="metadata"></video>
+      <p class="demo-modal-note" id="demo-modal-note"></p>
+    </div>
+  </div>
   <div id="fig-tip" role="tooltip" aria-hidden="true"></div>
   <footer class="foot">
     <div class="measure foot-inner">

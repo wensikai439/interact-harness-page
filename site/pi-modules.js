@@ -1,93 +1,317 @@
 'use strict';
 window.createPiModules = function ({ $, tr, onLanguage }) {
-  function bind(root, render) {
-    const buttons = [...document.querySelectorAll(root + ' button')];
-    let index = 0;
-    buttons.forEach((b, i) => {
-      b.onclick = () => {
-        buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
-        render(index = i, true);
-      };
-    });
-    render(index, false);
-    onLanguage(() => render(index, false));
-  }
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* 6 real Web UI interactive rollouts (mobile manipulation first) */
-  const films = [
-    [
-      "BEHAVIOR-1K 移动捡垃圾 · 点选引导",
-      "BEHAVIOR-1K R1 Pro · Click-Pin Guidance",
-      "./qwen%20harness/demo/R1-Trash-L5-T1.mp4?v=20261230clean",
-      "./qwen%20harness/docs/R1-Trash-L5-T1.jpg?v=20261230clean",
-      "点选地面蓝罐生成红准星，驱动底盘靠近抓取并入桶（Q = 0.333 vs 基线 0.000）。",
-      "Click the floor can to drop a live crosshair; R1 Pro navigates, grasps, and disposes (Q = 0.333 vs 0.000)."
-    ],
-    [
-      "BEHAVIOR-1K 书架巡航 · 连续点选",
-      "BEHAVIOR-1K R1 Pro · Chained Click Steering",
-      "./qwen%20harness/demo/R1-Servo.mp4?v=20261230clean",
-      "./qwen%20harness/docs/R1-Servo-UI.jpg?v=20261230clean",
-      "依次点选地面落点、转向书架 90° 并点选书本，完成长程移动抓取。",
-      "Pin a floor waypoint, rotate 90° to the shelf, then pin the target book for left-arm grasp."
-    ],
-    [
-      "水果分装 · 主动提问与点选",
-      "Fruit Sorting · Active Probe & Click",
-      "./omni%20harness/demo/Point.mp4?v=20261230clean",
-      "./qwen%20harness/docs/Point-UI.jpg?v=20261230clean",
-      "指令模糊时机器人主动问颜色，人直接点选目标水果立即执行。",
-      "Ambiguous request triggers one color question; clicking the fruit executes immediately."
-    ],
-    [
-      "R1 Pro 移动操作 · 视觉问答与靠近",
-      "R1 Pro Mobile · Live Q&A & Approach",
-      "./omni%20harness/demo/R1-Keys.mp4?v=20261230clean",
-      "./qwen%20harness/docs/R1-Keys.jpg?v=20261230clean",
-      "头部视角实时答杯色，响应短指令平移底盘靠台而不误抓。",
-      "Answers cup color from head feed and approaches on command without grasping."
-    ],
-    [
-      "BEHAVIOR-1K 玄关鞋架 · 0 交互复用",
-      "BEHAVIOR-1K R1 Pro · Zero-Input Reuse",
-      "./qwen%20harness/demo/R1-Shoes-L7-T2.mp4?v=20261230clean",
-      "./qwen%20harness/docs/R1-Shoes-L7-T2.jpg?v=20261230clean",
-      "0/0 交互只读冻结记忆库，自主穿过玄关放鞋上架（Q = 0.100 vs 纯文本 0.000）。",
-      "0/0 interactions loading frozen skills; retains Q = 0.100 where baseline and text-only score 0.000."
-    ],
-    [
-      "LIBERO-Pro 双点配对与 0 交互复现",
-      "LIBERO-Pro · Paired Pin & 0-Input Replay",
-      "./qwen%20harness/demo/Libero-SpatialLan-3Arm.mp4?v=20261230clean",
-      "./qwen%20harness/docs/Libero-SpatialLan-3Arm.jpg?v=20261230clean",
-      "单次抓→放双点入库，次轮切双视口严格 0 交互复现，提速 7.9×。",
-      "Single paired pick-place click, followed by strictly 0-input dual-view replay 7.9× faster."
-    ]
+  /* ==========================================================================
+     6 Real Web UI Rollouts — RUABench-style live telemetry cards adapted to our
+     Warm Gallery Paper + Mineral Sage + Warm Gold editorial style
+     ========================================================================== */
+  const DEMOS = [
+    {
+      id: 'r1-trash',
+      tag: 'R1 Pro · BEHAVIOR-1K',
+      titleZh: '一点即达，底盘随动。',
+      titleEn: 'Pin once. Steer the base.',
+      subZh: '真实 UI 点选地面蓝罐，驱动轮式底盘靠近抓取并入桶（Q = 0.333 vs 基线 0.000）。',
+      subEn: 'Click the floor can in live UI to drive, grasp, and dispose (Q = 0.333 vs 0.000).',
+      src: './qwen%20harness/demo/R1-Trash-L5-T1.mp4?v=20261230clean',
+      poster: './qwen%20harness/docs/R1-Trash-L5-T1.jpg?v=20261230clean',
+      meterZh: '交互预算 · 1/5',
+      meterEn: 'Interaction · 1/5',
+      beats: [
+        { at: 0.0, tone: 'coral', pillZh: '客厅视角 · 待指认', pillEn: 'Head RGB · Ready', wordZh: '观察。', wordEn: 'Observe.', metric: t => [t.toFixed(1) + 's', 'live'], fill: (t, d) => Math.min(0.28, (t / d) * 0.9) },
+        { at: 2.6, tone: 'gold', pillZh: 'UI 红准星 · 3D 投影', pillEn: 'Click Pin · 3D RGB-D', wordZh: '点选。', wordEn: 'Pin.', metric: () => ['1 / 5', 'int'], fill: (t, d) => Math.min(0.72, t / d) },
+        { at: 7.2, tone: 'sage', pillZh: '移动抓取 · 入桶验收', pillEn: 'Grasp · Verified', wordZh: '执行。', wordEn: 'Act.', metric: () => ['Q 0.333', 'vs 0.000'], fill: (t, d) => t / d }
+      ]
+    },
+    {
+      id: 'r1-servo',
+      tag: 'R1 Pro · BEHAVIOR-1K',
+      titleZh: '连续点选，长程巡航。',
+      titleEn: 'Chain pins. Cross the room.',
+      subZh: '依次点选地面落点、转向书架 90° 并指定左手抓书，全程实时点选牵引。',
+      subEn: 'Pin a floor waypoint, turn 90° to the shelf, then pin the target book for left-arm grasp.',
+      src: './qwen%20harness/demo/R1-Servo.mp4?v=20261230clean',
+      poster: './qwen%20harness/docs/R1-Servo-UI.jpg?v=20261230clean',
+      meterZh: '长程点选链',
+      meterEn: 'Chained click pins',
+      beats: [
+        { at: 0.0, tone: 'gold', pillZh: '落点 1 · 底盘行进', pillEn: 'Pin 1 · Floor Waypoint', wordZh: '行进。', wordEn: 'Move.', metric: () => ['1 / 3', 'pins'], fill: (t, d) => t / d },
+        { at: 18.0, tone: 'coral', pillZh: '落点 2 · 转向书架 90°', pillEn: 'Pin 2 · Rotate 90°', wordZh: '转向。', wordEn: 'Turn.', metric: () => ['2 / 3', '90° yaw'], fill: (t, d) => t / d },
+        { at: 38.0, tone: 'sage', pillZh: '落点 3 · 左手抓书', pillEn: 'Pin 3 · Left-Arm Grasp', wordZh: '抓取。', wordEn: 'Grasp.', metric: () => ['3 / 3', 'locked'], fill: (t, d) => t / d }
+      ]
+    },
+    {
+      id: 'point-ask',
+      tag: 'YAM · ABC',
+      titleZh: '歧义轻问，点选即答。',
+      titleEn: 'Ask once. Answer by click.',
+      subZh: '指令模糊时开启临时旁路轻问颜色偏好，点选目标后旁路清空（+0 词元残留）。',
+      subEn: 'Ambiguous goal opens one disposable side probe; clicking the fruit executes (+0 tok).',
+      src: './omni%20harness/demo/Point.mp4?v=20261230clean',
+      poster: './qwen%20harness/docs/Point-UI.jpg?v=20261230clean',
+      meterZh: '临时旁路 · +0 词元',
+      meterEn: 'Side-channel · +0 tok',
+      beats: [
+        { at: 0.0, tone: 'coral', pillZh: '歧义触发 · 旁路发问', pillEn: 'Ambiguity · Side Probe', wordZh: '轻问。', wordEn: 'Ask.', metric: () => ['Ask 1×', 'probe'], fill: (t, d) => t / d },
+        { at: 9.0, tone: 'gold', pillZh: '点选目标 · 答完即清', pillEn: 'Click Target · Discard', wordZh: '指认。', wordEn: 'Click.', metric: () => ['+0 tok', 'context'], fill: (t, d) => t / d },
+        { at: 18.0, tone: 'sage', pillZh: '主策略直达执行', pillEn: 'Policy Executing', wordZh: '执行。', wordEn: 'Act.', metric: () => ['19 / 20', 'probe acc'], fill: (t, d) => t / d }
+      ]
+    },
+    {
+      id: 'r1-keys',
+      tag: 'R1 Pro · Mobile',
+      titleZh: '实时问答，听令靠台。',
+      titleEn: 'See live. Approach on cue.',
+      subZh: '头部视角实时作答杯子颜色，响应短指令平移底盘靠台而不误抓。',
+      subEn: 'Answers cup color from head view and translates base close without false grasp.',
+      src: './omni%20harness/demo/R1-Keys.mp4?v=20261230clean',
+      poster: './qwen%20harness/docs/R1-Keys.jpg?v=20261230clean',
+      meterZh: '在途响应 · 864 ms',
+      meterEn: 'Mid-run · 864 ms',
+      beats: [
+        { at: 0.0, tone: 'gold', pillZh: '头部视角 · 实时问答', pillEn: 'Head View · Live VQA', wordZh: '作答。', wordEn: 'Answer.', metric: t => [t.toFixed(1) + 's', 'VQA'], fill: (t, d) => t / d },
+        { at: 9.0, tone: 'coral', pillZh: '短指令 · 靠台不抓', pillEn: 'Cue · Approach Only', wordZh: '靠台。', wordEn: 'Approach.', metric: () => ['864 ms', 'redirect'], fill: (t, d) => t / d },
+        { at: 18.0, tone: 'sage', pillZh: '底盘到位 · 零误抓', pillEn: 'Base Aligned · Safe', wordZh: '到位。', wordEn: 'Ready.', metric: () => ['0 miss', 'safe'], fill: (t, d) => t / d }
+      ]
+    },
+    {
+      id: 'r1-shoes',
+      tag: 'R1 Pro · BEHAVIOR-1K',
+      titleZh: '零交互，复现旧技能。',
+      titleEn: 'Zero input. Verified reuse.',
+      subZh: '0/0 交互只读冻结记忆库并展示记忆抽屉，自主穿过玄关放鞋上架（Q = 0.100 vs 纯文本 0.000）。',
+      subEn: '0/0 input loads frozen skills with live memory drawer (Q = 0.100 vs text-only 0.000).',
+      src: './qwen%20harness/demo/R1-Shoes-L7-T2.mp4?v=20261230clean',
+      poster: './qwen%20harness/docs/R1-Shoes-L7-T2.jpg?v=20261230clean',
+      meterZh: '严格 0 交互复用',
+      meterEn: 'Strict 0-input reuse',
+      beats: [
+        { at: 0.0, tone: 'gold', pillZh: '冻结记忆库 · 只读加载', pillEn: 'Frozen DB · Read-Only', wordZh: '冻结。', wordEn: 'Frozen.', metric: () => ['0 / 0', 'int'], fill: (t, d) => t / d },
+        { at: 3.4, tone: 'sage', pillZh: 'RGB-D 活体视觉重锚', pillEn: 'Live RGB-D Re-Anchor', wordZh: '重锚。', wordEn: 'Anchor.', metric: () => ['0 / 0', 'auto'], fill: (t, d) => t / d },
+        { at: 7.0, tone: 'sage', pillZh: '自主放鞋 · 纯文本 0.00', pillEn: 'Placed · Text-Only 0.00', wordZh: '复用。', wordEn: 'Reuse.', metric: () => ['Q 0.100', 'vs 0.000'], fill: (t, d) => t / d }
+      ]
+    },
+    {
+      id: 'libero-pair',
+      tag: 'Franka · LIBERO-Pro',
+      titleZh: '双点入库，次轮快 7.9×。',
+      titleEn: 'Pair once. Replay 7.9× faster.',
+      subZh: '单次抓→放双点配对验稳入库，次轮双视口严格 0 交互复现（1947s → 247s）。',
+      subEn: 'Single paired pick-place pin, then strictly 0-input dual-view replay (1947s → 247s).',
+      src: './qwen%20harness/demo/Libero-SpatialLan-3Arm.mp4?v=20261230clean',
+      poster: './qwen%20harness/docs/Libero-SpatialLan-3Arm.jpg?v=20261230clean',
+      meterZh: '耗时压缩 · 1947s → 247s',
+      meterEn: 'Speedup · 1947s → 247s',
+      beats: [
+        { at: 0.0, tone: 'gold', pillZh: '阶段 1 · 抓放双点配对', pillEn: 'Stage 1 · Paired Pin', wordZh: '双点。', wordEn: 'Pair.', metric: () => ['1 pair', 'guided'], fill: (t, d) => t / d },
+        { at: 5.5, tone: 'sage', pillZh: '阶段 2 · 0 交互双视口', pillEn: 'Stage 2 · 0-Input Replay', wordZh: '复现。', wordEn: 'Replay.', metric: (t, d) => { const u = Math.min(1, Math.max(0, (t - 5.5) / Math.max(1, d - 5.5))); return [(1 + 6.9 * u).toFixed(1) + '×', 'faster']; }, fill: (t, d) => t / d },
+        { at: 11.5, tone: 'sage', pillZh: '耗时压减 87% · 纯文本 0/1', pillEn: '−87% Time · Text 0/1', wordZh: '7.9×。', wordEn: '7.9×.', metric: () => ['247s', 'vs 1947s'], fill: (t, d) => t / d }
+      ]
+    }
   ];
 
-  bind('#films', (i, reload) => {
-    const [tz, te, src, poster, z, e] = films[i];
-    const v = $('#pi-video');
-    const title = tr(tz, te);
-    if (reload) {
-      v.pause();
-      v.poster = poster;
-      v.src = src;
-      v.load();
-    }
-    $('#film-name').textContent = title;
-    v.setAttribute('aria-label', title);
-    $('#film-note').textContent = tr(z, e);
-  });
+  const demoGrid = $('#demo-grid');
+  const modal = $('#demo-modal');
+  const modalVid = $('#demo-modal-video');
+  const modalTitle = $('#demo-modal-title');
+  const modalMeta = $('#demo-modal-meta');
+  const modalNote = $('#demo-modal-note');
+  const modalClose = $('#demo-modal-close');
+  const cardState = [];
+  let modalOpen = false;
+  let activeModalDemo = null;
+  let lastTrigger = null;
 
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function getBeat(demo, t) {
+    let chosen = demo.beats[0];
+    for (const b of demo.beats) if (t >= b.at) chosen = b;
+    return chosen;
+  }
+
+  function updateCard(st) {
+    const { demo, card, video, pillTxt, metricVal, metricUnit, wordEl, fillEl, seamEl } = st;
+    const dur = video.duration && isFinite(video.duration) && video.duration > 0 ? video.duration : 12.0;
+    const t = video.currentTime || 0;
+    const beat = getBeat(demo, t);
+    const beatKey = beat.at + ':' + document.documentElement.lang;
+    const pct = Math.max(0, Math.min(1, beat.fill ? beat.fill(t, dur) : t / dur));
+
+    if (st.lastBeat !== beatKey) {
+      st.lastBeat = beatKey;
+      card.dataset.tone = beat.tone;
+      pillTxt.textContent = tr(beat.pillZh, beat.pillEn);
+      wordEl.textContent = tr(beat.wordZh, beat.wordEn);
+      wordEl.classList.remove('is-pop');
+      void wordEl.offsetWidth;
+      wordEl.classList.add('is-pop');
+    }
+    const [val, unit] = beat.metric(t, dur);
+    if (st.lastMetric !== val + unit) {
+      st.lastMetric = val + unit;
+      metricVal.textContent = val;
+      metricUnit.textContent = unit;
+    }
+    const sx = 'scaleX(' + pct.toFixed(4) + ')';
+    fillEl.style.transform = sx;
+    seamEl.style.transform = sx;
+  }
+
+  function syncDemoText() {
+    for (const st of cardState) {
+      st.meterLbl.textContent = tr(st.demo.meterZh, st.demo.meterEn);
+      st.titleEl.textContent = tr(st.demo.titleZh, st.demo.titleEn);
+      st.subEl.textContent = tr(st.demo.subZh, st.demo.subEn);
+      st.openHint.textContent = tr('全屏观看 ↗', 'Watch full ↗');
+      st.card.setAttribute('aria-label', tr(st.demo.titleZh, st.demo.titleEn) + ' — ' + st.demo.tag);
+      st.lastBeat = '';
+      updateCard(st);
+    }
+    if (modalOpen && activeModalDemo) {
+      modalTitle.textContent = tr(activeModalDemo.titleZh, activeModalDemo.titleEn);
+      modalNote.textContent = tr(activeModalDemo.subZh, activeModalDemo.subEn);
+    }
+  }
+
+  function openModal(st) {
+    if (!modal || !modalVid) return;
+    lastTrigger = st.card;
+    activeModalDemo = st.demo;
+    modalOpen = true;
+    cardState.forEach(s => { try { s.video.pause(); } catch (_) {} });
+    modalMeta.textContent = st.demo.tag;
+    modalTitle.textContent = tr(st.demo.titleZh, st.demo.titleEn);
+    modalNote.textContent = tr(st.demo.subZh, st.demo.subEn);
+    modalVid.poster = st.demo.poster;
+    if (modalVid.dataset.src !== st.demo.src) {
+      modalVid.dataset.src = st.demo.src;
+      modalVid.src = st.demo.src;
+    }
+    try { modalVid.currentTime = st.video.currentTime || 0; } catch (_) {}
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    modalVid.play().catch(() => {});
+    if (modalClose) modalClose.focus();
+  }
+
+  function closeModal() {
+    if (!modal || !modalOpen) return;
+    modalOpen = false;
+    try { modalVid.pause(); } catch (_) {}
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    if (!reduced.matches && !document.hidden) {
+      cardState.forEach(s => { if (s.visible) s.video.play().catch(() => {}); });
+    }
+    if (lastTrigger) lastTrigger.focus();
+  }
+
+  if (modal) {
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalOpen) closeModal(); });
+  }
+
+  if (demoGrid) {
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        const st = cardState.find(s => s.card === e.target);
+        if (!st) continue;
+        st.visible = e.isIntersecting;
+        if (st.visible && !modalOpen && !document.hidden && !reduced.matches) {
+          st.video.play().catch(() => {});
+        } else {
+          try { st.video.pause(); } catch (_) {}
+        }
+      }
+    }, { rootMargin: '80px 0px', threshold: 0.12 });
+
+    DEMOS.forEach(demo => {
+      const card = document.createElement('article');
+      card.className = 'demo-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.dataset.tone = demo.beats[0].tone;
+      card.innerHTML = `
+        <div class="demo-stage">
+          <video class="demo-vid" muted loop playsinline preload="metadata" poster="${demo.poster}" src="${demo.src}"></video>
+          <div class="demo-scrim" aria-hidden="true"></div>
+          <div class="demo-pill"><i class="demo-dot" aria-hidden="true"></i><span class="demo-pill-txt"></span></div>
+          <div class="demo-metric"><span class="demo-metric-val"></span><span class="demo-metric-unit"></span></div>
+          <div class="demo-hud-bottom">
+            <span class="demo-word"></span>
+            <div class="demo-meter">
+              <span class="demo-meter-lbl"></span>
+              <span class="demo-track"><i class="demo-fill"></i></span>
+            </div>
+          </div>
+        </div>
+        <div class="demo-seam-rail" aria-hidden="true"><i class="demo-seam-fill"></i></div>
+        <div class="demo-body">
+          <div class="demo-meta-row">
+            <span class="demo-tag">${demo.tag}</span>
+            <span class="demo-open-hint"></span>
+          </div>
+          <h3 class="demo-title"></h3>
+          <p class="demo-sub"></p>
+        </div>`;
+
+      const st = {
+        demo,
+        card,
+        video: card.querySelector('.demo-vid'),
+        pillTxt: card.querySelector('.demo-pill-txt'),
+        metricVal: card.querySelector('.demo-metric-val'),
+        metricUnit: card.querySelector('.demo-metric-unit'),
+        wordEl: card.querySelector('.demo-word'),
+        meterLbl: card.querySelector('.demo-meter-lbl'),
+        fillEl: card.querySelector('.demo-fill'),
+        seamEl: card.querySelector('.demo-seam-fill'),
+        titleEl: card.querySelector('.demo-title'),
+        subEl: card.querySelector('.demo-sub'),
+        openHint: card.querySelector('.demo-open-hint'),
+        visible: false,
+        lastBeat: '',
+        lastMetric: ''
+      };
+      card.addEventListener('click', () => openModal(st));
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(st); }
+      });
+      cardState.push(st);
+      demoGrid.appendChild(card);
+      io.observe(card);
+    });
+
+    function tickDemos() {
+      if (!modalOpen && !document.hidden) {
+        for (const st of cardState) if (st.visible) updateCard(st);
+      }
+      requestAnimationFrame(tickDemos);
+    }
+    document.addEventListener('visibilitychange', () => {
+      for (const st of cardState) {
+        if (document.hidden || modalOpen || !st.visible || reduced.matches) {
+          try { st.video.pause(); } catch (_) {}
+        } else {
+          st.video.play().catch(() => {});
+        }
+      }
+    });
+    syncDemoText();
+    onLanguage(syncDemoText);
+    tickDemos();
+  }
+
+  /* ==========================================================================
+     Benchmark Explorer & Embodiment Charts
+     ========================================================================== */
   let chartRaf = 0, embMode = 'compare';
 
   function showChartTip(e, txt) {
     if (typeof window.showFigTip === 'function') window.showFigTip(e, txt);
   }
 
-  /* 3 high-signal paired comparisons: concise 1-line takeaways, charts carry full numbers */
   function charts() {
     const { rate, baseRate, tasks } = window.abcResults;
     const abc = [
