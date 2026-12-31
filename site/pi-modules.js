@@ -418,8 +418,8 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
       [tr('0交互转化', '0-Int T2'), 20.0, 100.0]
     ];
     const libero = [
-      [tr('Object套件', 'Obj 4-OOD'), 25.0, 75.0],
-      [tr('双套件8项', '2 Suites'), 37.5, 62.5]
+      [tr('全151项', 'All 151'), 68.2, 74.8],
+      [tr('任务OOD', 'Task 36'), 58.3, 77.8]
     ];
     const rde = [
       [tr('3组D2满意', '3-Seed Sat'), 23.7, 47.3],
@@ -432,8 +432,8 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
     return [
       {
         q: tr('交互如何提高成功率？', 'How much does interaction lift success?'),
-        note: tr('ABC 72→82%（0 退步）；Dojo 8 类 5×；LIBERO Object 3×；B1K 全 5 类 0→50%。',
-                 'ABC 72→82% (0 reg), Dojo 8-cat 5×, LIBERO Object 3×, B1K 5-cat 0→50%.'),
+        note: tr('ABC 72→82%（0 退步）；Dojo 8 类 5×；LIBERO 全 151 项 68.2→74.8%（任务 +19.5 pp）；B1K 0→50%。',
+                 'ABC 72→82% (0 reg), Dojo 8-cat 5×, LIBERO all 151 68.2→74.8% (Task +19.5 pp), B1K 0→50%.'),
         title: tr('任务成功率：裸基线 vs + Harness', 'Success Rate: Baseline vs + Harness'),
         legendBase: tr('裸基线 (T0)', 'Baseline (T0)'),
         legendHar: tr('+ Harness', '+ Harness'),
@@ -441,37 +441,37 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
         bars: [
           ['ABC 100', baseRate, rate, '+10 pp'],
           [tr('Dojo 8类', 'Dojo 8-Cat'), 12.5, 62.5, '5.0× (+50 pp)'],
-          [tr('LIB Object', 'LIB Object'), 25.0, 75.0, '3.0× (+50 pp)'],
+          [tr('LIB 任务36', 'LIB Task 36'), 58.3, 77.8, '+19.5 pp'],
           [tr('B1K 全5类', 'B1K 5-Cat'), 0.0, 50.0, '+50 pp (3/6)']
         ]
       },
       {
         q: tr('如何压缩耗时与成本？', 'How much faster and cheaper?'),
-        note: tr('0 交互微技能提速至 21.4×、省词元 44.1×，RDE 全 3 组掉落 −75%。',
-                 '0-input skills cut time up to 21.4×, tokens 44.1×, and RDE drops −75%.'),
+        note: tr('0 交互微技能提速至 21.4×（LIBERO 全 151 最高 9.9×）、省词元 44.1×，RDE 掉落 −75%。',
+                 '0-input skills cut time up to 21.4× (9.9× on LIBERO-151), tokens 44.1×, and RDE drops −75%.'),
         title: tr('残余执行成本（基线 = 100%，越低越快）', 'Residual Cost vs Baseline (= 100%, lower is faster)'),
         legendBase: tr('基线 (100%)', 'Baseline (100%)'),
         legendHar: tr('+ Harness', '+ Harness'),
         mode: 'lower',
         bars: [
           [tr('Dojo 耗时', 'Dojo Time'), 100.0, 4.7, tr('21.4× 快', '21.4× faster'), '3429s', '160s'],
-          [tr('LIB 耗时', 'LIB Time'), 100.0, 5.4, tr('18.4× 快', '18.4× faster'), '2288s', '124s'],
+          [tr('LIB 耗时', 'LIB Time'), 100.0, 10.1, tr('9.9× 快', '9.9× faster'), '2344s', '237s'],
           [tr('生成词元', 'Gen Tok'), 100.0, 2.3, tr('44.1× 省', '44.1× fewer'), '94.4k', '2.1k'],
           [tr('RDE 掉落', 'RDE Drops'), 100.0, 25.0, '−75%', tr('12次', '12'), tr('3次', '3')]
         ]
       },
       {
         q: tr('为何胜过纯文本记忆？', 'Why executable over text-only memory?'),
-        note: tr('同冻结库严格 0 交互：Dojo +80 pp，LIBERO 4.0×，鞋架 0.10 vs 0.00。',
-                 'Same frozen DB, 0 input: Dojo +80 pp, LIBERO 4.0×, Shoes 0.10 vs 0.00.'),
+        note: tr('同冻结库严格 0 交互：Dojo +80 pp，LIBERO Obj-Task +20 pp / Spa-Swap +12.5 pp，鞋架 0.10 vs 0.00。',
+                 'Same frozen DB, 0 input: Dojo +80 pp, LIBERO Obj-Task +20 pp / Spa-Swap +12.5 pp, Shoes 0.10 vs 0.00.'),
         title: tr('同冻结库 0 交互：纯文本 vs 可执行记忆', 'Frozen-DB 0-Input: Text-Only vs Executable'),
         legendBase: tr('纯文本', 'Text-Only'),
         legendHar: tr('可执行记忆', 'Executable'),
         mode: 'higher',
         bars: [
           [tr('Dojo 5胜局', 'Dojo 5/5'), 20.0, 100.0, '+80 pp'],
-          [tr('LIB 16项', 'LIB All 16'), 6.2, 25.0, '4.0×'],
-          [tr('LIB 语言', 'LIB Lan'), 0.0, 50.0, '+50 pp'],
+          [tr('LIB Obj-Task', 'LIB Obj-Task'), 70.0, 90.0, '+20 pp'],
+          [tr('LIB Spa-Swap', 'LIB Spa-Swap'), 37.5, 50.0, '+12.5 pp'],
           [tr('B1K 鞋架', 'B1K Shoes'), 0.0, 10.0, '0.10 vs 0', '0.00', '0.10']
         ]
       },

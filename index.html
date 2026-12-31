@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="./site/layout.css?v=20261231t1">
   <link rel="stylesheet" href="./site/research.css?v=20261231t3">
-  <link rel="stylesheet" href="./site/pi-theme.css?v=20261231t2">
+  <link rel="stylesheet" href="./site/pi-theme.css?v=20261231v11">
   <link rel="stylesheet" href="./site/motion.css?v=20261231t8">
   <link rel="stylesheet" href="./site/figures.css?v=20261231t2">
   <link rel="stylesheet" href="./site/type-scale.css?v=20261231t1">
@@ -25,8 +25,9 @@
   <script src="./site/architecture-cards.js?v=20261230v2" defer></script>
   <script src="./site/innovations.js?v=20261230v2" defer></script>
   <script src="./site/study.js?v=20261231t1" defer></script>
-  <script src="./site/bench.js?v=20261231t1" defer></script>
-  <script src="./site/pi-modules.js?v=20261231t7" defer></script>
+  <script src="./site/libero-full151.js?v=20261231v11" defer></script>
+  <script src="./site/bench.js?v=20261231v11" defer></script>
+  <script src="./site/pi-modules.js?v=20261231v11" defer></script>
   <script src="./site/main.js?v=20261231t1" defer></script>
 </head>
 <body id="top">
@@ -109,7 +110,7 @@
       <div class="results-strip">
         <a href="#benchmarks" data-panel="abc"><span id="headline-abc">ABC · 全 100 组配对</span><strong><b id="start-rate">72</b>% → <b id="end-rate">82</b>%</strong><small id="headline-gain">+10 pp · 0 退步 · 79 零输入</small></a>
         <a href="#benchmarks" data-panel="robodojo"><span data-en="RoboDojo · 8-Cat Core">RoboDojo · 8 类核心</span><strong>12.5% → <b>62.5%</b></strong><small data-en="5.0× (+50 pp) · 21.4× faster">5.0× (+50 pp) · 提速 21.4×</small></a>
-        <a href="#benchmarks" data-panel="libero"><span data-en="LIBERO-Pro · Object OOD">LIBERO-Pro · Object OOD</span><strong>25% → <b>75%</b></strong><small data-en="3.0× (+50 pp) · 18.4× faster">3.0× (+50 pp) · 提速 18.4×</small></a>
+        <a href="#benchmarks" data-panel="libero"><span data-en="LIBERO-Pro · All 151 OOD">LIBERO-Pro · 全 151 项 OOD</span><strong>68.2% → <b>74.8%</b></strong><small data-en="604 runs · 4/4 suites up · Task +19.5 pp">全 604 局 · 4/4 套件升 · 任务 +19.5 pp</small></a>
         <a href="#benchmarks" data-panel="rde"><span data-en="RDE · All 3 Seeds (18d)">RDE · 全 3 组 18 天</span><strong><b>−75%</b> <span data-en="Drops">掉落</span></strong><small data-en="12→3 drops · 2.0× D2 sat">12→3 次 · 2.0× 满意</small></a>
         <a href="#benchmarks" data-panel="behavior"><span data-en="BEHAVIOR-1K · All 5 Cats">BEHAVIOR-1K · 全 5 类</span><strong>0% → <b>50%</b></strong><small data-en="3/6 positive · 0-int reuse">3/6 突破 · 0 交互复用</small></a>
       </div>
@@ -242,7 +243,7 @@
         <article class="inno-slide" id="inno-memory" data-innovation="1">
           <div class="inno-copy">
             <div class="inno-section-heading"><h3 data-en="Physical gate &amp; dual-track memory">物理验收与双轨可执行记忆</h3></div>
-            <p class="inno-prose" data-en="Only lift-and-hold verified motions (99.85%) enter live RGB-D skills; repeated misses condense via AutoDream into guardrails. Strictly 0-input replay converts 5/5 RoboDojo wins (+80 pp vs text-only, 21.4× faster) and beats text-only 4.0× on LIBERO-Pro.">仅通过起提与持物核验（99.85%）的动作进入活体 RGB-D 技能，反复失误经 AutoDream 凝结为护栏。同冻结库 0 交互在 RoboDojo 净胜纯文本 +80 pp（快 21.4×），LIBERO-Pro 达 4.0×。</p>
+            <p class="inno-prose" data-en="Only lift-and-hold verified motions (99.85%) enter live RGB-D skills; repeated misses condense via AutoDream into guardrails. Strictly 0-input replay converts 5/5 RoboDojo wins (+80 pp vs text-only, 21.4× faster) and reaches up to 9.9× speedup across all 151 LIBERO-Pro OOD tasks (90% vs 70% on Object-Task).">仅通过起提与持物核验（99.85%）的动作进入活体 RGB-D 技能，反复失误经 AutoDream 凝结为护栏。同冻结库 0 交互在 RoboDojo 净胜纯文本 +80 pp（快 21.4×），在 LIBERO-Pro 全 151 项最高提速 9.9×（Object-Task 90% vs 70%）。</p>
           </div>
           <div class="inno-media-pair">
             <figure class="inno-art">
@@ -318,7 +319,7 @@
       <div class="bench-selector" role="group" aria-label="选择基准明细" data-en-label="Choose benchmark detail">
         <button type="button" data-panel="abc" aria-pressed="true" aria-controls="abc">ABC <span class="tab-sub">100</span></button>
         <button type="button" data-panel="robodojo" aria-pressed="false" aria-controls="robodojo">RoboDojo <span class="tab-sub" data-en="33 Cats">33 类</span></button>
-        <button type="button" data-panel="libero" aria-pressed="false" aria-controls="libero">LIBERO-Pro <span class="tab-sub">4×4 OOD</span></button>
+        <button type="button" data-panel="libero" aria-pressed="false" aria-controls="libero">LIBERO-Pro <span class="tab-sub" data-en="151 OOD">全 151 项</span></button>
         <button type="button" data-panel="rde" aria-pressed="false" aria-controls="rde">Robot Daily Exam <span class="tab-sub" data-en="18d">18 天</span></button>
         <button type="button" data-panel="behavior" aria-pressed="false" aria-controls="behavior">BEHAVIOR-1K <span class="tab-sub" data-en="5 Cats">5 类</span></button>
         <button type="button" data-panel="gpt" aria-pressed="false" aria-controls="gpt">GPT / Codex <span class="tab-sub">MCP</span></button>
@@ -364,24 +365,24 @@
       </article>
 
       <article class="benchmark" id="libero" aria-label="LIBERO-Pro" hidden>
-        <p class="run-name">FlashRobo-27B-NVFP4 × Franka Panda <span data-en="4 OOD × 4 suites (16 tasks) · hover tile">全 4 类 OOD × 4 套件（16 项）· 悬停方块看明细</span></p>
+        <p class="run-name">FlashRobo-27B-NVFP4 × Franka Panda <span data-en="All 151 OOD tasks (604 audited runs) · hover tile">全 151 项 OOD（604 局过审）· 悬停方块看明细</span></p>
         <div class="results-top">
           <div class="scoreline">
-            <div><span data-en="Object 4-OOD">Object 套件</span><strong>75<small>% (3.0×)</small></strong></div>
-            <div><span data-en="2 Suites (8)">双套件 8 项</span><strong>62.5<small>% (37.5→62.5)</small></strong></div>
-            <div><span data-en="All 16 vs Text">全 16 项 vs 文本</span><strong>4.0×<small> (25 vs 6.2%)</small></strong></div>
-            <div><span data-en="Speedup">最高提速</span><strong>18.4×<small> (124s)</small></strong></div>
+            <div><span data-en="All 151 (T1)">全 151 项 (T1)</span><strong>74.8<small>% (68.2→74.8)</small></strong></div>
+            <div><span data-en="Task OOD (36)">任务 OOD (36)</span><strong>77.8<small>% (+19.5 pp)</small></strong></div>
+            <div><span data-en="Object Suite">Object 套件</span><strong>97.5<small>% (39/40)</small></strong></div>
+            <div><span data-en="0-Int Speedup">0 交互提速</span><strong>9.9×<small> (237s)</small></strong></div>
           </div>
-          <p data-en="All 4 unseen OOD shifts × 4 suites (64 audited runs, read-only MCP): 2.1× faster guided runs, 4.0× text-only under 0-input replay (0/4 text wins), 50% on language OOD (vs 0%).">全 4 类未见 OOD × 4 套件（64 局过审、只读 MCP）：引导均提速 2.1×；0 交互可执行记忆达纯文本 <strong>4.0×</strong>（4 胜局纯文本全败），语言扰动 <strong>0%→50%</strong>。</p>
+          <p data-en="All 151 clean LIBERO-Pro OOD tasks (4 suites × 4 shifts, 604 audited runs, read-only MCP): all 4 suites improve (Object 90.0→97.5%, Spatial 73.7→81.6%, Goal 57.9→65.8%, Long-10 48.6→51.4%), 64.9% zero-input (0.96 avg), faster mean active time (930s vs 988s), and 0-int replay up to 9.9× faster.">覆盖 LIBERO-Pro 全 151 项未见 OOD 任务（4 套件 × 4 扰动，<strong>604 局</strong>全过审、只读 MCP）：4 大套件全线正提升（Object 90.0→<strong>97.5%</strong>、Spatial 73.7→<strong>81.6%</strong>、Goal 57.9→<strong>65.8%</strong>、Long-10 48.6→<strong>51.4%</strong>），<strong>64.9%</strong> 局零干预（均 0.96 次），平均耗时反降（930s vs 988s），0 交互复用最高提速 <strong>9.9×</strong>。</p>
         </div>
         <div class="matrix-key">
-          <span><i class="both"></i><span data-en="Both pass">均通过</span> <b>2</b></span>
-          <span><i class="gain"></i><span data-en="New win (0-int ✓)">新增通关 (0 交互 ✓)</span> <b>3</b></span>
-          <span><i class="baseonly"></i><span data-en="Base only">仅基线</span> <b>1</b></span>
-          <span><i class="miss"></i><span data-en="Unsolved">未通过</span> <b>10</b></span>
-          <span><i class="intervened"></i><span data-en="Input">有交互</span> <b>15</b></span>
+          <span><i class="both"></i><span data-en="Both pass">均通过</span> <b>94</b></span>
+          <span><i class="gain"></i><span data-en="New win">新增</span> <b>19</b></span>
+          <span><i class="baseonly"></i><span data-en="Base only">仅基线</span> <b>9</b></span>
+          <span><i class="miss"></i><span data-en="Unsolved">未通过</span> <b>29</b></span>
+          <span><i class="intervened"></i><span data-en="Input">有交互</span> <b>53</b></span>
         </div>
-        <div class="matrix" id="libero-matrix" role="group" aria-label="LIBERO-Pro 全 16 项 OOD 矩阵" data-en-label="LIBERO-Pro 16-task OOD matrix"></div>
+        <div class="matrix" id="libero-matrix" role="group" aria-label="LIBERO-Pro 全 151 项 OOD 矩阵" data-en-label="LIBERO-Pro all 151 OOD tasks matrix"></div>
         <div class="race-card" id="libero-races"></div>
       </article>
 

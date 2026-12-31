@@ -191,82 +191,54 @@ window.createBench = function createBench({ $, tr, onLanguage }) {
       </div>`;
   }
 
-  /* ==================== 3. LIBERO-PRO 16 PAIRED OOD TASKS ==================== */
-  const LIBERO_GROUPS = [
-    {
-      nameZh: '语言改写 (lan)', nameEn: 'Language (lan)', stat: '0 → 2 / 4',
-      eps: [
-        { tag: 'Spatial', cls: 'gain', inp: true, tipZh: 'libero_spatial__lan__0 · T0 0/1 (1947s) → T1 1/1 (1交互/684s) → T2-Full 1/1 0交互 (12k/247s, 快7.9×) vs 纯文本 0/1', tipEn: 'libero_spatial__lan__0 · T0 & Text-Only 0/1 → T1 1/1 (1 int) → 0-input T2-Full 1/1 (12k/247s, 7.9× faster)' },
-        { tag: 'Object', cls: 'gain', inp: true, tipZh: 'libero_object__lan__0 · T0 0/1 (2840s) · T1 0/1 (3交互) → T2-Full 1/1 0交互 (28k/494s, 快5.7×) vs 纯文本 0/1', tipEn: 'libero_object__lan__0 · T0 & Text-Only 0/1 → 0-input T2-Full 1/1 (28k/494s, 5.7× faster)' },
-        { tag: 'Goal', cls: 'miss', inp: true, tipZh: 'libero_goal__lan__0 · 均未通过 (T1 5交互, 全过审)', tipEn: 'libero_goal__lan__0 · 0/1 across all 4 arms (T1 5 int, audited)' },
-        { tag: 'Long-10', cls: 'miss', inp: true, tipZh: 'libero_10__lan__0 · 均未通过 (T1 5交互, 全过审)', tipEn: 'libero_10__lan__0 · 0/1 across all 4 arms (T1 5 int, audited)' }
-      ]
-    },
-    {
-      nameZh: '位置换位 (swap)', nameEn: 'Position Swap (swap)', stat: '1 → 1 / 4',
-      eps: [
-        { tag: 'Spatial', cls: 'baseonly', inp: true, tipZh: 'libero_spatial__swap__1 · T0 1/1 (630s) · 纯文本 1/1 (613s) · T1 (2交互) / T2-Full 0/1', tipEn: 'libero_spatial__swap__1 · T0 & Text-Only 1/1 · T1 (2 int) / T2-Full 0/1' },
-        { tag: 'Object', cls: 'gain', inp: true, tipZh: 'libero_object__swap__0 · T0 0/1 (2288s) & 纯文本 0/1 (1323s) → T2-Full 1/1 0交互 (7.6k/124s, 快18.4×)', tipEn: 'libero_object__swap__0 · T0 & Text-Only 0/1 → 0-input T2-Full 1/1 (7.6k/124s, 18.4× faster)' },
-        { tag: 'Goal', cls: 'miss', inp: true, tipZh: 'libero_goal__swap__0 · 均未通过 (T1 3交互, 全过审)', tipEn: 'libero_goal__swap__0 · 0/1 across all 4 arms (T1 3 int, audited)' },
-        { tag: 'Long-10', cls: 'miss', inp: true, tipZh: 'libero_10__swap__0 · 均未通过 (T1 4交互, 全过审)', tipEn: 'libero_10__swap__0 · 0/1 across all 4 arms (T1 4 int, audited)' }
-      ]
-    },
-    {
-      nameZh: '任务目标 (task)', nameEn: 'Task Goal (task)', stat: '1 → 1 / 4',
-      eps: [
-        { tag: 'Spatial', cls: 'miss', inp: true, tipZh: 'libero_spatial__task__0 · 均未通过 (T1 2交互, 全过审)', tipEn: 'libero_spatial__task__0 · 0/1 across all 4 arms (T1 2 int, audited)' },
-        { tag: 'Object', cls: 'both', inp: false, tipZh: 'libero_object__task__0 · T0 1/1 (948s) · 纯文本退化 0/1 → T1 1/1 (0交互/297s) → T2-Full 1/1 0交互 (9k/150s, 快6.3×)', tipEn: 'libero_object__task__0 · T0 1/1 (948s), Text-Only 0/1 → T1 (0-int) & T2-Full 1/1 (9k/150s, 6.3× faster)' },
-        { tag: 'Goal', cls: 'miss', inp: true, tipZh: 'libero_goal__task__0 · 均未通过 (T1 4交互, 全过审)', tipEn: 'libero_goal__task__0 · 0/1 across all 4 arms (T1 4 int, audited)' },
-        { tag: 'Long-10', cls: 'miss', inp: true, tipZh: 'libero_10__task__0 · 均未通过 (T1 5交互, 全过审)', tipEn: 'libero_10__task__0 · 0/1 across all 4 arms (T1 5 int, audited)' }
-      ]
-    },
-    {
-      nameZh: '物体外观 (object)', nameEn: 'Object Shift (object)', stat: '1 → 1 / 4',
-      eps: [
-        { tag: 'Spatial', cls: 'both', inp: true, tipZh: 'libero_spatial__object__0 · T0 1/1 (73k/1648s) → T1 1/1 (1交互, 46k/950s, 省37%词元) · T2 0/1', tipEn: 'libero_spatial__object__0 · T0 1/1 (73k/1648s) → T1 1/1 (1 int, 46k/950s, −37% tokens) · T2 0/1' },
-        { tag: 'Object', cls: 'miss', inp: true, tipZh: 'libero_object__object__0 · 均未通过 (T1 3交互, 全过审)', tipEn: 'libero_object__object__0 · 0/1 across all 4 arms (T1 3 int, audited)' },
-        { tag: 'Goal', cls: 'miss', inp: true, tipZh: 'libero_goal__object__0 · 均未通过 (T1 5交互, 全过审)', tipEn: 'libero_goal__object__0 · 0/1 across all 4 arms (T1 5 int, audited)' },
-        { tag: 'Long-10', cls: 'miss', inp: true, tipZh: 'libero_10__object__0 · 均未通过 (T1 3交互, 全过审)', tipEn: 'libero_10__object__0 · 0/1 across all 4 arms (T1 3 int, audited)' }
-      ]
-    }
+  /* ==================== 3. LIBERO-PRO ALL 151 AUDITED OOD TASKS (604 RUNS) ==================== */
+  const LIBERO_SUITES = [
+    { key: 'libero_object', nameZh: 'LIBERO-Object (40)', nameEn: 'LIBERO-Object (40)' },
+    { key: 'libero_spatial', nameZh: 'LIBERO-Spatial (38)', nameEn: 'LIBERO-Spatial (38)' },
+    { key: 'libero_goal', nameZh: 'LIBERO-Goal (38)', nameEn: 'LIBERO-Goal (38)' },
+    { key: 'libero_10', nameZh: 'LIBERO-Long-10 (35)', nameEn: 'LIBERO-Long-10 (35)' }
   ];
 
   function renderLibero() {
     const wrap = $('#libero-matrix'), races = $('#libero-races');
     if (!wrap || !races) return;
     wrap.replaceChildren();
-    const head = document.createElement('div');
-    head.className = 'matrix-row matrix-colhead';
-    head.innerHTML = '<span></span><div class="cells libero-cells"><span class="col-lbl">Spatial</span><span class="col-lbl">Object</span><span class="col-lbl">Goal</span><span class="col-lbl">Long-10</span></div><span></span>';
-    wrap.append(head);
-    LIBERO_GROUPS.forEach(g => {
+    const rows = Array.isArray(window.LIBERO_FULL151) ? window.LIBERO_FULL151 : [];
+    LIBERO_SUITES.forEach(suite => {
+      const eps = rows.filter(r => r[1] === suite.key);
+      const t0w = eps.reduce((a, r) => a + r[3], 0);
+      const t1w = eps.reduce((a, r) => a + r[4], 0);
       const row = document.createElement('div');
       row.className = 'matrix-row';
       row.innerHTML = '<span class="task-name"></span><div class="cells libero-cells"></div><span class="task-stat"></span>';
-      $('.task-name', row).textContent = tr(g.nameZh, g.nameEn);
-      $('.task-stat', row).innerHTML = tr(g.stat, g.statEn || g.stat).replace(/→/g, '<span>→</span>');
-      g.eps.forEach(e => {
+      $('.task-name', row).textContent = tr(suite.nameZh, suite.nameEn);
+      $('.task-stat', row).innerHTML = t0w + ' <span>→</span> <b>' + t1w + '</b> <small>/ ' + eps.length + '</small>';
+      eps.forEach(r => {
+        const [tag, , pert, t0, t1, t2f, t2t, int1, s0, s1, sf, st] = r;
+        const cls = (t0 && t1) ? 'both' : (!t0 && t1) ? 'gain' : (t0 && !t1) ? 'baseonly' : 'miss';
+        const tipZh = () => `${tag} (${pert}) · T0 ${t0}/1 (${s0}s) → T1 ${t1}/1 (${int1}交互/${s1}s) · T2-Full ${t2f}/1 (${sf}s) vs 文本 ${t2t}/1 (${st}s)`;
+        const tipEn = () => `${tag} (${pert}) · T0 ${t0}/1 (${s0}s) → T1 ${t1}/1 (${int1} int/${s1}s) · T2-Full ${t2f}/1 (${sf}s) vs Text ${t2t}/1 (${st}s)`;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'cell ' + e.cls + (e.inp ? ' input' : '');
-        btn.setAttribute('aria-label', tr(e.tipZh, e.tipEn));
-        bindTip(btn, () => tr(e.tipZh, e.tipEn));
+        btn.className = 'cell ' + cls + (int1 > 0 ? ' input' : '');
+        btn.setAttribute('aria-label', tr(tipZh(), tipEn()));
+        bindTip(btn, () => tr(tipZh(), tipEn()));
         $('.cells', row).append(btn);
       });
       wrap.append(row);
     });
 
     const raceItems = [
-      { lblZh: 'libero_object__swap__0', lblEn: 'libero_object__swap__0', base: 2287.9, har: 124.4, pctZh: '18.4× 快 (−95%)', pctEn: '18.4× faster (−95%)' },
-      { lblZh: 'libero_spatial__lan__0', lblEn: 'libero_spatial__lan__0', base: 1947.4, har: 246.9, pctZh: '7.9× 快 (−87%)', pctEn: '7.9× faster (−87%)' },
-      { lblZh: 'libero_object__task__0', lblEn: 'libero_object__task__0', base: 948.4, har: 150.0, pctZh: '6.3× 快 (−84%)', pctEn: '6.3× faster (−84%)' },
-      { lblZh: 'libero_object__lan__0', lblEn: 'libero_object__lan__0', base: 2839.8, har: 494.0, pctZh: '5.7× 快 (−83%)', pctEn: '5.7× faster (−83%)' }
+      { lblZh: 'libero_object__task__4', lblEn: 'libero_object__task__4', base: 2344, har: 237, pctZh: '9.9× 快 (−90%)', pctEn: '9.9× faster (−90%)' },
+      { lblZh: 'libero_object__task__6', lblEn: 'libero_object__task__6', base: 1566, har: 331, pctZh: '4.7× 快 (−79%)', pctEn: '4.7× faster (−79%)' },
+      { lblZh: 'libero_10__lan__4', lblEn: 'libero_10__lan__4', base: 3105, har: 743, pctZh: '4.2× 快 (−76%)', pctEn: '4.2× faster (−76%)' },
+      { lblZh: 'libero_goal__task__8', lblEn: 'libero_goal__task__8', base: 1378, har: 363, pctZh: '3.8× 快 (−74%)', pctEn: '3.8× faster (−74%)' }
     ];
-    const maxS = 3000;
+    const maxS = 3200;
     races.innerHTML = `
       <div class="race-head">
-        <b>${tr('0 交互胜局耗时压缩（active_s）', '0-Input Win Speedup (active_s)')}</b>
-        <span>${tr('灰：裸 T0 · 金：T2 0 交互（纯文本 0/4）', 'Grey: Bare T0 · Gold: 0-Int T2 (Text 0/4)')}</span>
+        <b>${tr('0 交互复用耗时压缩（全 151 项实测 active_s）', '0-Input Replay Speedup (Full-151 active_s)')}</b>
+        <span>${tr('灰：裸 T0 · 金：T2-Full 严格 0 交互', 'Grey: Bare T0 · Gold: Strictly 0-Int T2-Full')}</span>
       </div>
       <div class="race-rows">
         ${raceItems.map(r => `

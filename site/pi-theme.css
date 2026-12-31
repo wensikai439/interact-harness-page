@@ -147,7 +147,7 @@ html[data-theme="dark"] .race-bar-val.is-har { color:#f2cb46 }
 .matrix-colhead { margin:2px 0 6px }
 .cells { display:grid; grid-template-columns:repeat(20,1fr); gap:5px }
 .cells.dojo-cells { grid-template-columns:repeat(8,32px); gap:8px }
-.cells.libero-cells { grid-template-columns:repeat(4,56px); gap:10px; justify-items:center }
+.cells.libero-cells { grid-template-columns:repeat(20,1fr); gap:5px }
 .cells.rde-cells { grid-template-columns:repeat(3,60px); gap:10px; justify-items:center }
 .cells.b1k-cells { grid-template-columns:repeat(2,68px); gap:10px; justify-items:center }
 .col-lbl { font:500 11.5px var(--font-mono); color:var(--muted); text-align:center; white-space:nowrap }
@@ -157,7 +157,6 @@ html[data-theme="dark"] .race-bar-val.is-har { color:#f2cb46 }
   transition:transform 150ms var(--ease-out);
 }
 .cells.dojo-cells .cell,
-.cells.libero-cells .cell,
 .cells.rde-cells .cell,
 .cells.b1k-cells .cell { width:32px; height:32px; border-radius:7px }
 .cell:active { transform:scale(0.93) }
@@ -184,9 +183,9 @@ html[data-theme="dark"] .cell.miss.input:before { background:rgba(244,242,237,0.
   .cells { grid-template-columns:repeat(10,1fr) }
   .cells.dojo-cells { grid-template-columns:repeat(8,28px); gap:6px }
   .cells.dojo-cells .cell,
-  .cells.libero-cells .cell,
   .cells.rde-cells .cell,
   .cells.b1k-cells .cell { width:28px; height:28px }
+  .cells.libero-cells { grid-template-columns:repeat(10,1fr) }
   .explorer { padding:14px }
   .bench-selector { gap:3px }
 }
