@@ -3,116 +3,97 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ==========================================================================
-     6 Real Web UI Rollouts — RUABench-style live telemetry cards adapted to our
-     Warm Gallery Paper + Mineral Sage + Warm Gold editorial style
+     6 Real Web UI Rollouts — Clean 3D Curved Cinema Ribbon (RUABench Watch-
+     Every-Rollout fluidity adapted to Warm Gallery Paper + Mineral Sage)
      ========================================================================== */
   const DEMOS = [
     {
       id: 'r1-trash',
+      dur: '0:11',
       tag: 'R1 Pro · BEHAVIOR-1K',
-      titleZh: '一点即达，底盘随动。',
+      kpiZh: 'Q 0.333 vs 基线 0.000',
+      kpiEn: 'Q 0.333 vs 0.000',
+      titleZh: '一点即达，底盘随动',
       titleEn: 'Pin once. Steer the base.',
-      subZh: '真实 UI 点选地面蓝罐，驱动轮式底盘靠近抓取并入桶（Q = 0.333 vs 基线 0.000）。',
-      subEn: 'Click the floor can in live UI to drive, grasp, and dispose (Q = 0.333 vs 0.000).',
+      subZh: '点选地面蓝罐生成红准星，驱动轮式底盘靠近抓取并入桶。',
+      subEn: 'Click the floor can in live UI to drive, grasp, and dispose.',
       src: './qwen%20harness/demo/R1-Trash-L5-T1.mp4?v=20261230clean',
-      poster: './qwen%20harness/docs/R1-Trash-L5-T1.jpg?v=20261230clean',
-      meterZh: '交互预算 · 1/5',
-      meterEn: 'Interaction · 1/5',
-      beats: [
-        { at: 0.0, tone: 'coral', pillZh: '客厅视角 · 待指认', pillEn: 'Head RGB · Ready', wordZh: '观察。', wordEn: 'Observe.', metric: t => [t.toFixed(1) + 's', 'live'], fill: (t, d) => Math.min(0.28, (t / d) * 0.9) },
-        { at: 2.6, tone: 'gold', pillZh: 'UI 红准星 · 3D 投影', pillEn: 'Click Pin · 3D RGB-D', wordZh: '点选。', wordEn: 'Pin.', metric: () => ['1 / 5', 'int'], fill: (t, d) => Math.min(0.72, t / d) },
-        { at: 7.2, tone: 'sage', pillZh: '移动抓取 · 入桶验收', pillEn: 'Grasp · Verified', wordZh: '执行。', wordEn: 'Act.', metric: () => ['Q 0.333', 'vs 0.000'], fill: (t, d) => t / d }
-      ]
+      poster: './qwen%20harness/docs/R1-Trash-L5-T1.jpg?v=20261230clean'
     },
     {
       id: 'r1-servo',
+      dur: '0:59',
       tag: 'R1 Pro · BEHAVIOR-1K',
-      titleZh: '连续点选，长程巡航。',
+      kpiZh: '连续 3 点 · 转向 90°',
+      kpiEn: '3 chained pins · 90° turn',
+      titleZh: '连续点选，长程巡航',
       titleEn: 'Chain pins. Cross the room.',
-      subZh: '依次点选地面落点、转向书架 90° 并指定左手抓书，全程实时点选牵引。',
-      subEn: 'Pin a floor waypoint, turn 90° to the shelf, then pin the target book for left-arm grasp.',
+      subZh: '依次点选地面落点、转向书架 90° 并指定左手抓书。',
+      subEn: 'Pin floor waypoint, turn 90° to shelf, then pin target book.',
       src: './qwen%20harness/demo/R1-Servo.mp4?v=20261230clean',
-      poster: './qwen%20harness/docs/R1-Servo-UI.jpg?v=20261230clean',
-      meterZh: '长程点选链',
-      meterEn: 'Chained click pins',
-      beats: [
-        { at: 0.0, tone: 'gold', pillZh: '落点 1 · 底盘行进', pillEn: 'Pin 1 · Floor Waypoint', wordZh: '行进。', wordEn: 'Move.', metric: () => ['1 / 3', 'pins'], fill: (t, d) => t / d },
-        { at: 18.0, tone: 'coral', pillZh: '落点 2 · 转向书架 90°', pillEn: 'Pin 2 · Rotate 90°', wordZh: '转向。', wordEn: 'Turn.', metric: () => ['2 / 3', '90° yaw'], fill: (t, d) => t / d },
-        { at: 38.0, tone: 'sage', pillZh: '落点 3 · 左手抓书', pillEn: 'Pin 3 · Left-Arm Grasp', wordZh: '抓取。', wordEn: 'Grasp.', metric: () => ['3 / 3', 'locked'], fill: (t, d) => t / d }
-      ]
+      poster: './qwen%20harness/docs/R1-Servo-UI.jpg?v=20261230clean'
     },
     {
       id: 'point-ask',
+      dur: '0:30',
       tag: 'YAM · ABC',
-      titleZh: '歧义轻问，点选即答。',
+      kpiZh: '临时旁路 · +0 词元残留',
+      kpiEn: 'Side probe · +0 tok',
+      titleZh: '歧义轻问，点选即答',
       titleEn: 'Ask once. Answer by click.',
-      subZh: '指令模糊时开启临时旁路轻问颜色偏好，点选目标后旁路清空（+0 词元残留）。',
-      subEn: 'Ambiguous goal opens one disposable side probe; clicking the fruit executes (+0 tok).',
+      subZh: '指令模糊时开临时旁路问偏好，点选目标水果即执行。',
+      subEn: 'Ambiguous request triggers one disposable probe; click executes.',
       src: './omni%20harness/demo/Point.mp4?v=20261230clean',
-      poster: './qwen%20harness/docs/Point-UI.jpg?v=20261230clean',
-      meterZh: '临时旁路 · +0 词元',
-      meterEn: 'Side-channel · +0 tok',
-      beats: [
-        { at: 0.0, tone: 'coral', pillZh: '歧义触发 · 旁路发问', pillEn: 'Ambiguity · Side Probe', wordZh: '轻问。', wordEn: 'Ask.', metric: () => ['Ask 1×', 'probe'], fill: (t, d) => t / d },
-        { at: 9.0, tone: 'gold', pillZh: '点选目标 · 答完即清', pillEn: 'Click Target · Discard', wordZh: '指认。', wordEn: 'Click.', metric: () => ['+0 tok', 'context'], fill: (t, d) => t / d },
-        { at: 18.0, tone: 'sage', pillZh: '主策略直达执行', pillEn: 'Policy Executing', wordZh: '执行。', wordEn: 'Act.', metric: () => ['19 / 20', 'probe acc'], fill: (t, d) => t / d }
-      ]
+      poster: './qwen%20harness/docs/Point-UI.jpg?v=20261230clean'
     },
     {
       id: 'r1-keys',
+      dur: '0:26',
       tag: 'R1 Pro · Mobile',
-      titleZh: '实时问答，听令靠台。',
+      kpiZh: '864 ms 响应 · 零误抓',
+      kpiEn: '864 ms response · 0 miss',
+      titleZh: '实时问答，听令靠台',
       titleEn: 'See live. Approach on cue.',
-      subZh: '头部视角实时作答杯子颜色，响应短指令平移底盘靠台而不误抓。',
-      subEn: 'Answers cup color from head view and translates base close without false grasp.',
+      subZh: '头部视角实时作答杯色，响应短指令平移底盘靠台而不误抓。',
+      subEn: 'Answers cup color from head view and approaches on command.',
       src: './omni%20harness/demo/R1-Keys.mp4?v=20261230clean',
-      poster: './qwen%20harness/docs/R1-Keys.jpg?v=20261230clean',
-      meterZh: '在途响应 · 864 ms',
-      meterEn: 'Mid-run · 864 ms',
-      beats: [
-        { at: 0.0, tone: 'gold', pillZh: '头部视角 · 实时问答', pillEn: 'Head View · Live VQA', wordZh: '作答。', wordEn: 'Answer.', metric: t => [t.toFixed(1) + 's', 'VQA'], fill: (t, d) => t / d },
-        { at: 9.0, tone: 'coral', pillZh: '短指令 · 靠台不抓', pillEn: 'Cue · Approach Only', wordZh: '靠台。', wordEn: 'Approach.', metric: () => ['864 ms', 'redirect'], fill: (t, d) => t / d },
-        { at: 18.0, tone: 'sage', pillZh: '底盘到位 · 零误抓', pillEn: 'Base Aligned · Safe', wordZh: '到位。', wordEn: 'Ready.', metric: () => ['0 miss', 'safe'], fill: (t, d) => t / d }
-      ]
+      poster: './qwen%20harness/docs/R1-Keys.jpg?v=20261230clean'
     },
     {
       id: 'r1-shoes',
+      dur: '0:10',
       tag: 'R1 Pro · BEHAVIOR-1K',
-      titleZh: '零交互，复现旧技能。',
+      kpiZh: '0 / 0 交互 · Q 0.100',
+      kpiEn: '0 / 0 input · Q 0.100',
+      titleZh: '零交互，复现旧技能',
       titleEn: 'Zero input. Verified reuse.',
-      subZh: '0/0 交互只读冻结记忆库并展示记忆抽屉，自主穿过玄关放鞋上架（Q = 0.100 vs 纯文本 0.000）。',
-      subEn: '0/0 input loads frozen skills with live memory drawer (Q = 0.100 vs text-only 0.000).',
+      subZh: '0/0 交互只读冻结库并展示记忆抽屉，自主穿过玄关放鞋上架。',
+      subEn: '0/0 input loads frozen skills across the hallway (vs text-only 0.000).',
       src: './qwen%20harness/demo/R1-Shoes-L7-T2.mp4?v=20261230clean',
-      poster: './qwen%20harness/docs/R1-Shoes-L7-T2.jpg?v=20261230clean',
-      meterZh: '严格 0 交互复用',
-      meterEn: 'Strict 0-input reuse',
-      beats: [
-        { at: 0.0, tone: 'gold', pillZh: '冻结记忆库 · 只读加载', pillEn: 'Frozen DB · Read-Only', wordZh: '冻结。', wordEn: 'Frozen.', metric: () => ['0 / 0', 'int'], fill: (t, d) => t / d },
-        { at: 3.4, tone: 'sage', pillZh: 'RGB-D 活体视觉重锚', pillEn: 'Live RGB-D Re-Anchor', wordZh: '重锚。', wordEn: 'Anchor.', metric: () => ['0 / 0', 'auto'], fill: (t, d) => t / d },
-        { at: 7.0, tone: 'sage', pillZh: '自主放鞋 · 纯文本 0.00', pillEn: 'Placed · Text-Only 0.00', wordZh: '复用。', wordEn: 'Reuse.', metric: () => ['Q 0.100', 'vs 0.000'], fill: (t, d) => t / d }
-      ]
+      poster: './qwen%20harness/docs/R1-Shoes-L7-T2.jpg?v=20261230clean'
     },
     {
       id: 'libero-pair',
+      dur: '0:16',
       tag: 'Franka · LIBERO-Pro',
-      titleZh: '双点入库，次轮快 7.9×。',
+      kpiZh: '0 交互提速 7.9×',
+      kpiEn: '7.9× faster · 0-int',
+      titleZh: '双点入库，次轮快 7.9×',
       titleEn: 'Pair once. Replay 7.9× faster.',
-      subZh: '单次抓→放双点配对验稳入库，次轮双视口严格 0 交互复现（1947s → 247s）。',
-      subEn: 'Single paired pick-place pin, then strictly 0-input dual-view replay (1947s → 247s).',
+      subZh: '单次抓→放双点配对验稳入库，次轮双视口严格 0 交互复现。',
+      subEn: 'Single paired pick-place pin, then strictly 0-input dual-view replay.',
       src: './qwen%20harness/demo/Libero-SpatialLan-3Arm.mp4?v=20261230clean',
-      poster: './qwen%20harness/docs/Libero-SpatialLan-3Arm.jpg?v=20261230clean',
-      meterZh: '耗时压缩 · 1947s → 247s',
-      meterEn: 'Speedup · 1947s → 247s',
-      beats: [
-        { at: 0.0, tone: 'gold', pillZh: '阶段 1 · 抓放双点配对', pillEn: 'Stage 1 · Paired Pin', wordZh: '双点。', wordEn: 'Pair.', metric: () => ['1 pair', 'guided'], fill: (t, d) => t / d },
-        { at: 5.5, tone: 'sage', pillZh: '阶段 2 · 0 交互双视口', pillEn: 'Stage 2 · 0-Input Replay', wordZh: '复现。', wordEn: 'Replay.', metric: (t, d) => { const u = Math.min(1, Math.max(0, (t - 5.5) / Math.max(1, d - 5.5))); return [(1 + 6.9 * u).toFixed(1) + '×', 'faster']; }, fill: (t, d) => t / d },
-        { at: 11.5, tone: 'sage', pillZh: '耗时压减 87% · 纯文本 0/1', pillEn: '−87% Time · Text 0/1', wordZh: '7.9×。', wordEn: '7.9×.', metric: () => ['247s', 'vs 1947s'], fill: (t, d) => t / d }
-      ]
+      poster: './qwen%20harness/docs/Libero-SpatialLan-3Arm.jpg?v=20261230clean'
     }
   ];
 
-  const demoGrid = $('#demo-grid');
-  const demoWrap = demoGrid ? demoGrid.parentElement : null;
+  const cinemaStage = $('#demo-grid');
+  const cinemaTrack = $('#cinema-track');
+  const cinemaCaption = $('.cinema-caption');
+  const cinemaTag = $('#cinema-tag');
+  const cinemaKpi = $('#cinema-kpi');
+  const cinemaTitle = $('#cinema-title');
+  const cinemaSub = $('#cinema-sub');
   const demoPrev = $('#demo-prev');
   const demoNext = $('#demo-next');
   const demoCounter = $('#demo-counter');
@@ -125,87 +106,125 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
   const modalClose = $('#demo-modal-close');
   const modalPrev = $('#demo-modal-prev');
   const modalNext = $('#demo-modal-next');
-  const cardState = [];
+
+  const slides = [];
+  const dotBtns = [];
+  const N = DEMOS.length;
+  let pos = 0;
+  let target = 0;
+  let activeIdx = 0;
+  let stageVisible = false;
   let modalOpen = false;
   let activeModalIdx = -1;
   let lastTrigger = null;
   let suppressClickUntil = 0;
 
-  function getBeat(demo, t) {
-    let chosen = demo.beats[0];
-    for (const b of demo.beats) if (t >= b.at) chosen = b;
-    return chosen;
-  }
+  function mod(i) { return ((i % N) + N) % N; }
 
-  function updateCard(st) {
-    const { demo, card, video, pillTxt, metricVal, metricUnit, wordEl, fillEl, seamEl } = st;
-    const dur = video.duration && isFinite(video.duration) && video.duration > 0 ? video.duration : 12.0;
-    const t = video.currentTime || 0;
-    const beat = getBeat(demo, t);
-    const beatKey = beat.at + ':' + document.documentElement.lang;
-    const pct = Math.max(0, Math.min(1, beat.fill ? beat.fill(t, dur) : t / dur));
-
-    if (st.lastBeat !== beatKey) {
-      st.lastBeat = beatKey;
-      card.dataset.tone = beat.tone;
-      pillTxt.textContent = tr(beat.pillZh, beat.pillEn);
-      wordEl.textContent = tr(beat.wordZh, beat.wordEn);
-      wordEl.classList.remove('is-pop');
-      void wordEl.offsetWidth;
-      wordEl.classList.add('is-pop');
-    }
-    const [val, unit] = beat.metric(t, dur);
-    if (st.lastMetric !== val + unit) {
-      st.lastMetric = val + unit;
-      metricVal.textContent = val;
-      metricUnit.textContent = unit;
-    }
-    const sx = 'scaleX(' + pct.toFixed(4) + ')';
-    fillEl.style.transform = sx;
-    seamEl.style.transform = sx;
-  }
-
-  function syncDemoText() {
-    for (const st of cardState) {
-      st.meterLbl.textContent = tr(st.demo.meterZh, st.demo.meterEn);
-      st.titleEl.textContent = tr(st.demo.titleZh, st.demo.titleEn);
-      st.subEl.textContent = tr(st.demo.subZh, st.demo.subEn);
-      st.openHint.textContent = tr('全屏观看 ↗', 'Watch full ↗');
-      st.card.setAttribute('aria-label', tr(st.demo.titleZh, st.demo.titleEn) + ' — ' + st.demo.tag);
-      st.lastBeat = '';
-      updateCard(st);
+  function syncCaption(animate = false) {
+    const d = DEMOS[activeIdx];
+    if (!d) return;
+    if (demoCounter) demoCounter.textContent = String(activeIdx + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
+    if (cinemaTag) cinemaTag.textContent = d.tag;
+    if (cinemaKpi) cinemaKpi.textContent = tr(d.kpiZh, d.kpiEn);
+    if (cinemaTitle) cinemaTitle.textContent = tr(d.titleZh, d.titleEn);
+    if (cinemaSub) cinemaSub.textContent = tr(d.subZh, d.subEn);
+    dotBtns.forEach((b, i) => b.setAttribute('aria-selected', String(i === activeIdx)));
+    if (animate && cinemaCaption) {
+      cinemaCaption.classList.remove('is-swap');
+      void cinemaCaption.offsetWidth;
+      cinemaCaption.classList.add('is-swap');
     }
     if (modalOpen && activeModalIdx >= 0) {
-      const d = DEMOS[activeModalIdx];
-      modalTitle.textContent = tr(d.titleZh, d.titleEn);
-      modalNote.textContent = tr(d.subZh, d.subEn);
+      const md = DEMOS[activeModalIdx];
+      modalTitle.textContent = tr(md.titleZh, md.titleEn);
+      modalNote.textContent = tr(md.subZh, md.subEn);
     }
+  }
+
+  function syncPlayback() {
+    slides.forEach((st, i) => {
+      const isCenter = i === activeIdx;
+      st.el.classList.toggle('is-center', isCenter);
+      if (isCenter && stageVisible && !modalOpen && !document.hidden && !reduced.matches) {
+        st.video.play().catch(() => {});
+      } else {
+        try { st.video.pause(); } catch (_) {}
+      }
+    });
+  }
+
+  function goTo(newTarget) {
+    target = newTarget;
+    const nextIdx = mod(Math.round(target));
+    if (nextIdx !== activeIdx) {
+      activeIdx = nextIdx;
+      syncCaption(true);
+      syncPlayback();
+    }
+    if (reduced.matches) {
+      pos = target;
+      layoutSlides();
+    }
+  }
+
+  function shortestStep(idx) {
+    const cur = mod(Math.round(target));
+    let diff = idx - cur;
+    if (diff > N / 2) diff -= N;
+    if (diff < -N / 2) diff += N;
+    goTo(Math.round(target) + diff);
+  }
+
+  function layoutSlides() {
+    if (!cinemaStage || !slides.length) return;
+    if (cinemaStage.scrollLeft) cinemaStage.scrollLeft = 0;
+    const cardW = slides[0].el.offsetWidth || 540;
+    slides.forEach((st, i) => {
+      let d = (i - pos) % N;
+      if (d > N / 2) d -= N;
+      if (d < -N / 2) d += N;
+      const ad = Math.abs(d);
+      const sign = d < 0 ? -1 : 1;
+      const xFrac = ad <= 1 ? ad * 0.72 : 0.72 + (ad - 1) * 0.50;
+      const xPx = sign * xFrac * cardW;
+      const zPx = -Math.pow(ad, 1.35) * 140;
+      const rotY = Math.max(-34, Math.min(34, -d * 18));
+      const scale = Math.max(0.68, 1 - ad * 0.14);
+      const opacity = ad > 2.35 ? 0 : Math.max(0, 1 - Math.pow(ad / 2.55, 1.5));
+      const zIdx = Math.round(50 - ad * 10);
+
+      st.el.style.transform =
+        'translate3d(calc(-50% + ' + xPx.toFixed(1) + 'px), -50%, ' + zPx.toFixed(1) + 'px) ' +
+        'rotateY(' + rotY.toFixed(2) + 'deg) scale(' + scale.toFixed(4) + ')';
+      st.el.style.opacity = opacity.toFixed(3);
+      st.el.style.zIndex = String(zIdx);
+      st.el.style.pointerEvents = opacity < 0.08 ? 'none' : 'auto';
+    });
   }
 
   function showModalIndex(idx, syncTime = false) {
-    const n = cardState.length;
-    if (!n) return;
-    activeModalIdx = ((idx % n) + n) % n;
-    const st = cardState[activeModalIdx];
-    modalMeta.textContent = st.demo.tag + '  ·  ' + (activeModalIdx + 1) + ' / ' + n;
-    modalTitle.textContent = tr(st.demo.titleZh, st.demo.titleEn);
-    modalNote.textContent = tr(st.demo.subZh, st.demo.subEn);
-    modalVid.poster = st.demo.poster;
-    if (modalVid.dataset.src !== st.demo.src) {
-      modalVid.dataset.src = st.demo.src;
-      modalVid.src = st.demo.src;
+    activeModalIdx = mod(idx);
+    const st = slides[activeModalIdx];
+    const d = st.demo;
+    modalMeta.textContent = d.tag + '  ·  ' + String(activeModalIdx + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
+    modalTitle.textContent = tr(d.titleZh, d.titleEn);
+    modalNote.textContent = tr(d.subZh, d.subEn);
+    modalVid.poster = d.poster;
+    if (modalVid.dataset.src !== d.src) {
+      modalVid.dataset.src = d.src;
+      modalVid.src = d.src;
     }
     try { modalVid.currentTime = syncTime ? (st.video.currentTime || 0) : 0; } catch (_) {}
     modalVid.play().catch(() => {});
   }
 
-  function openModal(st) {
+  function openModal(idx) {
     if (!modal || !modalVid) return;
-    if (performance.now() < suppressClickUntil) return;
-    lastTrigger = st.card;
+    lastTrigger = slides[idx].el;
     modalOpen = true;
-    cardState.forEach(s => { try { s.video.pause(); } catch (_) {} });
-    showModalIndex(cardState.indexOf(st), true);
+    syncPlayback();
+    showModalIndex(idx, true);
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     if (modalClose) modalClose.focus();
@@ -218,10 +237,8 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
     try { modalVid.pause(); } catch (_) {}
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
-    if (!reduced.matches && !document.hidden) {
-      cardState.forEach(s => { if (s.visible) s.video.play().catch(() => {}); });
-    }
-    if (lastTrigger) lastTrigger.focus();
+    syncPlayback();
+    if (lastTrigger) lastTrigger.focus({ preventScroll: true });
   }
 
   if (modal) {
@@ -237,116 +254,36 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
     });
   }
 
-  if (demoGrid) {
-    const dotBtns = [];
-    let currentReelIdx = 0;
-
-    function scrollToReel(idx) {
-      const targetIdx = Math.max(0, Math.min(cardState.length - 1, idx));
-      const card = cardState[targetIdx] && cardState[targetIdx].card;
-      if (!card) return;
-      demoGrid.scrollTo({
-        left: Math.max(0, card.offsetLeft - 4),
-        behavior: reduced.matches ? 'instant' : 'smooth'
-      });
-    }
-
-    function syncReelChrome() {
-      const maxScroll = Math.max(0, demoGrid.scrollWidth - demoGrid.clientWidth);
-      const sl = demoGrid.scrollLeft;
-      if (demoWrap) {
-        demoWrap.style.setProperty('--fade-left', sl > 8 ? '1' : '0');
-        demoWrap.style.setProperty('--fade-right', sl < maxScroll - 8 ? '1' : '0');
-      }
-      if (demoPrev) demoPrev.disabled = sl <= 8;
-      if (demoNext) demoNext.disabled = sl >= maxScroll - 8;
-
-      // Highlight cards visibly inside the filmstrip viewport & track leading index
-      const gridRect = demoGrid.getBoundingClientRect();
-      let bestIdx = 0;
-      let bestDist = Infinity;
-      cardState.forEach((st, i) => {
-        const r = st.card.getBoundingClientRect();
-        const visW = Math.max(0, Math.min(r.right, gridRect.right) - Math.max(r.left, gridRect.left));
-        const inView = r.width > 0 && (visW / r.width) >= 0.45;
-        st.card.classList.toggle('is-inview', inView);
-        const dist = Math.abs(r.left - gridRect.left);
-        if (dist < bestDist) { bestDist = dist; bestIdx = i; }
-      });
-      if (sl >= maxScroll - 8 && cardState.length) bestIdx = cardState.length - 1;
-      currentReelIdx = bestIdx;
-      if (demoCounter) demoCounter.textContent = (bestIdx + 1) + ' / ' + cardState.length;
-      dotBtns.forEach((b, i) => b.setAttribute('aria-selected', String(i === bestIdx)));
-    }
-
-    const io = new IntersectionObserver(entries => {
-      for (const e of entries) {
-        const st = cardState.find(s => s.card === e.target);
-        if (!st) continue;
-        st.visible = e.isIntersecting;
-        if (st.visible && !modalOpen && !document.hidden && !reduced.matches) {
-          st.video.play().catch(() => {});
-        } else {
-          try { st.video.pause(); } catch (_) {}
-        }
-      }
-    }, { root: null, rootMargin: '80px 0px', threshold: 0.12 });
-
+  if (cinemaStage && cinemaTrack) {
     DEMOS.forEach((demo, idx) => {
-      const card = document.createElement('article');
-      card.className = 'demo-card';
-      card.tabIndex = 0;
-      card.setAttribute('role', 'button');
-      card.dataset.tone = demo.beats[0].tone;
-      card.innerHTML = `
-        <div class="demo-stage">
-          <video class="demo-vid" muted loop playsinline preload="metadata" poster="${demo.poster}" src="${demo.src}"></video>
-          <div class="demo-scrim" aria-hidden="true"></div>
-          <div class="demo-pill"><i class="demo-dot" aria-hidden="true"></i><span class="demo-pill-txt"></span></div>
-          <div class="demo-metric"><span class="demo-metric-val"></span><span class="demo-metric-unit"></span></div>
-          <div class="demo-hud-bottom">
-            <span class="demo-word"></span>
-            <div class="demo-meter">
-              <span class="demo-meter-lbl"></span>
-              <span class="demo-track"><i class="demo-fill"></i></span>
-            </div>
-          </div>
-        </div>
-        <div class="demo-seam-rail" aria-hidden="true"><i class="demo-seam-fill"></i></div>
-        <div class="demo-body">
-          <div class="demo-meta-row">
-            <span class="demo-tag">${demo.tag}</span>
-            <span class="demo-open-hint"></span>
-          </div>
-          <h3 class="demo-title"></h3>
-          <p class="demo-sub"></p>
-        </div>`;
+      const el = document.createElement('article');
+      el.className = 'cinema-slide' + (idx === 0 ? ' is-center' : '');
+      el.tabIndex = 0;
+      el.setAttribute('role', 'button');
+      el.innerHTML = `
+        <video class="cinema-vid" muted loop playsinline preload="metadata" poster="${demo.poster}" src="${demo.src}"></video>
+        <span class="cinema-dur">${demo.dur}</span>
+        <div class="cinema-prog" aria-hidden="true"><i class="cinema-prog-fill"></i></div>`;
 
       const st = {
         demo,
-        card,
-        video: card.querySelector('.demo-vid'),
-        pillTxt: card.querySelector('.demo-pill-txt'),
-        metricVal: card.querySelector('.demo-metric-val'),
-        metricUnit: card.querySelector('.demo-metric-unit'),
-        wordEl: card.querySelector('.demo-word'),
-        meterLbl: card.querySelector('.demo-meter-lbl'),
-        fillEl: card.querySelector('.demo-fill'),
-        seamEl: card.querySelector('.demo-seam-fill'),
-        titleEl: card.querySelector('.demo-title'),
-        subEl: card.querySelector('.demo-sub'),
-        openHint: card.querySelector('.demo-open-hint'),
-        visible: false,
-        lastBeat: '',
-        lastMetric: ''
+        el,
+        video: el.querySelector('.cinema-vid'),
+        progFill: el.querySelector('.cinema-prog-fill')
       };
-      card.addEventListener('click', () => openModal(st));
-      card.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(st); }
+
+      function activate() {
+        if (performance.now() < suppressClickUntil) return;
+        if (idx === activeIdx) openModal(idx);
+        else shortestStep(idx);
+      }
+      el.addEventListener('click', activate);
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
       });
-      cardState.push(st);
-      demoGrid.appendChild(card);
-      io.observe(card);
+
+      slides.push(st);
+      cinemaTrack.appendChild(el);
 
       if (demoDots) {
         const dot = document.createElement('button');
@@ -354,61 +291,111 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
         dot.className = 'demo-reel-dot';
         dot.setAttribute('role', 'tab');
         dot.setAttribute('aria-selected', String(idx === 0));
-        dot.setAttribute('aria-label', (idx + 1) + ' / ' + DEMOS.length);
-        dot.addEventListener('click', () => scrollToReel(idx));
+        dot.setAttribute('aria-label', (idx + 1) + ' / ' + N);
+        dot.addEventListener('click', () => shortestStep(idx));
         demoDots.appendChild(dot);
         dotBtns.push(dot);
       }
     });
 
-    if (demoPrev) demoPrev.addEventListener('click', () => scrollToReel(currentReelIdx - 1));
-    if (demoNext) demoNext.addEventListener('click', () => scrollToReel(currentReelIdx + 1));
+    if (demoPrev) demoPrev.addEventListener('click', e => { e.stopPropagation(); goTo(Math.round(target) - 1); });
+    if (demoNext) demoNext.addEventListener('click', e => { e.stopPropagation(); goTo(Math.round(target) + 1); });
 
-    // Pointer drag-to-scrub like a cinema filmstrip (distinguishes drag from click)
-    let dragging = false, dragStartX = 0, dragStartScroll = 0, dragMoved = false;
-    demoGrid.addEventListener('pointerdown', e => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    // Smooth pointer drag-to-spin with velocity inertia (mouse + touch)
+    let dragging = false, dragStartX = 0, dragStartPos = 0, dragMoved = false, lastX = 0, lastT = 0, velocity = 0;
+    cinemaStage.addEventListener('pointerdown', e => {
+      if (e.target.closest('.cinema-arrow')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
       dragging = true;
       dragMoved = false;
-      dragStartX = e.clientX;
-      dragStartScroll = demoGrid.scrollLeft;
-      demoGrid.classList.add('is-dragging');
+      dragStartX = lastX = e.clientX;
+      dragStartPos = pos;
+      lastT = performance.now();
+      velocity = 0;
+      cinemaStage.classList.add('is-dragging');
     });
     addEventListener('pointermove', e => {
       if (!dragging) return;
       const dx = e.clientX - dragStartX;
       if (Math.abs(dx) > 6) dragMoved = true;
-      if (dragMoved) demoGrid.scrollLeft = dragStartScroll - dx;
+      if (!dragMoved) return;
+      const now = performance.now();
+      const dt = Math.max(8, now - lastT);
+      const cardW = slides[0].el.offsetWidth || 540;
+      velocity = -((e.clientX - lastX) / (cardW * 0.72)) / (dt / 1000);
+      lastX = e.clientX;
+      lastT = now;
+      pos = target = dragStartPos - dx / (cardW * 0.72);
+      const liveIdx = mod(Math.round(pos));
+      if (liveIdx !== activeIdx) {
+        activeIdx = liveIdx;
+        syncCaption(false);
+        syncPlayback();
+      }
     });
     addEventListener('pointerup', () => {
       if (!dragging) return;
       dragging = false;
-      demoGrid.classList.remove('is-dragging');
-      if (dragMoved) suppressClickUntil = performance.now() + 200;
+      cinemaStage.classList.remove('is-dragging');
+      if (dragMoved) {
+        suppressClickUntil = performance.now() + 220;
+        const clampedV = Math.max(-2.4, Math.min(2.4, velocity));
+        goTo(Math.round(pos + clampedV * 0.16));
+      }
     });
 
-    demoGrid.addEventListener('scroll', syncReelChrome, { passive: true });
-    addEventListener('resize', syncReelChrome);
-    requestAnimationFrame(syncReelChrome);
+    // Horizontal trackpad / shift-wheel swipe support
+    let wheelLock = 0;
+    cinemaStage.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 12) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now < wheelLock) return;
+      wheelLock = now + 260;
+      goTo(Math.round(target) + (e.deltaX > 0 ? 1 : -1));
+    }, { passive: false });
 
-    function tickDemos() {
-      if (!modalOpen && !document.hidden) {
-        for (const st of cardState) if (st.visible) updateCard(st);
-      }
-      requestAnimationFrame(tickDemos);
-    }
-    document.addEventListener('visibilitychange', () => {
-      for (const st of cardState) {
-        if (document.hidden || modalOpen || !st.visible || reduced.matches) {
-          try { st.video.pause(); } catch (_) {}
-        } else {
-          st.video.play().catch(() => {});
+    const io = new IntersectionObserver(entries => {
+      stageVisible = entries[0] && entries[0].isIntersecting;
+      syncPlayback();
+    }, { rootMargin: '80px 0px', threshold: 0.12 });
+    io.observe(cinemaStage);
+
+    document.addEventListener('visibilitychange', syncPlayback);
+    addEventListener('resize', layoutSlides);
+
+    function tickCinema() {
+      if (!dragging) {
+        const diff = target - pos;
+        if (Math.abs(diff) > 0.0008) {
+          pos += diff * 0.14;
+          layoutSlides();
+        } else if (pos !== target) {
+          pos = target;
+          layoutSlides();
         }
+      } else {
+        layoutSlides();
       }
-    });
-    syncDemoText();
-    onLanguage(syncDemoText);
-    tickDemos();
+      const cur = slides[activeIdx];
+      if (cur && stageVisible && !modalOpen && !document.hidden) {
+        const dur = cur.video.duration && isFinite(cur.video.duration) && cur.video.duration > 0 ? cur.video.duration : 12;
+        const pct = Math.max(0, Math.min(1, (cur.video.currentTime || 0) / dur));
+        cur.progFill.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+      }
+      requestAnimationFrame(tickCinema);
+    }
+
+    function syncSlideLabels() {
+      slides.forEach((st, i) => {
+        st.el.setAttribute('aria-label', tr(st.demo.titleZh, st.demo.titleEn) + ' — ' + st.demo.tag);
+      });
+      syncCaption(false);
+    }
+    syncSlideLabels();
+    onLanguage(syncSlideLabels);
+    layoutSlides();
+    tickCinema();
   }
 
   /* ==========================================================================
