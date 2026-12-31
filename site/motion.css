@@ -4,42 +4,66 @@
   background:linear-gradient(90deg,var(--pine),#94b58b 70%,#efbf45);
 }
 .bar-group { cursor:crosshair; outline:none }
-.bar-group:is(:hover,:focus) .column { filter:drop-shadow(0 1px 3px #eab948b8) brightness(1.06) }
-.bar-group:is(:hover,:focus) text { font-weight:750; fill:var(--pine-text); paint-order:stroke; stroke:var(--surface); stroke-width:3 }
-#abc .scoreline strong { font-variant-numeric:tabular-nums; min-width:2.2em }
-@media (prefers-reduced-motion:no-preference) {
-  .chapter.revealed>.intro,.chapter.revealed>.pi1-dotted-frame:first-of-type,
-  .chapter.revealed>.intro+div { animation:arrive .65s var(--ease) backwards }
-  .chapter.revealed>.intro+div { animation-delay:.09s }
-  .plotted .column { transform-origin:center bottom; transform-box:fill-box; animation:rise .75s var(--delay) cubic-bezier(.2,.8,.28,1.12) backwards }
-  .plotted .bar-group text { animation:arrive .55s var(--delay) backwards }
-  .plotted .delta { animation:arrive .36s .68s backwards }
-  .plotted .delta path { animation:draw .66s .68s backwards }
-  .cell { position:relative; transition:transform .24s cubic-bezier(.2,.8,.36,1.6) }
-  .cell:hover { transform:scale(1.14); z-index:1 }
+@media (hover:hover) and (pointer:fine) {
+  .bar-group:hover .column { filter:brightness(1.04) }
+  .bar-group:hover text { font-weight:700; fill:var(--pine-text); paint-order:stroke; stroke:var(--surface); stroke-width:3 }
 }
-@keyframes arrive { from { opacity:0; transform:translateY(12px) } }
-@keyframes rise { from { transform:scaleY(.001) } 72% { transform:scaleY(1.025) } }
+.bar-group:focus-visible .column { filter:brightness(1.04) }
+.bar-group:focus-visible text { font-weight:700; fill:var(--pine-text); paint-order:stroke; stroke:var(--surface); stroke-width:3 }
+#abc .scoreline strong { font-variant-numeric:tabular-nums; min-width:2.2em }
+
+@media (prefers-reduced-motion:no-preference) {
+  .chapter.revealed>.intro,
+  .chapter.revealed>.paper:first-of-type { animation:arrive 420ms var(--ease-out) backwards }
+  .chapter.revealed>.paper:first-of-type { animation-delay:60ms }
+  .plotted .column { animation:barReveal 440ms var(--delay) var(--ease-out) backwards }
+  .plotted .bar-group text { animation:arrive 320ms var(--delay) var(--ease-out) backwards }
+  .plotted .delta { animation:arrive 280ms 380ms var(--ease-out) backwards }
+  .plotted .delta path { animation:draw 420ms 380ms var(--ease-out) backwards }
+}
+@media (prefers-reduced-motion:reduce) {
+  .plotted .column, .plotted .bar-group text, .plotted .delta { animation:fadeOnly 200ms ease backwards }
+}
+@keyframes arrive { from { opacity:0; transform:translateY(8px) } }
+@keyframes fadeOnly { from { opacity:0 } }
+@keyframes barReveal { from { clip-path:inset(100% 0 0 0); opacity:.4 } to { clip-path:inset(0 0 0 0); opacity:1 } }
 @keyframes draw { from { clip-path:inset(100% 0 0 0) } to { clip-path:inset(0) } }
 
 #case { padding-top:clamp(25px,4vw,56px) }
-.spotlight { display:grid; grid-template-columns:minmax(0,1fr) minmax(268px,31%); gap:18px; align-items:start }
+.spotlight { display:grid; grid-template-columns:minmax(0,1fr) minmax(264px,31%); gap:18px; align-items:start }
 #pi-video { width:100%; aspect-ratio:16/9; object-fit:contain; background:#141513; border:1px solid var(--border); border-radius:10px }
 #films { display:grid; gap:7px; max-height:clamp(350px,38vw,492px); overflow-y:auto; padding:2px 6px 2px 2px; scrollbar-width:thin; scrollbar-color:var(--border-strong) transparent }
-#films button { display:grid; grid-template-columns:34% minmax(0,1fr); gap:10px; padding:7px 8px; align-items:center; text-align:left; border:1px solid var(--border); border-radius:9px; line-height:1.35; background:var(--page) }
-#films img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:5px; background:#191919 }
+#films button {
+  display:grid; grid-template-columns:34% minmax(0,1fr); gap:10px; padding:7px 8px;
+  align-items:center; text-align:left; border:1px solid var(--border); border-radius:10px;
+  line-height:1.35; background:var(--page);
+  transition:border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease, transform 150ms var(--ease-out);
+}
+#films button:active { transform:scale(0.985) }
+@media (hover:hover) and (pointer:fine) {
+  #films button:hover { border-color:var(--border-strong); background:var(--surface) }
+}
+#films img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:6px; background:#191919 }
 #films button > span { min-width:0; overflow-wrap:anywhere }
-#films b { display:block; font-family:var(--font-display); font-size:13.5px; font-weight:700; line-height:1.38; color:var(--ink) }
-#films .film-desc { display:block; margin:3px 0; font-size:12px; line-height:1.45; color:var(--ink-body) }
-#films small { display:block; font:10.5px/1.35 var(--font-mono); margin-top:4px; color:var(--muted) }
-#films button[aria-pressed=true] { border-color:var(--ink); border-left:3px solid #d49b1a; background:var(--surface); box-shadow:0 2px 10px rgba(20,20,19,.06) }
+#films b { display:block; font-family:var(--font-display); font-size:13.5px; font-weight:700; line-height:1.35; color:var(--ink) }
+#films .film-desc { display:block; margin:2px 0; font-size:12px; line-height:1.45; color:var(--ink-body) }
+#films small { display:block; font:10.5px/1.35 var(--font-mono); margin-top:3px; color:var(--muted) }
+#films button[aria-pressed=true] {
+  border-color:var(--ink);
+  background:var(--surface);
+  box-shadow:0 2px 12px -4px rgba(20,20,19,.10);
+}
+#films button[aria-pressed=true] b { color:var(--pine-text) }
 #films button:focus-visible { outline:2px solid var(--pine); outline-offset:2px }
 
 #case .film-player { min-width:0 }
 #case .film-player .caption { display:block; padding:14px 2px 2px }
-#case #film-name { display:block; font-family:var(--font-display); font-size:18px; font-weight:700; line-height:1.45; margin-bottom:5px; color:var(--ink) }
-#case #film-note { display:block; font-size:14px; line-height:1.65; color:var(--ink-body) }
+#case #film-name { display:block; font-family:var(--font-display); font-size:17.5px; font-weight:700; line-height:1.4; margin-bottom:4px; color:var(--ink) }
+#case #film-note { display:block; font-size:14px; line-height:1.6; color:var(--ink-body) }
 
+@media (prefers-reduced-motion:reduce) {
+  #films button:active { transform:none }
+}
 @media(max-width:1000px){
   .spotlight { grid-template-columns:minmax(0,1fr); gap:14px }
   #films { grid-template-columns:repeat(2,minmax(0,1fr)); max-height:none; overflow:visible; padding:0; gap:8px }

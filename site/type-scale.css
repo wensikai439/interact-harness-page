@@ -1,25 +1,24 @@
 /* Harmonized editorial type scale across all chapters */
 :root {
-  --type-lead:clamp(16.5px,1.2vw,18px);
-  --type-card:clamp(14.5px,1.05vw,15.5px);
-  --type-caption:13.5px;
+  --type-lead:clamp(15.5px,1.15vw,17px);
+  --type-card:clamp(14px,1.02vw,15px);
+  --type-caption:13px;
   --type-label:12.5px;
 }
 
 #interaction .arch-section-heading h3,
 #innovations .inno-section-heading h3 {
   font-family:var(--font-display);
-  font-size:clamp(21px,1.85vw,25px);
+  font-size:clamp(21px,1.8vw,24px);
   font-weight:700;
   line-height:1.3;
   letter-spacing:-.018em;
 }
-#interaction .arch-bridge-copy p,
-#innovations .inno-summary { font-size:var(--type-lead); line-height:var(--prose-leading); }
+#interaction .arch-bridge-copy p { font-size:var(--type-lead); line-height:var(--prose-leading); }
 #interaction .arch-overview-figure figcaption,
-#innovations .inno-media-pair figcaption { font-size:var(--type-caption); line-height:1.55; }
+#innovations .inno-media-pair figcaption { font-size:var(--type-caption); line-height:1.5; }
 
 #benchmarks .emb-head p,
-#benchmarks .benchmark > p:not(.run-name) { max-width:760px; font-size:var(--type-card); line-height:1.65; }
+#benchmarks .benchmark > p:not(.run-name) { max-width:720px; font-size:var(--type-card); line-height:1.65; }
 #benchmarks .bench-selector button { font-size:var(--type-caption); }
 #benchmarks .race-head span { font-size:var(--type-caption); }

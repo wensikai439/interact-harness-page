@@ -21,8 +21,8 @@
 
   function translate() {
     const en = document.documentElement.lang === 'en';
-    document.title = tr('Interact-Harness · 机器人操作中的人机交互', 'Interact-Harness · Human feedback in robot manipulation');
-    $('meta[name=description]').content = tr('研究机器人如何在操作过程中使用人的反馈。','How robots use corrections and remember preferences during manipulation.');
+    document.title = tr('Interact-Harness · Act for You', 'Interact-Harness · Act for You');
+    $('meta[name=description]').content = tr('与底层模型解耦的机器人交互与可执行记忆运行层。', 'Model-agnostic human-in-the-loop interaction and verified memory runtime for robots.');
     langBtn.textContent = en ? '中文' : 'EN';
     langBtn.setAttribute('aria-label', en ? '切换为中文' : 'Switch to English');
     for (const [el, zhHtml] of text) {
@@ -63,8 +63,8 @@
   const sublinks = [...innovationSublinks, ...architectureSublinks];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const menus = [
-    {button:document.querySelector('[aria-controls="architecture-toc"]'), nav:$('#architecture-toc'), zh:'Harness 架构', en:'Harness architecture'},
-    {button:document.querySelector('[aria-controls="innovation-toc"]'), nav:$('#innovation-toc'), zh:'通用创新', en:'general innovations'}
+    { button: document.querySelector('[aria-controls="architecture-toc"]'), nav: $('#architecture-toc'), zh: 'Harness 架构', en: 'Architecture' },
+    { button: document.querySelector('[aria-controls="innovation-toc"]'), nav: $('#innovation-toc'), zh: '核心创新', en: 'Innovations' }
   ];
   const syncMenuLabel = menu => {
     const expanded = menu.button.getAttribute('aria-expanded') === 'true';
@@ -84,27 +84,21 @@
     $(link.hash).scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'start' });
     history.replaceState(null, '', link.hash);
   }));
+
   const chapters = [...document.querySelectorAll('.chapter')];
-  const reveal=new IntersectionObserver(entries=>{
-    for(const e of entries)if(e.isIntersecting){
+  const reveal = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) {
       e.target.classList.add('revealed');
       reveal.unobserve(e.target);
     }
-  },{rootMargin:'0px 0px -4% 0px'});
-  for(const chapter of chapters)reveal.observe(chapter);
-  for(const tile of document.querySelectorAll('.architecture button')){
-    tile.addEventListener('pointermove',e=>{
-      if(reduced.matches||e.pointerType==='touch')return;
-      const r=tile.getBoundingClientRect();
-      tile.style.setProperty('--spot-x',(e.clientX-r.left)+'px');
-      tile.style.setProperty('--spot-y',(e.clientY-r.top)+'px');
-    });
-  }
-  const topbar=$('#topbar');
+  }, { rootMargin: '0px 0px -4% 0px' });
+  for (const chapter of chapters) reveal.observe(chapter);
+
+  const topbar = $('#topbar');
   let current = -1;
   function onScroll() {
-    const range=document.documentElement.scrollHeight-innerHeight;
-    topbar.style.setProperty('--progress',Math.min(1,Math.max(0,scrollY/Math.max(1,range))));
+    const range = document.documentElement.scrollHeight - innerHeight;
+    topbar.style.setProperty('--progress', Math.min(1, Math.max(0, scrollY / Math.max(1, range))));
     let idx = 0;
     targets.forEach((el, i) => {
       if (i > 0 && el.getBoundingClientRect().top < 200) idx = i;
@@ -133,7 +127,10 @@
       else link.removeAttribute('aria-current');
     });
     architectureLink.classList.toggle('is-parent-active', insideArch);
-    document.querySelectorAll('.inno-mobile-nav a').forEach((link,i) => { if (inside && i === activeSub) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current'); });
+    document.querySelectorAll('.inno-mobile-nav a').forEach((link, i) => {
+      if (inside && i === activeSub) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
     if (idx !== current) {
       current = idx;
       links.forEach((el, j) => {

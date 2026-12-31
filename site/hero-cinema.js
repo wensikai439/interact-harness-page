@@ -4,121 +4,37 @@
     {
       id: 'drawer',
       src: './site/media/cover_drawer.mp4?v=20261223hd',
-      labelZh: '01 翻翻门',
-      labelEn: '01 Flip Door',
+      labelZh: '翻翻门',
+      labelEn: 'Flip Door',
       beats: [
-        {
-          at: 0.0,
-          kind: 'fail',
-          tagZh: 'Day 1 · 咦，拉不开？',
-          tagEn: 'Day 1 · Huh? Stuck?',
-          lineZh: '看起来像抽屉，机器人直拉两下愣住了：？',
-          lineEn: 'Looks like a slider — robot pulls twice and goes ?'
-        },
-        {
-          at: 2.2,
-          kind: 'teach',
-          tagZh: '小狐狸示范一下',
-          tagEn: 'Fox shows once',
-          lineZh: '「要抠着往下翻啦～」机器人照做立刻打开！',
-          lineEn: '"Hook it and flip down~" — robot copies right away!'
-        },
-        {
-          at: 5.2,
-          kind: 'night',
-          tagZh: '天黑啦 · 睡一觉',
-          tagEn: 'Starry night · Zzz',
-          lineZh: '记在小本本里了，窗外星星亮起，等天亮～',
-          lineEn: 'Jotted into memory while stars twinkle outside~'
-        },
-        {
-          at: 7.4,
-          kind: 'day2',
-          tagZh: '第 2 天 · 秒开！',
-          tagEn: 'Day 2 · Nailed it!',
-          lineZh: '小狐狸叉腰看戏，机器人自己一次就翻开啦 ✨',
-          lineEn: 'Fox just watches — robot flips it open on try one ✨'
-        }
+        { at: 0.0, kind: 'fail', tagZh: 'Day 1 · 拉不开', tagEn: 'Day 1 · Stuck', lineZh: '像抽屉，直拉两下愣住了', lineEn: 'Pulls twice — won’t slide' },
+        { at: 2.2, kind: 'teach', tagZh: '示范一次', tagEn: 'Shown once', lineZh: '「抠着往下翻」立刻打开', lineEn: '“Hook and flip down” — opens' },
+        { at: 5.2, kind: 'night', tagZh: '入库记忆', tagEn: 'Saved', lineZh: '记入技能库，等天亮', lineEn: 'Stored in skill memory' },
+        { at: 7.4, kind: 'day2', tagZh: 'Day 2 · 秒开', tagEn: 'Day 2 · Zero input', lineZh: '零输入，一次翻开', lineEn: 'Zero input, opens first try' }
       ]
     },
     {
       id: 'jar',
       src: './site/media/cover_jar.mp4?v=20261223hd',
-      labelZh: '02 咖啡罐',
-      labelEn: '02 Coffee Jar',
+      labelZh: '咖啡罐',
+      labelEn: 'Coffee Jar',
       beats: [
-        {
-          at: 0.0,
-          kind: 'fail',
-          tagZh: 'Day 1 · 盖子卡住啦',
-          tagEn: 'Day 1 · Lid stuck!',
-          lineZh: '侧面藏着小黄铜扣，机器人硬拔半天纹丝不动：？',
-          lineEn: 'Tiny brass side latch keeps the lid locked tight ?'
-        },
-        {
-          at: 2.2,
-          kind: 'teach',
-          tagZh: '踩上小凳教一次',
-          tagEn: 'Step-stool lesson',
-          lineZh: '小狐狸踩上木凳「啪」地拨开侧扣，盖子轻松掀开！',
-          lineEn: 'Fox hops onto the stool, flicks the latch — pop!'
-        },
-        {
-          at: 5.2,
-          kind: 'night',
-          tagZh: '天黑啦 · 睡一觉',
-          tagEn: 'Starry night · Zzz',
-          lineZh: '「先拨扣、再开盖」，偷偷背下来啦～',
-          lineEn: '"Unlatch first, then lift" — safely remembered~'
-        },
-        {
-          at: 7.4,
-          kind: 'day2',
-          tagZh: '第 2 天 · 自己搞定！',
-          tagEn: 'Day 2 · All set!',
-          lineZh: '第二天不用教，先拨扣再掀盖，一气呵成 ✨',
-          lineEn: 'Next morning: unlatch, lift, zero help needed ✨'
-        }
+        { at: 0.0, kind: 'fail', tagZh: 'Day 1 · 卡住了', tagEn: 'Day 1 · Locked', lineZh: '侧面暗扣锁死，硬拔不开', lineEn: 'Side latch locks the lid' },
+        { at: 2.2, kind: 'teach', tagZh: '教一次', tagEn: 'Shown once', lineZh: '先拨开黄铜扣，轻松掀盖', lineEn: 'Flick latch first — pops open' },
+        { at: 5.2, kind: 'night', tagZh: '入库记忆', tagEn: 'Saved', lineZh: '「先拨扣、再开盖」已验稳', lineEn: '“Unlatch, then lift” verified' },
+        { at: 7.4, kind: 'day2', tagZh: 'Day 2 · 秒开', tagEn: 'Day 2 · Zero input', lineZh: '零输入先拨扣再掀盖', lineEn: 'Unlatch, lift, zero help' }
       ]
     },
     {
       id: 'bowls',
       src: './site/media/cover_bowls.mp4?v=20261223hd',
-      labelZh: '03 粉碗紫碗',
-      labelEn: '03 Which Bowl',
+      labelZh: '粉碗紫碗',
+      labelEn: 'Pink Bowl',
       beats: [
-        {
-          at: 0.0,
-          kind: 'fail',
-          tagZh: 'Day 1 · 放哪只呀？',
-          tagEn: 'Day 1 · Which one?',
-          lineZh: '粉碗还是紫碗？机器人举着红苹果小心发问：？',
-          lineEn: 'Pink or purple? Robot holds the apple and asks ?'
-        },
-        {
-          at: 2.2,
-          kind: 'teach',
-          tagZh: '指一下就懂了',
-          tagEn: 'One happy point',
-          lineZh: '小狐狸开心指指粉碗，红苹果稳稳落进去啦！',
-          lineEn: 'Fox points happily to pink — apple lands right in!'
-        },
-        {
-          at: 5.2,
-          kind: 'night',
-          tagZh: '天黑啦 · 睡一觉',
-          tagEn: 'Starry night · Zzz',
-          lineZh: '「以后苹果都放粉碗」，悄悄记住主人偏好～',
-          lineEn: '"Apples go in the pink bowl" — tucked away overnight~'
-        },
-        {
-          at: 7.4,
-          kind: 'day2',
-          tagZh: '第 2 天 · 默契满分！',
-          tagEn: 'Day 2 · Zero asks!',
-          lineZh: '第二天都不用问，直接放进最爱的粉碗 ✨',
-          lineEn: 'No question asked — straight into the pink bowl ✨'
-        }
+        { at: 0.0, kind: 'fail', tagZh: 'Day 1 · 放哪只？', tagEn: 'Day 1 · Which bowl?', lineZh: '粉碗还是紫碗？举果轻问', lineEn: 'Pink or purple? Asks once' },
+        { at: 2.2, kind: 'teach', tagZh: '指一下', tagEn: 'One point', lineZh: '指粉碗，苹果稳稳入碗', lineEn: 'Points to pink — drops right in' },
+        { at: 5.2, kind: 'night', tagZh: '记住偏好', tagEn: 'Saved', lineZh: '「苹果放粉碗」写入偏好', lineEn: '“Apples → pink bowl” saved' },
+        { at: 7.4, kind: 'day2', tagZh: 'Day 2 · 零发问', tagEn: 'Day 2 · Zero asks', lineZh: '不再追问，直接放进粉碗', lineEn: 'No question — straight to pink' }
       ]
     }
   ];
@@ -135,7 +51,7 @@
     if (!stage || !vidA || !vidB || !pillsWrap) return;
 
     let activeIdx = 0;
-    let activeSlot = 0; // 0 -> vidA, 1 -> vidB
+    let activeSlot = 0;
     let paused = false;
     let switching = false;
     let lastBeatKey = '';
@@ -144,7 +60,6 @@
     const currentVideo = () => players[activeSlot];
     const standbyVideo = () => players[1 - activeSlot];
 
-    // Build sleek 3-episode switcher pills
     pillsWrap.innerHTML = '';
     const pillButtons = EPISODES.map((ep, idx) => {
       const btn = document.createElement('button');
@@ -273,12 +188,9 @@
       }
     }
 
-    // Bind ended event on both video slots for seamless infinite rotation
     players.forEach((v, slot) => {
       v.addEventListener('ended', () => {
-        if (slot === activeSlot && !paused) {
-          loadEpisode(activeIdx + 1, false);
-        }
+        if (slot === activeSlot && !paused) loadEpisode(activeIdx + 1, false);
       });
       v.addEventListener('timeupdate', () => {
         if (slot === activeSlot) updateTelemetry();
@@ -289,9 +201,8 @@
       btnMotion.addEventListener('click', () => {
         paused = !paused;
         const v = currentVideo();
-        if (paused) {
-          v.pause();
-        } else {
+        if (paused) v.pause();
+        else {
           const p = v.play();
           if (p && typeof p.catch === 'function') p.catch(() => {});
         }
@@ -311,14 +222,11 @@
       });
     }
 
-    // Smooth 30fps progress bar animation
-    let rafId = 0;
     function tick() {
       if (!paused) updateTelemetry();
-      rafId = requestAnimationFrame(tick);
+      requestAnimationFrame(tick);
     }
 
-    // Pause when scrolled completely offscreen to save GPU/battery
     const io = new IntersectionObserver((entries) => {
       const vis = entries[0] && entries[0].isIntersecting;
       const v = currentVideo();
@@ -331,7 +239,6 @@
     }, { threshold: 0.08 });
     io.observe(stage);
 
-    // Boot Episode 0 on vidA immediately
     vidA.setAttribute('data-ep-src', EPISODES[0].src);
     vidA.src = EPISODES[0].src;
     vidA.classList.add('is-active');
