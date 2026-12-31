@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="./site/layout.css?v=20261231t1">
   <link rel="stylesheet" href="./site/research.css?v=20261231t3">
   <link rel="stylesheet" href="./site/pi-theme.css?v=20261231t2">
-  <link rel="stylesheet" href="./site/motion.css?v=20261231t4">
+  <link rel="stylesheet" href="./site/motion.css?v=20261231t5">
   <link rel="stylesheet" href="./site/figures.css?v=20261231t2">
   <link rel="stylesheet" href="./site/type-scale.css?v=20261231t1">
   <script src="./site/appearance.js?v=20261223h"></script>
@@ -26,7 +26,7 @@
   <script src="./site/innovations.js?v=20261230v2" defer></script>
   <script src="./site/study.js?v=20261231t1" defer></script>
   <script src="./site/bench.js?v=20261231t1" defer></script>
-  <script src="./site/pi-modules.js?v=20261231t3" defer></script>
+  <script src="./site/pi-modules.js?v=20261231t5" defer></script>
   <script src="./site/main.js?v=20261231t1" defer></script>
 </head>
 <body id="top">
@@ -124,7 +124,20 @@
         <p data-en="Real Web UI rollouts across R1 Pro, YAM, and Franka—live click pins, probes, and zero-input reuse.">真实 Web UI 实录，覆盖 R1 Pro、YAM 与 Franka：点选准星、主动提问与零交互复用。</p>
       </div>
 
-      <div class="demo-grid" id="demo-grid" aria-label="仿真演示实录" data-en-label="Simulation demo rollouts"></div>
+      <div class="demo-reel-shell">
+        <div class="demo-reel-wrap">
+          <div class="demo-grid" id="demo-grid" aria-label="仿真演示实录" data-en-label="Simulation demo rollouts"></div>
+        </div>
+        <div class="demo-reel-bar">
+          <div class="demo-reel-nav">
+            <button type="button" class="demo-nav-btn" id="demo-prev" aria-label="上一个演示" data-en-label="Previous demo">‹</button>
+            <button type="button" class="demo-nav-btn" id="demo-next" aria-label="下一个演示" data-en-label="Next demo">›</button>
+            <span class="demo-reel-counter" id="demo-counter">1 / 6</span>
+          </div>
+          <div class="demo-reel-dots" id="demo-dots" role="tablist" aria-label="切换演示卡片" data-en-label="Jump to demo"></div>
+          <span class="demo-reel-hint" data-en="Drag reel · click to expand">左右滑动 · 点击全屏播放</span>
+        </div>
+      </div>
     </section>
 
     <section id="interaction" class="chapter">
@@ -433,7 +446,11 @@
           <span class="demo-modal-meta" id="demo-modal-meta"></span>
           <h3 id="demo-modal-title"></h3>
         </div>
-        <button type="button" class="demo-modal-close" id="demo-modal-close" aria-label="关闭视频" data-en-label="Close video">×</button>
+        <div class="demo-modal-actions">
+          <button type="button" class="demo-modal-nav" id="demo-modal-prev" aria-label="上一个演示" data-en-label="Previous demo">‹</button>
+          <button type="button" class="demo-modal-nav" id="demo-modal-next" aria-label="下一个演示" data-en-label="Next demo">›</button>
+          <button type="button" class="demo-modal-close" id="demo-modal-close" aria-label="关闭视频" data-en-label="Close video">×</button>
+        </div>
       </div>
       <video id="demo-modal-video" controls controlslist="nodownload" playsinline preload="metadata"></video>
       <p class="demo-modal-note" id="demo-modal-note"></p>

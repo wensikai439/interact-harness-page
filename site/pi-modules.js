@@ -112,16 +112,24 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
   ];
 
   const demoGrid = $('#demo-grid');
+  const demoWrap = demoGrid ? demoGrid.parentElement : null;
+  const demoPrev = $('#demo-prev');
+  const demoNext = $('#demo-next');
+  const demoCounter = $('#demo-counter');
+  const demoDots = $('#demo-dots');
   const modal = $('#demo-modal');
   const modalVid = $('#demo-modal-video');
   const modalTitle = $('#demo-modal-title');
   const modalMeta = $('#demo-modal-meta');
   const modalNote = $('#demo-modal-note');
   const modalClose = $('#demo-modal-close');
+  const modalPrev = $('#demo-modal-prev');
+  const modalNext = $('#demo-modal-next');
   const cardState = [];
   let modalOpen = false;
-  let activeModalDemo = null;
+  let activeModalIdx = -1;
   let lastTrigger = null;
+  let suppressClickUntil = 0;
 
   function getBeat(demo, t) {
     let chosen = demo.beats[0];
@@ -167,19 +175,19 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
       st.lastBeat = '';
       updateCard(st);
     }
-    if (modalOpen && activeModalDemo) {
-      modalTitle.textContent = tr(activeModalDemo.titleZh, activeModalDemo.titleEn);
-      modalNote.textContent = tr(activeModalDemo.subZh, activeModalDemo.subEn);
+    if (modalOpen && activeModalIdx >= 0) {
+      const d = DEMOS[activeModalIdx];
+      modalTitle.textContent = tr(d.titleZh, d.titleEn);
+      modalNote.textContent = tr(d.subZh, d.subEn);
     }
   }
 
-  function openModal(st) {
-    if (!modal || !modalVid) return;
-    lastTrigger = st.card;
-    activeModalDemo = st.demo;
-    modalOpen = true;
-    cardState.forEach(s => { try { s.video.pause(); } catch (_) {} });
-    modalMeta.textContent = st.demo.tag;
+  function showModalIndex(idx, syncTime = false) {
+    const n = cardState.length;
+    if (!n) return;
+    activeModalIdx = ((idx % n) + n) % n;
+    const st = cardState[activeModalIdx];
+    modalMeta.textContent = st.demo.tag + '  ·  ' + (activeModalIdx + 1) + ' / ' + n;
     modalTitle.textContent = tr(st.demo.titleZh, st.demo.titleEn);
     modalNote.textContent = tr(st.demo.subZh, st.demo.subEn);
     modalVid.poster = st.demo.poster;
@@ -187,16 +195,26 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
       modalVid.dataset.src = st.demo.src;
       modalVid.src = st.demo.src;
     }
-    try { modalVid.currentTime = st.video.currentTime || 0; } catch (_) {}
+    try { modalVid.currentTime = syncTime ? (st.video.currentTime || 0) : 0; } catch (_) {}
+    modalVid.play().catch(() => {});
+  }
+
+  function openModal(st) {
+    if (!modal || !modalVid) return;
+    if (performance.now() < suppressClickUntil) return;
+    lastTrigger = st.card;
+    modalOpen = true;
+    cardState.forEach(s => { try { s.video.pause(); } catch (_) {} });
+    showModalIndex(cardState.indexOf(st), true);
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
-    modalVid.play().catch(() => {});
     if (modalClose) modalClose.focus();
   }
 
   function closeModal() {
     if (!modal || !modalOpen) return;
     modalOpen = false;
+    activeModalIdx = -1;
     try { modalVid.pause(); } catch (_) {}
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
@@ -209,10 +227,58 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
   if (modal) {
     modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
     if (modalClose) modalClose.addEventListener('click', closeModal);
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalOpen) closeModal(); });
+    if (modalPrev) modalPrev.addEventListener('click', () => showModalIndex(activeModalIdx - 1, false));
+    if (modalNext) modalNext.addEventListener('click', () => showModalIndex(activeModalIdx + 1, false));
+    document.addEventListener('keydown', e => {
+      if (!modalOpen) return;
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowLeft') showModalIndex(activeModalIdx - 1, false);
+      else if (e.key === 'ArrowRight') showModalIndex(activeModalIdx + 1, false);
+    });
   }
 
   if (demoGrid) {
+    const dotBtns = [];
+    let currentReelIdx = 0;
+
+    function scrollToReel(idx) {
+      const targetIdx = Math.max(0, Math.min(cardState.length - 1, idx));
+      const card = cardState[targetIdx] && cardState[targetIdx].card;
+      if (!card) return;
+      demoGrid.scrollTo({
+        left: Math.max(0, card.offsetLeft - 4),
+        behavior: reduced.matches ? 'instant' : 'smooth'
+      });
+    }
+
+    function syncReelChrome() {
+      const maxScroll = Math.max(0, demoGrid.scrollWidth - demoGrid.clientWidth);
+      const sl = demoGrid.scrollLeft;
+      if (demoWrap) {
+        demoWrap.style.setProperty('--fade-left', sl > 8 ? '1' : '0');
+        demoWrap.style.setProperty('--fade-right', sl < maxScroll - 8 ? '1' : '0');
+      }
+      if (demoPrev) demoPrev.disabled = sl <= 8;
+      if (demoNext) demoNext.disabled = sl >= maxScroll - 8;
+
+      // Highlight cards visibly inside the filmstrip viewport & track leading index
+      const gridRect = demoGrid.getBoundingClientRect();
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      cardState.forEach((st, i) => {
+        const r = st.card.getBoundingClientRect();
+        const visW = Math.max(0, Math.min(r.right, gridRect.right) - Math.max(r.left, gridRect.left));
+        const inView = r.width > 0 && (visW / r.width) >= 0.45;
+        st.card.classList.toggle('is-inview', inView);
+        const dist = Math.abs(r.left - gridRect.left);
+        if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+      });
+      if (sl >= maxScroll - 8 && cardState.length) bestIdx = cardState.length - 1;
+      currentReelIdx = bestIdx;
+      if (demoCounter) demoCounter.textContent = (bestIdx + 1) + ' / ' + cardState.length;
+      dotBtns.forEach((b, i) => b.setAttribute('aria-selected', String(i === bestIdx)));
+    }
+
     const io = new IntersectionObserver(entries => {
       for (const e of entries) {
         const st = cardState.find(s => s.card === e.target);
@@ -224,9 +290,9 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
           try { st.video.pause(); } catch (_) {}
         }
       }
-    }, { rootMargin: '80px 0px', threshold: 0.12 });
+    }, { root: null, rootMargin: '80px 0px', threshold: 0.12 });
 
-    DEMOS.forEach(demo => {
+    DEMOS.forEach((demo, idx) => {
       const card = document.createElement('article');
       card.className = 'demo-card';
       card.tabIndex = 0;
@@ -281,7 +347,49 @@ window.createPiModules = function ({ $, tr, onLanguage }) {
       cardState.push(st);
       demoGrid.appendChild(card);
       io.observe(card);
+
+      if (demoDots) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'demo-reel-dot';
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-selected', String(idx === 0));
+        dot.setAttribute('aria-label', (idx + 1) + ' / ' + DEMOS.length);
+        dot.addEventListener('click', () => scrollToReel(idx));
+        demoDots.appendChild(dot);
+        dotBtns.push(dot);
+      }
     });
+
+    if (demoPrev) demoPrev.addEventListener('click', () => scrollToReel(currentReelIdx - 1));
+    if (demoNext) demoNext.addEventListener('click', () => scrollToReel(currentReelIdx + 1));
+
+    // Pointer drag-to-scrub like a cinema filmstrip (distinguishes drag from click)
+    let dragging = false, dragStartX = 0, dragStartScroll = 0, dragMoved = false;
+    demoGrid.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragging = true;
+      dragMoved = false;
+      dragStartX = e.clientX;
+      dragStartScroll = demoGrid.scrollLeft;
+      demoGrid.classList.add('is-dragging');
+    });
+    addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - dragStartX;
+      if (Math.abs(dx) > 6) dragMoved = true;
+      if (dragMoved) demoGrid.scrollLeft = dragStartScroll - dx;
+    });
+    addEventListener('pointerup', () => {
+      if (!dragging) return;
+      dragging = false;
+      demoGrid.classList.remove('is-dragging');
+      if (dragMoved) suppressClickUntil = performance.now() + 200;
+    });
+
+    demoGrid.addEventListener('scroll', syncReelChrome, { passive: true });
+    addEventListener('resize', syncReelChrome);
+    requestAnimationFrame(syncReelChrome);
 
     function tickDemos() {
       if (!modalOpen && !document.hidden) {

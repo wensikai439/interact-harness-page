@@ -15,9 +15,9 @@
 @media (prefers-reduced-motion:no-preference) {
   .chapter.revealed>.intro,
   .chapter.revealed>.paper:first-of-type,
-  .chapter.revealed>.demo-grid { animation:arrive 420ms var(--ease-out) backwards }
+  .chapter.revealed>.demo-reel-shell { animation:arrive 420ms var(--ease-out) backwards }
   .chapter.revealed>.paper:first-of-type,
-  .chapter.revealed>.demo-grid { animation-delay:60ms }
+  .chapter.revealed>.demo-reel-shell { animation-delay:60ms }
   .plotted .column { animation:barReveal 440ms var(--delay) var(--ease-out) backwards }
   .plotted .bar-group text { animation:arrive 320ms var(--delay) var(--ease-out) backwards }
   .plotted .delta { animation:arrive 280ms 380ms var(--ease-out) backwards }
@@ -32,19 +32,71 @@
 @keyframes draw { from { clip-path:inset(100% 0 0 0) } to { clip-path:inset(0) } }
 
 /* ==========================================================================
-   Simulation Demos — Kinetic Live-Telemetry Card Grid (RUABench motion language
-   adapted to Warm Gallery Paper / Obsidian / Mineral Sage / Warm Gold palette)
+   Simulation Demos — Single-Row Cinema Filmstrip Reel (RUABench kinetic HUD
+   adapted to Warm Gallery Paper / Obsidian / Mineral Sage / Warm Gold)
    ========================================================================== */
 #case { padding-top:clamp(25px,4vw,56px) }
 
+.demo-reel-shell {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.demo-reel-wrap {
+  position:relative;
+  overflow:hidden;
+  margin-inline:-4px;
+  padding-inline:4px;
+}
+.demo-reel-wrap::before,
+.demo-reel-wrap::after {
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:8px;
+  width:clamp(24px,4vw,56px);
+  pointer-events:none;
+  z-index:3;
+  transition:opacity 200ms ease;
+}
+.demo-reel-wrap::before {
+  left:0;
+  background:linear-gradient(90deg,var(--page) 0%,transparent 100%);
+  opacity:var(--fade-left,0);
+}
+.demo-reel-wrap::after {
+  right:0;
+  background:linear-gradient(270deg,var(--page) 0%,transparent 100%);
+  opacity:var(--fade-right,1);
+}
+
 .demo-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:clamp(18px,2.2vw,26px);
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:stretch;
+  gap:clamp(16px,1.8vw,22px);
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x proximity;
+  scroll-padding-inline:4px;
+  padding:4px 4px 10px;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  cursor:grab;
+}
+.demo-grid::-webkit-scrollbar { display:none }
+.demo-grid.is-dragging {
+  cursor:grabbing;
+  scroll-snap-type:none;
+  user-select:none;
 }
 
 .demo-card {
   --demo-accent:#E5B528;
+  flex:0 0 clamp(320px,45%,510px);
+  scroll-snap-align:start;
   position:relative;
   display:flex;
   flex-direction:column;
@@ -54,8 +106,10 @@
   border:1px solid var(--border);
   box-shadow:0 1px 2px rgba(20,20,19,.03), 0 10px 28px -16px rgba(20,20,19,.08);
   cursor:pointer;
-  transition:transform 200ms var(--ease-out), border-color 180ms ease, box-shadow 200ms var(--ease-out);
+  opacity:.78;
+  transition:transform 200ms var(--ease-out), border-color 180ms ease, box-shadow 200ms var(--ease-out), opacity 220ms ease;
 }
+.demo-card.is-inview { opacity:1 }
 html[data-theme="dark"] .demo-card {
   box-shadow:0 1px 2px rgba(0,0,0,.28), 0 12px 30px -16px rgba(0,0,0,.5);
 }
@@ -66,6 +120,7 @@ html[data-theme="dark"] .demo-card {
 .demo-card:active { transform:scale(0.99) }
 @media (hover:hover) and (pointer:fine) {
   .demo-card:hover {
+    opacity:1;
     border-color:var(--border-strong);
     transform:translateY(-2px);
     box-shadow:0 8px 28px -12px rgba(20,20,19,.15);
@@ -75,7 +130,77 @@ html[data-theme="dark"] .demo-card {
   }
   .demo-card:hover .demo-open-hint { color:var(--ink); transform:translateX(2px) }
 }
-.demo-card:focus-visible { outline:2px solid var(--pine); outline-offset:2px }
+.demo-card:focus-visible { outline:2px solid var(--pine); outline-offset:2px; opacity:1 }
+
+/* Minimal cinema reel navigation bar */
+.demo-reel-bar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:0 2px;
+}
+.demo-reel-nav {
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.demo-nav-btn,
+.demo-modal-nav {
+  width:34px;
+  height:34px;
+  padding:0;
+  border-radius:50%;
+  border:1px solid var(--border-strong);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:18px;
+  line-height:1;
+  display:grid;
+  place-items:center;
+  transition:transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+.demo-nav-btn:disabled { opacity:.36; cursor:default }
+.demo-nav-btn:disabled:active { transform:none }
+@media (hover:hover) and (pointer:fine) {
+  .demo-nav-btn:not(:disabled):hover,
+  .demo-modal-nav:hover { background:var(--linen); border-color:var(--ink) }
+}
+.demo-reel-counter {
+  margin-left:6px;
+  font:500 12.5px/1 var(--font-mono);
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.demo-reel-dots {
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.demo-reel-dot {
+  width:18px;
+  height:4px;
+  padding:0;
+  border:0;
+  border-radius:999px;
+  background:var(--border-strong);
+  transition:width 200ms var(--ease-out), background-color 180ms ease, transform 150ms var(--ease-out);
+}
+.demo-reel-dot[aria-selected="true"] {
+  width:34px;
+  background:var(--ink);
+}
+.demo-reel-hint {
+  font:400 12.5px/1.2 var(--font-sans);
+  color:var(--muted);
+}
+
+.demo-modal-actions {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex:none;
+}
 
 /* Edge-to-edge 16:9 live video stage preserving 100% of our real Web UI */
 .demo-stage {
@@ -361,6 +486,7 @@ html[data-theme="dark"] .demo-stage { background:#161513 }
   .demo-modal-panel { transform:none }
 }
 @media (max-width:860px) {
-  .demo-grid { grid-template-columns:1fr; gap:18px }
+  .demo-card { flex:0 0 84% }
   .demo-body { padding:14px 16px 16px }
+  .demo-reel-hint { display:none }
 }
